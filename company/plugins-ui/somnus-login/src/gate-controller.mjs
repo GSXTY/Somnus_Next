@@ -15,7 +15,7 @@ export function publishGateState(target, state) {
 /** The sole client startup authority. Authorization remains with the backend and Host. */
 export function createGateController({ readGate, verify, readRuntime, readConnection = async () => undefined, onState, onReady, onRecovery = () => {}, retryRuntime = async () => {}, now = Date.now, budgetMs = 60000, verifyingBudgetMs = 600000, requestTimeoutMs = 9000, bootReady = Promise.resolve() }) {
   let disposed = false, pending = false, epoch = 0, control, started, failures = 0, verifiedOnce = false, paused = false, manualLogin = false
-  let leaseUntil = 0, runtimeFailed = false
+  let leaseUntil = 0, runtimeFailed = false, budgetStage = 'account'
   let retrying = false, mutationInFlight = false, bootObserved = false
   const call = async (operation, signal) => {
     let timer, onAbort
@@ -68,6 +68,7 @@ export function createGateController({ readGate, verify, readRuntime, readConnec
       return false
     }
   }
+  const enterBudgetStage = stage => { if (budgetStage !== stage) { budgetStage = stage; started = now() } }
   const valid = token => !disposed && token === epoch
   const controller = {
     state: () => state,
@@ -93,6 +94,7 @@ export function createGateController({ readGate, verify, readRuntime, readConnec
         let gate = await call(readGate, abort.signal)
         if (!valid(token)) return
         if (gate?.authenticated !== true) {
+          enterBudgetStage('verification')
           leaseUntil = 0
           if (state.phase === 'ready') waiting('正在重新验证账号…')
           if (gate?.verifying === true) {
@@ -118,14 +120,19 @@ export function createGateController({ readGate, verify, readRuntime, readConnec
         } else if ((gate.valid_for_seconds ?? 60) < 25 && (!gate.next_retry_at || gate.next_retry_at * 1000 <= now())) {
           gate = await call(verify, abort.signal)
           if (!valid(token)) return
-          if (gate?.authenticated !== true) { leaseUntil = 0; verifiedOnce = false; waiting('正在重新验证账号…'); return }
+          if (gate?.authenticated !== true) { enterBudgetStage('verification'); leaseUntil = 0; verifiedOnce = false; waiting('正在重新验证账号…'); return }
         }
         const key = gateKey(gate)
         if (!key) { leaseUntil = 0; paused = true; emit({ phase: 'error', message: '账号状态格式异常，请重试；未解锁工作台。' }); return }
         if (state.phase === 'ready' && state.accountKey !== key) { leaseUntil = 0; waiting('正在验证当前账号…') }
         if (gate?.authenticated === true) leaseUntil = now() + Math.max(0, gate.valid_for_seconds ?? 0) * 1000
+        enterBudgetStage('runtime:' + key)
         const runtime = await call(readRuntime, abort.signal)
         if (!valid(token)) return
+        if (runtime?.phase === 'error' && runtime.reason === 'status-unavailable' && runtime.retryable === true) {
+          runtimeFailed = false // A status read cannot authorize automatic mount retries.
+          waiting('正在连接工作台服务…', '工作台服务暂时不可用，请重新检查；持续失败时可查看诊断。'); return
+        }
         if (runtime?.phase === 'error') { runtimeFailed = true; paused = true; emit({ phase: 'error', message: '工作台准备失败，请重试；账号验证仍由服务器控制。' }); return }
         if (!['ready', 'degraded'].includes(runtime?.phase) || runtime.accountKey !== key) { runtimeFailed = true; waiting('正在准备工作台…'); return }
         failures = 0; runtimeFailed = false

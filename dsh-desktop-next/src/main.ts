@@ -88,6 +88,7 @@ import { startCrashReporting } from './crash-reporting.ts'
 import { startProductBackend } from './somnus-backend.ts'
 import { prepareSomnusDataTools, clearSomnusDataTools, type SomnusDataToolsResult } from './somnus-host-adapter.ts'
 import { createSomnusAccountLifecycle } from './somnus-account-lifecycle.ts'
+import { createSomnusLoginRenewal, type NativeLoginGate } from './somnus-login-renewal.ts'
 import { applyLogRetention } from './log-retention.ts'
 import { seedAgentInstructions } from './agent-instructions.ts'
 
@@ -2040,10 +2041,18 @@ function prepareHostEnvironment(): Promise<void> {
         shellMs: 0, systemProxyMs: 0, systemProxyConfiguration: 'none' } })
       return
     }
-    const configuration = readSystemProxyConfiguration(process.platform)
+    // Somnus talks to local services and a directly reachable business server. A proxy client's
+    // "system proxy" switch can add tens of seconds of blocked startup here, so allow an explicit
+    // opt-out that keeps this Desktop direct while leaving the machine's proxy untouched.
+    const ignoreSystemProxy = process.env.SOMNUS_IGNORE_SYSTEM_PROXY === '1'
+    const configuration = ignoreSystemProxy
+      ? Promise.resolve<'none'>('none')
+      : readSystemProxyConfiguration(process.platform)
     const [shell, proxy, proxyConfiguration] = await Promise.all([
       shellEnvironment ?? readShellEnvironment(),
-      timed(probeSystemProxy(session.defaultSession, undefined, configuration)),
+      ignoreSystemProxy
+        ? timed(Promise.resolve<DesktopSystemProxyProbe>({}))
+        : timed(probeSystemProxy(session.defaultSession, undefined, configuration)),
       configuration,
     ])
     for (const [name, value] of Object.entries(shell.value.updates)) process.env[name] = value
@@ -2444,35 +2453,27 @@ async function main(): Promise<void> {
       let binding: SomnusDataToolsResult | undefined
       const liveFile = join(home, 'somnus-runtime-tools.json')
       rmSync(liveFile, { force: true })
-      const restoredBackends = new Set<string>()
       const startupBegan = Date.now()
       const startupPhase = (phase: string) => runtime.diagnostics.append(`somnus-startup phase=${phase} elapsedMs=${Date.now() - startupBegan}`)
+      const fetchNativeGate = async (verify = false): Promise<NativeLoginGate | undefined> => {
+        const ready = JSON.parse(readFileSync(join(home, 'somnus-backend.json'), 'utf8')) as { port?: number }
+        if (!Number.isInteger(ready.port)) return undefined
+        const token = readFileSync(join(home, 'somnus-native-token'), 'utf8').trim()
+        const response = await fetch(`http://127.0.0.1:${String(ready.port)}/api/desktop-login/${verify ? 'verify' : 'status'}`, {
+          ...(verify ? { method: 'POST' } : {}), headers: { 'x-data-agent-native': token },
+          signal: AbortSignal.any([accountAbort.signal, AbortSignal.timeout(verify ? 12000 : 5000)]),
+        })
+        if (!response.ok) throw new Error('Local account status unavailable')
+        return await response.json() as NativeLoginGate
+      }
+      const nativeLogin = createSomnusLoginRenewal({
+        readStatus: () => fetchNativeGate(), verify: () => fetchNativeGate(true),
+        onInitialVerification: gate => startupPhase(gate?.authenticated ? 'saved-auth-verified' : 'saved-auth-locked'),
+      })
       const lifecycle = createSomnusAccountLifecycle({
         profile: () => runtime.selected,
         ready: () => !quitting && !runtime.safeMode && !runtime.recoveryMode,
-        readGate: async () => {
-          try {
-            const ready = JSON.parse(readFileSync(join(home, 'somnus-backend.json'), 'utf8')) as { port?: number }
-            if (!Number.isInteger(ready.port)) return undefined
-            const token = readFileSync(join(home, 'somnus-native-token'), 'utf8').trim()
-            const response = await fetch(`http://127.0.0.1:${String(ready.port)}/api/desktop-login/status`, {
-              headers: { 'x-data-agent-native': token }, signal: AbortSignal.any([accountAbort.signal, AbortSignal.timeout(5000)]),
-            })
-            if (!response.ok) return undefined
-            let gate = await response.json() as { authenticated?: boolean, instance_id?: string, verifying?: boolean }
-            // Restore a saved account while the Host is still booting, without
-            // blocking first-time users from reaching the login page.
-            if (!gate.authenticated && !gate.verifying && gate.instance_id && !restoredBackends.has(gate.instance_id)) {
-              restoredBackends.add(gate.instance_id)
-              const verified = await fetch(`http://127.0.0.1:${String(ready.port)}/api/desktop-login/verify`, {
-                method: 'POST', headers: { 'x-data-agent-native': token }, signal: AbortSignal.any([accountAbort.signal, AbortSignal.timeout(12000)]),
-              })
-              if (verified.ok) gate = await verified.json() as typeof gate
-              startupPhase(gate.authenticated ? 'saved-auth-verified' : 'saved-auth-locked')
-            }
-            return gate
-          } catch { return undefined }
-        },
+        readGate: () => nativeLogin.read(),
         revoke: async () => {
           const previous = binding
           binding = undefined

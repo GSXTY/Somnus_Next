@@ -1,4 +1,3 @@
-import '../../../../page_design/frontend/src/shared/somnus-ui.css'
 /**
  * 工具插件入口：波形分析（Detector）。
  *
@@ -59,7 +58,7 @@ export function apply(ctx: ClientContext): void {
     ctx.effect(() => registerDetectionToolViews(scope, () => registry.open(PANEL_ID)), 'detection chat result views')
     ctx.effect(() => registry.register({
       id: 'waveform-detector',
-      title: '波形分析（Detector）',
+      title: '波形分析',
       hint: '滤波波形 + 呼吸节律 + 事件叠加',
       prereq: 'files',
       icon: 'wave',

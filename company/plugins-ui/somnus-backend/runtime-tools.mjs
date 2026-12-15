@@ -27,7 +27,7 @@ export function createLiveRuntime({ readGate, readContract, mountMcp, mountDetec
     let names = [], sampling, retrying, forceRetry = false, interrupt = () => { };
     const CANCELLED = Symbol('cancelled');
     const bounded = (promise, ms) => { let timer; return Promise.race([promise, new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('Runtime operation timeout')), ms); })]).finally(() => clearTimeout(timer)); };
-    const publish = value => { phase = { ...phase, ...value, revision: phase.revision + 1 }; onPhase({ phase: phase.phase, revision: phase.revision }); };
+    const publish = value => { phase = { ...phase, reason: undefined, retryable: false, ...value, revision: phase.revision + 1 }; onPhase({ phase: phase.phase, revision: phase.revision }); };
     const unavailable = () => names.filter(id => !active.get(id)?.healthy);
     const retire = records => Promise.allSettled([...records].map(record => {
         record.healthy = false;
@@ -75,7 +75,7 @@ export function createLiveRuntime({ readGate, readContract, mountMcp, mountDetec
         const closing = retire(partial ? [...active.values()].filter(record => !record.healthy) : active.values());
         if (!partial)
             names = desired.contract ? [...desired.contract.lease.data_servers.map(row => row.id), 'respiratory-detection'] : [];
-        publish({ phase: partial ? 'degraded' : desired.phase, accountKey: desired.key, unavailable: partial ? unavailable() : [] });
+        publish({ phase: partial ? 'degraded' : desired.phase, accountKey: desired.key, reason: desired.reason, retryable: desired.retryable === true, unavailable: partial ? unavailable() : [] });
         work = work.catch(() => { }).then(async () => {
             const closed = await closing;
             if (closed.some(result => result.status === 'rejected')) {
@@ -107,9 +107,10 @@ export function createLiveRuntime({ readGate, readContract, mountMcp, mountDetec
                 await retire(mounted);
                 return;
             }
-            let key, current;
+            let key, current, checkedGate;
             try {
-                key = accountKey(await readGate());
+                checkedGate = await readGate();
+                key = accountKey(checkedGate);
                 current = validateRuntimeContract(await readContract(), key);
             }
             catch { }
@@ -117,7 +118,8 @@ export function createLiveRuntime({ readGate, readContract, mountMcp, mountDetec
                 await retire(active.values());
                 if (version === epoch) {
                     target = undefined;
-                    publish({ phase: key ? 'connecting' : 'signed-out', accountKey: key ?? '', unavailable: [] });
+                    publish({ phase: key ? 'connecting' : checkedGate?.authenticated === false ? 'signed-out' : 'error', accountKey: key ?? '',
+                        ...(!checkedGate ? { reason: 'status-unavailable', retryable: true } : {}), unavailable: [] });
                 }
                 return;
             }
@@ -148,6 +150,10 @@ export function createLiveRuntime({ readGate, readContract, mountMcp, mountDetec
         const key = accountKey(gate);
         if (stopped)
             return;
+        if (!gate)
+            return { signature: 'status-unavailable', phase: 'error', reason: 'status-unavailable', retryable: true, key: '' };
+        if (!key && gate.authenticated !== false)
+            return { signature: 'invalid-gate', phase: 'error', key: '' };
         if (!key)
             return { signature: 'signed-out', phase: 'signed-out', key: '' };
         let raw;

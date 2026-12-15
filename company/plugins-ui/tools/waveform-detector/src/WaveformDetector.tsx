@@ -9,7 +9,7 @@ export class WaveformDetectorBoundary extends Component<{ children: ReactNode },
   render() {
     if (this.state.error) {
       return <div className="wfd" style={{ padding: 24 }}>
-        <h1 style={{ margin: 0, fontSize: 18 }}>波形分析（Detector）</h1>
+        <h1 style={{ margin: 0, fontSize: 18 }}>波形分析</h1>
         <p style={{ margin: '8px 0', color: '#c0392b' }}>页面加载出错：{this.state.error.message}</p>
         <button type="button" className="wfd-btn" onClick={() => { try { window.localStorage.removeItem('somnus-waveform-detector:view') } catch {} this.setState({ error: undefined }) }}>
           清除缓存并重试
@@ -285,12 +285,11 @@ export function WaveformDetector() {
     }
   }
 
-  return <div className="somnus-ui wfd">
+  return <div className="wfd">
     <header className="wfd-head">
       <div>
-        <h1>波形分析（Detector）</h1>
-        {!dataset && <p className="wfd-description">导入一份 CSV 查看波形，或打开原会话批次核对事件与判定证据。</p>}
-        {dataset && <p title={dataset.name}>{dataset.name} · {clock(0)} – {clock(dataset.duration)} · {dataset.tracks.length} 个数据通道{analysis ? '（节律另列）' : ''}</p>}
+        <h1>波形分析</h1>
+        {dataset && <p title={dataset.name}>{dataset.name} · {clock(0)} – {clock(dataset.duration)} · {dataset.tracks.length} 个通道</p>}
         {dataset?.minutePrecision && <p role="note">源时间精确到分钟，采样时刻为估算。</p>}
       </div>
       <div className="wfd-actions">
@@ -319,7 +318,7 @@ export function WaveformDetector() {
       </select></label>
       <button type="button" className="wfd-btn small" onClick={() => void refreshWorkspaceTasks()}>刷新任务列表</button>
       {run.reportRef && <span>原会话批次 · 无需重复导入或检测</span>}
-      {tasksError && <span className="wfd-task-error" role="status">{tasksError}</span>}
+      {tasksError && <span role="status">{tasksError}</span>}
     </section>
 
     {(error || run.error) && <p className="wfd-error" role="alert">{error || run.error}
@@ -332,9 +331,8 @@ export function WaveformDetector() {
 
     <div className="wfd-body" data-wide={panelOpen ? undefined : 'true'}>
       {!dataset && <section className="wfd-welcome">
-        <div className="wfd-empty-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 17h6l3-9 5 17 4-12 3 4h5" strokeLinecap="round" strokeLinejoin="round"/></svg></div>
-        <h2>从一份波形记录开始</h2>
-        <p>导入设备 CSV 后可先查看多通道波形；检测需由你明确启动。原会话结果可从上方任务列表打开，无需重复运行。</p>
+        <h2>打开一份波形记录</h2>
+        <p>导入设备 CSV，查看多通道波形或运行 Detector 检测。</p>
         <button type="button" className="wfd-btn primary" disabled={busy}
           onClick={() => csvRef.current?.click()}>选择 CSV 文件</button>
       </section>}
@@ -364,10 +362,6 @@ export function WaveformDetector() {
           {analysis && (!Array.isArray(analysis.peak_cycles) || analysis.decision_evidence_version !== 1) && run.runId && <button type="button"
             className="wfd-btn small" disabled={busy} onClick={() => void run.refreshReport()}
             title="重新读取本批次报告，不重新运行检测">刷新报告数据</button>}
-          {analysis && run.runId && <button type="button" className="wfd-btn small" disabled={busy}
-            onClick={() => { setError(''); void downloadRunFile(run.runId!, 'reviewed_events.csv')
-              .catch(failure => setError(failure instanceof Error ? failure.message : '导出失败。')) }}>
-            下载正式事件 CSV</button>}
           {analysis && <button type="button" className="wfd-btn small" aria-expanded={panelOpen}
             aria-controls="wfd-results" onClick={() => setShowPanel(value => !value)}>
             {panelOpen ? '隐藏事件列表' : '显示事件列表'}</button>}
@@ -410,6 +404,11 @@ export function WaveformDetector() {
       {analysis && panelOpen && <ReviewedEventList events={events} selectedKey={selectedKey}
         onSelect={jumpToEvent} clock={eventClock}
         filter={eventFilter} onFilter={filterEvents} onExportType={exportType} evidenceNote={analysis.decision_evidence_note}>
+        {analysis && run.runId && <button type="button" className="wfd-btn small" disabled={busy}
+            onClick={() => { setError(''); void downloadRunFile(run.runId!, 'reviewed_events.csv')
+              .catch(failure => setError(failure instanceof Error ? failure.message : '导出失败。')) }}>
+            下载正式事件 CSV</button>}
+
         <details className="wfd-stats">
           <summary>检测统计</summary>
           {funnel && <div className="wfd-group">

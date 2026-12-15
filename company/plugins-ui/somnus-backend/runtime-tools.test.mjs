@@ -29,3 +29,8 @@ test('a later sibling disconnect cannot downgrade incomplete cleanup from locked
  const runtime=createLiveRuntime({readGate:async()=>g,readContract:async()=>contract(g),mountMcp(row){mounts++;const status={current:()=>({state:'connected'}),onChange(callback){callbacks.set(row.id,callback);return()=>callbacks.delete(row.id)}};return{ready:Promise.resolve(status),dispose:async()=>{if(row.id==='database')throw Error('fixture cleanup')}}},mountDetection:()=>({ready:Promise.resolve(),dispose:async()=>{}})})
  await runtime.tick();callbacks.get('database')({state:'failed'});await new Promise(resolve=>setImmediate(resolve));assert.equal(runtime.snapshot().phase,'error');callbacks.get('text-to-sql')({state:'failed'});assert.equal(runtime.snapshot().phase,'error');await new Promise(resolve=>setImmediate(resolve));await runtime.retry();assert.equal(runtime.snapshot().phase,'error');assert.equal(mounts,2);await runtime.dispose()
 })
+
+test('unreachable or malformed authorization is error, retires tools, and never impersonates a logout',async()=>{
+ const f=fixture();f.set(gate(),contract(gate()));await f.runtime.tick();f.set(undefined);await f.runtime.tick();assert.equal(f.runtime.snapshot().phase,'error');assert.equal(f.events.filter(x=>x.startsWith('dispose:')).length,3);assert.equal(f.runtime.snapshot().reason,'status-unavailable');assert.equal(f.runtime.snapshot().retryable,true);f.set({authenticated:true});await f.runtime.tick();assert.equal(f.runtime.snapshot().phase,'error');assert.equal(f.runtime.snapshot().retryable,false);
+ f.set({authenticated:false});await f.runtime.tick();assert.equal(f.runtime.snapshot().phase,'signed-out');await f.runtime.dispose();
+});

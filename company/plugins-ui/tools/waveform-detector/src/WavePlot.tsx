@@ -556,7 +556,7 @@ function WavePanel({
       {merged && <span className="wfd-axis-note">共用纵轴</span>}
       {rates && <span className="wfd-axis-note">次/分 · 每点对应一个有效周期</span>}
     </header>
-    {rates && <p className="wfd-rate-note">
+    {rates && <p className="wfd-rate-note" style={{ margin: '0 12px 6px', fontSize: 11, color: '#4d655c' }}>
       {Array.isArray(analysis?.peak_cycles)
         ? '与同批次 Detector 报告一致：60 ÷ 相邻两峰间隔（秒），每点标在起始峰；无效周期或数据缺口处断开。'
         : '旧结果缺少峰间周期数据，当前显示分相周期频率，点位为周期中点；重新获取检测结果后可与原报告对齐。'}

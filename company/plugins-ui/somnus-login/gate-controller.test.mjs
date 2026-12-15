@@ -65,3 +65,26 @@ test('an unreadable connection status keeps waiting rather than claiming expiry'
  await f.controller.tick()
  assert.equal(f.controller.state().phase,'checking');f.controller.dispose()
 })
+
+test('slow successful verification starts a fresh original runtime budget, without extending a hung runtime',async()=>{
+ let authenticated=false,up=false;const f=fixture({readGate:async()=>authenticated?gate():({authenticated:false,verifying:true}),readRuntime:async()=>runtime({phase:up?'ready':'connecting'})})
+ await f.controller.tick();f.advance(61000);authenticated=true;await f.controller.tick();assert.equal(f.controller.state().phase,'checking')
+ f.advance(62000);up=true;await f.controller.tick();assert.equal(f.controller.state().phase,'ready');f.controller.dispose()
+ const hung=fixture({readGate:async()=>authenticated?gate():({authenticated:false,verifying:true}),readRuntime:async()=>runtime({phase:'connecting'})});authenticated=false;await hung.controller.tick();hung.advance(61000);authenticated=true;await hung.controller.tick();assert.equal(hung.controller.state().phase,'checking');hung.advance(121001);await hung.controller.tick();assert.equal(hung.controller.state().phase,'error');hung.controller.dispose()
+})
+
+test('same-account successful renewals do not keep extending a hung runtime preparation',async()=>{
+ const f=fixture({readGate:async()=>gate({valid_for_seconds:20}),verify:async()=>gate({valid_for_seconds:20}),readRuntime:async()=>runtime({phase:'connecting'})});await f.controller.tick();f.advance(30000);await f.controller.tick();assert.equal(f.controller.state().phase,'checking');f.advance(60001);await f.controller.tick();assert.equal(f.controller.state().phase,'error');f.controller.dispose()
+})
+
+test('first slow Host plus temporary runtime status failure recovers by GET only without a retry click',async()=>{
+ let release,reads=0,retries=0;const f=fixture({bootReady:new Promise(resolve=>release=resolve),readRuntime:async()=>++reads===1?{phase:'error',reason:'status-unavailable',retryable:true}:runtime(),retryRuntime:async()=>retries++})
+ const pending=f.controller.tick();f.advance(131000);release();await pending;assert.equal(f.controller.state().phase,'checking');assert.equal(f.ready.length,0)
+ await f.controller.tick();assert.equal(f.controller.state().phase,'ready');assert.equal(retries,0);assert.equal(reads,2);f.controller.dispose()
+})
+test('transient status failure stays locked and bounded; manual recheck does not mutate runtime',async()=>{
+ let up=false,retries=0;const f=fixture({readRuntime:async()=>up?runtime():{phase:'error',reason:'status-unavailable',retryable:true},retryRuntime:async()=>retries++});await f.controller.tick();assert.equal(f.ready.length,0);f.advance(60001);await f.controller.tick();assert.equal(f.controller.state().phase,'error');up=true;await f.controller.tick();assert.equal(f.controller.state().phase,'error');await f.controller.retry();assert.equal(f.controller.state().phase,'ready');assert.equal(retries,0);f.controller.dispose()
+})
+test('hard runtime errors cannot impersonate temporary status failures or silently recover',async()=>{
+ for(const extra of [{reason:'status-unavailable',retryable:false},{reason:'module-failed',retryable:true},{}]){let reads=0;const f=fixture({readRuntime:async()=>{reads++;return{phase:'error',...extra}}});await f.controller.tick();await f.controller.tick();assert.equal(f.controller.state().phase,'error');assert.equal(reads,1);assert.equal(f.ready.length,0);f.controller.dispose()}
+})

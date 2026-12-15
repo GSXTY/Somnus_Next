@@ -14364,7 +14364,7 @@ window.__ModuleLoader__.load({
     }, retryRuntime = async () => {
     }, now = Date.now, budgetMs = 6e4, verifyingBudgetMs = 6e5, requestTimeoutMs = 9e3, bootReady = Promise.resolve() }) {
       let disposed = false, pending = false, epoch = 0, control, started, failures = 0, verifiedOnce = false, paused = false, manualLogin = false;
-      let leaseUntil = 0, runtimeFailed = false;
+      let leaseUntil = 0, runtimeFailed = false, budgetStage = "account";
       let retrying = false, mutationInFlight = false, bootObserved = false;
       const call = async (operation, signal) => {
         let timer, onAbort;
@@ -14423,6 +14423,12 @@ window.__ModuleLoader__.load({
           return false;
         }
       };
+      const enterBudgetStage = (stage) => {
+        if (budgetStage !== stage) {
+          budgetStage = stage;
+          started = now();
+        }
+      };
       const valid = (token) => !disposed && token === epoch;
       const controller = {
         state: () => state,
@@ -14460,6 +14466,7 @@ window.__ModuleLoader__.load({
             let gate = await call(readGate, abort.signal);
             if (!valid(token)) return;
             if (gate?.authenticated !== true) {
+              enterBudgetStage("verification");
               leaseUntil = 0;
               if (state.phase === "ready") waiting("\u6B63\u5728\u91CD\u65B0\u9A8C\u8BC1\u8D26\u53F7\u2026");
               if (gate?.verifying === true) {
@@ -14514,6 +14521,7 @@ window.__ModuleLoader__.load({
               gate = await call(verify, abort.signal);
               if (!valid(token)) return;
               if (gate?.authenticated !== true) {
+                enterBudgetStage("verification");
                 leaseUntil = 0;
                 verifiedOnce = false;
                 waiting("\u6B63\u5728\u91CD\u65B0\u9A8C\u8BC1\u8D26\u53F7\u2026");
@@ -14532,8 +14540,14 @@ window.__ModuleLoader__.load({
               waiting("\u6B63\u5728\u9A8C\u8BC1\u5F53\u524D\u8D26\u53F7\u2026");
             }
             if (gate?.authenticated === true) leaseUntil = now() + Math.max(0, gate.valid_for_seconds ?? 0) * 1e3;
+            enterBudgetStage("runtime:" + key);
             const runtime = await call(readRuntime, abort.signal);
             if (!valid(token)) return;
+            if (runtime?.phase === "error" && runtime.reason === "status-unavailable" && runtime.retryable === true) {
+              runtimeFailed = false;
+              waiting("\u6B63\u5728\u8FDE\u63A5\u5DE5\u4F5C\u53F0\u670D\u52A1\u2026", "\u5DE5\u4F5C\u53F0\u670D\u52A1\u6682\u65F6\u4E0D\u53EF\u7528\uFF0C\u8BF7\u91CD\u65B0\u68C0\u67E5\uFF1B\u6301\u7EED\u5931\u8D25\u65F6\u53EF\u67E5\u770B\u8BCA\u65AD\u3002");
+              return;
+            }
             if (runtime?.phase === "error") {
               runtimeFailed = true;
               paused = true;

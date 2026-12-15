@@ -1,4 +1,4 @@
-.wfd-reviewed-panel { gap: 10px; }
+.wfd-reviewed-panel { gap: 6px; }
 .wfd-reviewed-panel > .wfd-results-head { flex: none; margin-bottom: 0; }
 .wfd-reviewed-panel .wfd-stepper { margin: 0; }
 .wfd-type-filter { flex: none; }
@@ -18,13 +18,13 @@
   align-items: center;
   gap: 7px;
   width: 100%;
-  min-height: 36px;
-  padding: 7px 8px;
+  min-height: 32px;
+  padding: 3px 5px;
   border: 0;
   background: transparent;
   text-align: left;
   color: var(--wfd-ink);
-  font-size: var(--somnus-font-secondary, 13px);
+  font-size: 12px;
   font-weight: 600;
 }
 .wfd-reviewed-toggle::before {
@@ -44,14 +44,14 @@
 }
 .wfd-reviewed-toggle:hover { background: var(--wfd-surface2); }
 .wfd-reviewed-toggle:focus-visible { outline-offset: -2px; }
-.wfd-reviewed-rows { display: grid; gap: 8px; padding: 2px 3px 7px; }
+.wfd-reviewed-rows { display: grid; gap: 4px; padding: 2px 3px 7px; }
 .wfd-reviewed-event {
   grid-template-areas: 'type duration' 'time time' 'reason reason';
   min-width: 0;
   align-content: start;
 }
 .wfd-reviewed-event .wfd-event-time {
-  font-size: var(--somnus-font-secondary, 13px);
+  font-size: 11px;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -59,12 +59,12 @@
 .wfd-reviewed-event .wfd-event-type { overflow-wrap: anywhere; }
 .wfd-reviewed-event .wfd-event-type strong { font-weight: 600; }
 .wfd-reviewed-id { color: var(--wfd-soft); font-variant-numeric: tabular-nums; }
-.wfd-reviewed-event .wfd-event-dur { align-self: start; white-space: nowrap; font-size: var(--somnus-font-secondary, 13px); }
+.wfd-reviewed-event .wfd-event-dur { align-self: start; white-space: nowrap; font-size: 11px; }
 .wfd-reviewed-reason {
   grid-area: reason;
   margin-top: 3px;
   color: var(--wfd-soft);
-  font-size: var(--somnus-font-secondary, 13px);
+  font-size: 11px;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -85,20 +85,12 @@
 .wfd-reviewed-event .wfd-event-type strong { color: var(--wfd-event-color); }
 .wfd-reviewed-event[aria-current='true'] { border-color: var(--wfd-event-color); background: var(--wfd-event-fill); }
 
-.wfd-decision-evidence { min-width: 0; padding: 12px; border: 1px solid var(--wfd-border); border-radius: var(--somnus-radius-control, 10px); background: var(--wfd-surface); overflow-wrap: anywhere; }
-.wfd-decision-evidence h4 { margin: 0 0 6px; color: var(--wfd-ink); font-size: var(--somnus-font-secondary, 13px); }
-.wfd-decision-evidence h5 { margin: 9px 0 5px; font-size: var(--somnus-font-secondary, 13px); color: var(--wfd-ink); }
-.wfd-decision-evidence p { margin: 5px 0; color: var(--wfd-soft); font-size: var(--somnus-font-secondary, 13px); line-height: 1.5; }
-.wfd-decision-evidence dl { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); margin: 0; gap: 8px 12px; font-size: var(--somnus-font-secondary, 13px); }
+.wfd-decision-evidence { min-width: 0; padding: 9px; border: 1px solid var(--wfd-border); border-radius: 7px; background: var(--wfd-surface); overflow-wrap: anywhere; }
+.wfd-decision-evidence h4 { margin: 0 0 6px; color: var(--wfd-ink); font-size: 12px; }
+.wfd-decision-evidence h5 { margin: 9px 0 5px; font-size: 11px; color: var(--wfd-ink); }
+.wfd-decision-evidence p { margin: 5px 0; color: var(--wfd-soft); font-size: 10.5px; line-height: 1.5; }
+.wfd-decision-evidence dl { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); margin: 0; gap: 4px 8px; font-size: 11px; }
 .wfd-decision-evidence dt { color: var(--wfd-soft); }
 .wfd-decision-evidence dd { margin: 0; min-width: 0; color: var(--wfd-ink); font-variant-numeric: tabular-nums; }
 
-.wfd-detail-toggle { margin-left: auto; color: var(--wfd-soft); font-size: var(--somnus-font-secondary, 13px); font-weight: 400; }
-
-.wfd-reviewed-event { padding: 10px; gap: 4px 10px; }
-.wfd-reviewed-event .wfd-detail-toggle { white-space: nowrap; }
-.wfd-decision-evidence > section + section { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--wfd-border); }
-@container (max-width: 650px) {
-  .wfd-reviewed-footer { max-height: none; }
-  .wfd-reviewed-list { flex: none; min-height: 160px; overflow: visible; }
-}
+.wfd-detail-toggle { margin-left: auto; color: var(--wfd-soft); font-size: 10px; font-weight: 400; }
