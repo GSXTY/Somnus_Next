@@ -1,0 +1,15 @@
+import {useId,useRef,useEffect,useState} from 'react';
+import {createPortal} from 'react-dom';
+import {FeedbackDialogFocus} from './FeedbackDialogFocus';
+export function FeedbackProcessingField({kind,value,limit,disabled,onChange,autoFocus=false}:{kind:'follow_up'|'resolve';value:string;limit:number;disabled:boolean;onChange(value:string):void;autoFocus?:boolean}){
+ const id=useId(),label=kind==='resolve'?'解决说明':'跟进说明';
+ return <label className="fb-processing-field" htmlFor={id}><span>{label}<b>必填</b></span><textarea id={id} rows={3} required maxLength={limit} disabled={disabled} value={value} data-dialog-initial-focus={autoFocus?true:undefined} placeholder={kind==='resolve'?'说明如何解决、验证结果和用户确认情况':'记录本次沟通、排查进展或下一步安排'} onChange={event=>onChange(event.target.value)}/><small>{value.length}/{limit}</small></label>;
+}
+export function FeedbackProcessingForm({kind,value,limit,busy,disabled=false,onChange,onSubmit,onCancel,dialog=false,notice,pending=false,reference}:{kind:'follow_up'|'resolve';value:string;limit:number;busy:boolean;disabled?:boolean;onChange(value:string):void;onSubmit():void;onCancel():void;dialog?:boolean;notice?:string;pending?:boolean;reference?:string}){
+ const marker=useRef<HTMLSpanElement>(null),[portalHost,setPortalHost]=useState<HTMLElement|null>(null);useEffect(()=>{setPortalHost(marker.current?.closest<HTMLElement>('.somnus-feedback-plugin')||null);},[]);
+ const titleId=useId(),title=kind==='resolve'?'标记已解决':'添加跟进',cancel=()=>{if(!busy)onCancel();};
+ const form=<form className="fb-compact-processing-form" aria-label={title} onSubmit={event=>{event.preventDefault();if(!busy&&!disabled&&value.trim()&&value.length<=limit)onSubmit();}}><FeedbackProcessingField kind={kind} value={value} limit={limit} disabled={busy||disabled} onChange={onChange} autoFocus/>{notice&&<p className="fb-notice" role="status" aria-live="polite">{notice}</p>}<div className="fb-processing-form-actions"><button type="submit" className="fb-button primary" disabled={busy||disabled||!value.trim()||value.length>limit}>{busy?'保存中…':kind==='resolve'?'确认已解决':'保存跟进'}</button><button type="button" className="fb-link" disabled={busy} onClick={cancel}>{pending?'返回列表核对结果':'收起，保留草稿'}</button></div></form>;
+ if(!dialog)return form;
+ const modal=<div className="somnus-feedback fb-workspace fb-quick-action-root"><div className="fb-overlay fb-quick-action-overlay"><button type="button" className="fb-backdrop" tabIndex={-1} disabled={busy} aria-label="收起，保留草稿" onClick={cancel}/><section className="fb-drawer fb-quick-action-dialog" role="dialog" aria-modal="true" aria-labelledby={titleId} aria-busy={busy}><FeedbackDialogFocus onClose={cancel}/><header className="fb-drawer-head"><h2 id={titleId}>{title}</h2><button type="button" className="fb-close" disabled={busy} aria-label="收起，保留草稿" onClick={cancel}>×</button></header><div className="fb-drawer-body">{reference&&<p className="fb-muted fb-quick-reference">反馈 #{reference}</p>}{form}</div></section></div></div>;
+ return <><span ref={marker} hidden aria-hidden="true"/>{typeof document==='undefined'?modal:portalHost?createPortal(modal,portalHost):null}</>;
+}

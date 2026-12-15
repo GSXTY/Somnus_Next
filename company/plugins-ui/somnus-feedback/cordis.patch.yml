@@ -1,0 +1,3 @@
+- insert:
+    - id: somnus-feedback-plugin
+      name: '@local/somnus-feedback-plugin'

@@ -1,0 +1,16 @@
+{
+  "name": "@local/somnus-status",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Somnus health banner and diagnostics section",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./dist/client.js",
+    "./icon": "./icon.svg"
+  },
+  "files": ["index.js", "dist/client.js", "icon.svg", "README.md"],
+  "dsh": {
+    "client": { "platform": "web", "immediately": true }
+  }
+}

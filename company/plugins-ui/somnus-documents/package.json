@@ -1,0 +1,30 @@
+{
+  "name": "@local/somnus-documents",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Somnus 文档插件：三栏式文档管理器，个人文档可导入/新建/删除，共享文档只读，数据仍走本机共享 documentBridge。",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./dist/client.js",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "dist/client.js",
+    "dist/THIRD_PARTY_NOTICES.txt",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    },
+    "somnus": {
+      "kind": "document"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {runDevelopmentBuild} from './dev-build.mjs'
+const base={projectRoot:'D:/fixture/myapp',storageRoot:'D:/fixture/build',home:'D:/fixture/home'}
+test('daily build checks running instance, ensures backend, then preserves the complete fast pipeline',()=>{const order=[];const result=runDevelopmentBuild({...base,checkRunning(){order.push('check')},ensure(){order.push('freeze');return{executable:'verified-backend.exe'}},run(command,args,options){order.push('pipeline');assert.match(args.join(' '),/corepack yarn fast:dev:next|yarn fast:dev:next/);assert.equal(options.env.SOMNUS_BACKEND_EXECUTABLE,'verified-backend.exe');return{status:0}}});assert.deepEqual(order,['check','freeze','pipeline']);assert.equal(result.executable,'verified-backend.exe')})
+test('active instance or freeze failure never builds or starts old resources',()=>{let starts=0;assert.throws(()=>runDevelopmentBuild({...base,checkRunning(){throw new Error('still running')},ensure(){assert.fail('must not freeze')},run(){starts++;return{status:0}}}),/still running/);assert.throws(()=>runDevelopmentBuild({...base,checkRunning(){},ensure(){throw new Error('freeze failed')},run(){starts++;return{status:0}}}),/freeze failed/);assert.equal(starts,0)})
+test('UI build pipeline failure propagates and has no fallback start',()=>{let calls=0;assert.throws(()=>runDevelopmentBuild({...base,checkRunning(){},ensure(){return{executable:'verified'}},run(){calls++;return{status:1}}}),/build or start failed/);assert.equal(calls,1)})

@@ -1,0 +1,15 @@
+Somnus
+======
+
+Somnus is a derivative work of DSH Desktop (dsh-desktop), licensed under the MIT License.
+
+    DSH Desktop
+    https://github.com/anywhere-labs/deepseek-harness-desktop
+    Copyright (c) 2026 Anywhere Labs
+
+The original MIT license text and copyright notice are retained in LICENSE.
+Somnus adds its own product layer under company/ and renames the desktop build to Somnus;
+all other portions remain under their original authors' copyright and licenses.
+
+Somnus 基于 DSH Desktop（MIT，Copyright (c) 2026 Anywhere Labs）修改而来。
+原始版权声明与 MIT 许可文本保留在 LICENSE 中；company/ 下的产品层由本项目新增。

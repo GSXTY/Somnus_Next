@@ -1,0 +1,103 @@
+- id: ui-sidebar-browser
+  # Desktop capability does not depend on the user's Profile name. The later
+  # user patch can still disable the Browser explicitly.
+  disabled: false
+- insert:
+    - id: desktop-next-capabilities
+      name: dsh-desktop-next
+    # Registers Telegram on `ctx.imConnector` inside the IM HTTP realm whenever the IM bundle is enabled.
+    - id: desktop-im-telegram
+      name: dsh-desktop-next/im-telegram
+      isolate:
+        http: im
+    # Computer Use (Next) keeps its registry in a realm of its own, so the
+    # official Computer Use bundle can mount its registry beside it.
+    - id: computer-use
+      name: '@deepseek-ai/dsh-computer-use'
+      isolate:
+        computerUse: computer-use-next
+    - id: computer-use-cua-driver-native
+      name: '@deepseek-ai/dsh-experimental-computer-use-cua-driver-native'
+      disabled: true
+      isolate:
+        computerUse: computer-use-next
+# Upstream mounts its Desktop product analytics for every Profile named
+# `desktop` and reports to DeepSeek's collector by default. DSH Desktop does
+# not take part in that collection. Its exporter also requires the upstream
+# Electron shell's DSH_CLIENT_VERSION, which Next never provides.
+- id: desktop-product-telemetry
+  disabled: true
+- id: product-analytics
+  disabled: true
+# Product plugins. They are runtime dependencies of this package, so every Profile this
+# build creates mounts them without a manual install step.
+- insert:
+    - id: somnus-backend
+      name: '@local/somnus-backend'
+    - id: somnus-login
+      name: '@local/somnus-login'
+    - id: somnus-status
+      name: '@local/somnus-status'
+    - id: somnus-account
+      name: '@local/somnus-account'
+    - id: somnus-tools
+      name: '@local/somnus-tools'
+    - id: somnus-home
+      name: '@local/somnus-home-plugin'
+    - id: somnus-feedback
+      name: '@local/somnus-feedback-plugin'
+    - id: somnus-waveform-detector
+      name: '@local/somnus-waveform-detector'
+    - id: somnus-tool-sql
+      name: '@local/somnus-tool-sql'
+    - id: somnus-tool-deep-analysis
+      name: '@local/somnus-tool-deep-analysis'
+    - id: somnus-documents
+      name: '@local/somnus-documents'
+    - id: somnus-session-delete
+      name: '@local/somnus-session-delete'
+# Product surface trimming: this build ships a fixed set of business pages, so the
+# upstream entry points a user of this application never needs are switched off.
+# Re-enable any row by setting it back to `disabled: false`.
+- id: desktop-im-telegram
+  disabled: true
+- id: tokens-anywhere
+  disabled: true
+# The upstream account screen signs in to the DeepSeek platform account, which this
+# product does not use: its own account center owns the business-server session.
+- id: ui-settings-account
+  disabled: true
+# Notifications consume accountUi from the disabled upstream account page.
+# Somnus owns its business-account UI and must omit this dependent face too.
+- id: ui-account-notifications
+  disabled: true
+- id: ui-schedule
+  disabled: true
+- id: ui-workflow-run
+  disabled: true
+- id: ui-agent-team
+  disabled: true
+- id: ui-subagent
+  disabled: true
+- id: ui-trajectory
+  disabled: true
+- id: message-feedback
+  disabled: true
+- id: ui-message-feedback
+  disabled: true
+- id: message-quotes
+  disabled: true
+- id: creation-recommendations
+  disabled: true
+- id: client-ui-creation-recommendations
+  disabled: true
+- id: plugin-recommendations
+  disabled: true
+- id: client-ui-plugin-recommendations
+  disabled: true
+- id: action-cards
+  disabled: true
+- id: client-ui-action-cards
+  disabled: true
+- id: session-log-download
+  disabled: true

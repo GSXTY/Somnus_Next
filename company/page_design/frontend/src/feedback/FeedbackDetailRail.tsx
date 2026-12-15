@@ -1,0 +1,2 @@
+import type {ReactNode} from 'react';
+export function FeedbackDetailRail({source,reference,children,metadata}:{source:string;reference:string;children:ReactNode;metadata:ReactNode}){return <aside className="fb-detail-rail" aria-label="处理与反馈信息"><div className="fb-rail-source"><strong>{source}</strong><small>#{reference}</small></div><section className="fb-rail-controls" aria-label="处理操作">{children}</section><details className="fb-rail-metadata"><summary>反馈信息</summary>{metadata}</details></aside>;}

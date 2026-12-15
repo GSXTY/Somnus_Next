@@ -1,0 +1,79 @@
+html[data-windows-titlebar] .somnus-login-page { --somnus-login-chrome-top:var(--dsh-frame-chrome-top,var(--dsh-windows-titlebar-height,0px)); }
+html[data-fullscreen] .somnus-login-page { --somnus-login-chrome-top:0px; }
+.somnus-login-page,.somnus-login-page * { box-sizing:border-box; }
+.somnus-login-page { min-height:100vh; min-height:100dvh; display:grid; place-items:safe center; padding:calc(40px + var(--somnus-login-chrome-top,0px)) 24px 40px; }
+.somnus-login-card { width:100%; max-width:432px; padding:32px; background:var(--somnus-surface); border:1px solid #dfe7e3; border-radius:var(--somnus-radius-card); box-shadow:0 8px 32px rgb(23 40 36 / 4%); }
+.somnus-login-card-topline { display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap; }
+.somnus-login-card button.somnus-login-return { flex:none;min-height:40px;margin:0;padding:8px 12px;-webkit-app-region:no-drag; }
+.somnus-login-brand { display:flex; align-items:center; gap:10px; color:var(--somnus-accent); font-size:var(--somnus-font-section); font-weight:650; letter-spacing:-.02em; }
+.somnus-login-mark { flex:none; }
+.somnus-login-card .somnus-login-eyebrow { margin:32px 0 8px; color:var(--somnus-muted); font-size:var(--somnus-font-secondary); }
+.somnus-login-card h1 { margin:20px 0 0; font-size:var(--somnus-font-title); line-height:32px; font-weight:650; letter-spacing:-.03em; }
+.somnus-login-card p { font-size:var(--somnus-font-body); line-height:1.6; }
+.somnus-login-card header>p:last-child { color:var(--somnus-muted); margin:12px 0 0; }
+/* Server the shell is pointed at, so a first-time user can see which environment it is. */
+.somnus-login-card header>p.somnus-login-server { display:flex; align-items:center; gap:7px;
+  margin:9px 0 0; font-size:var(--somnus-font-secondary); line-height:18px; color:var(--somnus-muted); overflow-wrap:anywhere; }
+.somnus-login-server-dot { flex:none; width:7px; height:7px; border-radius:50%; background:#b9c6c0; }
+.somnus-login-server-dot[data-saved=yes] { background:#2f7d6b; }
+.somnus-login-feedback { min-height:24px; padding-top:8px; }
+.somnus-login-feedback p { margin:0 0 8px; padding:10px 12px; border-radius:var(--somnus-radius-control); overflow-wrap:anywhere; }
+.somnus-login-error { color:var(--somnus-danger); background:color-mix(in srgb,var(--somnus-danger) 7%,var(--somnus-surface)); border:1px solid #f0d9d6; }
+.somnus-login-notice { color:var(--somnus-ink); background:var(--somnus-accent-soft); border:1px solid #dfe7e3; }
+.somnus-login-card form { display:grid; gap:8px; }
+.somnus-login-card label { font-size:var(--somnus-font-secondary); font-weight:600; line-height:1.6; }
+.somnus-login-card form label:not(:first-child) { margin-top:12px; }
+.somnus-login-card input:not([hidden]) { width:100%; min-height:44px; padding:10px 12px; border:1px solid #dfe7e3; border-radius:var(--somnus-radius-card); background:var(--somnus-surface); font:inherit; font-size:var(--somnus-font-body); color:var(--somnus-ink); min-width:0; }
+.somnus-login-card input:disabled { background:#f7f9f8; color:var(--somnus-muted); opacity:1; }
+.somnus-login-card :is(input,button,summary):focus-visible { outline:2px solid #1f6d5c; outline-offset:3px; }
+.somnus-login-card button { min-height:40px; padding:10px 16px; border:1px solid #dfe7e3; border-radius:var(--somnus-radius-card); color:var(--somnus-ink); background:var(--somnus-surface); font:inherit; font-size:var(--somnus-font-secondary); font-weight:550; cursor:pointer; }
+.somnus-login-card button:hover:not(:disabled) { background:var(--somnus-canvas); }
+.somnus-login-card button:disabled { opacity:.48; cursor:default; }
+.somnus-login-card button.somnus-login-primary { min-height:44px; background:var(--somnus-accent); color:var(--somnus-surface); border-color:var(--somnus-accent); margin-top:16px; font-size:var(--somnus-font-body); }
+.somnus-login-card button.somnus-login-primary:hover:not(:disabled) { background:#185849; }
+.somnus-login-secondary { width:100%; margin-top:12px; }
+.somnus-login-brand img { object-fit:contain; }
+.somnus-login-account { position:relative;min-width:0; }
+.somnus-login-account>label,.somnus-login-password-group>label { display:block;margin-bottom:8px; }
+.somnus-login-account-input,.somnus-login-password-wrap { position:relative;display:flex;align-items:center;min-width:0; }
+.somnus-login-avatar { display:grid;place-items:safe center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--somnus-accent-soft);color:#345e50;font-size:var(--somnus-font-secondary);font-weight:600; }
+.somnus-login-account-input>.somnus-login-avatar { position:absolute;left:10px;pointer-events:none; }
+.somnus-login-card .somnus-login-account-input input { min-height:48px;padding-left:52px;padding-right:44px; }
+.somnus-login-card button.somnus-login-account-toggle { position:absolute;right:5px;display:grid;place-items:safe center;min-height:34px;width:34px;padding:0;border:0;background:transparent; }
+.somnus-login-card .somnus-login-account-caption { font-size:var(--somnus-font-secondary);color:var(--somnus-muted);line-height:1.6;min-height:1.6em;margin:4px 0 0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden; }
+.somnus-login-password-group { margin-top:8px; }
+.somnus-login-card .somnus-login-password-wrap input { padding-right:62px; }
+.somnus-login-card button.somnus-login-password-toggle { position:absolute;right:4px;padding:4px 9px;min-height:34px;background:transparent;border:0;font-size:var(--somnus-font-secondary);color:#526b60; }
+.somnus-login-card .somnus-login-remember { font-size:var(--somnus-font-secondary);color:var(--somnus-muted);line-height:1.6;margin:4px 0 0; }
+.somnus-login-recent { position:absolute;left:0;right:0;top:80px;z-index:10;padding:8px;background:var(--somnus-surface);border:1px solid #dfe7e3;border-radius:var(--somnus-radius-control);box-shadow:0 12px 36px #1728241c;max-height:min(300px,50dvh);overflow-y:auto; }
+.somnus-login-recent>p,.somnus-login-recent>small { display:block;color:var(--somnus-muted);font-size:var(--somnus-font-secondary);line-height:1.6;margin:4px 8px; }
+.somnus-login-recent ul { list-style:none;padding:0;margin:6px 0; }
+.somnus-login-recent li { display:flex;align-items:center;gap:4px;border-radius:var(--somnus-radius-control); }
+.somnus-login-card button.somnus-login-recent-select { display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-align:left;padding:8px;border:0;background:transparent; }
+.somnus-login-recent-select>span:last-child { display:grid;gap:2px;min-width:0; }
+.somnus-login-recent strong { color:var(--somnus-ink);font-size:var(--somnus-font-body);font-weight:550;overflow-wrap:anywhere; }
+.somnus-login-recent small { color:var(--somnus-muted);font-size:var(--somnus-font-secondary);overflow-wrap:anywhere; }
+.somnus-login-card button.somnus-login-recent-remove { width:32px;min-height:32px;flex:none;padding:0;border:0;color:var(--somnus-muted);background:transparent;font-size:var(--somnus-font-section); }
+.somnus-login-card button.somnus-login-recent-remove:hover:not(:disabled) { color:var(--somnus-danger);background:color-mix(in srgb,var(--somnus-danger) 7%,var(--somnus-surface)); }
+.somnus-login-recent li:focus-within { background:var(--somnus-accent-soft); }
+.somnus-login-card button.somnus-login-retry { min-height:28px;padding:2px 4px;border:0;background:transparent;color:var(--somnus-accent);font-size:var(--somnus-font-secondary); }
+.somnus-login-help { margin-top:14px;font-size:var(--somnus-font-secondary);color:var(--somnus-muted); }
+.somnus-login-help summary { cursor:pointer;width:fit-content; }
+.somnus-login-help p { font-size:var(--somnus-font-secondary);line-height:1.6; }
+.somnus-login-settings { margin-top:24px; padding-top:20px; border-top:1px solid #dfe7e3; font-size:var(--somnus-font-secondary); }
+.somnus-login-settings summary { cursor:pointer; color:var(--somnus-muted); line-height:24px; width:fit-content; border-radius:var(--somnus-radius-control); }
+.somnus-login-settings[open] summary { color:var(--somnus-ink); margin-bottom:12px; }
+.somnus-login-settings>p { color:var(--somnus-muted); }
+.somnus-login-settings input { margin:8px 0 12px; }
+.somnus-login-settings button { font-size:var(--somnus-font-secondary); }
+.somnus-login-cert { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:16px; }
+.somnus-login-cert span { overflow-wrap:anywhere; min-width:0; flex:1 1 160px; color:var(--somnus-muted); }
+.somnus-login-fingerprint { overflow-wrap:anywhere; font-size:var(--somnus-font-secondary)!important; }
+.somnus-login-card footer { margin-top:24px; color:var(--somnus-muted); font-size:var(--somnus-font-secondary); line-height:1.7; }
+@media(max-width:480px) { .somnus-login-page { padding:calc(24px + var(--somnus-login-chrome-top,0px)) 16px 24px; } .somnus-login-card { padding:24px; } }
+@media(max-height:700px) { .somnus-login-page { place-items:safe center; padding-top:calc(24px + var(--somnus-login-chrome-top,0px)); padding-bottom:24px; } }
+@media(prefers-reduced-motion:reduce) { .somnus-login-page *, .somnus-login-page *::before, .somnus-login-page *::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }
+
+.somnus-login-server-status{font-weight:600;color:var(--somnus-accent);white-space:nowrap}
+.somnus-login-password-help{margin:3px 0 0!important;color:var(--somnus-muted);font-size:var(--somnus-font-secondary)!important}
+.somnus-login-card{box-shadow:0 8px 32px rgb(23 40 36 / 5%)}

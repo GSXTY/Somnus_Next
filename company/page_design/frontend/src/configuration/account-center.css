@@ -1,0 +1,98 @@
+.somnus-account-center{--ac-primary:var(--somnus-accent);--ac-text:var(--somnus-ink);--ac-secondary:var(--somnus-muted);--ac-border:var(--somnus-border);box-sizing:border-box;width:100%;margin:0 auto;color:var(--ac-text);font:inherit;max-width:900px;padding:24px;background:var(--somnus-canvas);border-radius:var(--somnus-radius-control);font-size:var(--somnus-font-body)}
+.somnus-account-center *{box-sizing:border-box}
+.somnus-account-center [hidden]{display:none!important}
+.somnus-account-center .ac-identity{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.somnus-account-center .ac-avatar{display:grid;place-items:center;flex:none;background:#e1eee7;color:var(--ac-primary);font-weight:650;letter-spacing:-.5px;width:max(48px,calc(var(--somnus-font-body) * 2.6));height:max(48px,calc(var(--somnus-font-body) * 2.6));border-radius:var(--somnus-radius-control);font-size:calc(var(--somnus-font-body) + 4px);white-space:nowrap}
+.somnus-account-center .ac-identity-copy{flex:1;min-width:0}
+.somnus-account-center .ac-identity h2{line-height:1.3;overflow-wrap:anywhere;color:var(--ac-text);font-size:var(--somnus-font-title);letter-spacing:0;margin:0 0 3px}
+.somnus-account-center .ac-identity p{margin:0;color:var(--ac-secondary);font-size:var(--somnus-font-secondary)}
+.somnus-account-center .ac-identity .ac-eyebrow{font-size:var(--somnus-font-secondary);letter-spacing:1.8px;font-weight:650;color:var(--ac-primary)}
+.somnus-account-center .ac-tabs{display:flex;gap:4px;padding:4px;border:1px solid var(--ac-border);background:var(--somnus-accent-soft);border-radius:var(--somnus-radius-control);width:fit-content;max-width:100%;margin-bottom:2px}
+.somnus-account-center .ac-tabs button{font:inherit;font-size:var(--somnus-font-body);font-weight:550;color:var(--ac-secondary);border:0;background:transparent;border-radius:var(--somnus-radius-control);padding:8px 20px;cursor:pointer;white-space:nowrap}
+.somnus-account-center .ac-tabs button[aria-selected=true]{background:var(--somnus-surface);color:var(--ac-primary);box-shadow:0 1px 4px #17282412}
+.somnus-account-center .ac-tabs button:focus-visible,.somnus-account-center summary:focus-visible{outline:3px solid #8db8a9;outline-offset:3px}
+.somnus-account-center .ac-group,.somnus-account-center .ac-advanced{background:var(--somnus-surface);border:1px solid var(--ac-border);width:100%;border-radius:var(--somnus-radius-card);padding:var(--somnus-space-5);box-shadow:none}
+.somnus-account-center .ac-group-heading{margin-bottom:16px}
+.somnus-account-center h3{margin:0 0 5px;font-size:var(--somnus-font-section);letter-spacing:-.3px;color:var(--ac-text)}
+.somnus-account-center h4{margin:0 0 5px;font-size:var(--somnus-font-section);font-weight:600}
+.somnus-account-center .ac-group-heading p,.somnus-account-center .small-note{font-size:var(--somnus-font-secondary);line-height:1.7;color:var(--ac-secondary);margin:7px 0 14px}
+.somnus-account-center .ac-password{margin-top:24px;padding-top:22px;border-top:1px solid var(--ac-border);max-width:520px}
+.somnus-account-center .ac-member-row{display:flex;align-items:center;flex-wrap:wrap;border-bottom:1px solid #eef2ef;padding:14px 0;gap:12px}
+.somnus-account-center .ac-member-row>span{color:var(--ac-secondary);font-size:var(--somnus-font-secondary);flex:1}
+.somnus-account-center details>summary{cursor:pointer;font-size:var(--somnus-font-body);font-weight:550;color:var(--ac-text);padding:2px 0}
+.somnus-account-center label{display:block;font-size:var(--somnus-font-body);color:var(--ac-text);width:100%}
+.somnus-account-center .ant-btn{border-radius:var(--somnus-radius-control);min-height:36px;box-shadow:none;font-size:var(--somnus-font-body)}
+.somnus-account-center .ant-btn-primary{background:var(--ac-primary);border-color:var(--ac-primary)}
+.somnus-account-center .ant-btn-primary:not(:disabled):hover{background:#185a4b;border-color:#185a4b}
+.somnus-account-center .ant-btn-dangerous{color:#a33435;border-color:#ecd4d4;background:#fffafb}
+.somnus-account-center .ant-input,.somnus-account-center .ant-input-affix-wrapper,.somnus-account-center .ant-select-selector{border-radius:var(--somnus-radius-control)!important;border-color:var(--ac-border);min-height:40px;background:var(--somnus-surface)!important;color:var(--somnus-ink)!important}
+.somnus-account-center .ant-input-affix-wrapper .ant-input{min-height:0}
+.somnus-account-center .ant-tag{border-radius:var(--somnus-radius-control);padding:2px 9px;font-size:var(--somnus-font-secondary)}
+.somnus-account-center .ant-descriptions-item-label{color:var(--ac-secondary);font-size:var(--somnus-font-secondary)}
+.somnus-account-center .ant-descriptions-item-content{font-size:var(--somnus-font-body);color:var(--ac-text)}
+.somnus-account-center .ant-alert{border-radius:var(--somnus-radius-control);background:var(--somnus-accent-soft);color:var(--somnus-ink);border-color:var(--somnus-border)}
+.somnus-account-dialog .ant-modal-content{border-radius:var(--somnus-radius-card);padding:26px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+.somnus-account-dialog .ant-btn-primary{background:var(--somnus-accent);border-color:var(--somnus-accent);border-radius:var(--somnus-radius-control)}
+.somnus-account-dialog label{display:block;color:var(--somnus-ink);font-size:var(--somnus-font-body)}
+@media(max-width:620px){.somnus-account-center{padding:18px 12px;border-radius:var(--somnus-radius-control)}.somnus-account-center .ac-identity{gap:12px;flex-wrap:wrap}.somnus-account-center .ac-avatar{width:max(48px,calc(var(--somnus-font-body) * 2.6));height:max(48px,calc(var(--somnus-font-body) * 2.6));border-radius:var(--somnus-radius-control);font-size:calc(var(--somnus-font-body) + 4px);white-space:nowrap}.somnus-account-center .ac-identity h2{font-size:var(--somnus-font-title)}.somnus-account-center .ac-group,.somnus-account-center .ac-advanced{padding:18px}.somnus-account-center .ac-tabs{width:100%;overflow-x:auto}.somnus-account-center .ac-tabs button{flex:1;padding:8px 12px}}
+
+/* Account center: compact identity, clear operations and responsive forms. */
+.somnus-account-center .ac-group-heading h3{font-size:var(--somnus-font-section)}
+.somnus-account-center .ac-feedback{display:grid;gap:10px}
+.somnus-account-center .ac-feedback:empty{display:none}
+.somnus-account-center .ac-account-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 20px;padding:16px;background:var(--somnus-accent-soft);border:1px solid #e4ece6;border-radius:var(--somnus-radius-control);gap:var(--somnus-space-4) var(--somnus-space-5)}
+.somnus-account-center .ac-account-facts div{min-width:0}
+.somnus-account-center .ac-account-facts dt{color:var(--somnus-muted);font-size:var(--somnus-font-secondary)}
+.somnus-account-center .ac-account-facts dd{margin:4px 0 0;overflow-wrap:anywhere;color:var(--somnus-ink);font-variant-numeric:tabular-nums}
+.somnus-account-center .ac-action-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-top:1px solid #e7ede9;min-width:0}
+.somnus-account-center .ac-action-row>div:first-child{min-width:0}
+.somnus-account-center .ac-action-row h4{font-size:var(--somnus-font-section)}
+.somnus-account-center .ac-action-row p{margin:3px 0 0;color:var(--somnus-muted);font-size:var(--somnus-font-secondary);overflow-wrap:anywhere}
+.somnus-account-center .ac-password,.somnus-account-center .ac-create-form{display:grid;gap:12px;margin:0 0 18px;padding:18px;background:var(--somnus-accent-soft);border:1px solid #dfe8e2;border-radius:var(--somnus-radius-control);max-width:560px}
+.somnus-account-center .ac-password .small-note{margin:0}
+.somnus-account-center .ac-password label,.somnus-account-center .ac-create-form label,.somnus-account-center .ac-advanced label{display:grid;gap:6px}
+.somnus-account-center .ac-field-error{color:#a52c30;font-size:var(--somnus-font-secondary);margin:-5px 0 0;line-height:1.6;overflow-wrap:anywhere}
+.somnus-account-center .ac-empty{padding:28px 16px;text-align:center;border:1px dashed #dae5de;border-radius:var(--somnus-radius-control);background:var(--somnus-surface)}
+.somnus-account-center .ac-empty h4{font-size:var(--somnus-font-section);margin:0}
+.somnus-account-center .ac-empty p{margin:8px auto 14px;color:var(--somnus-muted);max-width:42em;overflow-wrap:anywhere}
+.somnus-account-center .ac-member-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.somnus-account-center .ac-member-toolbar{display:flex;align-items:flex-end;gap:12px;margin:16px 0}
+.somnus-account-center .ac-member-toolbar label{flex:1;max-width:380px;font-size:var(--somnus-font-secondary);color:var(--somnus-muted)}
+.somnus-account-center .ac-member-toolbar input{margin-top:6px}
+.somnus-account-center .ac-member-state:empty{display:none}
+.somnus-account-center .ac-member-list{list-style:none;margin:0;padding:0}
+.somnus-account-center .ac-member-copy{flex:1;min-width:160px}
+.somnus-account-center .ac-member-copy strong,.somnus-account-center .ac-member-copy>span{display:block;overflow-wrap:anywhere}
+.somnus-account-center .ac-member-copy>span{color:var(--somnus-muted);font-size:var(--somnus-font-secondary);margin-top:3px}
+.somnus-account-center .ac-self{display:inline-block;margin-left:8px;padding:1px 6px;font-size:var(--somnus-font-secondary);font-weight:400;color:var(--somnus-accent);background:#eaf4ed;border-radius:var(--somnus-radius-control)}
+.somnus-account-center .ac-create-form{margin-top:20px}
+.somnus-account-center .ac-connection-address{display:grid;gap:5px;padding:14px 16px;margin-bottom:14px;background:var(--somnus-accent-soft);border:1px solid #e4ece6;border-radius:var(--somnus-radius-control)}
+.somnus-account-center .ac-connection-address span{font-size:var(--somnus-font-secondary);color:var(--somnus-muted)}
+.somnus-account-center .ac-connection-address strong{font-size:var(--somnus-font-body);font-weight:550;overflow-wrap:anywhere}
+.somnus-account-center .ac-explanation{margin:14px 0}
+.somnus-account-center .ac-explanation summary{color:#466651}
+.somnus-account-center .ac-advanced{margin-top:14px}
+.somnus-account-center .ac-tabs button:hover:not(:disabled){background:#dcebe1;color:#174e3b}
+.somnus-account-center .ac-tabs button[aria-selected=true]:hover:not(:disabled),.somnus-account-center .ac-tabs button[aria-selected=true]:focus-visible{background:var(--somnus-surface);color:#174e3b}
+.somnus-account-center button:focus-visible,.somnus-account-center input:focus-visible,.somnus-account-center summary:focus-visible{outline:2px solid #267950;outline-offset:3px}
+.somnus-account-center .ant-select{width:100%;min-width:0}
+.somnus-account-center .ant-space,.somnus-account-center .ant-space-item{min-width:0;max-width:100%}
+.somnus-account-dialog .ant-modal-body{overflow-wrap:anywhere}
+@media(max-width:640px){.somnus-account-center{padding:16px 12px}.somnus-account-center .ac-group,.somnus-account-center .ac-advanced{padding:16px}.somnus-account-center .ac-account-facts{grid-template-columns:1fr;padding:14px}.somnus-account-center .ac-action-row,.somnus-account-center .ac-member-heading{align-items:flex-start;flex-direction:column;gap:12px}.somnus-account-center .ac-member-toolbar{align-items:stretch;flex-direction:column}.somnus-account-center .ac-member-toolbar label{max-width:none}.somnus-account-center .ac-password,.somnus-account-center .ac-create-form{padding:14px}.somnus-account-center .ac-tabs button{padding:8px 10px}.somnus-account-center .ac-member-copy{flex-basis:100%}.somnus-account-center .ac-identity h2{font-size:var(--somnus-font-title)}}
+@media(prefers-reduced-motion:reduce){.somnus-account-center *,.somnus-account-dialog *{animation:none!important;transition:none!important}}
+
+.somnus-account-center .ac-draft-notice{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;background:#fff8e8;border:1px solid #eadab7;border-radius:var(--somnus-radius-control);padding:12px 16px}
+.somnus-account-center .ac-draft-notice p{flex:1;min-width:180px;margin:0;color:#70552b;font-size:var(--somnus-font-secondary);line-height:1.6}
+
+.somnus-account-center .ant-btn-primary:disabled,.somnus-account-center .ant-btn-primary:disabled:hover,.somnus-account-center .ant-btn-primary:disabled:focus-visible,
+.somnus-account-dialog .ant-btn-primary:disabled,.somnus-account-dialog .ant-btn-primary:disabled:hover,.somnus-account-dialog .ant-btn-primary:disabled:focus-visible{background:#eef1ef;border-color:#d7dfda;color:#66736a;box-shadow:none;cursor:not-allowed}
+
+.somnus-account-center .ant-tag-success{color:var(--somnus-success);background:color-mix(in srgb,var(--somnus-success) 8%,var(--somnus-surface));border-color:var(--somnus-border)}
+
+.somnus-account-center .ant-btn-default:not(.ant-btn-dangerous){color:var(--somnus-ink);background:var(--somnus-surface);border-color:var(--somnus-border)}
+
+.somnus-account-dialog .ant-modal-content,.somnus-account-dialog .ant-modal-header,.somnus-account-dialog .ant-input,.somnus-account-dialog .ant-input-affix-wrapper{background:var(--somnus-surface);color:var(--somnus-ink)}
+
+.somnus-account-dialog .ant-modal-title,.somnus-account-dialog .ant-modal-close{color:var(--somnus-ink)}
+
+.somnus-account-dialog .ant-btn-default{background:var(--somnus-surface);color:var(--somnus-ink);border-color:var(--somnus-border)}

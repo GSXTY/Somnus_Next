@@ -1,0 +1,4 @@
+# Somnus 波形工作台（Detector）插件配置层。
+- insert:
+    - id: somnus-waveform-detector
+      name: '@local/somnus-waveform-detector'

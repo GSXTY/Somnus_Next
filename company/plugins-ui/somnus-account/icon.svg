@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Somnus account center">
+  <rect width="64" height="64" rx="14" fill="#2F7D6B"/>
+  <circle cx="32" cy="25" r="8" fill="#E8EFEA"/>
+  <path d="M17 50c0-8.3 6.7-15 15-15s15 6.7 15 15z" fill="#E8EFEA"/>
+</svg>

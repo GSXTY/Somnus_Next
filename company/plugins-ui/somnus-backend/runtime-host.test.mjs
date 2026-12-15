@@ -1,0 +1,4 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {installLiveRuntime} from './runtime-host.mjs'
+test('authenticated runtime retry accepts the native desktop origin and rejects opaque or foreign origins',()=>{const routes=[];installLiveRuntime({inject(){},effect(fn){fn()},webServer:{register(route){routes.push(route);return()=>{}}}},{home:'unused',readGate:async()=>undefined});const route=routes.find(r=>r.path==='/somnus/runtime/retry');assert.equal(route.auth,'required');for(const [origin,expected]of [['dsh-app://app',202],['http://127.0.0.1:1234',202],['null',403],['dsh-app://evil',403],['https://foreign.example',403]]){let code;route.handler({method:'POST',headers:{origin,host:'127.0.0.1:1234'},socket:{}},{writeHead(value){code=value},end(){}});assert.equal(code,expected,origin)}})

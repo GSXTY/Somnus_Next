@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "version": "somnus-business-v1",
+  "origin": "https://47.107.87.88",
+  "certificate": "business-server-v1.pem",
+  "certificate_sha256": "b89a8405fee9311b7482999979fca676660ad29ce059e8ab3edf26414efd0db1"
+}

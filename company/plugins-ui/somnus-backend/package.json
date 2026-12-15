@@ -1,0 +1,27 @@
+{
+  "name": "@local/somnus-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Proxy the product's own API surface to the local Somnus backend, so client plugins keep using same-origin relative URLs.",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "account-guard.mjs",
+    "runtime-host.mjs",
+    "runtime-tools.mjs",
+    "test-source.mjs",
+    "*.test.mjs"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node test-source.mjs"
+  }
+}

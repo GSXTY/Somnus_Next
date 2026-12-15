@@ -1,0 +1,155 @@
+.somnus-native-home {
+  --ch-bg:#f7f9f8;--ch-surface:#ffffff;--ch-surface-2:#f4f7f5;--ch-border:#e1e8e3;
+  --ch-text:#202b25;--ch-muted:#616d65;--ch-accent:#147d5f;--ch-wash:#eaf5ef;
+  --ch-shadow:0 2px 4px #18382b03,0 10px 28px #18382b04;
+  box-sizing:border-box;height:100%;min-height:0;overflow:auto;padding:32px;
+  padding-inline-start:max(32px,var(--dsh-frame-leading-clearance,0px));
+  background:var(--ch-bg);color:var(--ch-text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei UI",sans-serif;
+  -webkit-font-smoothing:antialiased;scrollbar-gutter:stable;
+}
+.somnus-native-home *, .somnus-native-home *::before, .somnus-native-home *::after {box-sizing:border-box}
+.somnus-native-home[data-ch-dark="true"] {
+  --ch-bg:#151c18;--ch-surface:#1e2822;--ch-surface-2:#28352d;--ch-border:#3a473e;
+  --ch-text:#f0f5f1;--ch-muted:#b6c3ba;--ch-accent:#82d7b6;--ch-wash:#293e32;
+  --ch-shadow:0 2px 8px #0000000d;
+}
+.somnus-native-home .home-workspace-panel {max-width:1320px;margin:0 auto;width:100%;min-width:0;gap:0;color:var(--ch-text)}
+.somnus-native-home .ch-page-head {margin-bottom:26px}
+.somnus-native-home .ch-heading-row {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.somnus-native-home h1 {font-size:28px;line-height:1.25;letter-spacing:-.8px;margin:0;font-weight:650}
+.somnus-native-home .ch-page-sub {color:var(--ch-muted);font-size:13px;margin:7px 0 0;letter-spacing:.1px}
+.somnus-native-home .ch-query-state {color:var(--ch-muted);font-size:12px;display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.somnus-native-home .ch-query-state::before {content:"";width:6px;height:6px;border-radius:50%;background:var(--ch-accent)}
+.somnus-native-home .ch-query-state[data-state="error"]::before {background:#b57513}
+.somnus-native-home .ch-query-state[data-state="loading"]::before {background:#377da8}
+.somnus-native-home .ch-filter-toolbar {display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:16px 20px;background:var(--ch-surface);border:1px solid var(--ch-border);border-radius:14px;box-shadow:0 1px 2px #18382b03}
+.somnus-native-home .ch-field {display:grid;gap:7px;flex:none}
+.somnus-native-home .ch-field label,.somnus-native-home .ch-date-summary>span {font-size:12px;color:var(--ch-muted);line-height:1.3}
+.somnus-native-home .ch-control,.somnus-native-home .ch-btn {height:36px;min-height:36px;font:inherit;font-size:13px;border:1px solid var(--ch-border);border-radius:8px;background:var(--ch-surface);color:var(--ch-text);transition:background-color .15s,border-color .15s,box-shadow .15s}
+.somnus-native-home .ch-control {padding:0 32px 0 12px;min-width:190px;max-width:100%;font-weight:550;background:var(--ch-surface-2)}
+.somnus-native-home .ch-btn {padding:0 15px;cursor:pointer;white-space:nowrap;font-weight:550;box-shadow:0 1px 2px #17382b06}
+.somnus-native-home .ch-refresh {display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.somnus-native-home .ch-btn:hover:not(:disabled) {background:var(--ch-wash);border-color:var(--ch-accent)}
+.somnus-native-home .ch-btn:active:not(:disabled) {box-shadow:none}
+.somnus-native-home .ch-btn:disabled {opacity:.55;cursor:default}
+.somnus-native-home button:focus-visible,.somnus-native-home select:focus-visible,.somnus-native-home summary:focus-visible,.somnus-native-home input:focus-visible {outline:2px solid var(--ch-accent);outline-offset:3px}
+.somnus-native-home .ch-date-summary {display:grid;gap:5px;border-left:1px solid var(--ch-border);padding-left:24px;font-variant-numeric:tabular-nums}
+.somnus-native-home .ch-date-summary strong {font-size:14px;font-weight:550;letter-spacing:.15px}
+.somnus-native-home .ch-date-summary small {font-size:12px;color:var(--ch-muted)}
+.somnus-native-home .ch-toolbar-actions {margin-left:auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.somnus-native-home .ch-auto {display:flex;gap:8px;align-items:center;font-size:12px;color:var(--ch-muted);cursor:pointer}
+.somnus-native-home .ch-auto input {appearance:none;position:relative;width:28px;height:17px;min-width:28px;margin:0;border:1px solid var(--ch-border);border-radius:12px;background:var(--ch-surface-2);cursor:pointer;transition:background .15s}
+.somnus-native-home .ch-auto input::after {content:"";position:absolute;width:11px;height:11px;left:2px;top:2px;border-radius:50%;background:var(--ch-muted);transition:transform .15s;box-shadow:0 1px 2px #12291e16}
+.somnus-native-home .ch-auto input:checked {background:var(--ch-accent);border-color:var(--ch-accent)}
+.somnus-native-home .ch-auto input:checked::after {background:var(--ch-surface);transform:translateX(11px)}
+.somnus-native-home .ch-scope-line {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px;flex-wrap:wrap}
+.somnus-native-home .ch-scope-line strong {font-size:13px;font-weight:600}
+.somnus-native-home .ch-quality-badge {font-size:12px;color:var(--ch-muted);display:flex;align-items:center;gap:6px}
+.somnus-native-home .ch-quality-badge::before {content:"";width:4px;height:4px;background:currentColor;border-radius:50%}
+.somnus-native-home .ch-primary-metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-bottom:24px;background:var(--ch-surface);border:1px solid var(--ch-border);border-radius:16px;box-shadow:var(--ch-shadow);overflow:hidden}
+.somnus-native-home .ch-card {background:var(--ch-surface);border:1px solid var(--ch-border);border-radius:16px;box-shadow:var(--ch-shadow);min-width:0}
+.somnus-native-home .ch-metric {padding:26px 28px;display:flex;flex-direction:column;min-height:176px}
+.somnus-native-home .ch-primary-metrics>.ch-metric {border:0;border-radius:0;box-shadow:none;background:transparent;position:relative}
+.somnus-native-home .ch-primary-metrics>.ch-metric+.ch-metric::before {content:"";position:absolute;left:0;top:26px;bottom:26px;width:1px;background:var(--ch-border)}
+.somnus-native-home .ch-metric h2 {font-size:13px;font-weight:500;margin:0;color:var(--ch-muted);line-height:1.5}
+.somnus-native-home .ch-metric-value {font-size:40px;line-height:1.15;font-weight:600;letter-spacing:-1.2px;margin:17px 0 15px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.somnus-native-home .ch-metric-value small {font-size:13px;font-weight:400;letter-spacing:0;color:var(--ch-muted);margin-left:9px;white-space:nowrap}
+.somnus-native-home .ch-metric-note {margin-top:auto;color:var(--ch-muted);font-size:12px;display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;min-height:18px}
+.somnus-native-home .ch-comparison {color:var(--ch-text);background:var(--ch-surface-2);padding:2px 6px;border-radius:5px;font-variant-numeric:tabular-nums}
+.somnus-native-home .ch-trend-panel {padding:24px 28px 18px;margin-bottom:16px}
+.somnus-native-home .ch-panel-heading {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.somnus-native-home .ch-panel-heading h2 {font-size:17px;font-weight:600;letter-spacing:-.25px;margin:0}
+.somnus-native-home .ch-panel-heading p {font-size:12px;color:var(--ch-muted);margin:6px 0 0;font-variant-numeric:tabular-nums}
+.somnus-native-home .ch-trend-tabs {display:flex;gap:2px;flex-wrap:wrap;background:var(--ch-surface-2);border:1px solid var(--ch-border);padding:3px;border-radius:9px;max-width:100%}
+.somnus-native-home .ch-trend-tabs button {font:inherit;font-size:12px;min-height:30px;padding:5px 13px;border:0;background:transparent;border-radius:6px;color:var(--ch-muted);cursor:pointer;transition:background-color .15s;overflow-wrap:anywhere}
+.somnus-native-home .ch-trend-tabs button:hover {color:var(--ch-text)}
+.somnus-native-home .ch-trend-tabs button[aria-pressed="true"] {color:var(--ch-text);background:var(--ch-surface);box-shadow:0 1px 3px #13382613;font-weight:600}
+.somnus-native-home .ch-main-chart {height:280px;width:100%;min-width:0}
+.somnus-native-home .ch-chart-empty {min-height:280px;display:grid;place-items:center;text-align:center;color:var(--ch-muted);font-size:13px;padding:24px}
+.somnus-native-home .ch-trend-footer {padding-top:14px;border-top:1px solid var(--ch-border);font-size:12px;color:var(--ch-muted)}
+.somnus-native-home .ch-device-metrics {margin-bottom:16px;overflow:hidden}
+.somnus-native-home .ch-device-metrics>summary {display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:19px 24px;cursor:pointer;font-weight:550;font-size:14px;list-style:none}
+.somnus-native-home .ch-device-metrics>summary::-webkit-details-marker,.somnus-native-home .ch-methods>summary::-webkit-details-marker {display:none}
+.somnus-native-home .ch-device-metrics>summary::after,.somnus-native-home .ch-methods>summary::after {content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-left:auto;align-self:center;transition:transform .15s}
+.somnus-native-home .ch-device-metrics[open]>summary::after,.somnus-native-home .ch-methods[open]>summary::after {transform:rotate(225deg)}
+.somnus-native-home .ch-device-metrics>summary span {font-size:12px;font-weight:400;color:var(--ch-muted)}
+.somnus-native-home .ch-aux-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 24px 16px}
+.somnus-native-home .ch-metric-aux {box-shadow:none;background:var(--ch-surface-2);border:0;border-radius:10px;min-height:120px;padding:18px 20px}
+.somnus-native-home .ch-metric-aux .ch-metric-value {font-size:28px;letter-spacing:-.5px;margin:12px 0}
+.somnus-native-home .ch-device-note {font-size:12px;color:var(--ch-muted);margin:0;padding:0 24px 20px}
+.somnus-native-home .ch-methods {font-size:13px;color:var(--ch-muted);padding:4px 0 24px}
+.somnus-native-home .ch-methods>summary {display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;width:fit-content;min-height:32px}
+.somnus-native-home .ch-methods dl {margin:14px 0 0;padding:20px 24px;background:var(--ch-surface);border:1px solid var(--ch-border);border-radius:12px;display:grid;gap:12px;max-width:940px}
+.somnus-native-home .ch-methods dl>div {display:grid;grid-template-columns:130px 1fr;gap:16px}
+.somnus-native-home .ch-methods dt {font-weight:500;color:var(--ch-text)}
+.somnus-native-home .ch-methods dd {margin:0;overflow-wrap:anywhere}
+.somnus-native-home .ch-empty-panel {padding:20px 24px;background:var(--ch-surface);border:1px solid var(--ch-border);border-radius:12px;color:var(--ch-muted);margin-bottom:16px;font-size:13px}
+.somnus-native-home .somnus-home-notice {display:flex;align-items:center;gap:16px;padding:16px 20px;margin-bottom:18px;border:1px solid #e6d5b0;border-radius:12px;background:#fffbf2;color:#805416}
+.somnus-native-home .somnus-home-notice>div {display:grid;gap:4px;flex:1;min-width:0}
+.somnus-native-home .somnus-home-notice strong {font-size:14px;font-weight:600}
+.somnus-native-home .somnus-home-notice span {font-size:13px;overflow-wrap:anywhere}
+.somnus-native-home[data-ch-dark="true"] .somnus-home-notice {background:#342d20;border-color:#685532;color:#f2d39a}
+@container(max-width:900px) {.somnus-native-home .ch-filter-toolbar {gap:18px}.somnus-native-home .ch-toolbar-actions {margin-left:0}.somnus-native-home .ch-metric {padding:24px}.somnus-native-home .ch-metric-value {font-size:36px}}
+@container(max-width:670px) {.somnus-native-home .ch-primary-metrics {grid-template-columns:1fr}.somnus-native-home .ch-primary-metrics>.ch-metric {min-height:140px;padding:22px 24px}.somnus-native-home .ch-primary-metrics>.ch-metric+.ch-metric::before {left:24px;right:24px;top:0;bottom:auto;width:auto;height:1px}.somnus-native-home .ch-aux-grid {grid-template-columns:1fr}.somnus-native-home .ch-date-summary {border:0;padding:0}.somnus-native-home .ch-panel-heading {align-items:flex-start}.somnus-native-home .ch-trend-tabs {margin-top:4px}}
+@container(max-width:430px) {.somnus-native-home .ch-field,.somnus-native-home .ch-control {width:100%;min-width:0}.somnus-native-home .ch-methods dl>div {grid-template-columns:1fr;gap:4px}.somnus-native-home .ch-device-metrics>summary {gap:7px}.somnus-native-home .ch-trend-panel {padding:20px 18px 16px}.somnus-native-home .ch-toolbar-actions {gap:12px}}
+@media(max-width:760px) {.somnus-native-home {padding:22px;padding-inline-start:max(22px,var(--dsh-frame-leading-clearance,0px))}}
+@media(max-width:480px) {.somnus-native-home {padding:16px;padding-inline-start:max(16px,var(--dsh-frame-leading-clearance,0px))}.somnus-native-home h1 {font-size:25px}.somnus-native-home .ch-heading-row {align-items:flex-start;gap:10px}.somnus-native-home .ch-filter-toolbar {padding:15px}}
+@media(prefers-reduced-motion:reduce) {.somnus-native-home *,.somnus-native-home *::before,.somnus-native-home *::after {transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(forced-colors:active) {.somnus-native-home .ch-auto input {appearance:auto;width:16px;height:16px;min-width:16px}.somnus-native-home .ch-auto input::after {display:none}.somnus-native-home .ch-card,.somnus-native-home .ch-primary-metrics {border-color:CanvasText}.somnus-native-home .ch-trend-tabs button[aria-pressed="true"] {outline:1px solid Highlight}}
+
+/* Expanded workbench: real aggregate evidence, with the same compact desktop controls. */
+.somnus-native-home .ch-view-tabs {display:flex;gap:22px;border-bottom:1px solid var(--ch-border);margin-bottom:22px;overflow:auto}
+.somnus-native-home .ch-view-tabs button {font:inherit;font-size:14px;flex:none;color:var(--ch-muted);background:none;border:0;border-bottom:2px solid transparent;padding:0 2px 13px;cursor:pointer;display:flex;align-items:center;gap:7px}
+.somnus-native-home .ch-view-tabs button[aria-current="page"] {color:var(--ch-text);font-weight:600;border-bottom-color:var(--ch-accent)}
+.somnus-native-home .ch-view-tabs small,.somnus-native-home .ch-meta-label {font-size:11px;line-height:1.5;padding:2px 7px;background:var(--ch-surface-2);border-radius:5px;color:var(--ch-muted);font-weight:400}
+.somnus-native-home .ch-period-panel,.somnus-native-home .ch-daily-panel,.somnus-native-home .ch-field-panel {padding:22px 26px;margin-bottom:20px}
+.somnus-native-home .ch-period-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:4px}
+.somnus-native-home .ch-period-grid h3 {font-size:13px;font-weight:500;color:var(--ch-muted);margin:0}
+.somnus-native-home .ch-period-value {font-size:25px;line-height:1.2;letter-spacing:-.5px;font-weight:600;margin:12px 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.somnus-native-home .ch-period-value small {font-size:12px;color:var(--ch-muted);font-weight:400;letter-spacing:0;margin-left:7px}
+.somnus-native-home .ch-period-grid p {font-size:12px;color:var(--ch-muted);margin:0;overflow-wrap:anywhere}
+.somnus-native-home .ch-analysis-grid {display:grid;grid-template-columns:minmax(0,2.1fr) minmax(220px,1fr);gap:18px;align-items:start;margin-bottom:20px}
+.somnus-native-home .ch-analysis-grid>.ch-trend-panel {margin-bottom:0}
+.somnus-native-home .ch-observations {padding:22px;min-width:0}
+.somnus-native-home .ch-observation-list {display:grid;gap:18px}
+.somnus-native-home .ch-observation-list h3 {font-size:13px;font-weight:550;margin:0 0 5px}
+.somnus-native-home .ch-observation-list p {font-size:12px;color:var(--ch-muted);margin:0;line-height:1.7;overflow-wrap:anywhere}
+.somnus-native-home .ch-text-action {font:inherit;font-size:12px;color:var(--ch-accent);border:0;background:none;padding:5px 0;cursor:pointer;font-weight:500}
+.somnus-native-home .ch-selected-day {display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;background:var(--ch-wash);border-radius:8px;padding:12px 14px;font-size:12px;margin:0 0 12px}
+.somnus-native-home .ch-selected-day strong {font-variant-numeric:tabular-nums;font-size:13px}
+.somnus-native-home .ch-inline-actions {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.somnus-native-home .ch-small-select {min-width:0;max-width:210px;font-weight:400}
+.somnus-native-home .ch-inline-status {font-size:12px;color:var(--ch-accent);margin:8px 0 12px}
+.somnus-native-home .ch-table-scroll {max-width:100%;overflow:auto;border:1px solid var(--ch-border);border-radius:10px;scrollbar-gutter:stable}
+.somnus-native-home .ch-data-table {width:100%;border-collapse:collapse;font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums;white-space:nowrap}
+.somnus-native-home .ch-data-table th,.somnus-native-home .ch-data-table td {text-align:right;border-bottom:1px solid var(--ch-border);padding:12px 16px;font-weight:400}
+.somnus-native-home .ch-data-table th:first-child {text-align:left}
+.somnus-native-home .ch-data-table thead th {background:var(--ch-surface-2);font-size:12px;color:var(--ch-muted);font-weight:500}
+.somnus-native-home .ch-data-table thead small {display:block;font-size:11px;font-weight:400;margin-top:2px}
+.somnus-native-home .ch-data-table tbody tr:last-child>* {border-bottom:0}
+.somnus-native-home .ch-data-table tbody tr[data-selected] {background:var(--ch-wash)}
+.somnus-native-home .ch-date-action {font:inherit;font-variant-numeric:tabular-nums;border:0;background:none;color:var(--ch-accent);padding:2px 0;cursor:pointer}
+.somnus-native-home .ch-date-action[aria-pressed="true"] {font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.somnus-native-home .ch-table-foot {font-size:12px;color:var(--ch-muted);margin:12px 0 0;line-height:1.6}
+.somnus-native-home .ch-table-empty {text-align:center;color:var(--ch-muted);padding:28px 18px;font-size:13px}
+.somnus-native-home .ch-field-table {white-space:normal;min-width:550px}
+.somnus-native-home .ch-field-table td:last-child {text-align:left;color:var(--ch-muted);max-width:350px}
+.somnus-native-home .ch-field-table th {text-align:left}
+.somnus-native-home .ch-section-intro {margin:4px 0 20px}
+.somnus-native-home .ch-section-intro h2 {font-size:20px;font-weight:600;margin:0 0 6px}
+.somnus-native-home .ch-section-intro p {font-size:13px;color:var(--ch-muted);margin:0}
+.somnus-native-home .ch-product-metrics {padding:0;margin:0 0 20px}
+.somnus-native-home .ch-user-status {padding:30px;max-width:850px;margin-bottom:24px}
+.somnus-native-home .ch-user-status h2 {font-size:23px;font-weight:600;letter-spacing:-.4px;margin:16px 0 12px}
+.somnus-native-home .ch-user-status>p {font-size:14px;color:var(--ch-muted);line-height:1.8;margin:0 0 20px;max-width:650px}
+.somnus-native-home .ch-context-row {display:flex;gap:10px 24px;flex-wrap:wrap;font-size:13px;color:var(--ch-muted);padding:14px 16px;background:var(--ch-surface-2);border-radius:9px;margin-bottom:22px;font-variant-numeric:tabular-nums}
+.somnus-native-home .ch-primary-action {color:var(--ch-surface);background:var(--ch-accent);border-color:var(--ch-accent)}
+.somnus-native-home .ch-primary-action:hover:not(:disabled) {color:var(--ch-text)}
+.somnus-native-home .ch-next-steps {border-top:1px solid var(--ch-border);padding-top:22px;margin-top:26px}
+.somnus-native-home .ch-next-steps h3 {font-size:13px;font-weight:550;margin:0 0 8px}
+.somnus-native-home .ch-next-steps ol {font-size:13px;color:var(--ch-muted);line-height:1.9;margin:0;padding-left:20px}
+.somnus-native-home .ch-query-context {width:100%;min-height:130px;margin-top:12px;border:1px solid var(--ch-border);border-radius:8px;padding:12px;background:var(--ch-surface-2);color:var(--ch-text);font:inherit;font-size:13px;resize:vertical}
+.somnus-native-home .ch-sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@container(max-width:1000px) {.somnus-native-home .ch-analysis-grid {grid-template-columns:1fr}.somnus-native-home .ch-observation-list {grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+@container(max-width:670px) {.somnus-native-home .ch-period-grid,.somnus-native-home .ch-observation-list {grid-template-columns:1fr;gap:20px}.somnus-native-home .ch-period-panel,.somnus-native-home .ch-daily-panel,.somnus-native-home .ch-field-panel {padding:20px}.somnus-native-home .ch-period-grid>article+article {padding-top:18px;border-top:1px solid var(--ch-border)}.somnus-native-home .ch-user-status {padding:24px}}
+@container(max-width:430px) {.somnus-native-home .ch-view-tabs {gap:15px}.somnus-native-home .ch-view-tabs button {font-size:13px}.somnus-native-home .ch-inline-actions {width:100%}.somnus-native-home .ch-small-select {max-width:100%;flex:1}.somnus-native-home .ch-data-table th,.somnus-native-home .ch-data-table td {padding:10px 12px}}

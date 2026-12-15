@@ -1,0 +1,24 @@
+{
+  "name": "@local/somnus-waveform-detector",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Somnus 波形工作台：导入即显示滤波后波形（与 Detector 同公式），检测交给 Detector V31，结果显示呼吸节律、事件与准入统计。",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./dist/client.js",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "dist/client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": { "platform": "web", "immediately": true },
+    "somnus": { "kind": "tool" }
+  }
+}

@@ -1,0 +1,5 @@
+import {handlingActorName,handlingLabels,priorityLabels,type AppHandlingRecord,type HandlingStatus,type HandlingPriority,type HandlingActor} from './appHandlingTypes';
+export function FeedbackDetailSummary({reference,source,date,uid,handling,status,priority,assignee}:{reference:string;source:string;date:string;uid?:string|null;handling?:AppHandlingRecord;status?:HandlingStatus;priority?:HandlingPriority;assignee?:HandlingActor|null}){
+ const current=handling?.status||status,p=handling?.priority||priority,owner=handling?handling.assignee:assignee;
+ return <section className="fb-feedback-summary" aria-label="反馈摘要"><div className="fb-feedback-summary-main"><strong>#{reference}</strong><span>{source}</span>{current?<span className={'fb-pill fb-handling-'+current}>{handlingLabels[current]}</span>:<span className="fb-muted">处理功能待升级</span>}</div><div className="fb-feedback-summary-meta"><span>收到 {date}</span>{uid&&<span title={uid}>UID {uid}</span>}<span>负责人 {owner===undefined?'—':handlingActorName(owner)}</span>{p&&<span>优先级 {p} {priorityLabels[p]}{handling&&!handling.priority_explicit?'（默认）':''}</span>}</div></section>;
+}

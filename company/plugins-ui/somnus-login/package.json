@@ -1,0 +1,27 @@
+{
+  "name": "@local/somnus-login",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Account gate: shows the product sign-in screen until the desktop login is verified.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./dist/client.js",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "dist/client.js",
+    "cordis.patch.yml",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}

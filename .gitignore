@@ -1,0 +1,31 @@
+.DS_Store
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+node_modules/
+*.tsbuildinfo
+.build/
+
+dsh-plugin-desktop/dist/
+dsh-plugin-desktop/lib/
+dsh-community-market/lib/
+
+.env.yarn
+dsh-desktop-next/lib/
+dsh-desktop-next/dist/
+dsh-desktop-next/.desktop-next/
+dsh-desktop-next/.desktop-build/
+dsh-plugin-desktop/.desktop-build/
+dsh-plugin-desktop-beta/.desktop-next/
+dsh-plugin-desktop-beta/.desktop-build/
+
+# Frozen product backend output
+.backend-build/
+company/backend/dist/
+
+# Python bytecode
+__pycache__/
+*.pyc

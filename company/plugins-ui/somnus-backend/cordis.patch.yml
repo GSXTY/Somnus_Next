@@ -1,0 +1,3 @@
+- insert:
+    - id: somnus-backend
+      name: '@local/somnus-backend'

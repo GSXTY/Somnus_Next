@@ -1,0 +1,11 @@
+{
+  "name": "@local/somnus-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Somnus business tools navigation and shared client tool registry.",
+  "type": "module",
+  "exports": { ".": "./index.js", "./client": "./dist/client.js", "./icon": "./icon.svg" },
+  "files": ["index.js", "dist/client.js", "cordis.patch.yml", "icon.svg", "README.md"],
+  "scripts": { "test": "node --test tools.test.mjs" },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" }, "client": { "platform": "web", "immediately": true } }
+}

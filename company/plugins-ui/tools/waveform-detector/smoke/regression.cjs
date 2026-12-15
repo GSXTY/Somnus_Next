@@ -1,0 +1,40 @@
+const {app,BrowserWindow,protocol}=require('electron'),fs=require('fs'),path=require('path'),assert=require('node:assert/strict')
+const out=process.env.SOMNUS_WAVEFORM_OUTPUT;if(!out)throw Error('Set isolated artifact output')
+app.setPath('userData',fs.mkdtempSync(path.join(out,'regression-profile-')));app.disableHardwareAcceleration();protocol.registerSchemesAsPrivileged([{scheme:'somnus-visual',privileges:{standard:true,secure:true,supportFetchAPI:true}}])
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms)),checks=[]
+app.whenReady().then(async()=>{
+ protocol.handle('somnus-visual',request=>{const name=new URL(request.url).pathname.slice(1)||'index.html';if(!['index.html','renderer.js','renderer.css'].includes(name))return new Response('',{status:404});return new Response(fs.readFileSync(path.join(out,name)),{headers:{'content-type':name.endsWith('.js')?'text/javascript':name.endsWith('.css')?'text/css':'text/html'}})})
+ const win=new BrowserWindow({show:false,width:1280,height:900,useContentSize:true,webPreferences:{sandbox:true,contextIsolation:true,offscreen:true,backgroundThrottling:false}}),errors=[]
+ win.webContents.on('console-message',(event,...args)=>{const message=event.message??args[1],level=event.level??args[0];if(level==='error'||level>=3)errors.push(message)})
+ win.webContents.session.webRequest.onBeforeRequest((details,done)=>done({cancel:!details.url.startsWith('somnus-visual:')&&!details.url.startsWith('blob:')}))
+ console.log('[waveform-regression] loading real React component');await win.loadURL('somnus-visual://fixture/index.html')
+ const js=async code=>{let timer;try{return await Promise.race([win.webContents.executeJavaScript(code),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Renderer timeout: '+code.slice(0,100))),5000)})])}finally{clearTimeout(timer)}}
+ const wait=async code=>{for(let i=0;i<100;i++){if(await js(code))return;await delay(25)}throw Error('Condition timeout '+code)}
+ const count=()=>js('fixtureRequests().filter(r=>r.path==="/api/expert/runs/synthetic-filter-run").length')
+ await wait('!!document.querySelector(".wfd")');await js('renderFixture("loaded")');await wait('!!document.querySelector(".wfd-toolbar")')
+ for(const cutoff of ['2','0.5','3','1']){
+  await js(`(()=>{const select=[...document.querySelectorAll('.wfd-toolbar label')].find(el=>el.textContent.includes('滤波')).querySelector('select');select.value=${JSON.stringify(cutoff)};select.dispatchEvent(new Event('change',{bubbles:true}))})()`)
+  await delay(100);assert.equal(await js('document.querySelector(".wfd-actions .primary").disabled'),false,'filter must retain the selected File')
+  assert.equal(await js('[...document.querySelectorAll(".wfd-toolbar label")].find(el=>el.textContent.includes("滤波")).querySelector("select").value'),cutoff)
+ }
+ checks.push('repeated cutoff changes preserve File and enabled detection action');console.log('[waveform-regression] cutoff cycles passed')
+ await js('document.querySelector(".wfd-actions .primary").click()');await wait('fixtureRequests().some(r=>r.path==="/api/expert/runs/synthetic-filter-run")')
+ await delay(2300);let calls=await js('fixtureRequests()'),polls=calls.filter(r=>r.path==='/api/expert/runs/synthetic-filter-run')
+ assert.ok(polls.length>=2&&polls.length<=3,'React rerenders must not flood the status endpoint: '+polls.length)
+ assert.ok(polls[1].at-polls[0].at>=1200,'status polling must retain its 1500ms cadence')
+ assert.equal(calls.filter(r=>r.method==='POST').length,1)
+ assert.ok(calls.find(r=>r.method==='POST').bytes>1024,'the retained synthetic File must be submitted')
+ checks.push('real React running-state rerenders preserve polling cadence and single POST');console.log('[waveform-regression] running cadence passed')
+ await js('unmountFixture()');await wait('!document.querySelector(".wfd")');const before=await count();await delay(1700);assert.equal(await count(),before)
+ await js('remountFixture()');await wait('!!document.querySelector(".wfd-toolbar")');await wait('fixtureRequests().filter(r=>r.path==="/api/expert/runs/synthetic-filter-run").length>'+before)
+ assert.equal((await js('fixtureRequests()')).filter(r=>r.method==='POST').length,1)
+ checks.push('true unmount stops UI poll and remount resumes original run without POST')
+ await js('window.finishSynthetic=true');await wait('document.body.textContent.includes("检测完成")')
+ await delay(150);fs.writeFileSync(path.join(out,'filter-regression-results.png'),(await win.webContents.capturePage()).toPNG())
+ await js('switchFixtureAccount()');await wait('!!document.querySelector(".wfd-welcome")');assert.equal(await js('document.body.textContent.includes("synthetic-waveform.csv")'),false)
+ assert.equal(await js('document.querySelector(".wfd-actions .primary").disabled'),true)
+ checks.push('account replacement unmounts old data and never submits the previous File')
+ assert.deepEqual(errors,[])
+ fs.writeFileSync(path.join(out,'filter-regression.json'),JSON.stringify({checks,requests:await js('fixtureRequests()'),realDetectorStarted:false},null,2))
+ console.log('[waveform-regression] PASS '+checks.length+' real-component assertions');win.destroy();app.quit()
+}).catch(error=>{console.error(error);app.exit(1)})

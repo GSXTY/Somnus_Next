@@ -1,0 +1,39 @@
+/** One daily development entry: verify backend, then reuse the complete existing build/start pipeline. */
+import { spawnSync } from 'node:child_process'
+import { readFileSync, statSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { ensureBackend } from './backend-build-state.mjs'
+export function assertDevelopmentStopped({ home, expectedExecutable, run=spawnSync }) {
+  const readyFile=join(home,'somnus-backend.json')
+  let ready,modified
+  try{ready=JSON.parse(readFileSync(readyFile,'utf8'));modified=statSync(readyFile).mtimeMs}catch{return}
+  if(!Number.isSafeInteger(ready.pid)||ready.pid<=0)return
+  if(process.platform!=='win32') { try{process.kill(ready.pid,0)}catch{return};throw new Error('Somnus is still running. Exit it from the tray, then rerun the same -Build command.') }
+  const script=`$p=Get-Process -Id ${ready.pid} -ErrorAction SilentlyContinue; if($p){[pscustomobject]@{path=$p.Path;started=$p.StartTime.ToUniversalTime().ToString('o')} | ConvertTo-Json -Compress}`
+  const result=run('powershell.exe',['-NoProfile','-Command',script],{encoding:'utf8',windowsHide:true,timeout:5000})
+  if(result.error||result.status!==0)throw new Error('Cannot confirm that the previous Somnus instance exited. Exit it from the tray, then retry -Build.')
+  if(!result.stdout.trim())return
+  const processInfo=JSON.parse(result.stdout)
+  if(Date.parse(processInfo.started)>modified+1000)return // stale ready file, PID was reused
+  const name=String(processInfo.path??'').toLowerCase()
+  const sameBackend=name===resolve(expectedExecutable).toLowerCase() || /[\\/]python(?:w)?(?:\d+(?:\.\d+)*)?\.exe$/u.test(name)
+  if(sameBackend||!name)throw new Error('Somnus is still running. Exit Somnus from the tray (closing the window may only hide it), then rerun D:\\dshdev\\dev.ps1 -Build.')
+}
+export function runDevelopmentBuild({projectRoot,storageRoot,home,python=process.env.RESPIRATORY_VIEWER_PYTHON??(process.platform==='win32'?'python':'python3'),run=spawnSync,ensure=ensureBackend,checkRunning=assertDevelopmentStopped}) {
+  const expectedExecutable=join(projectRoot,'company','backend','dist','SomnusBackend',process.platform==='win32'?'SomnusBackend.exe':'SomnusBackend')
+  checkRunning({home,expectedExecutable,run})
+  const backend=ensure({projectRoot,storageRoot,python,run})
+  // Preserve brand patches, plugin copies, Community Market, native builds and runtime preparation.
+  const env={...process.env,SOMNUS_BACKEND_EXECUTABLE:backend.executable,SOMNUS_DEV_BUILD_ROOT:storageRoot}
+  const command=process.platform==='win32'?(process.env.ComSpec??'cmd.exe'):'corepack'
+  const args=process.platform==='win32'?['/d','/s','/c','corepack yarn fast:dev:next']:['yarn','fast:dev:next']
+  const result=run(command,args,{cwd:projectRoot,stdio:'inherit',env,windowsHide:true})
+  if(result.error)throw result.error
+  if(result.status!==0)throw new Error('Development build or start failed; fix the error and rerun the same -Build command')
+  return backend
+}
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
+  const projectRoot=resolve(dirname(fileURLToPath(import.meta.url)),'..')
+  runDevelopmentBuild({projectRoot,storageRoot:resolve(process.env.SOMNUS_DEV_BUILD_ROOT??join(projectRoot,'..','build')),home:process.env.DSH_DESKTOP_NEXT_HOME??process.env.DSH_HOME??join(projectRoot,'..','myapp-home')})
+}
