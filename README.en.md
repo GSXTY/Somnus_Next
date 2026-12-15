@@ -1,35 +1,14 @@
 # Somnus
 
-Somnus is a Windows desktop workbench built on [DSH Desktop](https://github.com/anywhere-labs/deepseek-harness-desktop), tailored to ventilator-related business workflows.
+Somnus is a Windows desktop workbench for ventilator-related business workflows, built on DSH Next Desktop, combining AI sessions, local documents, read-only business queries, team feedback, and waveform analysis.
 
-> This project is a derivative of DSH Desktop (MIT, Copyright (c) 2026 Anywhere Labs). The original copyright notice and MIT license text are retained in [LICENSE](LICENSE); provenance and attribution are recorded in [NOTICE](NOTICE).
+## Build from source
 
-## Features
-
-- **Account and sign-in**: signs in against the business server, keeps the session, and re-verifies automatically.
-- **Sessions and AI tools**: data query, deep analysis, waveform detection.
-- **Document library**: personal documents (import, create, delete) and shared documents, with previews for common formats.
-- **Feedback workspace**: raw feedback list, AI summaries, filters, and bulk handling.
-- **Session management**: archive and delete session records.
-
-## Layout
-
-| Path | Description |
-| --- | --- |
-| `company/backend/` | Python backend (FastAPI) and data tools |
-| `company/plugins-ui/` | Product UI plugins (login, account, documents, feedback, diagnostics, session delete, …) |
-| `company/page_design/` | Page designs and shared React components |
-| `dsh-desktop-next/` | Electron desktop shell and packaging configuration |
-| `dsh-plugin-desktop/`, `dsh-plugin-desktop-beta/` | Upstream desktop plugins |
-| `dsh-community-market/`, `dsh-community-fabric/` | Upstream community market |
-| `scripts/` | Build and packaging scripts |
-| `docs/` | Project documentation |
-
-## Build
-
-Requires Windows, Node 24.22.3 and Yarn 4.
+Requirements: Windows, Node 24.22.3 or newer, Yarn 4 (enabled through corepack).
 
 ```powershell
+git clone https://github.com/GSXTY/Somnus_Next.git
+cd Somnus_Next
 corepack yarn install
 
 # Build the product plugins
@@ -44,6 +23,29 @@ corepack yarn workspace dsh-desktop-next dist:win
 
 The artifact lands under `dsh-desktop-next/dist/`.
 
-## License
+## Download and use
 
-MIT — see [LICENSE](LICENSE). Upstream attribution is in [NOTICE](NOTICE).
+Accounts and shared services are provided by your administrator. Sign-in state, sessions, and documents are stored locally; do not commit production credentials, personal configuration, raw chat logs, or feedback data.
+
+## Features
+
+- **Account and sign-in**: signs in against the business server, keeps the session, and re-verifies automatically.
+- **Sessions and AI tools**: data query, deep analysis, waveform detection.
+- **Document library**: personal documents (import, create, delete) and shared documents, with previews for common formats.
+- **Feedback workspace**: raw feedback list, AI summaries, filters, and bulk handling.
+- **Session management**: archive and delete session records.
+
+## Layout
+
+| Area | Source location |
+| --- | --- |
+| Electron desktop shell and packaging | `dsh-desktop-next/` |
+| Python backend and data tools | `company/backend/` |
+| Product UI plugins | `company/plugins-ui/` |
+| Page designs and shared components | `company/page_design/` |
+| Build and packaging scripts | `scripts/` |
+| Upstream DSH Next workspaces | `dsh-plugin-desktop*/`, `dsh-community-*`, `vendor/` |
+
+## License and provenance
+
+MIT — see [LICENSE](LICENSE). This project is a derivative of DSH Desktop (MIT, Copyright (c) 2026 Anywhere Labs); provenance is recorded in [NOTICE](NOTICE).
