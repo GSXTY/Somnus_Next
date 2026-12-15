@@ -4,17 +4,17 @@ Somnus 是一个面向呼吸机业务的 Windows 桌面工作台，基于 DSH Ne
 
 ## 从源码开始
 
-环境：Windows、Node 24.22.3 或更新版本、Yarn 4（通过 corepack 启用）。
+环境：Windows、Node 24.22.3、Yarn 4（通过 corepack 启用）、Git、Python 3.13（冻结后端时需要）。
 
 ```powershell
-git clone https://github.com/GSXTY/Somnus_Next.git
+git clone --recurse-submodules https://github.com/GSXTY/Somnus_Next.git
 cd Somnus_Next
 corepack yarn install
 
 # 构建产品插件
 node scripts/build-plugins.mjs
 
-# 仅当后端 Python 有改动时：冻结后端
+# 首次构建或后端 Python 有改动时：冻结后端（需要 Python 3.13 与 PyInstaller）
 node company/backend/freeze.mjs
 
 # 打 Windows 安装包

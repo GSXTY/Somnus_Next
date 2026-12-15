@@ -4,17 +4,17 @@ Somnus is a Windows desktop workbench for ventilator-related business workflows,
 
 ## Build from source
 
-Requirements: Windows, Node 24.22.3 or newer, Yarn 4 (enabled through corepack).
+Requirements: Windows, Node 24.22.3, Yarn 4 (enabled through corepack), Git, Python 3.13 (only when freezing the backend).
 
 ```powershell
-git clone https://github.com/GSXTY/Somnus_Next.git
+git clone --recurse-submodules https://github.com/GSXTY/Somnus_Next.git
 cd Somnus_Next
 corepack yarn install
 
 # Build the product plugins
 node scripts/build-plugins.mjs
 
-# Only when the Python backend changed: freeze it
+# First build or when the Python backend changed: freeze it (needs Python 3.13 and PyInstaller)
 node company/backend/freeze.mjs
 
 # Build the Windows installer
