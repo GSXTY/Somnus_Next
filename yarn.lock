@@ -15568,8 +15568,8 @@ __metadata:
 
 "@local/somnus-waveform-detector@file:../company/plugins-ui/tools/waveform-detector::locator=dsh-desktop-next%40workspace%3Adsh-desktop-next":
   version: 1.0.0
-  resolution: "@local/somnus-waveform-detector@file:../company/plugins-ui/tools/waveform-detector#../company/plugins-ui/tools/waveform-detector::hash=2b22be&locator=dsh-desktop-next%40workspace%3Adsh-desktop-next"
-  checksum: 10c0/ca03aec80a68689d9b69bdd42271053de984e42601166b71dfbcbf9bfc973b8091f3193dce34a377a68c49a8812f8877a9e71fe4f342a16d0b3410971b0d5402
+  resolution: "@local/somnus-waveform-detector@file:../company/plugins-ui/tools/waveform-detector#../company/plugins-ui/tools/waveform-detector::hash=7facbb&locator=dsh-desktop-next%40workspace%3Adsh-desktop-next"
+  checksum: 10c0/5fb53fef20f9e58daa8b3381552f32b0d45f4bbd4d3ab5dbfba1c899030ac941f9a9f50973f8908d081ac636e584d3c8cde90b1a92b19cdb99a8de19f297a515
   languageName: node
   linkType: hard
 
