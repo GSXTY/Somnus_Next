@@ -88,3 +88,10 @@ test('transient status failure stays locked and bounded; manual recheck does not
 test('hard runtime errors cannot impersonate temporary status failures or silently recover',async()=>{
  for(const extra of [{reason:'status-unavailable',retryable:false},{reason:'module-failed',retryable:true},{}]){let reads=0;const f=fixture({readRuntime:async()=>{reads++;return{phase:'error',...extra}}});await f.controller.tick();await f.controller.tick();assert.equal(f.controller.state().phase,'error');assert.equal(reads,1);assert.equal(f.ready.length,0);f.controller.dispose()}
 })
+test('a retryable reason cannot mask an expired business session',async()=>{
+ // The backend reports retryable network_verification_unavailable while the real
+ // session is already gone; the window must go straight to sign-in, not spin.
+ const f=fixture({readGate:async()=>({authenticated:false,reason:'network_verification_unavailable',retryable:true}),readConnection:async()=>({account:{needs_login:true,expires_at:0}})});
+ await f.controller.tick();
+ assert.equal(f.controller.state().phase,'login');assert.equal(f.controller.state().expired,true);f.controller.dispose()
+})

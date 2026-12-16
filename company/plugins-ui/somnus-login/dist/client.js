@@ -14469,14 +14469,14 @@ window.__ModuleLoader__.load({
               enterBudgetStage("verification");
               leaseUntil = 0;
               if (state.phase === "ready") waiting("\u6B63\u5728\u91CD\u65B0\u9A8C\u8BC1\u8D26\u53F7\u2026");
-              if (gate?.verifying === true) {
-                if (await sessionExpired(abort.signal)) {
-                  if (!valid(token)) return;
-                  paused = true;
-                  emit({ phase: "login", expired: true });
-                  return;
-                }
+              if (await sessionExpired(abort.signal)) {
                 if (!valid(token)) return;
+                paused = true;
+                emit({ phase: "login", expired: true });
+                return;
+              }
+              if (!valid(token)) return;
+              if (gate?.verifying === true) {
                 verifying();
                 return;
               }
@@ -14490,15 +14490,15 @@ window.__ModuleLoader__.load({
                 if (!valid(token)) return;
               }
               if (gate?.authenticated !== true) {
+                if (await sessionExpired(abort.signal)) {
+                  if (!valid(token)) return;
+                  paused = true;
+                  emit({ phase: "login", expired: true });
+                  return;
+                }
+                if (!valid(token)) return;
                 if (gate?.verifying === true) {
                   verifiedOnce = false;
-                  if (await sessionExpired(abort.signal)) {
-                    if (!valid(token)) return;
-                    paused = true;
-                    emit({ phase: "login", expired: true });
-                    return;
-                  }
-                  if (!valid(token)) return;
                   verifying();
                   return;
                 }

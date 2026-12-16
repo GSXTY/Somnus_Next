@@ -97,19 +97,23 @@ export function createGateController({ readGate, verify, readRuntime, readConnec
           enterBudgetStage('verification')
           leaseUntil = 0
           if (state.phase === 'ready') waiting('正在重新验证账号…')
+          // A business session that has genuinely expired can never recover through retry.
+          // Check once at the entrance of every unauthenticated path so a transient
+          // reason (network_verification_unavailable / retryable) cannot mask expiry and
+          // leave the window spinning until the user clicks retry.
+          if (await sessionExpired(abort.signal)) { if (!valid(token)) return; paused = true; emit({ phase: 'login', expired: true }); return }
+          if (!valid(token)) return
           if (gate?.verifying === true) {
-            // An expired session can never finish verifying: ask for a sign-in instead.
-            if (await sessionExpired(abort.signal)) { if (!valid(token)) return; paused = true; emit({ phase: 'login', expired: true }); return }
-            if (!valid(token)) return
             verifying(); return
           }
           if (gate?.reason === 'authentication_changing') { waiting('正在切换账号…', '账号切换等待超时，请重试或打开登录与服务器设置。'); return }
           if (!verifiedOnce) { verifiedOnce = true; gate = await call(verify, abort.signal); if (!valid(token)) return }
           if (gate?.authenticated !== true) {
+            // Re-check after a verify attempt: it may have discovered the expiry.
+            if (await sessionExpired(abort.signal)) { if (!valid(token)) return; paused = true; emit({ phase: 'login', expired: true }); return }
+            if (!valid(token)) return
             if (gate?.verifying === true) {
               verifiedOnce = false
-              if (await sessionExpired(abort.signal)) { if (!valid(token)) return; paused = true; emit({ phase: 'login', expired: true }); return }
-              if (!valid(token)) return
               verifying(); return
             }
             if (gate?.retryable && !manualLogin) { paused = true; emit({ phase: 'error', message: '暂时无法在线验证账号，请检查网络后重试，或打开登录与服务器设置。' }); return }
