@@ -26,8 +26,9 @@ CERT_LIMIT = 64 * 1024
 USER_ID = re.compile(r'[a-f0-9]{32}\Z')
 # Upper bound for a session the business server may issue. It must not be tighter than
 # the server's own SESSION_SECONDS: a legitimate longer session was rejected as
-# invalid_account_response (502) and made every sign-in fail. 7 days matches accounts.py.
-SESSION_MAX_SECONDS = 7 * 24 * 60 * 60
+# invalid_account_response (502) and made every sign-in fail. 7 days matches accounts.py;
+# the 60s slack absorbs clock skew between this machine and the server.
+SESSION_MAX_SECONDS = 7 * 24 * 60 * 60 + 60
 
 class AccountError(ValueError):
     def __init__(self, code, status=400, *, transient=False):
