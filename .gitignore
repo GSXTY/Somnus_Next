@@ -29,3 +29,6 @@ company/backend/dist/
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Office lock/temp files
+~\$*
