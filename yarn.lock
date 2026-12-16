@@ -15512,8 +15512,8 @@ __metadata:
 
 "@local/somnus-feedback-plugin@file:../company/plugins-ui/somnus-feedback::locator=dsh-desktop-next%40workspace%3Adsh-desktop-next":
   version: 1.0.0
-  resolution: "@local/somnus-feedback-plugin@file:../company/plugins-ui/somnus-feedback#../company/plugins-ui/somnus-feedback::hash=2d591e&locator=dsh-desktop-next%40workspace%3Adsh-desktop-next"
-  checksum: 10c0/278520366052bc07fb49bdc9159fe2fc0d7070aeca5f0809f8432c3b0ee268cad6772fabe6b3545b7dda3bd9cc91b3f2645a1c67fefbeba2c928c0d6677e2ce0
+  resolution: "@local/somnus-feedback-plugin@file:../company/plugins-ui/somnus-feedback#../company/plugins-ui/somnus-feedback::hash=7e827c&locator=dsh-desktop-next%40workspace%3Adsh-desktop-next"
+  checksum: 10c0/81953fb16a27dbd06033a5195cf2b764e7ccb01b57d2cdd3ce5299dc72c235731c271aad93d0134ec45cbfb5070d2194730c9aa2612c46f88a73450d1631fd83
   languageName: node
   linkType: hard
 
