@@ -24,6 +24,10 @@ from fastapi.responses import JSONResponse
 LIMIT = 96 * 1024
 CERT_LIMIT = 64 * 1024
 USER_ID = re.compile(r'[a-f0-9]{32}\Z')
+# Upper bound for a session the business server may issue. It must not be tighter than
+# the server's own SESSION_SECONDS: a legitimate longer session was rejected as
+# invalid_account_response (502) and made every sign-in fail. 7 days matches accounts.py.
+SESSION_MAX_SECONDS = 7 * 24 * 60 * 60
 
 class AccountError(ValueError):
     def __init__(self, code, status=400, *, transient=False):
@@ -566,7 +570,7 @@ class BusinessConnection:
             if not value.get('url'): raise AccountError('configuration_incomplete')
         packet = self._remote_account(value, 'login', body={'username': username, 'password': password})
         token = packet.get('token'); expiry = packet.get('expires_at'); user = public_user(packet.get('user'))
-        if not isinstance(token, str) or not SESSION.fullmatch(token) or type(expiry) not in (int, float) or not time.time() < expiry < time.time() + 28860 or not user['active']:
+        if not isinstance(token, str) or not SESSION.fullmatch(token) or type(expiry) not in (int, float) or not time.time() < expiry < time.time() + SESSION_MAX_SECONDS or not user['active']:
             raise AccountError('invalid_account_response', 502)
         try: encrypted = base64.b64encode(self.protect(token.encode())).decode('ascii')
         except Exception:
