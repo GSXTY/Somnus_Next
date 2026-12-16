@@ -2041,10 +2041,12 @@ function prepareHostEnvironment(): Promise<void> {
         shellMs: 0, systemProxyMs: 0, systemProxyConfiguration: 'none' } })
       return
     }
-    // Somnus talks to local services and a directly reachable business server. A proxy client's
-    // "system proxy" switch can add tens of seconds of blocked startup here, so allow an explicit
-    // opt-out that keeps this Desktop direct while leaving the machine's proxy untouched.
-    const ignoreSystemProxy = process.env.SOMNUS_IGNORE_SYSTEM_PROXY === '1'
+    // Somnus talks only to local services, a directly reachable business server, and model APIs
+    // that are reachable directly. A proxy client's "system proxy" switch (e.g. FlClash on
+    // 127.0.0.1:7890) can block startup for over a minute while the Host waits on the proxy, so
+    // ignore the system proxy by default. An environment that really needs it can opt back in
+    // with SOMNUS_USE_SYSTEM_PROXY=1; this never changes the machine's own proxy settings.
+    const ignoreSystemProxy = process.env.SOMNUS_USE_SYSTEM_PROXY !== '1'
     const configuration = ignoreSystemProxy
       ? Promise.resolve<'none'>('none')
       : readSystemProxyConfiguration(process.platform)

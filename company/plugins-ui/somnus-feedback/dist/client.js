@@ -16120,15 +16120,22 @@ window.__ModuleLoader__.load({
       return /* @__PURE__ */ React.createElement("div", { className: "fb-app-user-context" }, /* @__PURE__ */ React.createElement("strong", { className: "fb-app-context-uid" }, item.source.userid || "\u2014"), notice && /* @__PURE__ */ React.createElement("small", { className: "fb-muted" }, notice), !readMessage && context && context.state !== "forbidden" && context.state !== "unavailable" && /* @__PURE__ */ React.createElement(ContactInfo, { context }));
     }
     function productDisplayName(device) {
-      const text = (value2) => typeof value2 === "string" ? value2.trim() : "";
-      const display2 = device.display_model_source === "product_info.device_serial" ? text(device.display_model) : "";
-      const named = text(device.model_code) || text(device.model) || display2;
+      const code = deviceText(device.device_type) || deviceText(device.product_type);
+      const confirmed = code ? DEVICE_TYPE_NAMES[code] : void 0;
+      if (confirmed) return confirmed;
+      const display2 = device.display_model_source === "product_info.device_serial" ? deviceText(device.display_model) : "";
+      const named = [deviceText(device.model_code), deviceText(device.model), display2, deviceText(device.device_serial)].find((value2) => value2 !== "" && !HEX_SERIAL.test(value2));
       if (named) return named;
-      const code = text(device.device_type) || text(device.product_type);
-      return code ? DEVICE_TYPE_NAMES[code] ?? "\u8BBE\u5907\u7C7B\u578B " + code : "\u8BBE\u5907";
+      return code ? "\u8BBE\u5907\u7C7B\u578B " + code : "\u8BBE\u5907";
+    }
+    function deviceSerial(device) {
+      const sn = deviceText(device.sn);
+      if (sn) return sn;
+      const raw = deviceText(device.device_serial);
+      return HEX_SERIAL.test(raw) ? raw : "";
     }
     function Device({ device }) {
-      const serial = (device.sn ?? "").trim();
+      const serial = deviceSerial(device);
       return /* @__PURE__ */ React.createElement("div", { className: "fb-app-device" }, /* @__PURE__ */ React.createElement("strong", null, productDisplayName(device)), serial && /* @__PURE__ */ React.createElement("small", null, "\u5E8F\u5217\u53F7 ", serial), /* @__PURE__ */ React.createElement("small", null, "\u56FA\u4EF6 ", device.firmware_state === "decode_error" ? "\u65E0\u6CD5\u89E3\u7801" : device.firmware || "\u672A\u63D0\u4F9B"));
     }
     function AppFeedbackDeviceCell({ item, allowSynthetic = false, readMessage = "" }) {
@@ -16147,13 +16154,31 @@ window.__ModuleLoader__.load({
       const context = feedbackUserContext(item, allowSynthetic), devices = context?.devices, visible = !readMessage && context && context.state !== "forbidden" && context.state !== "unavailable";
       return /* @__PURE__ */ React.createElement("section", { className: "fb-detail-section fb-app-context-section" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h3", null, "\u7528\u6237\u4E0E\u8BBE\u5907\u8D44\u6599")), readState && /* @__PURE__ */ React.createElement(AppUserContextReadNotice, { state: readState, onRetry }), /* @__PURE__ */ React.createElement("div", { className: "fb-app-context-cards" }, /* @__PURE__ */ React.createElement("section", null, /* @__PURE__ */ React.createElement("h4", null, "\u7528\u6237\u4FE1\u606F"), /* @__PURE__ */ React.createElement(AppFeedbackUserCell, { item, allowSynthetic, readMessage })), /* @__PURE__ */ React.createElement("section", null, /* @__PURE__ */ React.createElement("h4", null, "\u8BBE\u5907\u4FE1\u606F"), /* @__PURE__ */ React.createElement(AppFeedbackDeviceCell, { item, allowSynthetic, readMessage }))), visible && /* @__PURE__ */ React.createElement("details", { className: "fb-app-device-technical" }, /* @__PURE__ */ React.createElement("summary", null, "\u6280\u672F\u4FE1\u606F"), /* @__PURE__ */ React.createElement("dl", { className: "fb-detail-meta" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "\u8D26\u53F7\u8BED\u8A00\u539F\u7801"), /* @__PURE__ */ React.createElement("dd", null, context.account.account_language || (context.account.state === "partial" || context.account.state === "unavailable" ? "\u6682\u4E0D\u53EF\u7528" : "\u672A\u63D0\u4F9B"))), ["account", "contacts", "devices"].flatMap((section) => context[section].diagnostic_reasons?.map((reason) => /* @__PURE__ */ React.createElement("div", { key: section + reason }, /* @__PURE__ */ React.createElement("dt", null, stageLabels[section], "\u72B6\u6001"), /* @__PURE__ */ React.createElement("dd", null, diagnosticLabels[reason], " ", /* @__PURE__ */ React.createElement("code", null, reason)))) || []), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "\u8D44\u6599\u6765\u6E90"), /* @__PURE__ */ React.createElement("dd", null, context.source_kind === "business_server_readonly" ? "\u4E1A\u52A1\u670D\u52A1\u5668" : context.source_kind === "synthetic_demo" ? "\u5408\u6210\u754C\u9762\u793A\u4F8B" : "\u672A\u63D0\u4F9B")), context.as_of && /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "\u8BFB\u53D6\u65F6\u95F4"), /* @__PURE__ */ React.createElement("dd", null, new Date(context.as_of * 1e3).toLocaleString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false })))), devices && devices.state !== "forbidden" && devices.state !== "unavailable" && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u8BBE\u5907\u4FE1\u606F\u6765\u81EA\u5173\u8054\u8BB0\u5F55\uFF0C\u4E0D\u4EE3\u8868\u5F53\u524D\u7ED1\u5B9A\u6216\u53CD\u9988\u65F6\u4F7F\u7528\u7684\u8BBE\u5907\u3002"), devices.items.map((device, index) => /* @__PURE__ */ React.createElement("dl", { className: "fb-detail-meta", key: device.product_id + ":" + index }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "\u4EA7\u54C1"), /* @__PURE__ */ React.createElement("dd", null, productDisplayName(device))), device.device_serial && /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "device_serial \u539F\u503C"), /* @__PURE__ */ React.createElement("dd", null, device.device_serial)), device.sn && /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "SN"), /* @__PURE__ */ React.createElement("dd", null, device.sn)), device.model_code && /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "\u578B\u53F7\u7F16\u7801"), /* @__PURE__ */ React.createElement("dd", null, device.model_code)), device.device_type && /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "\u8BBE\u5907\u7C7B\u578B\u539F\u503C"), /* @__PURE__ */ React.createElement("dd", null, device.device_type)), device.binding_id && /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "\u5173\u8054\u8BB0\u5F55\u7F16\u53F7"), /* @__PURE__ */ React.createElement("dd", null, device.binding_id)), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "\u4EA7\u54C1\u7F16\u53F7"), /* @__PURE__ */ React.createElement("dd", null, device.product_id || "\u672A\u63D0\u4F9B")), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "\u4EA7\u54C1\u4EE3\u7801"), /* @__PURE__ */ React.createElement("dd", null, device.product_code || "\u672A\u63D0\u4F9B")), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "\u4EA7\u54C1\u7C7B\u578B\u539F\u503C"), /* @__PURE__ */ React.createElement("dd", null, device.product_type || "\u672A\u63D0\u4F9B")), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "\u5173\u8054\u65F6\u95F4\uFF08\u6765\u6E90\u8BB0\u5F55\uFF09"), /* @__PURE__ */ React.createElement("dd", null, device.bound_at || "\u672A\u63D0\u4F9B")))))));
     }
-    var stateText, DEVICE_TYPE_NAMES, diagnosticLabels, stageLabels;
+    var stateText, DEVICE_TYPE_NAMES, HEX_SERIAL, deviceText, diagnosticLabels, stageLabels;
     var init_AppFeedbackUserContext = __esm({
       "../../page_design/frontend/src/feedback/AppFeedbackUserContext.tsx"() {
         init_appUserContext();
         init_appUserContext();
         stateText = (state) => state === "forbidden" ? "\u6682\u65E0\u6743\u9650" : state === "unavailable" ? "\u8BFB\u53D6\u5931\u8D25" : "";
-        DEVICE_TYPE_NAMES = { "46": "YA46\u7CFB\u5217", "50": "YA50\u7CFB\u5217" };
+        DEVICE_TYPE_NAMES = {
+          "10": "VVe",
+          "22": "VV32",
+          "40": "YS21",
+          "46": "YA4600",
+          "50": "YA50",
+          "51": "YA50pro",
+          "421": "YA4200_C",
+          "430": "YA43",
+          "431": "YA4300_C",
+          "460": "YA46",
+          "70120": "YA70A20",
+          "70220": "YA70B20",
+          "70225": "YA70B25",
+          "70230": "YA70Pro",
+          "70330": "YA70LAB"
+        };
+        HEX_SERIAL = /^[0-9A-Fa-f]{12}$/;
+        deviceText = (value2) => typeof value2 === "string" ? value2.trim() : "";
         diagnosticLabels = { invalid_display_field: "\u5B57\u6BB5\u6682\u4E0D\u53EF\u8BFB", missing_binding_id: "\u5173\u8054\u7F16\u53F7\u7F3A\u5931", missing_product_id: "\u4EA7\u54C1\u5173\u8054\u7F3A\u5931", upstream_limit: "\u8BFB\u53D6\u8FBE\u5230\u4E0A\u9650" };
         stageLabels = { account: "\u8D26\u53F7", contacts: "\u8054\u7CFB\u65B9\u5F0F", devices: "\u8BBE\u5907" };
       }
