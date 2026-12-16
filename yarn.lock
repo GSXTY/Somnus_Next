@@ -15526,8 +15526,8 @@ __metadata:
 
 "@local/somnus-login@file:../company/plugins-ui/somnus-login::locator=dsh-desktop-next%40workspace%3Adsh-desktop-next":
   version: 1.0.0
-  resolution: "@local/somnus-login@file:../company/plugins-ui/somnus-login#../company/plugins-ui/somnus-login::hash=e55809&locator=dsh-desktop-next%40workspace%3Adsh-desktop-next"
-  checksum: 10c0/1de3ed9738a09bd9715c10c28674cc22e7ec46cd9e782c4bf3c32ed130b3842be2945680a574362e79cf225943367c83c21049ed8749e30f993a3c9b657ffbec
+  resolution: "@local/somnus-login@file:../company/plugins-ui/somnus-login#../company/plugins-ui/somnus-login::hash=fe53e4&locator=dsh-desktop-next%40workspace%3Adsh-desktop-next"
+  checksum: 10c0/f03580c28458210f7008012462a5cd032c2cbf28012821ace3de04c3c450967ad65840950a2941a8136b2812ba98336b38bebf4dc8da57b98e230ddfb476aea3
   languageName: node
   linkType: hard
 
