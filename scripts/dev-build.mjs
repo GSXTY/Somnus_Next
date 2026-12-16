@@ -10,7 +10,9 @@ export function assertDevelopmentStopped({ home, expectedExecutable, run=spawnSy
   try{ready=JSON.parse(readFileSync(readyFile,'utf8'));modified=statSync(readyFile).mtimeMs}catch{return}
   if(!Number.isSafeInteger(ready.pid)||ready.pid<=0)return
   if(process.platform!=='win32') { try{process.kill(ready.pid,0)}catch{return};throw new Error('Somnus is still running. Exit it from the tray, then rerun the same -Build command.') }
-  const script=`$p=Get-Process -Id ${ready.pid} -ErrorAction SilentlyContinue; if($p){[pscustomobject]@{path=$p.Path;started=$p.StartTime.ToUniversalTime().ToString('o')} | ConvertTo-Json -Compress}`
+  // Explicit `exit 0`: powershell.exe -Command returns 1 when the last statement
+  // produced no output, so a normally-exited Somnus was misread as "cannot confirm".
+  const script=`$p=Get-Process -Id ${ready.pid} -ErrorAction SilentlyContinue; if($p){[pscustomobject]@{path=$p.Path;started=$p.StartTime.ToUniversalTime().ToString('o')} | ConvertTo-Json -Compress}; exit 0`
   const result=run('powershell.exe',['-NoProfile','-Command',script],{encoding:'utf8',windowsHide:true,timeout:5000})
   if(result.error||result.status!==0)throw new Error('Cannot confirm that the previous Somnus instance exited. Exit it from the tray, then retry -Build.')
   if(!result.stdout.trim())return
