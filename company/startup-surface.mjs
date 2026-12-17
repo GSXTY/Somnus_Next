@@ -59,8 +59,9 @@ html[data-somnus-startup-surface] [data-dsh-boot]{visibility:hidden!important;po
   retry.addEventListener('click', () => { if (boot.phase === 'error' && typeof boot.retry === 'function') boot.retry() })
   const api = {
     version: 1, panel, root, spinner,
+    snapshot() { return { bootPhase: boot.phase, activationTimeout: boot.activationTimeout === true } },
     setBoot(state) {
-      if (disposed || (boot.phase === 'error' && state.phase !== 'error')) return
+      if (disposed || (boot.phase === 'error' && state.phase !== 'error' && !(boot.activationTimeout === true && state.phase === 'ready'))) return
       if (state.phase === 'waiting-host' && ['activating-client','ready'].includes(boot.phase)) return
       if (['waiting-host','activating-client'].includes(state.phase) && announcedPhase !== state.phase) {
         announcedPhase = state.phase
@@ -71,12 +72,12 @@ html[data-somnus-startup-surface] [data-dsh-boot]{visibility:hidden!important;po
         hostNoticeTimer = undefined
         if (!disposed && boot.phase === 'waiting-host') { boot = { ...boot, message: '本地服务仍在启动，将继续等待。可从托盘菜单打开“恢复助手”查看诊断。' }; render() }
       }, 60000)
-      boot = { ...boot, ...state }
+      boot = { ...boot, ...state, activationTimeout: state.phase === 'error' && state.activationTimeout === true }
       if (boot.phase !== 'activating-client') { win.clearTimeout(bootTimer); bootTimer = undefined }
       else if (bootTimer === undefined) bootTimer = win.setTimeout(() => {
-        const detail = '启动组件等待超时，请重试启动。'
-        api.setBoot({ phase: 'error', message: detail, retry: () => win.location.reload() })
-        Promise.resolve(win.dshDesktopBoot?.failed(detail, { handled: true })).catch(error => win.console.error(error))
+        const detail = '启动组件准备较久，仍在等待完成；也可以重试启动。'
+        api.setBoot({ phase: 'error', activationTimeout: true, message: detail, retry: () => win.location.reload() })
+        Promise.resolve(win.dshDesktopBoot?.failed(detail, { handled: true, reason: 'activation-timeout' })).catch(error => win.console.error(error))
       }, 25000)
       render()
     },

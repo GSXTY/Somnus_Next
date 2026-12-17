@@ -1,3 +1,4 @@
+import {validFeedbackOptionsPacket} from './feedbackOptionsState.mjs';
 import type {AppWorkflowContext,AppHandlingRecord,AppHandlingSummary,HandlingMutation,HandlingMutationResult,HandlingEventPage} from './appHandlingTypes';
 import { nativeFetch } from '../shared/nativeFetch.mjs';
 import type { MobileSourceRecord } from './mobileFeedbackSource';
@@ -146,8 +147,8 @@ export const feedbackApi = {
   syncApp:(signal?:AbortSignal)=>request<{sync:AppFeedbackSync}>('/app-sync',{},signal),
   discardChatDraft:(ref:string,scope:string,signal?:AbortSignal)=>request<{discarded:boolean}>('/ai/chat-drafts/'+encodeURIComponent(ref)+'/discard',{expected_draft_scope:scope},signal,512*1024,true),
   chatDraft:(ref:string,signal?:AbortSignal,handled=false)=>request<ChatFeedbackDraft>('/ai/chat-drafts/'+encodeURIComponent(ref),undefined,signal,512*1024,handled),
-  options:(signal?:AbortSignal)=>request<{options:FeedbackOptions;can_manage:boolean}>('/options',undefined,signal),
-  saveOptions:(options:FeedbackOptions)=>request<{options:FeedbackOptions;can_manage:boolean}>('/options',{options}),
+  options:async(signal?:AbortSignal)=>{const packet=await request<{options:FeedbackOptions;can_manage:boolean}>('/options',undefined,signal);if(!validFeedbackOptionsPacket(packet))throw new FeedbackError('invalid_feedback_response','常用选项格式无效，请重新读取或联系管理员。');return packet;},
+  saveOptions:async(options:FeedbackOptions)=>{const packet=await request<{options:FeedbackOptions;can_manage:boolean}>('/options',{options});if(!validFeedbackOptionsPacket(packet))throw new FeedbackError('invalid_feedback_response','选项保存结果暂无法确认，请重新读取核对。');return packet;},
   bulk:(body:BulkRequest,signal?:AbortSignal,handled=false)=>request<BulkResult>('/issues/bulk',body,signal,512*1024,handled),
   aiStatus: (signal?:AbortSignal) => request<AiStatus>('/ai/status',undefined,signal),
   aiProfile: (profile_id:string,signal?:AbortSignal) => request<AiStatus>('/ai/profile',{profile_id},signal),

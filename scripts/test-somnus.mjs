@@ -68,7 +68,7 @@ export function nodeGroups(root = projectRoot) {
     const files = dirs.flatMap(dir => sourceTests(join(root, 'company/plugins-ui', dir)))
     if (!files.length) throw new Error(`No source tests found for ${name}`)
     return [name, files]
-  }).concat([['startup', ['backend-build-state.test.mjs', 'dev-build.test.mjs', 'test-somnus.test.mjs', 'somnus-boot-patch.test.mjs'].map(file => join(root, 'scripts', file))]]))
+  }).concat([['startup', ['backend-build-state.test.mjs', 'dev-build.test.mjs', 'dev-prepare.test.mjs', 'test-somnus.test.mjs', 'somnus-boot-patch.test.mjs'].map(file => join(root, 'scripts', file))]]))
 }
 export async function main(args = process.argv.slice(2)) {
   const [major, minor, patch] = process.versions.node.split('.').map(Number)

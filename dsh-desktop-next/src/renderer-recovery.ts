@@ -13,6 +13,9 @@ interface RendererRecoveryOptions {
   exhausted(detail: string): void
   /** A document has loaded and its interface has mounted. */
   healthy(): void
+  /** Optional owned-surface liveness check; no navigation or remote request. */
+  probeStartup?(): Promise<boolean>
+  presentStartupTimeout?(): Promise<boolean>
   record(event: string, fields: Record<string, string | number>): void
 }
 
@@ -31,6 +34,8 @@ export class NextRendererRecovery {
   private bootExpected = false
   private cause: DesktopNavigationCause = 'open'
   private startupFailureHeld = false
+  private activationTimeoutHeld = false
+  private startupProbeUsed = false
   private startupPhase: 'unannounced' | 'waiting-host' | 'activating-client' = 'unannounced'
 
   constructor(private readonly options: RendererRecoveryOptions) {}
@@ -44,6 +49,8 @@ export class NextRendererRecovery {
     this.navigation++
     if (this.startupFailureHeld) this.phase = 'idle'
     this.startupFailureHeld = false
+    this.activationTimeoutHeld = false
+    this.startupProbeUsed = false
     this.startupPhase = 'unannounced'
     this.cause = cause
     this.documentLoaded = false
@@ -66,7 +73,12 @@ export class NextRendererRecovery {
   }
 
   report(_status: DesktopRendererStatus): void {
-    if (!this.available() || this.startupFailureHeld) return
+    if (!this.available() || this.startupFailureHeld && !this.activationTimeoutHeld) return
+    if (this.activationTimeoutHeld) {
+      this.activationTimeoutHeld = false
+      this.startupFailureHeld = false
+      this.options.record('renderer.startup.late-completion', { reason: 'activation-timeout' })
+    }
     this.clientHealthy = true
     this.acceptHealth()
   }
@@ -94,10 +106,12 @@ export class NextRendererRecovery {
   /** Keep a visible startup error in its current document until an explicit retry.
    * Native crashes still call fail(), which resumes the normal bounded recovery.
    */
-  holdStartupFailure(detail: string): boolean {
+  holdStartupFailure(detail: string, reason?: 'activation-timeout'): boolean {
     if (!this.available() || this.clientHealthy || this.phase === 'scheduled') return false
     this.clearTimer()
     this.clearStableTimer()
+    // A later hard failure must never be downgraded to a recoverable deadline.
+    this.activationTimeoutHeld = reason === 'activation-timeout' && (!this.startupFailureHeld || this.activationTimeoutHeld)
     this.startupFailureHeld = true
     this.phase = 'idle'
     this.options.record('renderer.startup.failure-presented', { detail })
@@ -107,6 +121,7 @@ export class NextRendererRecovery {
   fail(detail: string): void {
     if (!this.available() || this.phase === 'scheduled') return
     this.startupFailureHeld = false
+    this.activationTimeoutHeld = false
     this.clearTimer()
     this.clearStableTimer()
     this.clientHealthy = false
@@ -159,11 +174,56 @@ export class NextRendererRecovery {
     this.clearTimer()
     this.timer = setTimeout(() => {
       this.timer = undefined
-      this.fail('Renderer recovery timed out waiting for page load and UI mount')
+      void this.healthDeadline()
     }, HEALTH_TIMEOUT_MS)
     this.timer.unref()
   }
 
+  private async healthDeadline(): Promise<void> {
+    const navigation = this.navigation
+    const pending = () => navigation === this.navigation && this.available() && !(this.documentLoaded && this.clientHealthy)
+      && !this.startupFailureHeld && this.phase === 'waiting'
+    if (!pending()) return
+    if (this.startupPhase === 'activating-client' && !this.startupProbeUsed && this.options.probeStartup) {
+      this.startupProbeUsed = true
+      const probeStarted = Date.now()
+      const alive = await this.boundedSurfaceCall(this.options.probeStartup)
+      if (!pending()) return
+      if (alive) {
+        this.options.record('renderer.startup.responsive-wait', { budgetMs: 90000 })
+        // One extension only. Owned page errors remain visible; silent/crashed pages
+        // still use the original repair path. Host's independent limit is unchanged.
+        this.timer = setTimeout(() => {
+          this.timer = undefined
+          void this.finishStartupBudget(navigation)
+        }, Math.max(0, 60000 - (Date.now() - probeStarted)))
+        this.timer.unref()
+        return
+      }
+    }
+    if (pending()) this.fail('Renderer recovery timed out waiting for page load and UI mount')
+  }
+
+  private async finishStartupBudget(navigation: number): Promise<void> {
+    const pending = () => navigation === this.navigation && this.available() && !(this.documentLoaded && this.clientHealthy)
+      && !this.startupFailureHeld && this.phase === 'waiting'
+    if (!pending()) return
+    const presented = this.options.presentStartupTimeout
+      ? await this.boundedSurfaceCall(this.options.presentStartupTimeout) : false
+    if (!pending()) return
+    if (presented) this.holdStartupFailure('Client activation budget exceeded', 'activation-timeout')
+    else this.fail('Renderer recovery timed out waiting for page load and UI mount')
+  }
+
+  private async boundedSurfaceCall(operation: () => Promise<boolean>): Promise<boolean> {
+    let timer: ReturnType<typeof setTimeout> | undefined
+    try {
+      return await Promise.race([
+        Promise.resolve().then(operation).catch(() => false),
+        new Promise<false>(resolve => { timer = setTimeout(() => resolve(false), 1500); timer.unref() }),
+      ])
+    } finally { clearTimeout(timer) }
+  }
   private acceptHealth(): void {
     if (this.startupFailureHeld || !this.documentLoaded || !this.clientHealthy || this.phase === 'scheduled') return
     if (this.phase === 'idle' && this.stableTimer !== undefined) return

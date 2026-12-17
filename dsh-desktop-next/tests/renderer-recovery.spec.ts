@@ -187,3 +187,88 @@ it('waits for Host without a UI timeout, then arms exactly one client deadline e
 it('held errors cannot be reactivated by late phase signals, but native crash still repairs a waiting document',async()=>{
  const f=fixture();f.recovery.navigating('open');f.recovery.setStartupPhase('waiting-host');f.recovery.holdStartupFailure('shown host failure');expect(f.recovery.setStartupPhase('activating-client')).toBe(false);f.recovery.booted();await vi.advanceTimersByTimeAsync(90000);expect(f.reload).not.toHaveBeenCalled();f.recovery.fail('native crash');await vi.advanceTimersByTimeAsync(0);expect(f.reload).toHaveBeenCalledOnce();f.recovery.navigating('recovery');f.recovery.loaded();f.recovery.booted();f.recovery.report('healthy');expect(f.recovery.setStartupPhase('waiting-host')).toBe(false);expect(f.recovery.setStartupPhase('activating-client')).toBe(false);f.recovery.stop()
 })
+
+it('accepts actual late health after a soft activation deadline without navigation', async () => {
+  const f = fixture()
+  f.recovery.navigating('open')
+  f.recovery.loaded()
+  f.recovery.setStartupPhase('activating-client')
+  await vi.advanceTimersByTimeAsync(25000)
+  expect(f.recovery.holdStartupFailure('activation slow', 'activation-timeout')).toBe(true)
+  await vi.advanceTimersByTimeAsync(90000)
+  expect(f.reload).not.toHaveBeenCalled()
+  expect(f.healthy).not.toHaveBeenCalled()
+  f.recovery.report('healthy')
+  expect(f.healthy).toHaveBeenCalledOnce()
+  expect(f.record).toHaveBeenCalledWith('renderer.startup.late-completion', { reason: 'activation-timeout' })
+  expect(f.reload).not.toHaveBeenCalled()
+  f.recovery.stop()
+})
+
+it('never downgrades a hard startup error to a soft deadline', () => {
+  const f = fixture()
+  f.recovery.navigating('open')
+  f.recovery.loaded()
+  f.recovery.holdStartupFailure('real module error')
+  f.recovery.holdStartupFailure('late watchdog', 'activation-timeout')
+  f.recovery.report('healthy')
+  expect(f.healthy).not.toHaveBeenCalled()
+  f.recovery.stop()
+})
+
+it('keeps actual renderer crashes recoverable after a soft deadline', async () => {
+  const f = fixture()
+  f.recovery.navigating('open')
+  f.recovery.holdStartupFailure('activation slow', 'activation-timeout')
+  f.recovery.fail('render-process-gone')
+  await vi.advanceTimersByTimeAsync(0)
+  expect(f.reload).toHaveBeenCalledOnce()
+  f.recovery.navigating('recovery')
+  f.recovery.loaded()
+  f.recovery.report('healthy')
+  expect(f.healthy).toHaveBeenCalledOnce()
+  f.recovery.stop()
+})
+
+it('keeps a responsive slow client in the same document within one bounded startup budget', async () => {
+  const f=fixture()
+  const probe=vi.fn(async()=>true), present=vi.fn(async()=>true)
+  const recovery=new NextRendererRecovery({...f,probeStartup:probe,presentStartupTimeout:present})
+  recovery.navigating('open');recovery.loaded();recovery.setStartupPhase('activating-client')
+  await vi.advanceTimersByTimeAsync(30000)
+  expect(probe).toHaveBeenCalledOnce();expect(f.reload).not.toHaveBeenCalled()
+  await vi.advanceTimersByTimeAsync(59000)
+  expect(present).not.toHaveBeenCalled()
+  await vi.advanceTimersByTimeAsync(1000)
+  expect(present).toHaveBeenCalledOnce();expect(f.reload).not.toHaveBeenCalled()
+  recovery.report('healthy');expect(f.healthy).toHaveBeenCalledOnce()
+  recovery.stop()
+})
+
+it('repairs a renderer whose startup event loop cannot answer without unbounded waiting', async () => {
+  const f=fixture(), probe=vi.fn(()=>new Promise<boolean>(()=>{}))
+  const recovery=new NextRendererRecovery({...f,probeStartup:probe})
+  recovery.navigating('open');recovery.loaded();recovery.setStartupPhase('activating-client')
+  await vi.advanceTimersByTimeAsync(31501)
+  expect(probe).toHaveBeenCalledOnce();expect(f.reload).toHaveBeenCalledOnce()
+  recovery.stop()
+})
+
+it('does not let a probe from an older navigation rearm or publish recovery', async () => {
+  const f=fixture();let resolve!: (value:boolean)=>void
+  const recovery=new NextRendererRecovery({...f,probeStartup:()=>new Promise(r=>{resolve=r})})
+  recovery.navigating('open');recovery.setStartupPhase('activating-client')
+  await vi.advanceTimersByTimeAsync(30000)
+  recovery.navigating('reload');recovery.loaded();recovery.report('healthy')
+  resolve(true);await vi.advanceTimersByTimeAsync(90000)
+  expect(f.reload).not.toHaveBeenCalled();expect(f.record).not.toHaveBeenCalledWith('renderer.startup.responsive-wait',expect.anything())
+  recovery.stop()
+})
+
+it('still repairs when health arrives but document load never completes', async () => {
+  const f=fixture()
+  f.recovery.navigating('open');f.recovery.booted();f.recovery.report('healthy')
+  await vi.advanceTimersByTimeAsync(30001)
+  expect(f.healthy).not.toHaveBeenCalled();expect(f.reload).toHaveBeenCalledOnce()
+  f.recovery.stop()
+})

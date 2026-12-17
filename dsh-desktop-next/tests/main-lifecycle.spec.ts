@@ -208,7 +208,7 @@ vi.mock('electron', async () => {
     Menu: { buildFromTemplate: (items: any) => Object.defineProperty(items, 'popup', { value: (options: unknown) => fixture.popup(items, options), configurable: true }), setApplicationMenu() {} },
     protocol: { registerSchemesAsPrivileged: fixture.registerSchemes, handle: (scheme: string, handler: (request: Request) => Promise<Response> | Response) => fixture.protocolHandlers.set(scheme, handler) },
     session: {
-      defaultSession: { webRequest: { onBeforeSendHeaders() {} }, setPermissionCheckHandler() {}, setPermissionRequestHandler() {}, setDisplayMediaRequestHandler() {}, on() {} },
+      defaultSession: { async setProxy() {}, webRequest: { onBeforeSendHeaders() {} }, setPermissionCheckHandler() {}, setPermissionRequestHandler() {}, setDisplayMediaRequestHandler() {}, on() {} },
       fromPartition: (name: string) => ({
         protocol: {
           handle: (scheme: string, handler: (request: Request) => Promise<Response> | Response) => {
@@ -3363,4 +3363,35 @@ it('fences startup phase notices by document and only starts the UI deadline aft
   expect(await stage('activating-client')).toEqual({accepted:true});await vi.advanceTimersByTimeAsync(20000);expect(await stage('activating-client')).toEqual({accepted:true});expect(await stage('waiting-host')).toEqual({accepted:false});await vi.advanceTimersByTimeAsync(10001);expect(main.loadedUrls).toHaveLength(2)
   const next=await boot(sender,{identityOnly:true});expect(await stage('waiting-host')).toEqual({accepted:false});await boot(sender);report(sender,next.documentId,'healthy');expect(await stage('waiting-host',next.documentId)).toEqual({accepted:false});expect(await stage('activating-client',next.documentId)).toEqual({accepted:false})
  }finally{vi.useRealTimers();vi.unstubAllEnvs();rmSync(home,{recursive:true,force:true})}
+})
+
+it('resumes a known soft activation deadline only from current-document healthy IPC', async () => {
+  const home=mkdtempSync(join(tmpdir(),'next-soft-boot-'))
+  vi.stubEnv('DSH_DESKTOP_NEXT_HOME',home)
+  fixture.hostReady=true
+  try {
+    await import('../src/main.ts')
+    await vi.waitFor(()=>expect(fixture.windows).toHaveLength(1))
+    const main=fixture.windows[0]
+    const sender={sender:main.webContents,senderFrame:main.webContents.mainFrame}
+    const boot=fixture.handlers.get('dsh-next:boot')!
+    const failed=fixture.handlers.get('dsh-next:failed')!
+    const report=fixture.handlers.get('dsh-next:renderer-status')!
+    vi.useFakeTimers({shouldClearNativeTimers:true})
+    const first=await boot(sender)
+    main.webContents.emit('did-finish-load')
+    failed(sender,'activation slow',first.documentId,true,'activation-timeout')
+    report(sender,'stale','healthy')
+    await vi.advanceTimersByTimeAsync(90000)
+    expect(main.loadedUrls).toHaveLength(1)
+    expect(fixture.diagnosticAppend).not.toHaveBeenCalledWith(expect.objectContaining({event:'renderer.startup.late-completion'}))
+    report(sender,first.documentId,'healthy')
+    expect(fixture.diagnosticAppend).toHaveBeenCalledWith(expect.objectContaining({event:'renderer.startup.late-completion'}))
+    expect(fixture.diagnosticAppend).toHaveBeenCalledWith(expect.objectContaining({event:'renderer.ready'}))
+    expect(main.loadedUrls).toHaveLength(1)
+  } finally {
+    vi.useRealTimers()
+    vi.unstubAllEnvs()
+    rmSync(home,{recursive:true,force:true})
+  }
 })

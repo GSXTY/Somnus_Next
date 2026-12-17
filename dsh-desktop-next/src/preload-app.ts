@@ -93,9 +93,9 @@ if (location.protocol === 'dsh-app:' && location.hostname === 'app') {
       diagnosticLevel = boot.diagnosticLevel === 'developer' ? 'developer' : 'standard'
       return boot
     },
-    failed: async (message: string, options?: { handled?: boolean }) => {
+    failed: async (message: string, options?: { handled?: boolean; reason?: 'activation-timeout' }) => {
       await bootDocument
-      return ipcRenderer.invoke(IPC.failed, message, documentId, options?.handled === true)
+      return ipcRenderer.invoke(IPC.failed, message, documentId, options?.handled === true, options?.reason === 'activation-timeout' ? options.reason : undefined)
     },
   })
   contextBridge.exposeInMainWorld('__DSH_DIRECTORY_PICKER__', { pick: () => ipcRenderer.invoke(IPC.directory) })

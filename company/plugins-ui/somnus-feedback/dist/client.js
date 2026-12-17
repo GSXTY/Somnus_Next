@@ -154,741 +154,745 @@ window.__ModuleLoader__.load({
     var css, feedback_default;
     var init_feedback = __esm({
       "../../page_design/frontend/src/feedback/feedback.css"() {
-        css = `.somnus-feedback { padding:24px; width:100%; height:100%; min-height:0; min-width:0; flex:1 1 auto; overflow-y:auto; overscroll-behavior:contain; color:#23483d; background:#f5f9f7; font:inherit; font-size:14px; line-height:1.6; box-sizing:border-box; }
-    .somnus-feedback * { box-sizing:border-box; } .somnus-feedback h1{font-size:25px;margin:0;} .somnus-feedback h2{font-size:18px;margin:0 0 12px;} .somnus-feedback h3{font-size:14px;margin:18px 0 8px;} .somnus-feedback p{margin:8px 0;}
-    .somnus-feedback button,.somnus-feedback input,.somnus-feedback select,.somnus-feedback textarea { font:inherit; border:1px solid #d2e1d9; border-radius:7px; color:inherit; background:#fff; }
-    .somnus-feedback button { cursor:pointer; padding:7px 12px; } .somnus-feedback button:disabled{opacity:.5;cursor:default;} .somnus-feedback input,.somnus-feedback select,.somnus-feedback textarea{padding:8px 10px;min-width:0;max-width:100%;}
-    .somnus-feedback button:focus-visible,.somnus-feedback input:focus-visible,.somnus-feedback textarea:focus-visible,.somnus-feedback select:focus-visible{outline:3px solid #83bfaa;outline-offset:2px;}
-    .somnus-feedback .sfb-heading,.somnus-feedback .sfb-inline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;} .somnus-feedback .sfb-eyebrow{font-size:12px;color:#5d8c79;}
-    .somnus-feedback .sfb-note{font-size:12px;color:#6c8276;} .somnus-feedback .sfb-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 12px;}
-    .somnus-feedback .sfb-overview article,.somnus-feedback .sfb-panel,.somnus-feedback .sfb-detail{background:#fff;border:1px solid #deebe3;border-radius:12px;padding:20px;min-width:0;} .somnus-feedback .sfb-overview article{display:flex;flex-direction:column;gap:6px;}
-    .somnus-feedback .sfb-overview strong{font-size:25px;font-weight:650;} .somnus-feedback .sfb-overview span{font-size:12px;color:#6a8475;} .somnus-feedback .sfb-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0 14px;}
-    .somnus-feedback .sfb-tabs button[aria-current=page],.somnus-feedback .sfb-primary{background:#277763;border-color:#277763;color:#fff;} .somnus-feedback .sfb-columns{display:grid;grid-template-columns:minmax(280px,1fr) minmax(300px,1fr);gap:18px;align-items:start;}
-    .somnus-feedback .sfb-filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px;} .somnus-feedback .sfb-filters input{flex:1;min-width:150px;} .somnus-feedback .sfb-issue-card,.somnus-feedback .sfb-report-card{display:block;text-align:left;width:100%;padding:15px;margin:10px 0;overflow-wrap:anywhere;}
-    .somnus-feedback .sfb-issue-card[aria-pressed=true]{border-color:#277763;background:#f1f8f3;} .somnus-feedback .sfb-issue-card strong{display:block;margin-top:7px;font-size:15px;} .somnus-feedback .sfb-issue-card p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;white-space:pre-wrap;}
-    .somnus-feedback .sfb-issue-card small,.somnus-feedback .sfb-report-card small{display:block;color:#7b8f83;font-size:11px;} .somnus-feedback .sfb-report-card span{display:block;font-size:12px;margin:6px 0;}
-    .somnus-feedback .sfb-tag{display:inline-block;border-radius:5px;padding:1px 7px;background:#edf5ef;color:#3d775c;font-size:11px;} .somnus-feedback .sfb-pagination{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:14px;font-size:12px;}
-    .somnus-feedback .sfb-error,.somnus-feedback .sfb-notice{padding:12px 15px;border-radius:8px;overflow-wrap:anywhere;} .somnus-feedback .sfb-error{color:#a23f43;background:#fff0ef;} .somnus-feedback .sfb-notice{color:#28694e;background:#eaf5ed;}
-    .somnus-feedback .sfb-draft{max-width:850px;margin:auto;} .somnus-feedback .sfb-draft>label,.somnus-feedback .sfb-private>label,.somnus-feedback .sfb-form-row label{display:flex;flex-direction:column;gap:6px;margin:15px 0;}
-    .somnus-feedback .sfb-form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px;} .somnus-feedback .sfb-private{padding:15px;background:#f8faf8;border:1px dashed #cadbd1;border-radius:9px;margin:18px 0;}
-    .somnus-feedback .sfb-draft label.sfb-review{display:flex;flex-direction:row;align-items:flex-start;font-size:13px;} .somnus-feedback .sfb-review input{margin-top:5px;flex:0 0 auto;}
-    .somnus-feedback pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;font:12px/1.7 ui-monospace,monospace;background:#f0f5f1;border-radius:7px;padding:12px;}
-    .somnus-feedback .sfb-text{white-space:pre-wrap;overflow-wrap:anywhere;} .somnus-feedback .sfb-import-preview{border:1px solid #cedfd3;padding:12px;margin:12px 0;border-radius:8px;} .somnus-feedback .sfb-import-preview button{margin:5px;}
-    .somnus-feedback .sfb-chips{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0;} .somnus-feedback .sfb-chips>span{background:#f0f5f1;padding:4px 8px;border-radius:5px;font-size:12px;} .somnus-feedback .sfb-chips button{font-size:11px;}
-    .somnus-feedback .sfb-question{border-top:1px solid #e4ede7;padding:15px 0;} @media(max-width:1000px){.somnus-feedback .sfb-columns{grid-template-columns:1fr;}} @media(max-width:600px){.somnus-feedback{padding:15px;}.somnus-feedback .sfb-overview{grid-template-columns:repeat(2,1fr);}.somnus-feedback .sfb-form-row{grid-template-columns:1fr;gap:0;}}
-
-    /* V2: the approved business dashboard, scoped to its native panel. */
-    .somnus-feedback.fb-workspace{height:100%;min-height:0;min-width:0;overflow-y:auto;overscroll-behavior:contain;padding:26px 30px 30px;background:#f5f7f5;color:#2c4437;font-size:16px;line-height:1.65;position:relative;}
-    .fb-workspace:has(.fb-overlay){overflow:hidden;}
-    .fb-workspace :is(button,input,select,textarea){font:inherit;color:inherit;}
-    .fb-workspace button{cursor:pointer;}
-    .fb-workspace button:disabled{opacity:.5;cursor:default;}
-    .fb-workspace :is(button,input,select,textarea):focus-visible{outline:3px solid #a4c9ad;outline-offset:2px;}
-    .fb-workspace .fb-breadcrumb{font-size:13px;color:#7e8e80;display:flex;gap:12px;align-items:center;margin-bottom:12px;}
-    .fb-workspace .fb-breadcrumb span{color:#aab8a8;}
-    .fb-workspace .fb-page-head{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:18px;}
-    .fb-workspace h1{font-size:26px;font-weight:650;letter-spacing:.3px;margin:0;color:#294c36;}
-    .fb-workspace .fb-page-head p{font-size:14px;color:#788b79;margin:7px 0 0;}
-    .fb-workspace :is(.fb-page-actions,.fb-drawer-foot>div){display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
-    .fb-workspace :is(.fb-button,.fb-select){display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:7px 12px;background:white;border:1px solid #dce7dc;border-radius:7px;font-size:14px;white-space:nowrap;}
-    .fb-workspace .fb-button:hover{background:#f0f6ee;border-color:#bdd3bd;}
-    .fb-workspace .fb-button.primary{background:#458266;color:white;border-color:#458266;}
-    .fb-workspace .fb-button.primary:hover{background:#347257;}
-    .fb-workspace .fb-account-line{font-size:13px;color:#718975;display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin:0 0 20px;}
-    .fb-workspace .fb-account-line span{color:#8b9b89;}
-    .fb-workspace :is(.fb-muted,.fb-bottom-note){font-size:13px;color:#788c76;line-height:1.8;}
-    .fb-workspace .fb-bottom-note{text-align:center;font-size:13px;margin:24px 0 0;}
-    .fb-workspace :is(.fb-error,.fb-notice){padding:12px 15px;border-radius:8px;font-size:14px;overflow-wrap:anywhere;}
-    .fb-workspace .fb-error{color:#a14640;background:#fff0ed;}
-    .fb-workspace .fb-notice{color:#4e7856;background:#ebf4e7;}
-    .fb-workspace .fb-stat-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:18px 0;}
-    .fb-workspace .fb-stat{background:white;border:1px solid #e0e9df;border-radius:11px;padding:17px 18px;text-align:left;box-shadow:0 3px 15px #344f2d03;min-width:0;transition:border-color .15s;}
-    .fb-workspace .fb-stat:hover{border-color:#a9c8ad;}
-    .fb-workspace .fb-stat>span{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#718873;font-size:14px;}
-    .fb-workspace .fb-stat i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;background:#edf5e9;color:#729b72;border-radius:7px;}
-    .fb-workspace .fb-stat strong{display:block;margin:9px 0;font-size:32px;font-weight:620;letter-spacing:-.4px;font-variant-numeric:tabular-nums;color:#345a40;}
-    .fb-workspace .fb-stat small{font-size:13px;color:#84967e;}
-    .fb-workspace .fb-analysis-grid{display:grid;grid-template-columns:1fr 1.25fr 1.1fr 1.1fr;gap:15px;margin-bottom:20px;}
-    .fb-workspace .fb-card{background:#fff;border:1px solid #e0e9df;border-radius:11px;box-shadow:0 3px 15px #344f2d03;min-width:0;}
-    .fb-workspace .fb-card>header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 18px 8px;}
-    .fb-workspace h2{font-size:18px;color:#496b4d;font-weight:600;margin:0;}
-    .fb-workspace .fb-card>header h2{font-size:16px;white-space:nowrap;}
-    .fb-workspace .fb-card>header small{font-size:13px;color:#83957c;}
-    .fb-workspace .fb-chart-content{padding:12px 18px 18px;min-height:245px;}
-    .fb-workspace .fb-donut{width:124px;height:124px;border-radius:50%;position:relative;margin:0 auto 17px;transform:rotate(-90deg);}
-    .fb-workspace .fb-donut:before{content:"";position:absolute;inset:18px;border-radius:50%;background:white;}
-    .fb-workspace .fb-donut>div{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;transform:rotate(90deg);}
-    .fb-workspace .fb-donut strong{font-size:27px;font-weight:600;color:#567a51;}
-    .fb-workspace .fb-donut small{font-size:13px;color:#83997a;}
-    .fb-workspace .fb-legend{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;}
-    .fb-workspace .fb-legend button{display:flex;gap:6px;align-items:center;font-size:13px;background:none;border:0;padding:0;text-align:left;color:#6b8565;}
-    .fb-workspace .fb-legend i{height:6px;width:6px;border-radius:50%;flex:none;}
-    .fb-workspace .fb-legend b{font-weight:450;margin-left:auto;}
-    .fb-workspace .fb-trend{height:143px;display:flex;gap:4px;align-items:flex-end;background:repeating-linear-gradient(to top,transparent 0,transparent 34px,#eef3e9 35px,#eef3e9 36px);border-bottom:1px solid #e7efdf;margin:7px 0;}
-    .fb-workspace .fb-trend>button{display:flex;align-items:flex-end;justify-content:center;gap:2px;padding:0;border:0;background:none;flex:1;min-width:0;height:100%;}
-    .fb-workspace .fb-trend i{display:block;background:#8db198;width:42%;border-radius:2px 2px 0 0;}
-    .fb-workspace .fb-trend i.resolved{background:#c2d7b6;cursor:default;}
-    .fb-workspace .fb-axis{display:flex;justify-content:space-between;color:#80957a;font-size:13px;}
-    .fb-workspace .fb-chart-key{display:flex;gap:10px;flex-wrap:wrap;color:#719478;font-size:13px;margin:12px 0 0;}
-    .fb-workspace .fb-chart-key>span:last-child{color:#7c976e;}
-    .fb-workspace .fb-horizontal-bars{display:flex;flex-direction:column;gap:17px;padding-top:26px;}
-    .fb-workspace .fb-bar-row{display:grid;grid-template-columns:minmax(64px,1fr) 1.5fr 24px;gap:8px;align-items:center;width:100%;padding:0;border:0;background:none;color:#6d8668;text-align:left;font-size:13px;}
-    .fb-workspace .fb-bar-row>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-    .fb-workspace .fb-bar-row>i{height:7px;border-radius:6px;overflow:hidden;background:#f0f5eb;}
-    .fb-workspace .fb-bar-row b{display:block;height:100%;border-radius:6px;}
-    .fb-workspace .fb-bar-row>strong{font-weight:450;text-align:right;}
-    .fb-workspace .fb-segment{display:flex;background:#f1f6ec;border-radius:5px;padding:2px;}
-    .fb-workspace .fb-segment button{font-size:13px;border:0;padding:4px 6px;background:none;color:#77926e;white-space:nowrap;}
-    .fb-workspace .fb-segment button[aria-pressed=true]{background:white;border-radius:4px;box-shadow:0 1px 4px #344f2010;}
-    .fb-workspace .fb-bottom-grid{display:grid;grid-template-columns:1.8fr 1fr;gap:18px;}
-    .fb-workspace .fb-weekly-intro{padding:10px 20px 20px;color:#6f8967;font-size:14px;line-height:1.95;}
-    .fb-workspace .fb-link{padding:3px 0;background:none;border:0;color:#638b62;font-size:14px;white-space:nowrap;}
-    .fb-workspace .fb-table-scroll{overflow-x:auto;}
-    .fb-workspace .fb-table{border-collapse:collapse;width:100%;min-width:680px;text-align:left;font-size:14px;}
-    .fb-workspace .fb-table th{padding:12px 15px;background:#fafcf7;color:#7d9075;border-bottom:1px solid #edf3e6;font-weight:450;font-size:14px;white-space:nowrap;}
-    .fb-workspace .fb-table td{padding:14px 15px;border-bottom:1px solid #eff4e8;color:#6f8667;vertical-align:middle;}
-    .fb-workspace .fb-table tbody tr{cursor:pointer;}
-    .fb-workspace .fb-table tbody tr:hover{background:#f7fbf2;}
-    .fb-workspace .fb-table td>strong{display:block;color:#466d47;font-size:14px;font-weight:550;max-width:390px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-    .fb-workspace .fb-table td>small{display:block;color:#7f9673;font-size:13px;margin-top:5px;}
-    .fb-workspace .fb-pill{display:inline-block;padding:2px 8px;border-radius:5px;font-size:13px;white-space:nowrap;}
-    .fb-workspace .fb-pill.P0{background:#fbedE8;color:#a76155;}.fb-workspace .fb-pill.P1{background:#faf2df;color:#9b7b38;}.fb-workspace .fb-pill.P2{background:#ecf5e5;color:#62864e;}.fb-workspace .fb-pill.P3{background:#f0f4eb;color:#7b9070;}
-    .fb-workspace .fb-pill.new{background:#f7f2e4;color:#97804a;}.fb-workspace .fb-pill.in_progress{background:#edf5f6;color:#56828a;}.fb-workspace .fb-pill.resolved{background:#edf6e6;color:#688e50;}
-    .fb-workspace .fb-filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:16px 18px;border-bottom:1px solid #e5ecdf;}
-    .fb-workspace .fb-search{flex:1;min-width:180px;max-width:330px;border:1px solid #dfe8d8;border-radius:7px;padding:8px 11px;background:#fafcf7;font-size:14px;}
-    .fb-workspace .fb-filter-end{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-left:auto;}
-    .fb-workspace .fb-filter-note{display:flex;gap:12px;align-items:center;padding:4px 18px;font-size:13px;color:#759067;}
-    .fb-workspace .fb-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px;font-size:14px;color:#7e9473;}
-    .fb-workspace .fb-pagination>div{display:flex;align-items:center;gap:10px;}
-    .fb-workspace .fb-empty{padding:36px 22px;text-align:center;color:#7a9271;font-size:15px;}
-    .fb-workspace .fb-date-range{display:flex;align-items:center;flex-wrap:wrap;gap:15px;margin-bottom:15px;font-size:14px;}
-    .fb-workspace .fb-date-range input{padding:6px;border:1px solid #dfe9d6;border-radius:6px;margin-left:8px;background:white;}
-    .fb-workspace .fb-overlay{position:fixed;inset:0;z-index:90;}
-    .fb-workspace .fb-backdrop{position:absolute;inset:0;background:#19372540;border:0;width:100%;height:100%;border-radius:0;backdrop-filter:blur(2px);}
-    .fb-workspace .fb-drawer{position:absolute;inset:0 0 0 auto;width:min(620px,100%);background:#fbfcf8;display:flex;flex-direction:column;box-shadow:-10px 0 40px #203c3215;}
-    .fb-workspace .fb-drawer-large{width:min(760px,100%);}
-    .fb-workspace .fb-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:23px 28px;background:white;border-bottom:1px solid #e1eadd;}
-    .fb-workspace .fb-drawer-head small{font-size:13px;color:#849a78;}.fb-workspace .fb-drawer-head h2{font-size:21px;margin:3px 0 0;}
-    .fb-workspace .fb-close{width:32px;height:32px;padding:0;background:none;border:0;font-size:25px;color:#819c74;}
-    .fb-workspace .fb-drawer-body{padding:24px 28px;overflow-y:auto;flex:1;min-height:0;overscroll-behavior:contain;}
-    .fb-workspace .fb-drawer-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:17px 28px;background:white;border-top:1px solid #e1eadd;}
-    .fb-workspace .fb-drawer-foot small{font-size:13px;color:#809776;}
-    .fb-workspace .fb-upload{padding:22px 18px;border:1.5px dashed #a8c89b;background:#f0f8e9;border-radius:11px;text-align:center;}
-    .fb-workspace .fb-upload.is-over{background:#e2f0d8;border-color:#6f9c5d;box-shadow:inset 0 0 0 2px #bfd7ad;}
-    .fb-workspace .fb-upload-symbol{font-size:35px;color:#87ab72;}.fb-workspace .fb-upload h3{font-size:18px;color:#658956;margin:8px 0;}.fb-workspace .fb-upload p{font-size:14px;color:#7f9c6e;}
-    .fb-workspace .fb-upload kbd{background:white;padding:2px 6px;border:1px solid #c8dcbc;border-bottom-width:2px;border-radius:4px;font-size:14px;}
-    .fb-workspace .fb-upload small{display:block;margin-top:13px;font-size:13px;color:#7f9a6e;}
-    .fb-workspace .fb-privacy{padding:13px;border-radius:8px;background:#edf4e5;color:#718c5f;font-size:14px;line-height:1.85;}
-    .fb-workspace .fb-field{display:flex;flex-direction:column;gap:7px;font-size:14px;color:#587c4d;margin:18px 0;}
-    .fb-workspace .fb-field :is(input,select,textarea),.fb-workspace .fb-raw-input{width:100%;min-width:0;background:#fff;border:1px solid #d9e6d0;border-radius:7px;padding:10px 12px;font-size:15px;color:#4c7142;}
-    .fb-workspace .fb-field textarea,.fb-workspace .fb-raw-input{resize:vertical;line-height:1.8;}.fb-workspace .fb-field ::placeholder{color:#94aa85;}
-    .fb-workspace .fb-form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-    .fb-workspace .fb-review{display:flex;align-items:flex-start;gap:9px;font-size:14px;line-height:1.9;color:#718f60;margin:20px 0;}.fb-workspace .fb-review input{margin-top:6px;accent-color:#57834e;flex:none;}
-    .fb-workspace .fb-thumbnails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:15px 0;}
-    .fb-workspace .fb-thumbnails article{overflow:hidden;min-width:0;border:1px solid #dbe7d1;border-radius:8px;background:white;}
-    .fb-workspace .fb-thumb-image{display:block;width:100%;padding:0;border:0;background:#edf4e7;cursor:zoom-in;}.fb-workspace .fb-thumb-image img{width:100%;height:104px;object-fit:cover;display:block;}
-    .fb-workspace .fb-thumbnails article>p{font-size:13px;margin:7px 8px 2px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:#6c8b59;}
-    .fb-workspace .fb-thumbnails footer{display:flex;justify-content:space-between;align-items:center;padding:5px 7px;font-size:13px;color:#789969;}.fb-workspace .fb-thumbnails footer small{font-size:13px;}
-    .fb-workspace .fb-thumbnails footer button{background:none;border:0;padding:2px 6px;color:#73985f;font-size:16px;}
-    .fb-workspace .fb-lightbox{position:fixed;inset:0;z-index:120;background:#142b1ef2;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:45px 22px;}
-    .fb-workspace .fb-lightbox>button{position:absolute;top:19px;right:25px;font-size:30px;color:#e1ead9;background:none;border:0;}.fb-workspace .fb-lightbox>img{max-height:82vh;max-width:90vw;object-fit:contain;border-radius:5px;}.fb-workspace .fb-lightbox>p{color:#cbd9c1;font-size:14px;}
-    .fb-workspace .fb-detail-title{font-size:22px;margin:0 0 19px;}.fb-workspace .fb-detail-meta{display:grid;grid-template-columns:1fr 1fr;gap:15px 20px;border-top:1px solid #e1eadd;border-bottom:1px solid #e1eadd;padding:18px 0;margin:0;}
-    .fb-workspace .fb-detail-meta>div{display:flex;justify-content:space-between;gap:10px;align-items:center;min-width:0;font-size:14px;}.fb-workspace .fb-detail-meta dt{color:#809970;flex:none;}.fb-workspace .fb-detail-meta dd{margin:0;text-align:right;color:#527545;overflow-wrap:anywhere;}
-    .fb-workspace .fb-detail-section{margin:24px 0;}.fb-workspace .fb-detail-section h3{font-size:16px;font-weight:600;color:#5c824e;margin:0 0 12px;}.fb-workspace .fb-text{white-space:pre-wrap;overflow-wrap:anywhere;}
-    .fb-workspace :is(.fb-private-text,.fb-text-preview pre){white-space:pre-wrap;overflow-wrap:anywhere;max-height:380px;overflow:auto;padding:13px;background:#eef4e7;border-radius:7px;font-size:14px;}
-    .fb-workspace .fb-text-preview{border:1px solid #d7e6cb;border-radius:8px;padding:12px;margin:12px 0;font-size:14px;}
-    .fb-workspace .fb-weekly-list{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0;}
-    .fb-workspace .sfb-weekly-detail{font-size:16px;}.fb-workspace .sfb-weekly-detail h2{font-size:21px;}.fb-workspace .sfb-weekly-detail h3{font-size:17px;color:#5b7e50;margin:23px 0 10px;}.fb-workspace .sfb-weekly-detail .sfb-note{font-size:14px;color:#7b936e;}
-    @media(max-width:1300px){.fb-workspace .fb-analysis-grid{grid-template-columns:1fr 1.25fr;}.fb-workspace .fb-stat-grid{gap:9px;}.fb-workspace .fb-stat{padding:15px 12px;}.fb-workspace .fb-bottom-grid{grid-template-columns:1fr;}}
-    @media(max-width:760px){.somnus-feedback.fb-workspace{padding:19px 16px;}.fb-workspace .fb-page-head{align-items:flex-start;flex-direction:column;gap:14px;}.fb-workspace .fb-stat-grid{grid-template-columns:1fr 1fr;}.fb-workspace .fb-stat:first-child{grid-column:span 2;}.fb-workspace .fb-analysis-grid{grid-template-columns:1fr;}.fb-workspace .fb-filter-end{margin-left:0;}.fb-workspace .fb-form-row{grid-template-columns:1fr;gap:0;}.fb-workspace .fb-thumbnails{grid-template-columns:1fr 1fr;}.fb-workspace .fb-drawer-head,.fb-workspace .fb-drawer-body,.fb-workspace .fb-drawer-foot{padding-left:19px;padding-right:19px;}.fb-workspace .fb-detail-meta{grid-template-columns:1fr;}.fb-workspace .fb-pagination{flex-wrap:wrap;}}
-    .somnus-feedback .fb-ai{margin:22px 0;padding:20px;border:1px solid #dce7df;border-radius:16px;background:#f6faf7}
-    .somnus-feedback .fb-ai>header{display:flex;align-items:center;justify-content:space-between;gap:14px}
-    .somnus-feedback .fb-ai h3,.somnus-feedback .fb-ai h4{margin:0 0 6px;color:#203b30}
-    .somnus-feedback .fb-ai header p,.somnus-feedback .fb-ai header>span{font-size:13px;color:#64796b;margin:0}
-    .somnus-feedback .fb-ai-disclosure{font-size:14px;line-height:1.7;color:#526c5b}
-    .somnus-feedback .fb-ai fieldset{margin:14px 0;padding:10px 14px;border:1px solid #dce7df;border-radius:10px;min-width:0}
-    .somnus-feedback .fb-ai legend{font-size:13px;padding:0 6px;color:#526c5b}
-    .somnus-feedback .fb-ai-image-choice{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:14px}
-    .somnus-feedback .fb-ai-image-choice span{min-width:0;overflow-wrap:anywhere;flex:1}
-    .somnus-feedback .fb-ai-image-choice small{font-size:12px;color:#687d70}
-    .somnus-feedback .fb-ai-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-    .somnus-feedback .fb-ai-result{background:white;border:1px solid #dce7df;border-radius:12px;margin-top:18px;padding:18px}
-    .somnus-feedback .fb-ai-result dt{font-size:12px;color:#687d70;margin-top:12px}
-    .somnus-feedback .fb-ai-result dd{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;color:#203b30}
-    .somnus-feedback .fb-weekly-ai{border:1px solid #dce7df;border-radius:16px;padding:20px;margin:24px 0;background:#f6faf7}
-    .somnus-feedback .fb-weekly-ai>header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-    .somnus-feedback .fb-weekly-ai h3,.somnus-feedback .fb-weekly-ai h4{margin:0 0 10px;color:#203b30}
-    .somnus-feedback .fb-weekly-ai h4{margin-top:18px;font-size:15px}
-    .somnus-feedback .fb-weekly-ai-item{border-top:1px solid #e3ebe5;padding:12px 0}
-    .somnus-feedback .fb-weekly-ai summary{cursor:pointer;font-size:13px;color:#526c5b}
-
-    /* App record import extends existing feedback pages without changing global layout. */
-    .fb-workspace .fb-source-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
-    .fb-workspace .fb-source-heading small{font-size:12px;color:#82917b}
-    .fb-workspace .fb-source-mobile_app{background:#e7f0e2;color:#567b49}
-    .fb-workspace .fb-source-overview{margin:0 0 20px;padding:18px 22px}
-    .fb-workspace .fb-source-overview header{display:flex;justify-content:space-between;gap:16px}
-    .fb-workspace .fb-source-overview header small{font-size:12px;color:#8c9982}
-    .fb-workspace .fb-source-cards{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0}
-    .fb-workspace .fb-source-cards button{display:flex;align-items:center;gap:24px;min-width:170px;border:1px solid #e1e9dc;border-radius:8px;padding:11px 14px;background:#fafcf7;color:#627957}
-    .fb-workspace .fb-source-cards strong{font-size:23px;font-weight:600;margin-left:auto}
-    .fb-workspace .fb-mobile-import{border:1px solid #dce6d5;border-radius:10px;background:#f7faf3;padding:16px;margin-bottom:20px}
-    .fb-workspace .fb-mobile-import header{display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .fb-workspace .fb-mobile-import h3{margin:0;font-size:16px}
-    .fb-workspace .fb-mobile-import p{font-size:14px;color:#7d9070;line-height:1.8}
-    .fb-workspace .fb-mobile-import p.fb-muted{font-size:12px;color:#94a286}
-    .fb-workspace .fb-mobile-source-ref{font-size:14px;color:#527548;font-weight:600;margin-top:12px;overflow-wrap:anywhere}
-    .fb-workspace .fb-mobile-review{border-top:1px solid #dfe8d7;padding-top:12px;margin-top:14px}
-    .fb-workspace .fb-mobile-fields{font-size:12px;border:1px solid #e0e7d9;border-radius:7px;overflow:hidden;margin:12px 0}
-    .fb-workspace .fb-mobile-fields>div{display:grid;grid-template-columns:120px minmax(0,1fr);border-bottom:1px solid #e0e7d9}
-    .fb-workspace .fb-mobile-fields>div:last-child{border-bottom:0}
-    .fb-workspace .fb-mobile-fields dt{font-family:ui-monospace,monospace;background:#f3f7ed;padding:8px 10px;color:#829570}
-    .fb-workspace .fb-mobile-fields dd{margin:0;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere;color:#657b55}
-    .fb-workspace .fb-mobile-private{border-top:1px solid #e0e7d9;padding-top:17px;margin-top:20px}
-    @media(max-width:600px){.fb-workspace .fb-mobile-fields>div{grid-template-columns:100px minmax(0,1fr)}.fb-workspace .fb-source-cards button{min-width:0;flex:1 1 140px}.fb-workspace .fb-source-overview{padding:15px}}
-
-    /* Automatic App ingestion status stays visible even before gateway upgrade. */
-    .fb-workspace .fb-app-sync{display:flex;flex-wrap:wrap;gap:4px 17px;align-items:center;padding:12px 16px;margin:0 0 18px;border:1px solid #dfe8d7;border-radius:9px;background:#f0f5e9;font-size:13px;color:#758767}
-    .fb-workspace .fb-app-sync strong{color:#527345;font-weight:600;font-size:14px}.fb-workspace .fb-app-sync small{width:100%;font-size:12px;color:#8d9c80}
-    .fb-workspace .fb-app-sync.is-failed{background:#faf1e9;border-color:#eddac7}.fb-workspace .fb-app-sync.is-failed strong{color:#a57a54}
-    .fb-workspace .fb-app-content-preview{display:block!important;max-width:530px;font-size:13px;color:#7d8e70;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;margin:5px 0}
-
-    /* Structured sales-feedback workflow, scoped to the existing native feedback panel. */
-    .fb-workspace .fb-composer-modes{display:flex;gap:9px;margin-bottom:13px}.fb-workspace .fb-composer-modes [aria-pressed=true]{background:#e7f0e0;border-color:#b4cba7;color:#466b38}
-    .fb-workspace .fb-tracker-fields{padding:16px;border:1px solid #e1e9d9;border-radius:10px;background:#fafcf7;margin:12px 0 20px}.fb-workspace .fb-tracker-fields small{font-size:12px;color:#8a9b7a}
-    .fb-workspace .fb-tracker-filters{display:flex;gap:12px;flex-wrap:wrap;padding:17px 20px 0}.fb-workspace .fb-tracker-filters label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#869678}.fb-workspace .fb-tracker-filters input,.fb-workspace .fb-tracker-filters select{font-size:14px;max-width:210px;padding:7px 10px}
-    .fb-workspace .fb-tracker-count-note{font-size:13px;color:#7b8e6b;margin:0 0 17px}.fb-workspace .fb-aggregate-unavailable{min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;width:100%;color:#8a9b7a}.fb-workspace .fb-aggregate-unavailable strong{font-size:28px;font-weight:500}.fb-workspace .fb-aggregate-unavailable p{font-size:13px;max-width:260px}
-    .fb-workspace .fb-bar-row:disabled{opacity:1;cursor:default}.fb-workspace .fb-uid-row{display:flex;justify-content:space-between;gap:18px;padding:8px 0;font-size:14px}.fb-workspace .fb-uid-row span{overflow-wrap:anywhere}
-    .fb-workspace .fb-workflow-editor{padding:15px;margin:14px 0;background:#f7f9f2;border:1px solid #e2e9d9;border-radius:9px}.fb-workspace .fb-workflow-editor label{display:flex;flex-direction:column;gap:6px;font-size:14px}.fb-workspace .fb-workflow-editor section{margin-top:12px}.fb-workspace .fb-workflow-editor textarea{width:100%;min-height:80px}.fb-workspace .fb-workflow-editor section>div{display:flex;justify-content:flex-end;gap:9px;margin-top:10px}
-    .fb-workspace .fb-list-summary{display:block;max-width:380px;white-space:pre-wrap;overflow-wrap:anywhere}.fb-workspace .fb-issue-editor details{margin:15px 0}.fb-workspace .fb-issue-editor small{font-size:12px;color:#8a9b7b}
-    @media(max-width:700px){.fb-workspace .fb-composer-modes{flex-wrap:wrap}.fb-workspace .fb-workflow-editor section>div{flex-wrap:wrap}.fb-workspace .fb-tracker-filters label{flex:1 1 140px}.fb-workspace .fb-tracker-filters input,.fb-workspace .fb-tracker-filters select{max-width:100%}}
-
-    .fb-quickchips,.fb-filter-chips,.fb-chart-toolbar,.fb-private-uid-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
-    .fb-chip{border:1px solid #d8e5dc;background:#f4f8f4;color:#375843;border-radius:16px;padding:5px 11px;font:inherit;font-size:13px;cursor:pointer}.fb-chip[aria-pressed=true]{background:#dcebdd;border-color:#78a48a}
-    .fb-bulk-actions{padding:16px;background:#edf4ed;border:1px solid #d5e3d6;border-radius:10px;margin:12px 0}.fb-bulk-actions select,.fb-inline-actions select{font:inherit;background:white;border:1px solid #dce6de;border-radius:5px;padding:5px}
-    .fb-inline-actions{display:flex;gap:6px;flex-wrap:wrap;min-width:225px}.fb-inline-actions label{display:flex;flex-direction:column;font-size:11px;gap:3px;color:#6a7d70}.fb-inline-reason{width:100%;min-width:210px}.fb-inline-reason textarea{width:100%;box-sizing:border-box}.fb-chart-toolbar{justify-content:space-between}.fb-reporter-states>div{margin:10px 0}.fb-reporter-states strong{display:block}.fb-reporter-states .fb-chip{margin:3px;font-size:11px}.fb-sharing-preview{border:1px solid #dce6de;border-radius:8px;padding:12px;margin:14px 0}.fb-options-link{display:flex;gap:12px;align-items:center;margin:8px 0}
-
-    /* Full workbench: responsive to the panel width, including the desktop sidebar. */
-    .somnus-feedback.fb-workspace{container-type:inline-size;padding:20px 24px 28px;box-sizing:border-box}
-    .fb-workspace .fb-page-head{flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:14px}.fb-workspace .fb-page-head>div:first-child{flex:0 0 auto;min-width:180px}.fb-workspace .fb-page-head h1{font-size:23px;white-space:nowrap}.fb-workspace .fb-page-actions{flex:1 1 440px;display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}.fb-workspace .fb-page-actions button{white-space:nowrap;flex:0 0 auto}.fb-workspace .fb-data-source{display:inline-block;font-size:12px;color:#71856b;white-space:nowrap}
-    .fb-workspace .fb-stat-grid{gap:12px;margin:12px 0}.fb-workspace .fb-stat{min-width:0;padding:16px 18px}.fb-workspace .fb-stat span{white-space:nowrap;font-size:13px}.fb-workspace .fb-stat strong{font-size:30px;line-height:1.35}.fb-workspace .fb-chart-toolbar{margin:4px 0 10px;font-size:12px}.fb-workspace .fb-metric-details{font-size:12px;color:#83927a;margin:6px 0 15px}.fb-workspace .fb-metric-details summary{cursor:pointer}
-    .fb-workspace .fb-analysis-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch;margin-bottom:10px}.fb-workspace .fb-analysis-grid>.fb-card{min-width:0;padding:0;overflow:hidden;display:flex;flex-direction:column}.fb-workspace .fb-analysis-grid .fb-card>header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:14px 16px 10px;min-height:25px}.fb-workspace .fb-analysis-grid h2{font-size:15px;white-space:nowrap;margin:0}.fb-workspace .fb-analysis-grid header small{font-size:11px;white-space:nowrap;flex:0 0 auto;margin:0}.fb-workspace .fb-chart-content{padding:10px 15px 14px;min-height:150px;min-width:0}.fb-workspace .fb-type-card .fb-donut{width:105px;height:105px;margin:8px auto 12px}.fb-workspace .fb-donut:before{inset:15px}.fb-workspace .fb-donut strong{font-size:25px}.fb-workspace .fb-legend{display:flex;flex-direction:column;gap:7px;padding:0 15px 15px}.fb-workspace .fb-legend button{display:grid;grid-template-columns:7px minmax(0,1fr) auto 43px;gap:7px;align-items:center;white-space:nowrap;font-size:12px}.fb-workspace .fb-legend span{overflow:hidden;text-overflow:ellipsis}.fb-workspace .fb-legend em{font-size:11px;font-style:normal;text-align:right;color:#91a08b}.fb-workspace .fb-legend b{font-weight:600}.fb-workspace .fb-type-card>.fb-muted{padding:0 15px}
-    .fb-workspace .fb-trend{height:185px;gap:3px;margin:10px 14px 18px;align-items:stretch;min-width:0}.fb-workspace .fb-trend>button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;gap:5px;height:100%;font:inherit}.fb-workspace .fb-trend>button b{font-size:10px;font-weight:500;color:#789074}.fb-workspace .fb-trend>button i{width:70%;max-width:16px;flex-shrink:0}.fb-workspace .fb-trend>button small{font-size:9px;white-space:nowrap;line-height:1.4;writing-mode:horizontal-tb;letter-spacing:-.5px}.fb-workspace .fb-trend>button:nth-child(even) small{visibility:hidden}
-    .fb-workspace .fb-distribution-tabs{display:flex;flex-wrap:wrap;gap:4px;padding:0 12px 8px;min-width:0;width:auto;box-sizing:border-box}.fb-workspace .fb-distribution-tabs button{flex:1 0 auto;white-space:nowrap;font-size:12px;min-width:0;padding:5px 8px}.fb-workspace .fb-status-chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px 14px;margin-top:auto}.fb-workspace .fb-status-chip{background:#f3f6f0;border:1px solid #e2e9dc;border-radius:5px;padding:4px 7px;white-space:nowrap;color:#738568;font:inherit;font-size:11px;cursor:pointer}.fb-workspace .fb-status-chip b{margin-left:3px}.fb-workspace .fb-bar-row{grid-template-columns:minmax(60px,1fr) minmax(40px,1fr) 24px;gap:7px;font-size:12px}.fb-workspace .fb-bar-row>span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.fb-workspace .fb-aggregate-unavailable{min-height:170px;font-size:12px}.fb-workspace .fb-aggregate-unavailable p{padding:0 12px;margin:6px 0}
-    .fb-workspace .fb-list-header{display:flex;align-items:center;justify-content:space-between;padding:15px 18px 5px}.fb-workspace .fb-list-header h2{font-size:16px;margin:0}.fb-workspace .fb-list-header h2 span{font-size:12px;font-weight:400;color:#8a9a80;margin-left:8px}.fb-workspace .fb-date-quickchips{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:12px 18px 2px;font-size:12px}.fb-workspace .fb-date-quickchips input{max-width:136px;font:inherit;border:1px solid #dfe7d9;border-radius:5px;padding:5px 7px}.fb-workspace .fb-date-quickchips .fb-chip{font-size:12px;padding:5px 10px}.fb-workspace .fb-tracker-filters{gap:9px;padding:10px 18px 0}.fb-workspace .fb-tracker-filters label{min-width:110px;flex:0 1 140px}.fb-workspace .fb-tracker-filters select,.fb-workspace .fb-tracker-filters input{width:100%;box-sizing:border-box}.fb-workspace .fb-tracker-filters>small{display:none}.fb-workspace .fb-filter-chips{padding:0 18px}.fb-workspace .fb-filters{padding:12px 18px;flex-wrap:wrap}.fb-workspace .fb-filters>input{min-width:180px;flex:1 1 230px}.fb-workspace .fb-workbench-table{width:100%;min-width:1200px;table-layout:fixed;font-size:12px}.fb-workspace .fb-workbench-table th,.fb-workspace .fb-workbench-table td{padding:12px 10px;vertical-align:top;overflow-wrap:break-word}.fb-workspace .fb-workbench-table th:nth-child(1){width:28px}.fb-workspace .fb-workbench-table th:nth-child(2){width:100px}.fb-workspace .fb-workbench-table th:nth-child(3){width:80px}.fb-workspace .fb-workbench-table th:nth-child(4){width:120px}.fb-workspace .fb-workbench-table th:nth-child(5){width:125px}.fb-workspace .fb-workbench-table th:nth-child(6){width:65px}.fb-workspace .fb-workbench-table th:nth-child(7){width:260px}.fb-workspace .fb-workbench-table th:nth-child(8){width:90px}.fb-workspace .fb-workbench-table th:nth-child(9){width:110px}.fb-workspace .fb-workbench-table strong{font-size:12px;line-height:1.6}.fb-workspace .fb-workbench-table .fb-list-summary{font-size:12px;margin:4px 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fb-workspace .fb-workbench-table .fb-inline-actions{min-width:0;width:100%}.fb-workspace .fb-workbench-table .fb-inline-actions label{min-width:0;width:100%;font-size:0}.fb-workspace .fb-workbench-table .fb-inline-actions select{font-size:11px;max-width:100%;padding:4px 2px}.fb-workspace .fb-attachment-button{border:1px solid #dce6d8;border-radius:5px;background:#f4f7ef;color:#718a66;font:inherit;font-size:11px;padding:5px 8px;cursor:pointer}
-    @container(max-width:1150px){.fb-workspace .fb-analysis-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fb-workspace .fb-page-actions{justify-content:flex-start}.fb-workspace .fb-analysis-grid .fb-card{min-height:270px}}
-    @container(max-width:610px){.fb-workspace .fb-analysis-grid{grid-template-columns:minmax(0,1fr)}.fb-workspace .fb-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fb-workspace .fb-stat:first-child{grid-column:span 2}.fb-workspace .fb-page-actions{flex-basis:100%}.fb-workspace .fb-page-head h1{font-size:20px}}
-
-    /* Chart frames stay aligned; only their content scrolls, including long UID lists. */
-    .fb-workspace .fb-analysis-grid>.fb-card{height:460px;min-height:0;max-height:460px;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box}
-    .fb-workspace .fb-analysis-grid .fb-card>header,.fb-workspace .fb-analysis-grid .fb-distribution-tabs,.fb-workspace .fb-analysis-grid .fb-status-chips{flex:0 0 auto}
-    .fb-workspace .fb-analysis-grid .fb-chart-scroll{flex:1 1 0;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
-    .fb-workspace .fb-chart-scroll>.fb-chart-content{min-height:0}.fb-workspace .fb-analysis-grid .fb-status-chips{margin-top:0}.fb-workspace .fb-chart-scroll>.fb-aggregate-unavailable{min-height:160px}
-    @container(max-width:1150px){.fb-workspace .fb-analysis-grid>.fb-card{height:430px;max-height:430px;min-height:0}}
-    @container(max-width:610px){.fb-workspace .fb-analysis-grid>.fb-card{height:410px;max-height:410px;min-height:0}}
-
-    /* Compact detail controls: one common row, optional advanced fields, no change to query semantics. */
-    .fb-workspace .fb-filterbar{padding:14px 18px 8px;margin:0;border:0}.fb-workspace .fb-filter-main{display:flex;align-items:flex-end;flex-wrap:wrap;gap:10px}.fb-workspace .fb-filter-control{display:flex;flex-direction:column;gap:5px;min-width:0;flex:0 1 140px;color:#7b8b72;font-size:12px;line-height:18px}.fb-workspace .fb-filter-control>span{white-space:nowrap}.fb-workspace .fb-filter-control input,.fb-workspace .fb-filter-control select,.fb-workspace .fb-filter-dates input{height:36px;min-height:36px;box-sizing:border-box;width:100%;max-width:none;margin:0;border:1px solid #dce5d6;border-radius:6px;padding:6px 10px;background:#fff;color:#435d3c;font:inherit;font-size:14px;line-height:22px;min-width:0}.fb-workspace .fb-filter-control input:focus,.fb-workspace .fb-filter-control select:focus,.fb-workspace .fb-filter-dates input:focus{outline:2px solid #99b88d;outline-offset:1px}.fb-workspace .fb-filter-main .fb-filter-search{flex:1 1 240px;max-width:420px;min-width:190px}.fb-workspace .fb-filter-main .fb-button{height:36px;min-height:36px;box-sizing:border-box;padding:6px 13px;white-space:nowrap;flex:0 0 auto;margin:0}.fb-workspace .fb-filter-main .fb-clear-filters{height:36px;white-space:nowrap;padding:6px 3px;flex:0 0 auto}.fb-workspace .fb-more-toggle[aria-expanded=true]{background:#edf4e7;border-color:#b6cba9}.fb-workspace .fb-filter-dates{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;padding-top:12px;font-size:12px;color:#7b8b72}.fb-workspace .fb-filter-dates label{display:flex;flex-direction:column;gap:5px;flex:0 1 160px;min-width:130px}.fb-workspace .fb-filter-dates>span{height:36px;display:flex;align-items:center}
-    .fb-workspace .fb-more-filters{display:grid;grid-template-columns:repeat(4,minmax(140px,1fr));gap:12px;margin:14px 0 4px;padding:14px;border:1px solid #e1e8db;border-radius:8px;background:#f8faf5;min-width:0;max-height:440px;overflow-y:auto;box-sizing:border-box}.fb-workspace .fb-more-filters[hidden]{display:none}.fb-workspace .fb-more-filters legend{font-size:12px;padding:0 5px;color:#829176}.fb-workspace .fb-more-filters .fb-filter-control{width:auto;max-width:none;min-width:0}.fb-workspace .fb-filter-chips{gap:6px;margin:4px 0 12px}.fb-workspace .fb-filter-chips:empty{display:none}.fb-workspace .fb-filter-chips .fb-chip{font-size:12px;max-width:100%;overflow-wrap:anywhere;padding:4px 9px}.fb-workspace .fb-page-actions .fb-button.primary{height:40px;min-height:40px}
-    /* Batch actions deliberately avoid the form's two-column grid. */
-    .fb-workspace .fb-bulk-actions{padding:10px 12px;margin:8px 18px 12px;border-radius:7px;min-width:0}.fb-workspace .fb-bulk-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}.fb-workspace .fb-bulk-count{font-size:13px;font-weight:600;white-space:nowrap;margin-right:6px}.fb-workspace .fb-bulk-row select{height:36px;box-sizing:border-box;min-width:112px;max-width:220px;flex:0 1 150px;padding:6px 10px;font-size:13px;background:white;border:1px solid #d8e3d0;border-radius:6px;color:#48613f}.fb-workspace .fb-bulk-row .fb-button{height:36px;min-height:36px;width:auto;flex:0 0 auto;padding:6px 16px;font-size:13px;white-space:nowrap;margin:0}.fb-workspace .fb-bulk-row .fb-link{height:36px;padding:6px 5px;white-space:nowrap;flex:0 0 auto}.fb-workspace .fb-bulk-reason{display:flex;flex-direction:column;gap:5px;max-width:620px;margin-top:10px;font-size:12px;color:#718467}.fb-workspace .fb-bulk-reason textarea{width:100%;height:62px;min-height:62px;box-sizing:border-box;resize:vertical;border:1px solid #d6e1ce;border-radius:6px;padding:8px 10px;font:inherit;font-size:14px;background:white}.fb-workspace .fb-bulk-result{font-size:12px;margin-top:8px}.fb-workspace .fb-bulk-result summary{cursor:pointer}.fb-workspace .fb-bulk-result ul{max-height:180px;overflow:auto;margin:7px 0;padding-left:20px}.fb-workspace .fb-bulk-result p{margin:6px 0;color:#7b8d72}
-    @container(max-width:940px){.fb-workspace .fb-more-filters{grid-template-columns:repeat(2,minmax(140px,1fr))}.fb-workspace .fb-filter-main .fb-filter-search{flex-basis:240px}.fb-workspace .fb-filter-control{flex-basis:150px}}
-    @container(max-width:530px){.fb-workspace .fb-filterbar{padding-left:12px;padding-right:12px}.fb-workspace .fb-filter-main .fb-filter-search{flex:1 1 calc(100% - 80px);min-width:170px;max-width:none}.fb-workspace .fb-filter-main>.fb-filter-control:not(.fb-filter-search){flex:1 1 125px}.fb-workspace .fb-more-filters{grid-template-columns:minmax(0,1fr);max-height:55vh;padding:12px}.fb-workspace .fb-bulk-actions{margin-left:12px;margin-right:12px}.fb-workspace .fb-bulk-row select{flex:1 1 120px;max-width:none}.fb-workspace .fb-bulk-count{flex-basis:100%;margin:0}.fb-workspace .fb-bulk-row .fb-button{margin-left:auto}.fb-workspace .fb-filter-dates label{flex:1 1 130px}}
-
-    /* Shared desktop drawer contract: fixed chrome, one scrolling body, restrained overlay. */
-    .fb-workspace .fb-backdrop{background:#1b302b38;backdrop-filter:none}.fb-workspace .fb-drawer{inset:16px 16px 16px auto;width:720px;max-width:calc(100% - 32px);max-height:calc(100% - 32px);box-sizing:border-box;border:1px solid #dce4d7;border-radius:12px;background:#fff;box-shadow:0 12px 42px #20352c28;overflow:hidden}.fb-workspace .fb-drawer-create{width:720px}.fb-workspace .fb-drawer-detail{width:800px}.fb-workspace .fb-drawer-head{flex:0 0 auto;min-height:68px;box-sizing:border-box;padding:16px 24px;gap:14px;background:#fff}.fb-workspace .fb-drawer-head h2{font-size:20px;line-height:1.4;margin:0;font-weight:600;color:#344f3b}.fb-workspace .fb-dialog-subtitle{display:block;font-size:11px;color:#8c9a85;line-height:1.5;margin-top:3px}.fb-workspace .fb-close{width:36px;height:36px;min-width:36px;border:1px solid transparent;border-radius:6px;font-size:24px;line-height:28px;background:transparent;color:#809177;flex:0 0 auto}.fb-workspace .fb-close:hover{border-color:#dce5d7;background:#f3f7ef}.fb-workspace .fb-drawer-body{flex:1 1 0;min-height:0;min-width:0;padding:20px 24px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}.fb-workspace .fb-drawer-foot{flex:0 0 auto;min-height:68px;box-sizing:border-box;padding:12px 24px;gap:10px;background:#fcfdfb;align-items:center}.fb-workspace .fb-drawer-foot>small{font-size:11px;flex:1 1 80px}.fb-workspace .fb-drawer-foot .fb-button{height:36px;min-height:36px;width:auto;padding:6px 15px;flex:0 0 auto;white-space:nowrap}.fb-workspace .fb-drawer-foot .fb-button.primary{height:40px;min-height:40px;padding:8px 20px}.fb-workspace .fb-dialog-secondary{margin-right:auto;display:flex;align-items:center;flex-wrap:wrap;gap:14px}.fb-workspace .fb-caution{color:#a66d51}.fb-workspace .fb-drawer :focus-visible,.fb-workspace .fb-lightbox :focus-visible{outline:2px solid #91b284;outline-offset:2px}
-    .fb-workspace .fb-drawer .fb-field{margin:0;gap:6px;font-size:13px;line-height:20px;min-width:0}.fb-workspace .fb-drawer .fb-form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;margin:0 0 14px}.fb-workspace .fb-drawer :is(input:not([type="checkbox"]):not([type="file"]),select){height:36px;min-height:36px;box-sizing:border-box;width:100%;max-width:100%;padding:6px 10px;font:inherit;font-size:14px;line-height:22px;border:1px solid #d9e3d2;border-radius:6px;background:#fff;color:#49633f}.fb-workspace .fb-drawer .fb-field textarea{width:100%;box-sizing:border-box;min-height:82px;border:1px solid #d9e3d2;border-radius:6px;padding:8px 10px;font:inherit;font-size:14px;line-height:1.65;resize:vertical}.fb-workspace .fb-drawer input[readonly]{background:#f5f7f2;color:#839177}.fb-workspace .fb-tracker-fields{margin:0;padding:0;border:0;background:transparent}.fb-workspace .fb-form-section{margin:0 0 20px;padding:0 0 20px;border-bottom:1px solid #e8ede3;min-width:0}.fb-workspace .fb-form-section h3{font-size:14px;font-weight:600;color:#425d38;margin:0 0 12px;line-height:20px}.fb-workspace .fb-form-section>header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.fb-workspace .fb-form-section>header h3{margin:0}.fb-workspace .fb-form-section>header>span{font-size:12px;color:#8b9a80}.fb-workspace .fb-description-field textarea{min-height:150px;max-height:380px}.fb-workspace .fb-form-section details{margin-top:12px;font-size:12px;color:#7d8f71}.fb-workspace .fb-form-section details[open]>summary{margin-bottom:12px}.fb-workspace .fb-quickchips{gap:6px;margin:0 0 14px}.fb-workspace .fb-quickchips .fb-chip{font-size:12px;padding:4px 9px;min-height:28px}.fb-workspace .fb-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-    .fb-workspace .fb-drawer .fb-upload{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:8px 12px;padding:13px 14px;min-height:0;margin:0;border:1px dashed #c7d8bb;border-radius:8px;background:#f9fbf6;text-align:left}.fb-workspace .fb-drawer .fb-upload-symbol{display:none}.fb-workspace .fb-drawer .fb-upload h3,.fb-workspace .fb-drawer .fb-upload p{font-size:13px;line-height:1.5;font-weight:400;margin:0;color:#7c8f70}.fb-workspace .fb-drawer .fb-upload .fb-button{width:auto;height:36px;padding:6px 12px;margin-left:auto;white-space:nowrap}.fb-workspace .fb-drawer .fb-upload small{flex-basis:100%;font-size:11px;line-height:1.5;color:#91a086}.fb-workspace .fb-drawer .fb-thumbnails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.fb-workspace .fb-drawer .fb-thumbnails article{min-width:0;border:1px solid #e0e7d9;border-radius:7px;overflow:hidden;background:#fff}.fb-workspace .fb-drawer .fb-thumbnails .fb-thumb-image{height:104px;width:100%;padding:0;display:block}.fb-workspace .fb-drawer .fb-thumb-image img{width:100%;height:100%;object-fit:cover}.fb-workspace .fb-drawer .fb-thumbnails article>p{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:6px 8px}.fb-workspace .fb-drawer .fb-thumbnails footer{padding:5px 8px;gap:5px;font-size:10px}.fb-workspace .fb-drawer .fb-thumbnails footer button{width:26px;height:26px;min-width:26px}
-    .fb-workspace .fb-drawer .fb-detail-section{margin:0 0 18px;padding:0 0 18px;border-bottom:1px solid #e7ede1;min-width:0}.fb-workspace .fb-detail-section>header,.fb-workspace .fb-detail-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.fb-workspace .fb-detail-section h3{font-size:14px;font-weight:600;line-height:1.5;margin:0 0 12px}.fb-workspace .fb-detail-section>header h3{margin:0}.fb-workspace .fb-detail-overview .fb-detail-heading h3{font-size:17px;margin:0;flex:1 1 320px;overflow-wrap:anywhere}.fb-workspace .fb-detail-badges{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.fb-workspace .fb-drawer .fb-detail-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;margin:16px 0 0;min-width:0}.fb-workspace .fb-detail-meta>div{min-width:0}.fb-workspace .fb-drawer .fb-detail-meta dt{font-size:11px;color:#91a184}.fb-workspace .fb-drawer .fb-detail-meta dd{font-size:13px;line-height:1.6;color:#56704b;margin:3px 0 0;overflow-wrap:anywhere}.fb-workspace .fb-drawer .fb-text,.fb-workspace .fb-drawer .fb-private-text{font-size:14px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;max-width:100%;box-sizing:border-box}.fb-workspace .fb-detail-description>header{margin-bottom:10px}.fb-workspace .fb-detail-section h4{font-size:12px;color:#839576;margin:14px 0 5px}.fb-workspace .fb-detail-section .fb-text{margin:0}.fb-workspace .fb-edit-panel{border:1px solid #e0e7d8;border-radius:8px;padding:12px 14px;margin:0 0 16px;background:#fafcf7}.fb-workspace .fb-edit-panel>summary{font-size:13px;font-weight:500;color:#658254;cursor:pointer}.fb-workspace .fb-edit-panel[open]>summary{margin-bottom:15px}.fb-workspace .fb-edit-panel .fb-issue-editor{margin:0;padding:0;border:0}.fb-workspace .fb-edit-panel .fb-issue-editor>h3{display:none}.fb-workspace .fb-source-text{margin:0 0 16px;padding:10px 0;border-top:1px solid #e6ecdf}.fb-workspace .fb-source-text>summary{cursor:pointer;font-size:12px;color:#849775}.fb-workspace .fb-source-text pre{max-height:300px;overflow:auto;margin:12px 0 0}.fb-workspace .fb-detail-images h3>span{font-weight:400;font-size:12px;color:#8a9c7d;margin-left:4px}.fb-workspace .fb-drawer .fb-button{font-size:13px;min-height:36px}.fb-workspace .fb-drawer .fb-button.primary{min-height:40px}.fb-workspace .fb-draft-saved{display:block;color:#8b9c7d;font-size:11px;margin-bottom:12px}.fb-workspace .fb-lightbox{z-index:110}.fb-workspace .fb-lightbox>button{width:38px;height:38px;border-radius:7px}
-    @container(max-width:640px){.fb-workspace .fb-drawer .fb-form-row{grid-template-columns:minmax(0,1fr);gap:12px}.fb-workspace .fb-drawer .fb-detail-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.fb-workspace .fb-drawer .fb-thumbnails{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:640px){.fb-workspace .fb-drawer{inset:8px 8px 8px auto;max-width:calc(100% - 16px);max-height:calc(100% - 16px);border-radius:9px}.fb-workspace .fb-drawer-head,.fb-workspace .fb-drawer-body,.fb-workspace .fb-drawer-foot{padding-left:16px;padding-right:16px}.fb-workspace .fb-drawer .fb-form-row{grid-template-columns:minmax(0,1fr);gap:12px}.fb-workspace .fb-drawer .fb-detail-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.fb-workspace .fb-drawer-foot{gap:8px}}
-
-    /* Match the native DSH caption boundary; the host publishes 0px in fullscreen. */
-    .fb-workspace{--fb-overlay-chrome-top:var(--dsh-frame-chrome-top,var(--dsh-windows-titlebar-height,env(titlebar-area-height,0px)))}
-    html[data-fullscreen] .fb-workspace{--fb-overlay-chrome-top:0px}
-    .fb-workspace .fb-overlay,.fb-workspace .fb-lightbox{inset:var(--fb-overlay-chrome-top) 0 0;box-sizing:border-box}
-    .fb-workspace .fb-lightbox{height:auto;min-height:0;overflow:hidden;padding:56px 24px 20px}
-    .fb-workspace .fb-lightbox>img{flex:1 1 0;min-height:0;min-width:0;width:100%;height:0;max-width:100%;max-height:100%;object-fit:contain}
-    .fb-workspace .fb-lightbox>p{flex:0 0 auto;max-width:100%;overflow-wrap:anywhere;margin:12px 0 0}
-    .fb-workspace .fb-lightbox>button{top:14px;right:16px}
-    @media(max-width:640px){.fb-workspace .fb-lightbox{padding:52px 16px 16px}}
-
-    /* Distribution dimension tabs and rows share one compact, keyboard-friendly frame. */
-    .fb-workspace .fb-distribution-card{container-type:inline-size}.fb-workspace .fb-distribution-status{font-size:11px;line-height:18px;color:#8a9b7f;white-space:nowrap}.fb-workspace .fb-distribution-card .fb-distribution-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:auto;margin:0 13px 12px;padding:4px;border:1px solid #e0e8d9;border-radius:10px;background:#f5f8f1;flex:0 0 auto}.fb-workspace .fb-distribution-card .fb-distribution-tabs>button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:32px;height:32px;padding:5px 8px;border:1px solid transparent;border-radius:7px;background:transparent;color:#87977a;font:inherit;font-size:12px;line-height:20px;white-space:nowrap;cursor:pointer}.fb-workspace .fb-distribution-tabs>button>span{min-width:0;overflow:hidden;text-overflow:ellipsis}.fb-workspace .fb-distribution-tabs>button>b{font-size:10px;font-weight:500;min-width:18px;padding:0 4px;border-radius:8px;background:#e9efdf;color:#859774;line-height:17px;flex:0 0 auto}.fb-workspace .fb-distribution-card .fb-distribution-tabs>button:hover{color:#5f7f4f;background:#edf3e5}.fb-workspace .fb-distribution-card .fb-distribution-tabs>button[aria-selected=true]{border-color:#c4d8b5;background:#e0edcf;color:#446a30;font-weight:600;box-shadow:0 1px 2px #506d3c0a}.fb-workspace .fb-distribution-tabs>button[aria-selected=true]>b{background:#c8dfb3;color:#4f743d}.fb-workspace .fb-distribution-tabs>button:focus-visible,.fb-workspace .fb-distribution-panel:focus-visible,.fb-workspace .fb-distribution-bar:focus-visible{outline:2px solid #87ad70;outline-offset:2px}.fb-workspace .fb-distribution-card .fb-distribution-panel{padding:0 13px 12px;box-sizing:border-box;scrollbar-gutter:stable;min-width:0}.fb-workspace .fb-distribution-bars{display:flex;flex-direction:column;gap:2px}.fb-workspace .fb-distribution-bar{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(30px,.8fr) auto;align-items:center;gap:9px;min-height:43px;width:100%;padding:8px 5px;border:1px solid transparent;border-radius:6px;background:transparent;font:inherit;font-size:12px;color:#6f8660;text-align:left;cursor:pointer}.fb-workspace .fb-distribution-bar:hover:not(:disabled){background:#f0f6e9;border-color:#e0ebd6}.fb-workspace .fb-distribution-bar[aria-current=true]{background:#eaf3df;border-color:#cdddbe;color:#4d7438}.fb-workspace .fb-distribution-bar:disabled{opacity:1;cursor:default;color:#9aa88f}.fb-workspace .fb-distribution-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fb-workspace .fb-distribution-track{height:6px;border-radius:4px;background:#edf2e6;overflow:hidden}.fb-workspace .fb-distribution-track>i{display:block;height:100%;background:#99b685;border-radius:4px;max-width:100%}.fb-workspace .fb-distribution-count{font-size:13px;line-height:20px;font-weight:600;white-space:nowrap;text-align:right;min-width:35px;color:#647e53}.fb-workspace .fb-distribution-count>small{font-size:10px;font-weight:400;margin-left:4px;color:#9aab8b}.fb-workspace .fb-uid-ranking{list-style:none;margin:0;padding:0}.fb-workspace .fb-distribution-card .fb-uid-row{display:grid;grid-template-columns:23px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:44px;margin:0;padding:7px 3px;border-bottom:1px solid #eff3e9}.fb-workspace .fb-uid-rank{font-size:11px;color:#9aab8b;text-align:center}.fb-workspace .fb-uid-row:nth-child(-n+3) .fb-uid-rank{width:21px;line-height:21px;background:#edf3e4;border-radius:6px;color:#789460}.fb-workspace .fb-uid-identity{min-width:0;display:flex;flex-direction:column;gap:2px}.fb-workspace .fb-uid-value{display:block;min-width:0;font-family:ui-monospace,"Cascadia Code",monospace;font-size:12px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#6e855f}.fb-workspace .fb-uid-identity>small{font-size:10px;color:#9aaa8e}.fb-workspace .fb-distribution-empty{display:flex;min-height:190px;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#99a88d;padding:15px;box-sizing:border-box}.fb-workspace .fb-distribution-empty>span{font-size:25px;font-weight:400;color:#a5b198}.fb-workspace .fb-distribution-empty>p{font-size:12px;line-height:1.7;margin:7px 0 0}.fb-workspace .fb-distribution-footnote{font-size:11px;line-height:1.6;color:#96a688;margin:12px 3px 0}
-    @container(min-width:380px){.fb-workspace .fb-distribution-card .fb-distribution-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.fb-workspace .fb-distribution-card .fb-distribution-tabs>button{padding-left:5px;padding-right:5px;gap:5px}}
-
-    /* Feedback-only semantic colors: neutral surfaces and type; green denotes intent/selection. */
-    .somnus-feedback.fb-workspace{--fb-canvas:#f7faf9;--fb-surface:#fff;--fb-subtle:#f8fbfa;--fb-text:#242a31;--fb-muted:#66717c;--fb-disabled:#8c959f;--fb-border:#d9dee5;--fb-brand:#23764b;--fb-brand-hover:#1b5737;--fb-selected:#e9f3ec;--fb-selected-border:#a8c8b2;--fb-danger:#b74139;--fb-warning:#93621d;--fb-info:#315f9b;background:var(--fb-canvas);color:var(--fb-text)}
-    .fb-workspace.fb-workspace :is(.fb-card,.fb-drawer,.fb-edit-panel,.fb-more-filters,.fb-tracker-fields){background:var(--fb-surface);border-color:var(--fb-border)}
-    .fb-workspace.fb-workspace :is(h1,h2,h3,h4,.fb-detail-title,.fb-detail-heading h3,.fb-stat strong,.fb-field,.fb-form-section h3,.fb-detail-section h3,.fb-list-header h2,.fb-drawer-head h2,.fb-donut strong){color:var(--fb-text)}
-    .fb-workspace.fb-workspace :is(.fb-card header h2,.fb-detail-section h4,.fb-detail-meta dd,.fb-mobile-fields dd,.fb-list-summary,.fb-private-text,.fb-text){color:var(--fb-text)}
-    .fb-workspace.fb-workspace :is(.fb-muted,.fb-card header small,.fb-data-source,.fb-chart-toolbar,.fb-filter-control,.fb-filter-dates,.fb-more-filters legend,.fb-stat span,.fb-donut small,.fb-axis,.fb-dialog-subtitle,.fb-detail-meta dt,.fb-drawer-foot small,.fb-draft-saved,.fb-distribution-status,.fb-distribution-footnote,.fb-uid-identity>small,.fb-list-header h2 span,.fb-metric-details){color:var(--fb-muted)}
-    .fb-workspace.fb-workspace :is(input,select,textarea){color:var(--fb-text);border-color:var(--fb-border);background:var(--fb-surface)}
-    .fb-workspace.fb-workspace .fb-drawer .fb-field :is(input,select,textarea){color:var(--fb-text);border-color:var(--fb-border);background:var(--fb-surface)}
-    .fb-workspace.fb-workspace :is(input,textarea)::placeholder{color:var(--fb-muted)}.fb-workspace.fb-workspace input[readonly]{background:var(--fb-subtle);color:var(--fb-muted)}
-    .fb-workspace.fb-workspace :is(button,input,select,textarea):focus-visible{outline:2px solid var(--fb-brand);outline-offset:2px}
-    .fb-workspace.fb-workspace :is(.fb-button,.fb-page-step,.fb-page-number){border-color:var(--fb-border);background:var(--fb-surface);color:var(--fb-text)}
-    .fb-workspace.fb-workspace .fb-button:hover:not(:disabled){background:#edf0f4;border-color:#b9c2cc}.fb-workspace.fb-workspace .fb-button.primary{background:var(--fb-brand);border-color:var(--fb-brand);color:#fff}.fb-workspace.fb-workspace .fb-button.primary:hover:not(:disabled){background:var(--fb-brand-hover);border-color:var(--fb-brand-hover)}
-    .fb-workspace.fb-workspace button:disabled{opacity:1;color:var(--fb-disabled);cursor:default}.fb-workspace.fb-workspace .fb-button:disabled{background:var(--fb-subtle);border-color:#e1e5ea}.fb-workspace.fb-workspace .fb-stat:disabled{background:var(--fb-surface)}
-    .fb-workspace.fb-workspace .fb-link{color:var(--fb-brand)}.fb-workspace.fb-workspace .fb-caution{color:var(--fb-danger)}
-    .fb-workspace.fb-workspace .fb-table{background:var(--fb-surface);border-color:var(--fb-border)}.fb-workspace.fb-workspace .fb-table th{background:#f0f2f5;color:#525e6b;border-color:var(--fb-border)}.fb-workspace.fb-workspace .fb-table td{color:var(--fb-text);border-color:#e6e9ee}.fb-workspace.fb-workspace .fb-table td strong{color:var(--fb-text)}.fb-workspace.fb-workspace .fb-table td small{color:var(--fb-muted)}.fb-workspace.fb-workspace .fb-table tbody tr:hover{background:#f5f7fa}.fb-workspace.fb-workspace .fb-inline-actions label{color:var(--fb-muted)}
-    .fb-workspace.fb-workspace :is(.fb-chip,.fb-segment button,.fb-status-chip){background:#f0f2f5;border-color:var(--fb-border);color:var(--fb-muted)}.fb-workspace.fb-workspace :is(.fb-filter-chips .fb-chip,.fb-chip[aria-pressed=true],.fb-more-toggle[aria-expanded=true]){background:var(--fb-selected);border-color:var(--fb-selected-border);color:var(--fb-brand)}
-    .fb-workspace.fb-workspace .fb-bulk-actions{background:var(--fb-subtle);border-color:var(--fb-border)}.fb-workspace.fb-workspace :is(.fb-bulk-count,.fb-bulk-row select){color:var(--fb-text)}.fb-workspace.fb-workspace :is(.fb-bulk-reason,.fb-bulk-result p){color:var(--fb-muted)}
-    .fb-workspace.fb-workspace .fb-notice{background:#f0f4fa;border-color:#d6e0ee;color:#465a72}.fb-workspace.fb-workspace .fb-error{background:#fff1f0;border-color:#efd2cf;color:var(--fb-danger)}
-    .fb-workspace.fb-workspace :is(.fb-pill.new,.fb-pill.closed,.fb-pill.P3){background:#edf0f4;color:#53606e}.fb-workspace.fb-workspace :is(.fb-pill.in_progress,.fb-pill.P2){background:#eaf1fc;color:var(--fb-info)}.fb-workspace.fb-workspace .fb-pill.resolved{background:#e9f5ec;color:#287046}.fb-workspace.fb-workspace :is(.fb-pill.deferred,.fb-pill.P1){background:#fff4e1;color:var(--fb-warning)}.fb-workspace.fb-workspace .fb-pill.P0{background:#fceae8;color:var(--fb-danger)}
-    .fb-workspace.fb-workspace .fb-status-chip.in_progress{background:#eaf1fc;color:var(--fb-info)}.fb-workspace.fb-workspace .fb-status-chip.resolved{background:#e9f5ec;color:#287046}.fb-workspace.fb-workspace .fb-status-chip.deferred{background:#fff4e1;color:var(--fb-warning)}
-    .fb-workspace.fb-workspace .fb-trend i{background:#3b82f6}.fb-workspace.fb-workspace .fb-trend button :is(b,small){color:var(--fb-muted)}.fb-workspace.fb-workspace .fb-legend button{color:var(--fb-text)}.fb-workspace.fb-workspace .fb-legend em{color:var(--fb-muted)}.fb-workspace.fb-workspace .fb-bar-row{color:var(--fb-text)}
-    .fb-workspace.fb-workspace .fb-distribution-card .fb-distribution-tabs{background:#f0f2f5;border-color:var(--fb-border)}.fb-workspace.fb-workspace .fb-distribution-card .fb-distribution-tabs>button{color:var(--fb-muted)}.fb-workspace.fb-workspace .fb-distribution-card .fb-distribution-tabs>button[aria-selected=true]{background:var(--fb-selected);border-color:var(--fb-selected-border);color:var(--fb-brand)}.fb-workspace.fb-workspace .fb-distribution-tabs>button>b{background:#e3e7ed;color:var(--fb-muted)}.fb-workspace.fb-workspace .fb-distribution-tabs>button[aria-selected=true]>b{background:#d1e6d8;color:var(--fb-brand)}
-    .fb-workspace.fb-workspace .fb-distribution-bar{color:var(--fb-text)}.fb-workspace.fb-workspace .fb-distribution-track{background:#e9edf2}.fb-workspace.fb-workspace .fb-distribution-track>i{background:#30a46c}.fb-workspace.fb-workspace .fb-distribution-bar[aria-current=true]{background:var(--fb-selected);border-color:var(--fb-selected-border)}.fb-workspace.fb-workspace .fb-distribution-bar[aria-current=true] .fb-distribution-track>i{background:#23764b}.fb-workspace.fb-workspace :is(.fb-distribution-count,.fb-uid-value){color:var(--fb-text)}.fb-workspace.fb-workspace :is(.fb-distribution-count>small,.fb-uid-rank,.fb-distribution-empty){color:var(--fb-muted)}.fb-workspace.fb-workspace .fb-uid-row:nth-child(-n+3) .fb-uid-rank{background:#edf0f4;color:#5c6c80}.fb-workspace.fb-workspace .fb-uid-row{border-color:#e9edf1}
-    .fb-workspace.fb-workspace :is(.fb-form-section,.fb-detail-section,.fb-drawer-head,.fb-drawer-foot,.fb-source-text){border-color:var(--fb-border)}.fb-workspace.fb-workspace .fb-drawer-foot{background:var(--fb-subtle)}.fb-workspace.fb-workspace .fb-mobile-fields dt{background:var(--fb-subtle);color:var(--fb-muted)}.fb-workspace.fb-workspace .fb-mobile-fields{border-color:var(--fb-border)}.fb-workspace.fb-workspace .fb-drawer .fb-upload{background:var(--fb-subtle);border-color:#bfcbd4}.fb-workspace.fb-workspace .fb-drawer .fb-upload :is(p,h3,small){color:var(--fb-muted)}
-    /* Committed pagination remains visible while a new target is loading. */
-    .fb-workspace .fb-page-table{position:relative;min-height:300px}.fb-workspace .fb-page-table.is-pending tbody>tr{cursor:default}.fb-workspace .fb-list-request-error{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 16px;border-top:1px solid #ecd8d5;border-bottom:1px solid #ecd8d5;background:#fff5f4;color:var(--fb-danger);font-size:13px}.fb-workspace .fb-list-request-error .fb-button{white-space:nowrap}
-    .fb-workspace .fb-page-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 18px;border-top:1px solid var(--fb-border);background:var(--fb-surface);font-size:12px;color:var(--fb-muted)}.fb-workspace .fb-page-range{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.fb-workspace .fb-page-range strong{color:var(--fb-text);font-weight:600}.fb-workspace .fb-page-size{padding-left:8px;border-left:1px solid var(--fb-border)}.fb-workspace .fb-page-controls nav{display:flex;align-items:center;gap:4px}.fb-workspace .fb-page-number-slot{display:flex;align-items:center;gap:4px}.fb-workspace .fb-page-step,.fb-workspace .fb-page-number{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1px solid transparent;border-radius:6px;font:inherit;font-size:13px;background:var(--fb-surface);color:var(--fb-text)}.fb-workspace .fb-page-step{font-size:22px}.fb-workspace .fb-page-ellipsis{padding:0 3px}.fb-workspace.fb-workspace .fb-page-number[aria-current=page]{background:var(--fb-selected);border-color:var(--fb-selected-border);color:var(--fb-brand);font-weight:600}.fb-workspace .fb-page-number:hover:not(:disabled),.fb-workspace .fb-page-step:hover:not(:disabled){background:#eef1f5}.fb-workspace .fb-page-jump{display:flex;align-items:center;gap:9px;margin:0}.fb-workspace .fb-page-jump label{display:flex;align-items:center;gap:6px;white-space:nowrap}.fb-workspace .fb-page-jump input{height:32px;width:55px;padding:4px 6px;font:inherit;text-align:center;box-sizing:border-box}.fb-workspace .fb-page-jump .fb-button{height:32px;min-height:32px;padding:4px 10px;font-size:12px}
-    @container(max-width:700px){.fb-workspace .fb-page-controls{gap:10px}.fb-workspace .fb-page-range{flex-basis:100%}.fb-workspace .fb-page-controls nav{margin-right:auto}.fb-workspace .fb-page-jump>span{display:none}}
-    @container(max-width:440px){.fb-workspace .fb-page-controls{padding:12px}.fb-workspace .fb-page-jump{flex-basis:100%;justify-content:flex-end}}
-
-    /* Bright chart accents; loading keeps the committed page visually unchanged. */
-    .fb-workspace.fb-workspace .fb-distribution-track{background:#eef5f3}.fb-workspace.fb-workspace .fb-distribution-track i{background:#30a46c}.fb-workspace.fb-workspace .fb-bar-row>i{background:#edf4fa}.fb-workspace.fb-workspace .fb-trend i.resolved{background:#30a46c}.fb-workspace .fb-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-
-    .fb-workspace.fb-workspace .fb-page-table.is-pending :is(button,select):disabled{color:var(--fb-text);opacity:1}
-
-    /* Text-labelled accents supplement, rather than replace, real controls. */
-    .fb-workspace .fb-list-badges{display:flex;flex-wrap:wrap;gap:5px;max-width:220px}.fb-workspace .fb-field-badge{display:inline-block;max-width:100%;padding:3px 7px;border-radius:5px;font-size:11px;line-height:17px;overflow-wrap:anywhere;font-weight:500}.fb-workspace .fb-field-badge.is-model{background:#f0eafb;color:#7047a3}.fb-workspace .fb-field-badge.is-type{background:#e8f1ff;color:#285caa}.fb-workspace .fb-field-badge:is(.is-firmware,.is-module,.is-unknown){background:#f1f4f6;color:#596774}
-    .fb-workspace.fb-workspace .fb-semantic-select{font-weight:600;border-radius:6px;border:1px solid var(--fb-tone-border,#d9dee5);background:var(--fb-tone-bg,#f1f4f6);color:var(--fb-tone-text,#596774)}
-    .fb-workspace .fb-priority-P0{--fb-tone-bg:#fff0ee;--fb-tone-text:#b3322a;--fb-tone-border:#f0c4bf}.fb-workspace :is(.fb-priority-P1,.fb-status-deferred){--fb-tone-bg:#fff4e5;--fb-tone-text:#925814;--fb-tone-border:#ebcfaa}.fb-workspace :is(.fb-priority-P2,.fb-status-in_progress){--fb-tone-bg:#eaf2ff;--fb-tone-text:#285caa;--fb-tone-border:#c6d9f3}.fb-workspace .fb-status-new{--fb-tone-bg:#fff1ed;--fb-tone-text:#a5472d;--fb-tone-border:#efc9bc}.fb-workspace .fb-status-resolved{--fb-tone-bg:#eaf7ef;--fb-tone-text:#23764b;--fb-tone-border:#b9dfc8}
-    .fb-workspace.fb-workspace .fb-page-table.is-pending .fb-semantic-select:disabled{color:var(--fb-tone-text,#596774)}
-    .fb-workspace .fb-processing-preview{margin-top:7px;padding:6px 8px;border-left:3px solid #7fc49c;border-radius:0 4px 4px 0;background:#f0f8f3;font-size:12px;line-height:18px;color:#345945;max-width:420px}.fb-workspace .fb-processing-preview b{font-size:11px;margin-right:7px;font-weight:600}.fb-workspace .fb-processing-preview span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.fb-workspace .fb-processing-preview.is-resolution{border-left-color:#8eb8e6;background:#f1f6fc;color:#365b80}
-
-    /* Constrain overflow to the table, with discoverable navigation above long rows. */
-    .fb-workspace .fb-table-viewport{min-width:0;max-width:100%;width:100%;overflow:hidden}.fb-workspace .fb-table-viewport .fb-table-scroll{min-width:0;max-width:100%;width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:#98b8aa #edf3f0;scrollbar-width:auto}.fb-workspace .fb-table-scroll:focus-visible{outline:2px solid var(--fb-brand);outline-offset:-2px}.fb-workspace .fb-table-navigation{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:8px 14px;background:#f8fbfa;border-top:1px solid var(--fb-border);border-bottom:1px solid var(--fb-border);font-size:12px;color:var(--fb-muted)}.fb-workspace .fb-table-navigation[hidden]{display:none}.fb-workspace .fb-table-navigation>div{display:flex;gap:6px}.fb-workspace .fb-table-navigation button{height:32px;padding:4px 10px;font-size:12px;width:auto;flex:0 0 auto}
-    .fb-workspace .fb-workbench-table{min-width:1338px;table-layout:fixed;font-size:13px}.fb-workspace .fb-workbench-table :is(th,td){box-sizing:border-box;padding:12px 10px}.fb-workspace .fb-workbench-table th:nth-child(1){width:40px}.fb-workspace .fb-workbench-table th:nth-child(2){width:112px}.fb-workspace .fb-workbench-table th:nth-child(3){width:100px}.fb-workspace .fb-workbench-table th:nth-child(4){width:140px}.fb-workspace .fb-workbench-table th:nth-child(5){width:160px}.fb-workspace .fb-workbench-table th:nth-child(6){width:112px}.fb-workspace .fb-workbench-table th:nth-child(7){width:300px}.fb-workspace .fb-workbench-table th:nth-child(8){width:126px}.fb-workspace .fb-workbench-table th:nth-child(9){width:148px}.fb-workspace .fb-workbench-table .fb-inline-actions select{width:100%;max-width:none;min-width:0;height:36px;padding:5px 7px;font-size:13px}.fb-workspace .fb-workbench-table td>strong{white-space:normal;overflow-wrap:anywhere}.fb-workspace .fb-workbench-table .fb-inline-reason{min-width:0;width:100%}.fb-workspace .fb-workbench-table .fb-inline-reason button{max-width:100%;white-space:normal}.fb-workspace .fb-workbench-table .fb-list-summary{max-width:none}
-
-    .somnus-feedback.fb-inline-status-modal{display:contents}.fb-inline-status-modal .fb-status-confirm{width:520px;max-width:calc(100vw - 32px);max-height:calc(100% - 32px);height:min(440px,calc(100% - 32px));display:grid;grid-template-rows:auto minmax(0,1fr) auto;bottom:auto;top:50%;left:50%;right:auto;transform:translate(-50%,-50%)}.fb-inline-status-modal .fb-status-confirm textarea{width:100%;margin-top:8px;resize:vertical;min-height:110px}.fb-inline-status-modal .fb-status-confirm-title{overflow-wrap:anywhere;max-height:80px;overflow:auto}.fb-inline-status-modal .fb-drawer-foot{justify-content:flex-end}
-
-    .fb-inline-status-modal .fb-status-confirm>.fb-drawer-body{min-height:0;overflow-y:auto;flex:none}.fb-inline-status-modal .fb-status-confirm>.fb-drawer-body label{display:block}
-
-    .fb-inline-status-modal .fb-status-confirm .fb-field{margin:12px 0 0}@media(max-height:280px){.fb-inline-status-modal .fb-status-confirm{display:block;overflow-y:auto}.fb-inline-status-modal .fb-status-confirm>.fb-drawer-body{overflow:visible}.fb-inline-status-modal .fb-status-confirm :is(.fb-drawer-head,.fb-drawer-foot){min-height:56px}}
-
-    /* Recovery actions stay beside their message, including inside modal windows. */
-    .fb-workspace .fb-message,.fb-workspace .fb-inline-feedback-error{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;margin:12px 0}
-    .fb-workspace .fb-message>span,.fb-workspace .fb-inline-feedback-error>span{min-width:0;overflow-wrap:anywhere}
-    .fb-workspace .fb-message .fb-button,.fb-workspace .fb-inline-feedback-error .fb-button{flex:0 0 auto;min-height:32px;height:32px;padding:4px 10px;font-size:13px}
-    .fb-workspace .fb-message-close{flex:0 0 32px;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;background:transparent;color:inherit;font-size:20px;line-height:1}
-    .fb-workspace .fb-message-close:hover{background:rgba(0,0,0,.05)}
-    .fb-workspace .fb-inline-feedback-error{padding:12px;border:1px solid #f0c4bf;border-radius:8px;background:#fff5f4;color:var(--fb-danger);font-size:13px}
-    .fb-workspace .fb-weekly-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-    .fb-workspace .fb-weekly-browser .fb-weekly-list{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
-    .fb-workspace .fb-weekly-list button[aria-pressed=true]{color:var(--fb-brand);background:var(--fb-selected);border-color:var(--fb-selected-border)}
-    @container(max-width:500px){.fb-workspace .fb-inline-feedback-error{flex-wrap:wrap}.fb-workspace .fb-weekly-toolbar{align-items:flex-start}}
-    .fb-workspace .fb-overview-filter-panel {padding:14px 18px;margin:0 0 18px}
-    .fb-workspace .fb-overview-filters {display:flex;align-items:flex-end;flex-wrap:wrap;gap:10px;min-width:0}
-    .fb-workspace .fb-overview-filters label {display:flex;flex-direction:column;gap:5px;min-width:0;flex:0 1 160px;font-size:12px;line-height:18px}
-    .fb-workspace .fb-overview-filters label>span {color:var(--fb-muted)}
-    .fb-workspace :is(.fb-overview-filters select,.fb-overview-filters input,.fb-filter-control select,.fb-filter-control input,.fb-filter-dates input) {height:36px;min-height:36px;border:1px solid var(--fb-border);border-radius:7px;padding:6px 10px;background:var(--fb-surface);color:var(--fb-text);font:inherit;font-size:14px;line-height:22px;width:100%;max-width:100%;min-width:0}
-    .fb-workspace .fb-overview-filters>.fb-link {min-height:36px;padding:6px 3px;white-space:nowrap}
-    .fb-workspace .fb-overview-filter-panel .fb-filter-chips {margin:12px 0 0}
-    .fb-workspace .fb-list-count {font-size:13px;font-weight:500;color:var(--fb-muted);font-variant-numeric:tabular-nums}
-    .fb-workspace.fb-workspace :is(.fb-card,.fb-stat) {box-shadow:none}
-    .fb-workspace.fb-workspace .fb-button:hover:not(:disabled) {background:var(--fb-selected);border-color:var(--fb-selected-border)}
-    .fb-workspace.fb-workspace .fb-button.primary:hover:not(:disabled) {background:var(--fb-brand-hover);border-color:var(--fb-brand-hover)}
-    .fb-workspace .fb-page-head .fb-button {height:36px;min-height:36px;border-radius:7px}
-    @container(max-width:530px){.fb-workspace .fb-overview-filter-panel{padding:12px}.fb-workspace .fb-overview-filters label{flex:1 1 130px}}
-
-    /* One dialog frame: fixed actions, scrollable content, and explicit size variants. */
-    .fb-workspace :is(.fb-drawer-create,.fb-drawer-detail,.fb-weekly-browser) {width:var(--fb-dialog-width,760px);min-width:0}
-    .fb-workspace .fb-drawer-create {--fb-dialog-width:760px}
-    .fb-workspace .fb-drawer-detail {--fb-dialog-width:840px}
-    .fb-workspace .fb-weekly-browser {--fb-dialog-width:960px}
-    .fb-workspace :is(.fb-drawer-head,.fb-drawer-foot) {min-width:0;flex-shrink:0;gap:12px}
-    .fb-workspace .fb-drawer-head>div {min-width:0}
-    .fb-workspace .fb-drawer-head h2 {overflow-wrap:anywhere}
-    .fb-workspace .fb-drawer-body {min-height:0;min-width:0;overscroll-behavior:contain;scrollbar-gutter:stable}
-    .fb-workspace .fb-drawer-foot>div {max-width:100%;min-width:0;flex-wrap:wrap}
-    .fb-workspace .fb-drawer-foot :is(.fb-button,.fb-button.primary) {min-height:36px;height:auto;max-width:100%;padding:7px 14px;border-radius:7px;line-height:20px;white-space:normal;overflow-wrap:anywhere}
-    .fb-workspace .fb-drawer-foot>small,.fb-workspace .fb-dialog-meta {min-width:0;font-size:12px;line-height:1.5;color:var(--fb-muted);overflow-wrap:anywhere}
-    .fb-workspace .fb-weekly-toolbar {justify-content:flex-end}
-    .fb-workspace .fb-weekly-list {max-height:144px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:2px}
-    .fb-workspace .fb-weekly-list .fb-button {min-height:36px;border-radius:7px}
-    .fb-workspace .fb-drawer .fb-field :is(input:not([type=checkbox]):not([type=radio]),select) {height:36px;min-height:36px;border-radius:7px;padding:6px 10px;line-height:22px}
-    .fb-workspace .fb-drawer textarea {border-radius:7px;line-height:1.6;max-width:100%}
-    .fb-workspace .fb-drawer .fb-field {min-width:0}
-    .fb-workspace .fb-drawer .fb-form-row {min-width:0;align-items:start}
-    @media(max-width:640px){.fb-workspace .fb-weekly-browser .fb-drawer-foot .fb-dialog-meta{flex:1 1 100%}.fb-workspace .fb-drawer-foot>div{flex:1 1 auto;justify-content:flex-end}}
-    @media(max-height:420px){.fb-workspace .fb-drawer-head,.fb-workspace .fb-drawer-foot{min-height:52px;padding-top:10px;padding-bottom:10px}.fb-workspace .fb-drawer-body{padding-top:12px;padding-bottom:12px}.fb-workspace .fb-weekly-list{max-height:88px}}
-
-    /* Weekly reports use the same dialog frame, with editorial hierarchy inside it. */
-    .fb-workspace .fb-weekly-report {container-type:inline-size;display:flex;flex-direction:column;gap:18px;min-width:0;color:var(--fb-text);font-size:14px;line-height:1.6}
-    .fb-workspace .fb-weekly-report-head {display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 24px;border:1px solid var(--fb-selected-border);border-radius:12px;background:linear-gradient(120deg,#edf8f1,#f5f9fc)}
-    .fb-workspace .fb-weekly-eyebrow {font-size:12px;font-weight:600;color:var(--fb-brand)}
-    .fb-workspace .fb-weekly-report-head h2 {font-size:24px;line-height:1.35;margin:7px 0;font-weight:600;letter-spacing:-.4px;overflow-wrap:anywhere}
-    .fb-workspace .fb-weekly-report-head p {margin:0;color:var(--fb-muted);font-size:13px}
-    .fb-workspace .fb-weekly-snapshot {flex:none;font-size:11px;line-height:20px;padding:3px 9px;background:var(--fb-surface);border:1px solid var(--fb-selected-border);color:var(--fb-brand);border-radius:999px;white-space:nowrap}
-    .fb-workspace .fb-weekly-kpis {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-    .fb-workspace .fb-weekly-kpis article {min-width:0;padding:15px 16px;background:var(--fb-surface);border:1px solid var(--fb-border);border-radius:10px}
-    .fb-workspace .fb-weekly-kpis article[data-tone=total] {background:var(--fb-selected);border-color:var(--fb-selected-border)}
-    .fb-workspace .fb-weekly-kpis article>span {font-size:12px;color:var(--fb-muted)}
-    .fb-workspace .fb-weekly-kpis strong {display:block;margin-top:7px;font-size:30px;line-height:1.3;font-weight:550;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-    .fb-workspace .fb-weekly-kpis strong small {font-size:12px;font-weight:400;color:var(--fb-muted)}
-    .fb-workspace .fb-weekly-panel {min-width:0;border:1px solid var(--fb-border);border-radius:10px;background:var(--fb-surface);padding:18px 20px}
-    .fb-workspace .fb-weekly-panel>header {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:15px}
-    .fb-workspace .fb-weekly-panel h3 {font-size:15px;line-height:1.5;font-weight:600;margin:0}
-    .fb-workspace .fb-weekly-meta {font-size:12px;color:var(--fb-muted);font-weight:400;overflow-wrap:anywhere}
-    .fb-workspace .fb-weekly-brief p {font-size:14px;line-height:1.8;margin:0 0 14px;overflow-wrap:anywhere}
-    .fb-workspace .fb-weekly-brief .fb-status-chips {margin:0;padding:0;border:0;display:flex;flex-wrap:wrap;gap:7px}
-    .fb-workspace .fb-weekly-brief .fb-status-chip {font-size:12px;padding:4px 8px;border-radius:6px;background:var(--fb-subtle);border:1px solid var(--fb-border);white-space:nowrap}
-    .fb-workspace .fb-weekly-analysis {display:grid;grid-template-columns:1fr 1fr;gap:16px}
-    .fb-workspace .fb-weekly-distribution {list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px;max-height:330px;overflow-y:auto;scrollbar-gutter:stable}
-    .fb-workspace .fb-weekly-distribution li>div:first-child {display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:13px}
-    .fb-workspace .fb-weekly-distribution li>div>span {min-width:0;overflow-wrap:anywhere}
-    .fb-workspace .fb-weekly-distribution strong {font-weight:550;flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
-    .fb-workspace .fb-weekly-distribution small {font-size:11px;color:var(--fb-muted);font-weight:400}
-    .fb-workspace .fb-weekly-share {display:inline-block;min-width:48px;text-align:right;margin-left:8px}
-    .fb-workspace .fb-weekly-track {height:6px;border-radius:4px;overflow:hidden;background:var(--fb-subtle);margin-top:7px}
-    .fb-workspace .fb-weekly-track i {display:block;max-width:100%;height:100%;border-radius:inherit;background:#30a46c}
-    .fb-workspace .fb-weekly-track i[data-tone="1"] {background:#3b82f6}.fb-workspace .fb-weekly-track i[data-tone="2"] {background:#06a6b8}.fb-workspace .fb-weekly-track i[data-tone="3"] {background:#8b5cf6}
-    .fb-workspace .fb-weekly-questions {list-style:none;padding:0;margin:0;display:flex;flex-direction:column}
-    .fb-workspace .fb-weekly-questions>li {display:flex;gap:13px;padding:17px 0;border-top:1px solid var(--fb-border);min-width:0}.fb-workspace .fb-weekly-questions>li:first-child {border-top:0;padding-top:0}.fb-workspace .fb-weekly-questions>li:last-child {padding-bottom:0}
-    .fb-workspace .fb-weekly-rank {display:grid;place-items:center;flex:0 0 30px;height:30px;background:var(--fb-selected);border-radius:8px;color:var(--fb-brand);font-size:12px;font-variant-numeric:tabular-nums}
-    .fb-workspace .fb-weekly-question-body {flex:1;min-width:0}
-    .fb-workspace .fb-weekly-question-body>header {display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-    .fb-workspace .fb-weekly-question-body h4 {font-size:14px;line-height:1.6;font-weight:600;margin:0;overflow-wrap:anywhere;min-width:0}
-    .fb-workspace .fb-weekly-count {font-size:12px;font-weight:550;color:var(--fb-brand);flex:none;white-space:nowrap}
-    .fb-workspace .fb-weekly-tags {display:flex;flex-wrap:wrap;gap:6px;margin:7px 0}
-    .fb-workspace .fb-weekly-tags span {font-size:11px;padding:2px 7px;border-radius:5px;background:var(--fb-subtle);color:var(--fb-muted);overflow-wrap:anywhere}
-    .fb-workspace .fb-weekly-question-body>p {margin:8px 0;font-size:13px;line-height:1.75;color:var(--fb-muted);white-space:pre-wrap;overflow-wrap:anywhere}
-    .fb-workspace .fb-weekly-links>summary,.fb-workspace .fb-weekly-rules>summary,.fb-workspace .fb-weekly-ai-methods>summary,.fb-workspace .fb-weekly-ai-unavailable>summary {font-size:12px;color:var(--fb-brand);cursor:pointer}
-    .fb-workspace .fb-weekly-source-links {display:flex;flex-wrap:wrap;gap:7px;max-height:190px;overflow-y:auto;margin-top:12px}
-    .fb-workspace .fb-weekly-source-links .fb-button {min-height:30px;font-size:12px;padding:4px 8px}
-    .fb-workspace .fb-weekly-report-foot {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:0}
-    .fb-workspace .fb-weekly-methods {font-size:12px;color:var(--fb-muted);margin-top:12px}.fb-workspace .fb-weekly-methods dl {margin:0}.fb-workspace .fb-weekly-methods dl>div {display:grid;grid-template-columns:80px minmax(0,1fr);gap:10px;margin:8px 0}.fb-workspace .fb-weekly-methods dt {font-weight:500}.fb-workspace .fb-weekly-methods dd {margin:0;overflow-wrap:anywhere}.fb-workspace .fb-weekly-methods .sfb-text {white-space:pre-wrap;font-size:12px;max-height:240px;overflow:auto}
-    .fb-workspace .fb-weekly-empty {padding:20px 0;margin:0;text-align:center;font-size:13px;color:var(--fb-muted)}
-    .fb-workspace .fb-weekly-report .fb-weekly-ai {padding:18px 20px;border:1px solid var(--fb-selected-border);border-radius:10px;background:#f7fbf8;margin:0}.fb-workspace .fb-weekly-ai h3 {margin:0;font-size:15px}.fb-workspace .fb-weekly-ai>header {display:flex;align-items:center;justify-content:space-between;gap:10px}.fb-workspace .fb-weekly-ai .sfb-note {font-size:12px;color:var(--fb-muted)}.fb-workspace .fb-weekly-ai .sfb-text {font-size:13px;line-height:1.8;overflow-wrap:anywhere}.fb-workspace .fb-weekly-ai-methods {margin:10px 0}
-    @container(max-width:620px){.fb-workspace .fb-weekly-analysis{grid-template-columns:1fr}.fb-workspace .fb-weekly-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.fb-workspace .fb-weekly-report-head{padding:18px;flex-wrap:wrap}.fb-workspace .fb-weekly-report-head h2{font-size:20px}.fb-workspace .fb-weekly-panel{padding:16px}}
-
-    /* Editorial weekly analysis: evidence-led text with the same dialog controls. */
-    .fb-workspace .fb-weekly-report .fb-weekly-ai {padding:22px 24px;background:var(--fb-surface);border-color:var(--fb-border)}
-    .fb-workspace .fb-weekly-ai>.sfb-text {font-size:15px;line-height:1.9;color:var(--fb-text);margin:20px 0}
-    .fb-workspace .fb-weekly-narrative-section {padding-top:20px;margin-top:20px;border-top:1px solid var(--fb-border);min-width:0}
-    .fb-workspace .fb-weekly-narrative-section h4 {font-size:15px;font-weight:600;line-height:1.5;margin:0 0 12px;color:var(--fb-text)}
-    .fb-workspace .fb-weekly-narrative-section ol {padding-left:22px;margin:0;display:flex;flex-direction:column;gap:17px}
-    .fb-workspace .fb-weekly-narrative-section li {padding-left:5px;min-width:0}
-    .fb-workspace .fb-weekly-narrative-section li::marker {color:var(--fb-brand);font-size:12px;font-weight:600}
-    .fb-workspace .fb-weekly-narrative-section .sfb-text {margin:0;font-size:14px;line-height:1.9;white-space:pre-wrap;color:var(--fb-text)}
-    .fb-workspace .fb-weekly-evidence {display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:7px}
-    .fb-workspace .fb-weekly-evidence .fb-link {font-size:12px;min-height:28px;max-width:100%;overflow-wrap:anywhere;padding:2px 0}
-    .fb-workspace .fb-weekly-table-wrap {max-width:100%;overflow-x:auto;overscroll-behavior:contain}
-    .fb-workspace .fb-weekly-table-wrap table {border-collapse:collapse;width:100%;font-size:12px;line-height:1.7;text-align:left}
-    .fb-workspace .fb-weekly-table-wrap :is(td,th) {padding:11px 12px;border-bottom:1px solid var(--fb-border);vertical-align:top;overflow-wrap:anywhere}
-    .fb-workspace .fb-weekly-table-wrap th {background:var(--fb-subtle);font-size:11px;font-weight:600;color:var(--fb-muted)}
-    .fb-workspace .fb-weekly-table-wrap td:first-child {min-width:105px}
-    .fb-workspace .fb-weekly-table-wrap td p {margin:5px 0;white-space:pre-wrap}
-    .fb-workspace .fb-weekly-resolution {padding:8px 10px;border-left:2px solid var(--fb-brand);background:var(--fb-selected);border-radius:0 5px 5px 0}
-    .fb-workspace .fb-weekly-flow {padding:12px 14px;background:var(--fb-subtle);border-radius:7px}
-    .fb-workspace .fb-weekly-flow strong {font-variant-numeric:tabular-nums;margin-left:12px}
-    @container(max-width:620px){.fb-workspace .fb-weekly-report .fb-weekly-ai{padding:16px}.fb-workspace .fb-weekly-table-wrap :is(td,th){padding:9px 8px}.fb-workspace .fb-weekly-narrative-section ol{padding-left:18px}}
-
-    .fb-workspace .fb-sync-compact {padding:12px 16px;border:1px solid var(--fb-border);border-radius:8px;background:var(--fb-surface);margin:0 0 16px;min-width:0}
-    .fb-workspace .fb-sync-line {display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;min-width:0}
-    .fb-workspace .fb-sync-line strong {font-size:13px;font-weight:550}
-    .fb-workspace .fb-sync-line span,.fb-workspace .fb-sync-message {font-size:12px;color:var(--fb-muted);overflow-wrap:anywhere}
-    .fb-workspace .fb-sync-line .fb-button {margin-left:auto;min-height:32px;font-size:12px}
-    .fb-workspace .fb-sync-compact .fb-error {margin:10px 0 0}
-    .fb-workspace .fb-app-review.pending {color:#9a650b;background:#fff6df;border-color:#ecd5a1}
-    .fb-workspace .fb-app-review.organized {color:var(--fb-brand);background:var(--fb-selected);border-color:var(--fb-selected-border)}
-    .fb-workspace .fb-app-organizer>.fb-field {margin-top:12px}
-    .fb-workspace .fb-app-organize-actions {display:flex;justify-content:flex-end;margin-top:14px}
-
-    /* Two independent source views; App analysis uses original feedback dates. */
-    .fb-workspace .fb-source-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px;padding:14px 16px;background:var(--fb-surface);border:1px solid var(--fb-border);border-radius:10px}
-    .fb-workspace .fb-source-tabs{display:inline-flex;gap:4px;padding:4px;background:var(--fb-subtle);border-radius:9px}
-    .fb-workspace .fb-source-tabs button{min-height:36px;padding:7px 22px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--fb-muted);font:inherit;font-size:14px;font-weight:550;cursor:pointer}
-    .fb-workspace .fb-source-tabs button[aria-pressed=true]{background:var(--fb-selected);border-color:var(--fb-selected-border);color:var(--fb-brand);box-shadow:0 1px 2px #14372a08}
-    .fb-workspace .fb-source-dates{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
-    .fb-workspace .fb-source-dates label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--fb-muted)}
-    .fb-workspace .fb-source-dates :is(input,select){height:36px;padding:6px 10px;background:var(--fb-surface);border:1px solid var(--fb-border);border-radius:7px;font:inherit;font-size:13px;color:var(--fb-text);max-width:100%;min-width:0}
-    .fb-workspace .fb-app-dashboard{display:flex;flex-direction:column;gap:18px;min-width:0}
-    .fb-workspace .fb-app-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-    .fb-workspace .fb-app-kpis .fb-stat{min-width:0;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
-    .fb-workspace .fb-app-kpis .fb-stat>span{font-size:13px;color:var(--fb-muted)}
-    .fb-workspace .fb-app-kpis .fb-stat>strong{font-size:30px;line-height:1.3;font-weight:550;color:var(--fb-text);font-variant-numeric:tabular-nums}
-    .fb-workspace .fb-app-kpis .fb-stat>small{font-size:12px;color:var(--fb-muted);line-height:1.5}
-    .fb-workspace .fb-app-primary-grid,.fb-workspace .fb-app-secondary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;min-width:0}
-    .fb-workspace .fb-app-bottom-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(250px,1fr);gap:18px;min-width:0}
-    .fb-workspace .fb-app-chart,.fb-workspace .fb-app-queue,.fb-workspace .fb-app-users{padding:20px;min-width:0}
-    .fb-workspace .fb-app-chart{height:320px;display:flex;flex-direction:column}
-    .fb-workspace .fb-app-dashboard .fb-card>header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-    .fb-workspace .fb-app-dashboard h2{font-size:16px;line-height:1.5;font-weight:600;margin:0}
-    .fb-workspace .fb-app-dashboard header>small{font-size:12px;color:var(--fb-muted)}
-    .fb-workspace .fb-app-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:30px 12px;min-width:0}
-    .fb-workspace .fb-app-empty strong{font-size:14px;font-weight:500;color:var(--fb-text)}
-    .fb-workspace .fb-app-empty p{font-size:12px;color:var(--fb-muted);margin:0;line-height:1.6}
-    .fb-workspace .fb-app-empty-range{min-height:260px}
-    .fb-workspace .fb-app-trend{display:flex;align-items:flex-end;gap:6px;height:210px;min-height:0;overflow-x:auto;padding:0 2px;scrollbar-gutter:stable}
-    .fb-workspace .fb-app-trend button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;flex:1 0 22px;height:100%;padding:0;background:none;border:0;cursor:pointer;color:var(--fb-muted);font:inherit;min-width:0}
-    .fb-workspace .fb-app-trend button>span{font-size:11px;line-height:14px;font-variant-numeric:tabular-nums}
-    .fb-workspace .fb-app-trend button>i{display:block;width:100%;max-width:24px;max-height:calc(100% - 34px);border-radius:4px 4px 0 0;background:#3b82f6;flex-shrink:0}
-    .fb-workspace .fb-app-trend button>small{font-size:10px;line-height:15px;white-space:nowrap}
-    .fb-workspace .fb-app-chart-note{font-size:11px;color:var(--fb-muted);margin-top:10px}
-    .fb-workspace .fb-app-statuses{display:flex;flex-direction:column;gap:9px;overflow-y:auto;min-height:0}
-    .fb-workspace .fb-app-status{display:flex;align-items:center;justify-content:space-between;gap:12px;background:none;border:1px solid var(--fb-border);border-radius:7px;padding:8px 11px;cursor:pointer;color:var(--fb-text)}
-    .fb-workspace .fb-app-status strong{font-size:15px;font-weight:550;font-variant-numeric:tabular-nums}
-    .fb-workspace .fb-app-rankings{display:flex;flex-direction:column;gap:15px;overflow-y:auto;min-height:0}
-    .fb-workspace .fb-app-ranking{display:grid;grid-template-columns:minmax(75px,1fr) minmax(60px,2fr) auto;align-items:center;gap:12px;border:0;background:none;padding:0;cursor:pointer;color:var(--fb-text);text-align:left;font:inherit;font-size:13px}
-    .fb-workspace .fb-app-ranking>span{overflow-wrap:anywhere;min-width:0}
-    .fb-workspace .fb-app-ranking strong{font-size:13px;text-align:right;font-weight:550;font-variant-numeric:tabular-nums}
-    .fb-workspace .fb-app-ranking strong small{display:block;color:var(--fb-muted);font-size:11px;font-weight:400}
-    .fb-workspace .fb-app-ranking .fb-weekly-track{margin:0;height:7px}
-    .fb-workspace :is(.fb-app-queue,.fb-app-users) ol{list-style:none;padding:0;margin:0;max-height:420px;overflow-y:auto;scrollbar-gutter:stable}
-    .fb-workspace .fb-app-queue li+li,.fb-workspace .fb-app-users li+li{border-top:1px solid var(--fb-border)}
-    .fb-workspace .fb-app-queue li>button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:center;border:0;width:100%;background:none;padding:13px 0;text-align:left;cursor:pointer;color:var(--fb-text);font:inherit}
-    .fb-workspace .fb-app-queue li>button>div{display:flex;gap:8px;align-items:baseline;min-width:0}
-    .fb-workspace .fb-app-queue li strong{font-size:13px;font-weight:550;overflow-wrap:anywhere;min-width:0}
-    .fb-workspace .fb-app-queue li p{font-size:12px;color:var(--fb-muted);margin:0;grid-row:2;overflow-wrap:anywhere}
-    .fb-workspace .fb-app-queue li>button>.fb-pill{grid-column:2;grid-row:1 / span 2;align-self:center}
-    .fb-workspace .fb-app-users li>button{display:flex;justify-content:space-between;gap:12px;border:0;width:100%;padding:14px 0;background:none;cursor:pointer;color:var(--fb-text);font:inherit;font-size:13px}
-    .fb-workspace .fb-app-users li span{min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-    .fb-workspace .fb-app-users li strong{white-space:nowrap;font-size:12px;font-weight:550;color:var(--fb-brand)}
-    .fb-workspace .fb-app-unorganized,.fb-workspace .fb-app-organize-callout{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 20px}
-    .fb-workspace .fb-app-unorganized p{font-size:12px;color:var(--fb-muted);margin:6px 0 0}
-    .fb-workspace .fb-app-organize-callout{background:var(--fb-selected);border:1px solid var(--fb-selected-border);border-radius:9px;font-size:13px;color:var(--fb-brand)}
-    @container(max-width:850px){.fb-workspace .fb-app-bottom-grid{grid-template-columns:1fr}.fb-workspace .fb-app-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @container(max-width:600px){.fb-workspace .fb-app-primary-grid,.fb-workspace .fb-app-secondary-grid{grid-template-columns:1fr}.fb-workspace .fb-source-toolbar{padding:12px}.fb-workspace .fb-source-dates{width:100%}.fb-workspace .fb-source-tabs{width:100%}.fb-workspace .fb-source-tabs button{flex:1;padding:7px 12px}.fb-workspace .fb-app-kpis .fb-stat{padding:14px}.fb-workspace .fb-app-chart{height:300px}}
-
-    .fb-workspace .fb-app-ai-actions{padding:14px 16px;margin:0 0 18px;border:1px solid var(--fb-selected-border);border-radius:9px;background:var(--fb-surface)}
-    .fb-workspace .fb-app-ai-main{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-    .fb-workspace .fb-app-ai-main>div{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;min-width:0}
-    .fb-workspace .fb-app-ai-main strong{font-size:13px;font-weight:600}
-    .fb-workspace .fb-app-ai-main small,.fb-workspace .fb-app-ai-result{font-size:12px;color:var(--fb-muted)}
-    .fb-workspace .fb-app-ai-result{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:wrap}
-    .fb-workspace .fb-app-ai-actions>.fb-error{margin:12px 0 0}
-    .fb-workspace .fb-app-ai-actions>.fb-muted{margin:8px 0 0;font-size:12px}
-
-    /* App classification uses exact counts from the current server projection. */
-    .fb-app-type-chart{display:flex;justify-content:center;padding:16px 0 10px}.fb-app-type-chart svg{width:160px;height:160px}.fb-app-type-total{font-size:23px;font-weight:650;fill:currentColor}.fb-app-type-caption{font-size:10px;fill:#77837b}.fb-app-type-legend{display:grid;gap:5px;padding:0 20px 12px}.fb-app-type-legend button,.fb-app-type-remaining{display:grid;grid-template-columns:8px minmax(0,1fr) 32px 52px;align-items:center;gap:10px;border:0;background:transparent;text-align:left;color:inherit;font:inherit;padding:7px 0;border-radius:5px}.fb-app-type-legend button{cursor:pointer}.fb-app-type-legend button:hover{background:#f1f7f3}.fb-app-type-legend i{width:7px;height:7px;border-radius:2px;background:#dce5df}.fb-app-type-legend strong,.fb-app-type-legend small{text-align:right}.fb-app-type-legend small{color:#77837b;font-size:12px}.fb-app-type-remaining{color:#77837b;font-size:12px}.fb-app-type-card .fb-app-chart-note{padding:0 20px 15px;margin:0;line-height:1.7}
-
-    /* App board: natural card heights, one page scroll, explicit classification coverage. */
-    .fb-workspace .fb-app-dashboard{gap:16px}.fb-workspace .fb-app-dashboard .fb-app-chart{height:auto;min-height:0;overflow:visible}
-    .fb-workspace .fb-app-primary-grid{grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr);align-items:stretch}.fb-workspace .fb-app-secondary-grid{grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr);align-items:start}
-    .fb-workspace .fb-app-dashboard .fb-card>header{margin-bottom:16px}.fb-workspace .fb-app-dashboard header>div>small,.fb-workspace .fb-app-card-meta{font-size:12px;color:var(--fb-muted);font-weight:400}.fb-workspace .fb-app-dashboard header>div>small{display:block;margin-top:4px}
-    .fb-workspace .fb-app-statuses,.fb-workspace .fb-app-rankings{overflow:visible;gap:10px}.fb-workspace .fb-app-status{border:0;background:var(--fb-surface-soft,#f7f9f7);padding:10px;min-height:38px}.fb-workspace .fb-app-status-track{flex:1;height:5px;background:#e9eee9;border-radius:5px;max-width:90px;margin-left:auto}.fb-workspace .fb-app-status-track i{display:block;height:100%;background:var(--fb-brand);border-radius:5px}
-    .fb-workspace .fb-app-trend-plot{display:grid;grid-template-columns:25px minmax(0,1fr);gap:8px;height:204px;padding-top:10px}.fb-workspace .fb-app-trend-y{display:flex;flex-direction:column;justify-content:space-between;padding-bottom:30px;font-size:10px;color:var(--fb-muted);text-align:right}.fb-workspace .fb-app-trend-bars{display:flex;gap:5px;min-width:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(50% - 1px),#edf0ec calc(50% - 1px),#edf0ec 50%);background-size:100% calc(100% - 28px)}
-    .fb-workspace .fb-app-trend-bars>button{flex:1 1 0;min-width:0;padding:0;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;cursor:pointer;position:relative;font:inherit;color:var(--fb-muted)}.fb-workspace .fb-app-trend-bar-space{height:174px;width:100%;position:relative;display:flex;align-items:flex-end;justify-content:center}.fb-workspace .fb-app-trend-bar-space i{width:100%;max-width:30px;background:#4f88e7;border-radius:3px 3px 0 0;min-height:1px}.fb-workspace .fb-app-trend-bars button:hover i,.fb-workspace .fb-app-trend-bars button:focus-visible i{background:#2767c8}.fb-workspace .fb-app-trend-bar-space b{position:absolute;bottom:100%;font-size:10px;font-weight:400}.fb-workspace .fb-app-trend-bars small{height:28px;display:flex;align-items:end;justify-content:center;font-size:10px;white-space:nowrap}.fb-workspace .fb-app-card-footnote{font-size:11px;line-height:1.6;color:var(--fb-muted);margin:14px 0 0}
-    .fb-workspace .fb-app-type-layout{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center}.fb-workspace .fb-app-type-chart{padding:10px 0}.fb-workspace .fb-app-type-chart svg{width:145px;height:145px;flex-shrink:0}.fb-workspace .fb-app-type-legend{padding:0;gap:2px}.fb-workspace .fb-app-type-legend button,.fb-workspace .fb-app-type-remaining{font-size:12px;padding:8px 0;grid-template-columns:7px minmax(0,1fr) 28px 46px;gap:8px}.fb-workspace .fb-app-type-legend span{overflow-wrap:anywhere}.fb-workspace .fb-app-type-card .fb-app-chart-note{padding:0;margin:14px 0 0}
-    .fb-workspace .fb-app-classification-summary{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:12px;margin-bottom:10px}.fb-workspace .fb-app-classification-summary strong{font-weight:550}.fb-workspace .fb-app-classification-summary span{color:var(--fb-muted)}.fb-workspace .fb-app-classification-warning{font-size:12px;color:#a16d32;margin:12px 0 0;line-height:1.6}
-    .fb-workspace .fb-app-product-unknown{display:grid;gap:10px;padding:8px 0}.fb-workspace .fb-app-product-unknown>span{font-size:13px;color:var(--fb-muted)}.fb-workspace .fb-app-product-unknown>strong{font-size:28px;font-weight:550}.fb-workspace .fb-app-product-unknown small{font-size:12px;color:var(--fb-muted);font-weight:400}.fb-workspace .fb-app-unknown-track{height:7px;background:#e1e7e1;border-radius:7px}.fb-workspace .fb-app-product-unknown p{font-size:12px;line-height:1.7;color:var(--fb-muted);margin:4px 0 0}
-    .fb-workspace .fb-app-dashboard :is(.fb-app-queue,.fb-app-users) ol{max-height:none;overflow:visible;scrollbar-gutter:auto}.fb-workspace .fb-app-queue li strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.6}.fb-workspace .fb-app-users li>button{padding:13px 0}.fb-workspace .fb-app-bottom-grid{align-items:start;grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr)}
-    .fb-workspace .fb-app-service-status{display:flex;flex-wrap:wrap;gap:8px 20px;border:1px solid var(--fb-border);border-radius:8px;padding:12px 16px;margin:0 0 16px;background:var(--fb-surface)}.fb-workspace .fb-app-service-status:empty{display:none}.fb-workspace .fb-app-service-status .fb-app-sync{margin:0;padding:0;border:0;background:none;flex:1 1 320px;gap:5px}.fb-workspace .fb-app-service-status .fb-sync-line{gap:8px;font-size:12px}.fb-workspace .fb-app-service-status strong{font-size:12px}.fb-workspace .fb-app-service-status .fb-sync-message{font-size:11px;line-height:1.6;margin:4px 0 0}.fb-workspace .fb-app-service-status details{font-size:11px;color:var(--fb-muted);margin-top:4px}.fb-workspace .fb-app-service-status summary{cursor:pointer}.fb-workspace .fb-app-scope-note{font-size:12px;margin:0 0 12px}
-    @container(max-width:1000px){.fb-workspace .fb-app-type-layout{grid-template-columns:1fr;gap:4px}.fb-workspace .fb-app-type-chart svg{width:125px;height:125px}}
-    @container(max-width:720px){.fb-workspace .fb-app-primary-grid,.fb-workspace .fb-app-secondary-grid,.fb-workspace .fb-app-bottom-grid{grid-template-columns:1fr}.fb-workspace .fb-app-type-layout{grid-template-columns:130px minmax(0,1fr);gap:16px}}
-    @container(max-width:430px){.fb-workspace .fb-app-type-layout{grid-template-columns:1fr}.fb-workspace .fb-app-chart,.fb-workspace .fb-app-queue,.fb-workspace .fb-app-users{padding:16px}.fb-workspace .fb-app-trend-bars{gap:3px}}
-
-    .fb-workspace .fb-app-ai-counts{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--fb-muted);width:100%}.fb-workspace .fb-app-ai-counts .is-failed{color:#a05f31}
-
-    .fb-workspace .fb-app-kpis .fb-stat{text-align:left;background:var(--fb-surface);border:1px solid var(--fb-border);border-radius:9px;font:inherit;cursor:pointer}.fb-workspace .fb-app-kpis .fb-stat:hover{border-color:var(--fb-selected-border);background:#fbfdfb}.fb-workspace .fb-app-ai-counts .fb-link{font:inherit;padding:0;border:0;background:none}.fb-workspace .fb-app-retry{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;margin-bottom:14px;background:var(--fb-surface);border:1px solid var(--fb-border);border-radius:8px;font-size:12px}.fb-workspace .fb-app-retry>div{flex:1;min-width:200px}.fb-workspace .fb-app-retry strong{font-weight:550}.fb-workspace .fb-app-retry small{display:block;color:var(--fb-muted);font-size:11px;margin-top:3px}.fb-workspace .fb-app-retry>p{width:100%;margin:0}
-
-    /* Server App feedback is a read-only view; manual workspace remains independent. */
-    .fb-workspace .fb-server-filters{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px;padding:16px;margin-bottom:16px}.fb-workspace .fb-server-filters label{display:grid;gap:5px;min-width:140px;font-size:12px;color:var(--fb-muted)}.fb-workspace .fb-server-filters select{min-width:140px}
-    .fb-workspace .fb-server-service>div{display:grid;gap:4px;flex:1 1 180px}.fb-workspace .fb-server-service small{font-size:11px;color:var(--fb-muted)}.fb-workspace .fb-server-service .is-failed strong{color:#a05f31}.fb-workspace .fb-server-service details{width:100%}.fb-workspace .fb-server-service p{font-size:12px;color:var(--fb-muted)}
-    .fb-workspace .fb-server-unavailable{padding:24px;line-height:1.8}.fb-workspace .fb-server-unavailable h2{font-size:17px}.fb-workspace .fb-server-distribution-rows{display:grid;gap:9px}.fb-workspace .fb-server-distribution-rows>button{display:grid;grid-template-columns:7px minmax(80px,1fr) minmax(50px,1fr) 28px 48px;align-items:center;gap:10px;border:0;background:none;font-size:12px;padding:6px 0;text-align:left}.fb-workspace .fb-server-distribution-rows>button>i{width:7px;height:7px;border-radius:2px}.fb-workspace .fb-server-distribution-rows strong,.fb-workspace .fb-server-distribution-rows small{text-align:right}.fb-workspace .fb-server-distribution-track{height:6px;background:#eff2ef;border-radius:5px}.fb-workspace .fb-server-distribution-track b{height:100%;display:block;border-radius:5px}.fb-workspace .fb-server-original{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.9}.fb-workspace .fb-server-evidence blockquote{border-left:3px solid var(--fb-selected-border);padding:8px 14px;background:var(--fb-selected);margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.fb-workspace .fb-server-analysis{background:#f8faf7;border:1px solid var(--fb-border);border-radius:8px;padding:18px}.fb-workspace .fb-server-analysis details{font-size:12px;overflow-wrap:anywhere}.fb-workspace .fb-server-image-unavailable{border:1px dashed var(--fb-border);padding:16px;min-height:100px;font-size:12px;overflow-wrap:anywhere}.fb-workspace .fb-server-image-unavailable p{color:var(--fb-muted);line-height:1.7}.fb-workspace .fb-server-table td{vertical-align:top}.fb-workspace .fb-server-table th:nth-child(3){width:35%}.fb-workspace .fb-server-table th:nth-child(4){width:22%}.fb-workspace .fb-server-table .fb-list-summary{white-space:pre-wrap;overflow-wrap:anywhere}.fb-workspace .fb-server-dashboard .fb-app-primary-grid{grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr)}
-    @container(max-width:720px){.fb-workspace .fb-server-dashboard .fb-app-primary-grid{grid-template-columns:1fr}.fb-workspace .fb-server-filters label{flex:1 1 130px}.fb-workspace .fb-server-distribution-rows>button{grid-template-columns:7px minmax(70px,1fr) minmax(25px,1fr) 28px 42px;gap:7px}}
-
-    .fb-workspace .fb-server-dashboard .fb-app-kpis .fb-stat:disabled{opacity:1;cursor:default}.fb-workspace .fb-server-dashboard .fb-app-kpis .fb-stat:disabled:hover{background:var(--fb-surface);border-color:var(--fb-border)}
-
-    /* App overview follows the manual-feedback visual language, with classification metrics. */
-    .fb-workspace .fb-server-unified .fb-stat-grid{grid-template-columns:repeat(5,minmax(0,1fr));margin:12px 0 16px;gap:12px}.fb-workspace .fb-server-unified .fb-stat{min-width:0;padding:16px 18px;display:flex;flex-direction:column;align-items:flex-start;gap:9px;text-align:left;background:var(--fb-surface);border:1px solid var(--fb-border);border-radius:9px}.fb-workspace .fb-server-unified .fb-stat span{font-size:13px;white-space:normal}.fb-workspace .fb-server-unified .fb-stat strong{font-size:30px;font-weight:550;line-height:1.35;font-variant-numeric:tabular-nums}.fb-workspace .fb-server-unified .fb-stat:disabled{opacity:1;cursor:default}.fb-workspace .fb-server-unified .fb-stat:not(:disabled):hover{border-color:var(--fb-selected-border)}
-    .fb-workspace .fb-server-unified .fb-chart-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:var(--fb-muted);margin:4px 0 10px}.fb-workspace .fb-server-unified .fb-chart-toolbar small{font-size:11px}.fb-workspace .fb-server-style-grid{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,1.25fr);gap:12px;align-items:stretch;margin-bottom:12px}.fb-workspace .fb-server-style-grid>.fb-card{padding:0;min-width:0;overflow:visible;height:auto;max-height:none;display:flex;flex-direction:column}.fb-workspace .fb-server-style-grid .fb-card>header{padding:16px 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0}.fb-workspace .fb-server-style-grid h2{font-size:15px;margin:0;font-weight:600}.fb-workspace .fb-server-style-grid header small,.fb-workspace .fb-server-style-grid .fb-app-card-meta{font-size:11px;color:var(--fb-muted)}
-    .fb-workspace .fb-server-ring-tabs{display:flex;gap:4px;border-bottom:1px solid var(--fb-border);padding:0 18px 10px}.fb-workspace .fb-server-ring-tabs button{border:0;background:transparent;padding:5px 10px;font-size:12px;border-radius:5px;color:var(--fb-muted)}.fb-workspace .fb-server-ring-tabs button[aria-selected=true]{color:var(--fb-brand);background:var(--fb-selected);font-weight:550}.fb-workspace .fb-server-ring-body{padding:14px 18px 0;min-width:0}.fb-workspace .fb-server-ring .fb-donut{width:142px;height:142px;margin:4px auto 16px}.fb-workspace .fb-server-ring .fb-donut:before{inset:19px;background:var(--fb-surface)}.fb-workspace .fb-server-ring .fb-donut strong{font-size:28px}.fb-workspace .fb-server-ring .fb-legend{padding:0;gap:10px}.fb-workspace .fb-server-ring .fb-legend button{grid-template-columns:8px minmax(0,1fr) 38px 48px;gap:8px;font-size:12px;white-space:normal;min-height:21px}.fb-workspace .fb-server-ring .fb-legend span{overflow:visible;white-space:normal;text-overflow:clip;overflow-wrap:anywhere}.fb-workspace .fb-server-ring .fb-legend b{text-align:right;font-weight:550}.fb-workspace .fb-server-ring .fb-legend em{font-size:11px}.fb-workspace .fb-server-style-grid .fb-app-card-footnote{padding:0 18px 16px;margin:13px 0 0;font-size:11px;line-height:1.6;color:var(--fb-muted)}
-    .fb-workspace .fb-server-style-grid .fb-app-trend-plot{margin:0 18px 0 12px;height:216px;padding-top:18px}.fb-workspace .fb-server-style-grid .fb-app-trend-bar-space{height:174px}.fb-workspace .fb-server-style-grid .fb-app-trend-card>header{margin-bottom:12px}.fb-workspace .fb-server-style-grid .fb-app-trend-card>header small{display:block;margin-top:4px}
-    .fb-workspace .fb-server-business-update{font-size:12px;line-height:1.7;color:var(--fb-muted);padding:11px 14px;background:var(--fb-surface);border:1px solid var(--fb-border);border-radius:8px}.fb-workspace .fb-server-business-update>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.fb-workspace .fb-server-business-update strong{font-size:12px;font-weight:500;color:var(--fb-text)}.fb-workspace .fb-server-business-update small{font-size:11px}.fb-workspace .fb-server-update-dot{width:6px;height:6px;border-radius:50%;background:#30a46c}.fb-workspace .fb-server-business-update.has-issue .fb-server-update-dot{background:#d89533}.fb-workspace .fb-server-business-update details{margin-top:5px}.fb-workspace .fb-server-business-update summary{cursor:pointer;font-size:11px}.fb-workspace .fb-server-update-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}.fb-workspace .fb-server-update-details>div{display:grid;gap:4px}.fb-workspace .fb-server-update-details small{overflow-wrap:anywhere}.fb-workspace .fb-server-business-update details p{margin-bottom:0;font-size:11px}
-    .fb-workspace .fb-server-source-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.fb-workspace .fb-server-source-tags span{font-size:12px;color:var(--fb-brand);background:var(--fb-selected);border:1px solid var(--fb-selected-border);padding:3px 8px;border-radius:5px}.fb-workspace details.fb-server-analysis>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;font-size:13px}.fb-workspace details.fb-server-analysis>summary strong{font-weight:550}.fb-workspace .fb-server-analysis-body{padding-top:12px}
-    @container(max-width:850px){.fb-workspace .fb-server-unified .fb-stat-grid{gap:8px}.fb-workspace .fb-server-unified .fb-stat{padding:14px 12px}.fb-workspace .fb-server-unified .fb-stat strong{font-size:27px}}
-    @container(max-width:720px){.fb-workspace .fb-server-style-grid{grid-template-columns:1fr}.fb-workspace .fb-server-unified .fb-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.fb-workspace .fb-server-unified .fb-stat:first-child{grid-column:auto}.fb-workspace .fb-server-update-details{grid-template-columns:1fr}.fb-workspace .fb-server-unified .fb-chart-toolbar{align-items:flex-start;flex-direction:column;gap:3px}}
-    @container(max-width:430px){.fb-workspace .fb-server-unified .fb-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fb-workspace .fb-server-unified .fb-stat:first-child{grid-column:span 2}}
-
-    .fb-workspace .fb-server-analysis-toggle{display:inline-flex;align-items:center;gap:6px;color:var(--fb-brand);font-size:12px;margin-left:auto;flex-shrink:0}.fb-workspace .fb-server-analysis-toggle i{width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 3px 3px 0}.fb-workspace details.fb-server-analysis:not([open]) .fb-when-open,.fb-workspace details.fb-server-analysis[open] .fb-when-closed{display:none}.fb-workspace details.fb-server-analysis[open] .fb-server-analysis-toggle i{transform:rotate(225deg);margin-top:5px}.fb-workspace details.fb-server-analysis>summary:focus-visible{outline:2px solid var(--fb-brand);outline-offset:5px;border-radius:4px}
-
-    /* Server App human workflow: the source text remains the primary content. */
-    .fb-handling-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin:18px 0}.fb-handling-overview .fb-card{padding:22px;min-width:0}.fb-handling-overview header{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:16px}.fb-handling-overview h2{font-size:18px;margin:0}.fb-handling-overview small{color:var(--fb-muted,#6d7974)}.fb-handling-statuses{display:grid;gap:8px}.fb-handling-statuses button{display:grid;grid-template-columns:10px 1fr auto 58px;gap:10px;align-items:center;text-align:left;padding:10px 12px;border:1px solid #e1e8e3;border-radius:7px;background:#fff;color:inherit}.fb-handling-statuses small{text-align:right}.fb-handling-dot{height:8px;width:8px;border-radius:50%;background:#83978b}.fb-handling-dot.in_progress{background:#397ff0}.fb-handling-dot.resolved{background:#2da677}.fb-handling-dot.deferred{background:#e9a426}.fb-handling-dot.closed{background:#89909b}.fb-handling-quickviews{display:flex;gap:15px;flex-wrap:wrap;margin-bottom:12px}.fb-handling-top{padding:0;list-style:none;margin:0 0 12px}.fb-handling-top li{border-bottom:1px solid #edf0ed;padding:10px 0;min-width:0}.fb-handling-top li button{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}.fb-handling-top small{display:block;margin-top:5px}.fb-handling-filter-chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.fb-handling-filter-chips>span{background:#eef4ef;border-radius:5px;padding:5px 9px;font-size:13px}.fb-handling-form{display:grid;gap:13px;max-width:100%;margin:16px 0}.fb-handling-form label{display:grid;gap:6px;font-size:14px;font-weight:600;min-width:0}.fb-handling-form textarea,.fb-handling-form select{box-sizing:border-box;max-width:100%;width:100%;border:1px solid #d5ded7;border-radius:6px;padding:9px;background:#fff;color:inherit;font:inherit;font-weight:400}.fb-handling-form textarea{min-height:88px;resize:vertical}.fb-handling-form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fb-handling-events{padding:0;list-style:none;margin:12px 0}.fb-handling-events li{padding:14px 0;border-top:1px solid #e6ebe7;overflow-wrap:anywhere}.fb-handling-events header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}.fb-handling-events time{font-size:12px;color:#6e7d73}.fb-handling-events small{display:block;margin:6px 0}.fb-handling-events p{white-space:pre-wrap;overflow-wrap:anywhere}.fb-handling-in_progress{background:#eaf2ff;color:#356bb0}.fb-handling-resolved{background:#e5f3eb;color:#237850}.fb-handling-deferred{background:#fff3dc;color:#956715}.fb-handling-closed{background:#edf0f3;color:#637082}.fb-handling-new{background:#f3f0e7;color:#8a7142}.fb-server-table td{vertical-align:top}.fb-server-table td:nth-child(3){min-width:230px}.fb-server-table td:nth-child(4){min-width:140px}.fb-server-table td:nth-child(5){min-width:125px}.fb-server-table td small{overflow-wrap:anywhere}.fb-server-refreshing{font-size:12px;color:#6d7974}.fb-server-stale{display:flex;gap:12px;justify-content:space-between;align-items:center}.fb-server-unified .fb-stat small{font-size:12px;color:#6d7974;margin-top:9px;font-weight:400}.fb-handling-panel .fb-notice{overflow-wrap:anywhere}.fb-handling-panel .fb-inline{flex-wrap:wrap}.fb-handling-overview button:focus-visible,.fb-handling-form :focus-visible{outline:2px solid #287956;outline-offset:3px}.fb-server-unified strong,.fb-handling-overview strong{font-variant-numeric:tabular-nums}@media(max-width:1050px){.fb-handling-overview{grid-template-columns:1fr}.fb-handling-overview .fb-card{padding:18px}.fb-handling-form-row{grid-template-columns:1fr}}
-
-    .fb-handling-followup-preview{max-width:200px;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal!important}
-
-    .fb-app-inline-handling{min-width:142px;max-width:240px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.fb-app-inline-handling .fb-button{white-space:normal}.fb-app-inline-handling form{width:100%;display:grid;gap:8px}.fb-app-inline-handling label{font-size:13px;font-weight:600;display:grid;gap:5px}.fb-app-inline-handling textarea{box-sizing:border-box;width:100%;min-width:0;border:1px solid #d7e1d9;border-radius:5px;padding:8px;font:inherit;font-weight:400;resize:vertical}.fb-app-inline-handling label small{font-weight:400;color:#6d7974}.fb-app-inline-handling .fb-inline-handling-message{font-size:12px;line-height:1.5;white-space:normal;overflow-wrap:anywhere;margin:0;color:#56665b}.fb-app-inline-handling :focus-visible{outline:2px solid #287956;outline-offset:3px}.fb-inline-claim{color:#256d4e;border-color:#9fc7af;background:#edf6ef}
-
-    /* Shared feedback workbench: business actions, original material, human history. */
-    .somnus-feedback{font-family:inherit;font-size:14px;line-height:1.55;color:#26372d}.somnus-feedback button,.somnus-feedback input,.somnus-feedback select,.somnus-feedback textarea{font:inherit}.somnus-feedback .fb-button{border-radius:7px;font-weight:600;min-height:36px}.somnus-feedback .fb-link{line-height:1.5;text-underline-offset:3px}.fb-table.fb-server-table{table-layout:auto;font-size:14px}.fb-server-table th{font-weight:600;color:#65736a;white-space:normal;font-size:13px;padding:13px 16px}.fb-server-table td{padding:18px 16px;line-height:1.55}.fb-server-table .fb-list-summary{margin:0 0 8px;line-height:1.65;color:#283a2e;max-width:520px}.fb-server-table td small{font-size:12px;margin-top:6px;color:#748078}.fb-server-table td:nth-child(3){width:35%;min-width:260px}.fb-server-table td:last-child{min-width:150px;max-width:190px}.fb-app-inline-handling{gap:7px;min-width:135px;max-width:185px}.fb-app-inline-handling>.fb-link{font-size:13px;font-weight:600;text-align:left}.fb-app-inline-handling>.fb-link:last-child{color:#6a786e;font-weight:400}.fb-app-inline-handling>.fb-inline-claim{padding:6px 10px;min-height:34px;font-size:13px}.fb-resolve-action{color:#25805a}.fb-manual-bulk-note{font-size:12px;margin:8px 0 12px}.fb-pill[class*="fb-handling-"]{font-size:12px;font-weight:600;line-height:1.5;padding:4px 8px;border-radius:5px;white-space:nowrap}.fb-processing-field{display:grid;gap:8px;min-width:0;font-weight:600;font-size:14px}.fb-processing-field>span{display:flex;gap:8px;align-items:center}.fb-processing-field b{font-size:11px;color:#8b6750;background:#f7f0e5;padding:1px 5px;border-radius:3px;font-weight:400}.fb-processing-field textarea{font-weight:400;box-sizing:border-box;width:100%;min-height:112px;border:1px solid #cfdad1;border-radius:7px;background:#fff;color:inherit;padding:11px 12px;line-height:1.65;resize:vertical}.fb-processing-field small{font-weight:400;color:#7b867f;text-align:right;font-variant-numeric:tabular-nums}.fb-processing-form-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px}.fb-quick-action-dialog{width:min(540px,calc(100vw - 32px));height:auto;max-height:calc(100dvh - 90px);align-self:center;position:relative}.fb-quick-action-overlay{display:flex;justify-content:center;align-items:center}.fb-quick-action-dialog .fb-drawer-body{padding:22px 24px}.fb-quick-action-dialog .fb-drawer-head{padding:18px 24px}.fb-quick-action-dialog h2{font-size:19px}.fb-quick-action-dialog .fb-processing-form-actions .fb-button{min-height:42px}.fb-unified-detail{width:min(960px,calc(100vw - 32px))!important;max-width:960px!important;display:flex!important;flex-direction:column;overflow:visible!important}.fb-unified-detail>.fb-drawer-head{flex:none;padding:17px 24px;border-bottom:1px solid #e5ebe6;background:#fff;border-radius:12px 12px 0 0}.fb-unified-detail>.fb-drawer-head h2{font-size:20px;margin:0}.fb-unified-detail>.fb-drawer-body{flex:1;min-height:0;overflow-y:auto;padding:22px 28px;scroll-padding:20px;overscroll-behavior:contain}.fb-unified-detail>.fb-drawer-body>.fb-detail-section{padding:18px 0;margin:0;border-bottom:1px solid #e9eee9}.fb-unified-detail .fb-detail-description .fb-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;font-size:15px;margin:12px 0 4px;max-height:none;overflow:visible}.fb-feedback-summary{padding:0 0 15px;margin-bottom:2px}.fb-feedback-summary-main{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.fb-feedback-summary-main>strong{font-size:17px}.fb-feedback-summary-main>span:not(.fb-pill){font-size:12px;color:#6b7b70}.fb-feedback-summary-meta{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:9px;color:#6a796f;font-size:12px}.fb-feedback-summary-meta>span{overflow-wrap:anywhere;max-width:100%}.fb-secondary-source-info{font-size:12px;color:#718077;padding:5px 0 12px}.fb-secondary-source-info>.fb-detail-overview{padding:12px 0}.fb-secondary-source-info .fb-detail-meta{grid-template-columns:repeat(3,minmax(0,1fr));font-size:12px}.fb-empty-image-line{font-size:12px;color:#7b877e;padding:9px 0;margin:0;border-bottom:1px solid #e9eee9}.fb-unified-detail .fb-detail-images{padding:15px 0}.fb-unified-detail .fb-thumbnails:empty{display:none}.fb-unified-detail .fb-handling-panel>.fb-detail-meta{display:none}.fb-unified-detail .fb-handling-panel>header{display:flex;gap:10px;align-items:center}.fb-unified-detail .fb-handling-panel>header h3{font-size:17px}.fb-unified-detail .fb-handling-panel>header>.fb-pill{font-size:11px}.fb-unified-detail .fb-handling-panel>h4{font-size:15px;margin-top:20px}.fb-handling-form{background:#f5f8f4;border:1px solid #dce7dc;border-radius:9px;padding:18px;margin:16px 0}.fb-handling-form>header{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.fb-handling-form>header>h4{margin:0 auto 0 0;font-size:16px}.fb-handling-form .fb-processing-field{margin:0}.fb-handling-commandbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.fb-unified-detail-footer{position:relative;flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px!important;border-top:1px solid #dfe7e0;background:#fff;z-index:4;border-radius:0 0 12px 12px}.fb-unified-detail-footer .fb-button{min-height:48px;padding:9px 15px}.fb-footer-command-slot{min-width:0;flex:1}.fb-handling-more{position:relative}.fb-handling-more>summary{list-style:none;cursor:pointer}.fb-handling-more>summary::-webkit-details-marker{display:none}.fb-handling-more-menu{position:absolute;bottom:calc(100% + 10px);left:0;min-width:180px;background:#fff;border:1px solid #d9e3da;border-radius:9px;box-shadow:0 8px 28px #1b392328;padding:6px;z-index:12;display:grid;gap:2px}.fb-handling-more-menu button{background:#fff;border:0;border-radius:5px;color:#34493b;text-align:left;padding:10px 12px;white-space:nowrap}.fb-handling-more-menu button:hover{background:#eff5ef}.fb-handling-more-menu button:disabled{opacity:.5;cursor:default}.fb-source-management{font-size:12px;color:#758179;margin:14px 0}.fb-source-management .fb-dialog-secondary{display:flex;gap:14px;padding-top:10px}.fb-handling-events li{position:relative;padding:15px 0 15px 16px;border-left:2px solid #e1ebe2;border-top:0;margin-left:3px}.fb-handling-events li:before{content:'';position:absolute;left:-5px;top:23px;width:8px;height:8px;border-radius:50%;background:#8eb59c;border:1px solid #fff}.fb-handling-events p{font-size:14px;line-height:1.75;margin:7px 0}.fb-handling-events header strong{font-size:13px;font-weight:600}.fb-handling-events time{font-size:11px}.somnus-feedback :focus-visible{outline:2px solid #2b7a54;outline-offset:3px}.fb-unified-detail .fb-server-analysis{margin-top:14px}.fb-unified-detail .fb-server-analysis summary{font-size:13px}.fb-quick-action-root .fb-overlay{z-index:1200}
-    @media(max-width:1050px){.fb-server-table td:nth-child(3){min-width:220px}.fb-server-table td:last-child{min-width:140px}.fb-unified-detail>.fb-drawer-body{padding:18px 22px}.fb-feedback-summary-meta{gap:5px 12px}.fb-unified-detail-footer{padding:10px 16px!important}.fb-unified-detail-footer .fb-button{padding:8px 12px}.fb-handling-commandbar{gap:7px}.fb-unified-detail{width:calc(100vw - 24px)!important}.fb-quick-action-dialog{width:min(540px,calc(100vw - 24px))}}
-
-    /* Direct-list reference layout: no action dialogs or claim workflow. */
-    .fb-app-direct-table{table-layout:auto;width:100%}.fb-app-direct-table th:nth-child(1),.fb-app-direct-table td:nth-child(1){width:140px;min-width:120px}.fb-app-direct-table th:nth-child(2),.fb-app-direct-table td:nth-child(2){width:150px;min-width:120px;overflow-wrap:anywhere}.fb-app-direct-table td:nth-child(3){width:auto;min-width:260px;max-width:700px}.fb-app-direct-table td:last-child{width:280px;min-width:250px;max-width:330px}.fb-direct-controls{min-width:225px;max-width:330px}.fb-direct-controls-fields{display:grid;grid-template-columns:minmax(94px,1fr) minmax(112px,1.2fr);gap:8px}.fb-direct-controls label{display:grid;gap:4px;font-size:11px;color:#738075;font-weight:400}.fb-direct-controls select,.fb-direct-priority select{box-sizing:border-box;width:100%;min-width:0;min-height:36px;border:1px solid #d9e1db;border-radius:5px;background:#fff;color:#34483b;padding:7px 8px;font-size:13px}.fb-direct-controls select:disabled,.fb-direct-priority select:disabled{background:#f4f6f4;color:#738075;opacity:1}.fb-direct-controls small{display:block;white-space:normal;line-height:1.45;max-width:100%;margin:5px 0 0!important;font-size:11px}.fb-direct-note{margin-top:6px;font-size:11px;color:#7d887f}.fb-direct-note summary{cursor:pointer}.fb-direct-note input{width:100%;box-sizing:border-box;min-width:0;border:1px solid #d9e1db;border-radius:5px;padding:7px 8px;margin-top:5px;font-size:12px}.fb-direct-message{color:#4c6c56}.fb-direct-controls .fb-link{font-size:11px;margin:4px 10px 0 0}.fb-direct-priority{width:108px}.fb-description-preview{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden!important;white-space:pre-wrap;overflow-wrap:anywhere;max-height:none!important}.fb-direct-attachment{margin-left:12px!important}.fb-manual-reference-table{font-size:13px;min-width:1160px}.fb-manual-reference-table th{white-space:nowrap;font-size:12px;padding:12px 13px}.fb-manual-reference-table td{vertical-align:top;padding:15px 13px;line-height:1.55}.fb-manual-reference-table td:nth-child(1){min-width:116px;width:116px}.fb-manual-reference-table td:nth-child(2){min-width:90px;max-width:110px;overflow-wrap:anywhere}.fb-manual-reference-table td:nth-child(3){min-width:120px;max-width:150px;overflow-wrap:anywhere}.fb-manual-reference-table td:nth-child(4){min-width:140px;max-width:170px}.fb-manual-reference-table td:nth-child(5){min-width:108px;width:108px}.fb-manual-reference-table td:nth-child(6){min-width:240px;width:30%;max-width:480px}.fb-manual-reference-table td:nth-child(7){min-width:245px;width:245px}.fb-manual-reference-table td:nth-child(8){min-width:88px;width:88px}.fb-manual-reference-table .fb-list-badges{gap:4px}.fb-manual-reference-table .fb-field-badge{font-size:11px;padding:3px 6px}.fb-manual-reference-table .fb-list-summary{margin:0 0 6px;line-height:1.6}.fb-manual-reference-table td small{display:block;font-size:11px;color:#79857d;margin-top:5px}.fb-original-edit-panel[open]{border:1px solid #dce6dc;border-radius:7px;padding:12px 16px;margin-top:12px}.fb-original-edit-panel[open]>summary{font-weight:600;color:#2e6d4c}.fb-original-edit-panel .fb-issue-editor{padding:14px 0}.fb-app-direct-table .fb-link,.fb-manual-reference-table .fb-link{font-size:12px;line-height:1.5}.fb-direct-controls :focus-visible,.fb-direct-priority :focus-visible{outline:2px solid #2b7a54;outline-offset:2px}
-    @media(max-width:1050px){.fb-app-direct-table td:nth-child(3){min-width:230px}.fb-app-direct-table td:last-child{min-width:220px;width:235px}.fb-direct-controls{min-width:210px}.fb-direct-controls-fields{gap:6px;grid-template-columns:minmax(85px,1fr) minmax(100px,1.1fr)}}
-
-    /* Independent App (4 columns) and manual (8 columns) table geometry.
-       These tables deliberately carry neither legacy fb-workbench-table nor fb-server-table. */
-    .fb-workspace table.fb-feedback-data-table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:13px;line-height:1.55}
-    .fb-workspace table.fb-feedback-data-table :is(th,td){box-sizing:border-box;width:auto;min-width:0;max-width:none;padding:13px 12px;vertical-align:top;overflow:hidden;text-overflow:ellipsis}
-    .fb-workspace table.fb-feedback-data-table th{background:#f5f7f3;color:#66766a;font-size:12px;font-weight:600;line-height:20px;white-space:nowrap;border-bottom:1px solid #dfe7df}
-    .fb-workspace table.fb-feedback-data-table td{border-bottom:1px solid #e8ede7;color:#33463a;overflow-wrap:normal;word-break:normal}
-    .fb-workspace table.fb-feedback-data-table td>strong{display:block;max-width:100%;font-size:13px;font-weight:600;color:#304b3a;line-height:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .fb-workspace table.fb-feedback-data-table td small{display:block;font-size:11px;color:#7b887e;line-height:18px;margin-top:4px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-    .fb-workspace table.fb-feedback-data-table td.fb-cell-record,.fb-workspace table.fb-feedback-data-table .fb-record-date,.fb-workspace table.fb-feedback-data-table .fb-record-reference{white-space:nowrap;word-break:normal;overflow-wrap:normal}
-    .fb-workspace table.fb-feedback-data-table .fb-record-reference{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
-    .fb-workspace table.fb-feedback-data-table .fb-record-date{font-variant-numeric:tabular-nums}
-    .fb-workspace table.fb-app-list-table{min-width:1140px}
-    .fb-workspace table.fb-app-list-table col.fb-col-record{width:128px}
-    .fb-workspace table.fb-app-list-table col.fb-col-uid{width:188px}
-    .fb-workspace table.fb-app-list-table col.fb-col-app-device{width:192px}
-    .fb-workspace table.fb-app-list-table col.fb-col-description{width:auto}
-    .fb-workspace table.fb-app-list-table col.fb-col-processing{width:232px}
-    .fb-workspace table.fb-manual-list-table{min-width:1280px}
-    .fb-workspace table.fb-manual-list-table col.fb-col-record{width:128px}
-    .fb-workspace table.fb-manual-list-table col.fb-col-author{width:104px}
-    .fb-workspace table.fb-manual-list-table col.fb-col-customer{width:144px}
-    .fb-workspace table.fb-manual-list-table col.fb-col-device{width:154px}
-    .fb-workspace table.fb-manual-list-table col.fb-col-priority{width:108px}
-    .fb-workspace table.fb-manual-list-table col.fb-col-description{width:auto}
-    .fb-workspace table.fb-manual-list-table col.fb-col-processing{width:216px}
-    .fb-workspace table.fb-manual-list-table col.fb-col-actions{width:92px}
-    .fb-workspace table.fb-manual-list-table td:nth-child(3),.fb-workspace table.fb-app-list-table td:nth-child(2){overflow-wrap:anywhere}
-    .fb-workspace table.fb-feedback-data-table .fb-list-summary{margin:0 0 6px;max-width:100%;font-size:13px;line-height:1.65;color:#304137}
-    .fb-workspace table.fb-feedback-data-table .fb-description-preview{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;-webkit-line-clamp:3;max-width:100%}
-    .fb-workspace table.fb-feedback-data-table .fb-list-badges{gap:4px;min-width:0;max-width:100%}
-    .fb-workspace table.fb-feedback-data-table .fb-field-badge{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;padding:3px 5px;line-height:17px}
-    .fb-workspace table.fb-feedback-data-table .fb-link{font-size:12px;line-height:19px;white-space:nowrap}
-    .fb-workspace table.fb-feedback-data-table .fb-direct-controls{width:100%;min-width:0;max-width:none}
-    .fb-workspace table.fb-feedback-data-table .fb-direct-controls-fields{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:6px;align-items:center}
-    .fb-workspace table.fb-feedback-data-table .fb-direct-controls-fields label{position:relative;display:block;min-width:0;max-width:100%;margin:0}
-    .fb-workspace table.fb-feedback-data-table .fb-direct-field-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-    .fb-workspace table.fb-feedback-data-table .fb-direct-controls select{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:33px;min-height:33px;padding:5px 19px 5px 7px;border-radius:6px;font-size:12px;font-weight:500;line-height:20px;text-overflow:ellipsis}
-    .fb-workspace table.fb-feedback-data-table .fb-direct-priority{width:100%;min-width:0;max-width:100%}
-    .fb-workspace table.fb-feedback-data-table .fb-direct-priority select{box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:33px;min-height:33px;padding:5px 17px 5px 6px;font-size:12px;border-radius:6px}
-    .fb-workspace table.fb-feedback-data-table .fb-direct-note{font-size:10px;line-height:16px;margin-top:5px}
-    .fb-workspace table.fb-feedback-data-table .fb-direct-note input{font-size:12px}
-    .fb-workspace table.fb-feedback-data-table .fb-direct-controls small{white-space:normal;overflow-wrap:anywhere;font-size:11px;margin-top:5px}
-    .fb-workspace.fb-workspace select.fb-direct-status[data-status="new"],.fb-workspace.fb-workspace .fb-handling-new,.fb-workspace.fb-workspace .fb-pill.new,.fb-workspace.fb-workspace .fb-status-chip.new{background:#fff1f2;color:#9f2635;border-color:#e7a3ad}
-    .fb-workspace.fb-workspace select.fb-direct-status[data-status="in_progress"],.fb-workspace.fb-workspace .fb-handling-in_progress,.fb-workspace.fb-workspace .fb-pill.in_progress,.fb-workspace.fb-workspace .fb-status-chip.in_progress{background:#edf4ff;color:#235da8;border-color:#aac5eb}
-    .fb-workspace.fb-workspace select.fb-direct-status[data-status="resolved"],.fb-workspace.fb-workspace .fb-handling-resolved,.fb-workspace.fb-workspace .fb-pill.resolved,.fb-workspace.fb-workspace .fb-status-chip.resolved{background:#edf7ef;color:#24653b;border-color:#a9cdb1}
-    .fb-workspace.fb-workspace select.fb-direct-status[data-status="deferred"],.fb-workspace.fb-workspace .fb-handling-deferred,.fb-workspace.fb-workspace .fb-pill.deferred,.fb-workspace.fb-workspace .fb-status-chip.deferred{background:#fff4e5;color:#8b5016;border-color:#e5bf89}
-    .fb-workspace.fb-workspace select.fb-direct-status[data-status="closed"],.fb-workspace.fb-workspace .fb-handling-closed,.fb-workspace.fb-workspace .fb-pill.closed,.fb-workspace.fb-workspace .fb-status-chip.closed{background:#f0f2f4;color:#525d6c;border-color:#c3cad3}
-    .fb-workspace .fb-direct-controls select.fb-direct-status:disabled{opacity:1;cursor:default}
-    .fb-workspace.fb-workspace select.fb-direct-status option{background:#fff;color:#293b30;font-weight:400}
-    .fb-workspace.fb-workspace .fb-handling-dot.new{background:#c54b5c}.fb-workspace.fb-workspace .fb-handling-dot.in_progress{background:#397ac9}.fb-workspace.fb-workspace .fb-handling-dot.resolved{background:#398653}.fb-workspace.fb-workspace .fb-handling-dot.deferred{background:#c38632}.fb-workspace.fb-workspace .fb-handling-dot.closed{background:#7d8794}
-    .fb-workspace table.fb-feedback-data-table select:focus-visible{outline:2px solid #2b7a54;outline-offset:2px}
-
-    .fb-workspace table.fb-feedback-data-table .fb-preserved-result{margin:7px 0;padding:6px 8px;border:1px solid #d7e6d4;border-radius:5px;background:#f0f7eb;color:#41613c;font-size:11px;line-height:17px;max-width:100%;overflow:hidden}.fb-workspace table.fb-feedback-data-table .fb-preserved-result b{display:inline;font-weight:600;margin-right:6px}.fb-workspace table.fb-feedback-data-table .fb-preserved-result span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
-
-    .fb-workspace .fb-progress-composer{display:grid;gap:8px;margin-top:6px;min-width:0}.fb-workspace .fb-progress-composer>label{display:grid;gap:4px;min-width:0}.fb-workspace .fb-progress-composer textarea{box-sizing:border-box;width:100%;min-width:0;resize:vertical;min-height:64px;border:1px solid #b8c8be;border-radius:6px;padding:8px;font:inherit;line-height:1.45;background:#fff;color:#24372c}.fb-workspace .fb-progress-composer .fb-progress-attach{display:flex;align-items:flex-start;font-size:11px;line-height:1.5;gap:5px}.fb-workspace .fb-progress-actions{display:flex;gap:6px;flex-wrap:wrap}.fb-workspace .fb-progress-actions .fb-button{min-height:32px;padding:5px 8px}.fb-workspace .fb-latest-progress{margin-top:7px;padding:6px 8px;border-left:2px solid #81b995;background:#f1f7f2;border-radius:4px;min-width:0}.fb-workspace .fb-latest-progress header{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline;font-size:11px;color:#466650}.fb-workspace .fb-latest-progress time{color:#607368;font-variant-numeric:tabular-nums}.fb-workspace .fb-latest-progress p{margin:3px 0 0;font-size:12px;line-height:1.5;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.fb-workspace .fb-progress-composer textarea:focus-visible,.fb-workspace .fb-progress-attach input:focus-visible{outline:2px solid #2b8053;outline-offset:2px}
-
-    .fb-workspace .fb-direct-note .fb-progress-attach input{width:14px;height:14px;min-width:14px;padding:0;margin:2px 0 0;accent-color:#2b8053}
-    .fb-workspace .fb-analysis-grid.fb-overview-chart-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .fb-workspace .fb-overview-chart-pair>.fb-card{height:auto;max-height:none;min-height:235px}
-    .fb-workspace .fb-overview-chart-pair .fb-chart-scroll{flex:1 1 auto;max-height:360px}
-    .fb-followup-coverage{border-top:1px solid var(--fb-border);padding-top:15px;margin-top:14px}
-    .fb-followup-coverage>div:first-child{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-    .fb-followup-coverage>div:first-child b{font-variant-numeric:tabular-nums}
-    .fb-classification-state-links,.fb-followup-cohorts{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0}
-    .fb-workspace .fb-classification-state-links button,.fb-workspace .fb-followup-cohorts button{font:inherit;font-size:12px;line-height:1.4;border:1px solid var(--fb-border);border-radius:5px;background:var(--fb-surface,#fff);color:var(--fb-text);padding:5px 9px;cursor:pointer}
-    .fb-workspace .fb-classification-state-links button:disabled,.fb-workspace .fb-followup-cohorts button:disabled{color:var(--fb-muted);cursor:default}
-    .fb-workspace .fb-classification-state-links button:hover:enabled,.fb-workspace .fb-followup-cohorts button:hover:enabled{border-color:#588a70;background:#eff7f2}
-    .fb-followup-coverage details{font-size:12px;color:var(--fb-muted);line-height:1.6}
-    .fb-followup-coverage summary,.fb-server-business-update summary{cursor:pointer}
-    .fb-workspace .fb-handling-dot.new{background:#bc574d}
-    @container(max-width:680px){.fb-workspace .fb-analysis-grid.fb-overview-chart-pair{grid-template-columns:minmax(0,1fr)}}
-
-    .fb-classification-form fieldset { display: grid; gap: 12px; min-width: 0; margin: 0; padding: 12px 16px 16px; border: 1px solid #d4dfd8; border-radius: 8px; }
-    .fb-classification-form legend { padding: 0 5px; font-weight: 600; }
-    .fb-classification-form .fb-field { min-width: 0; }
-    .fb-classification-form textarea { resize: vertical; }
-    .fb-classification-review > .fb-inline, .fb-classification-form .fb-inline { flex-wrap: wrap; gap: 8px; }
-
-    /* Keep input focus rings clear of the original-content save action. */
-    .fb-workspace .fb-issue-editor{display:flex;flex-direction:column;gap:14px;min-width:0}.fb-workspace .fb-issue-editor>h3,.fb-workspace .fb-issue-editor>.fb-form-row{margin-bottom:0}.fb-workspace .fb-issue-editor>.fb-field{padding:2px;min-width:0}.fb-workspace .fb-original-edit-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:4px;padding:6px 2px 2px;min-width:0}.fb-workspace .fb-original-edit-actions>.fb-notice{margin:0;flex:1 1 200px}.fb-workspace .fb-direct-controls{display:flex;flex-direction:column;gap:9px;min-width:0}.fb-workspace table.fb-feedback-data-table .fb-direct-controls-fields{gap:7px}.fb-workspace table.fb-feedback-data-table .fb-direct-note{margin-top:0;padding-top:7px;border-top:1px solid #e4ebe6}.fb-workspace .fb-direct-controls>.fb-latest-progress{margin-top:0}.fb-workspace .fb-direct-controls .fb-add-progress{margin:0;min-height:28px;text-align:left}.fb-workspace .fb-direct-controls>.fb-direct-message:not(.fb-sr-only){padding:6px 8px;border-radius:4px;background:#f5f7f5;margin:0!important;overflow-wrap:anywhere}.fb-workspace .fb-direct-controls .fb-progress-composer{padding:3px 2px 2px;gap:10px}.fb-workspace .fb-direct-controls .fb-progress-actions{padding-top:2px;gap:8px}.fb-workspace .fb-direct-controls .fb-progress-actions .fb-link{margin:0;min-height:32px}.fb-workspace .fb-direct-controls>.fb-sr-only{margin:0!important}
-    @media(max-width:600px){.fb-workspace .fb-original-edit-actions{align-items:stretch}.fb-workspace .fb-original-edit-actions>.fb-button{min-height:40px}.fb-workspace .fb-progress-actions>.fb-button{flex:1 1 80px}}
-
-    .fb-workspace .fb-workflow-dialog-overlay{z-index:1300}.fb-workspace .fb-workflow-dialog{width:min(620px,calc(100vw - 32px));height:auto;max-height:calc(100dvh - var(--fb-host-caption-inset,0px) - 40px);display:flex;flex-direction:column;min-width:0}.fb-workspace .fb-workflow-dialog .fb-drawer-head,.fb-workspace .fb-workflow-dialog .fb-drawer-foot{flex:none}.fb-workspace .fb-workflow-dialog .fb-drawer-body{overflow:auto;min-height:0;padding:20px;display:flex;flex-direction:column;gap:14px}.fb-workspace .fb-workflow-dialog .fb-drawer-foot{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;padding:14px 20px;border-top:1px solid #e1e8e2}.fb-workspace .fb-workflow-dialog textarea{box-sizing:border-box;width:100%;min-width:0;padding:10px;line-height:1.6;resize:vertical}.fb-workspace .fb-workflow-dialog .fb-field{margin:0;padding:2px;display:grid;gap:7px}.fb-workspace .fb-previous-value{padding:12px;background:#f2f6f3;border-radius:6px;overflow-wrap:anywhere}.fb-workspace .fb-result-region{margin-top:8px;min-width:0}.fb-workspace .fb-result-region .fb-preserved-result p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}.fb-workspace .fb-event-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}.fb-workspace .fb-workflow-dialog textarea:focus-visible{outline:2px solid #2b8053;outline-offset:2px}@media(max-width:600px){.fb-workspace .fb-workflow-dialog{width:calc(100vw - 16px);max-height:calc(100dvh - 24px)}.fb-workspace .fb-workflow-dialog .fb-drawer-body{padding:16px}.fb-workspace .fb-workflow-dialog .fb-drawer-foot{padding:12px 16px}.fb-workspace .fb-workflow-dialog .fb-drawer-foot>.fb-button{flex:1 1 130px;min-height:42px}}
-
-    .fb-workspace .fb-latest-progress-actions{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}.fb-workspace .fb-latest-progress-actions .fb-event-actions{margin:0;gap:10px}.fb-workspace .fb-latest-progress-actions .fb-link{margin:0;min-height:28px}.fb-workspace .fb-latest-progress-status{font-size:11px;line-height:1.5;margin-top:5px;color:#607368;overflow-wrap:anywhere}.fb-workspace .fb-latest-progress-status .fb-link{margin:0 0 0 6px}
-
-    /* Test workspace design: original content and history stay primary; controls have one rail. */
-    .fb-workspace .fb-unified-detail{width:min(1020px,calc(100vw - 32px));max-width:none;border-radius:12px 0 0 12px;background:#fff;box-shadow:-12px 0 50px #17362725}.fb-workspace .fb-unified-detail>.fb-drawer-head{padding:22px 26px;border-bottom:1px solid #e3e9de}.fb-workspace .fb-unified-detail>.fb-drawer-head h2{font-size:19px;font-weight:600;line-height:1.5}.fb-workspace .fb-unified-detail>.fb-drawer-body{padding:0;min-height:0;overflow:auto}.fb-workspace .fb-detail-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;align-items:start;min-height:100%;min-width:0}.fb-workspace .fb-detail-main{padding:24px 28px 32px;min-width:0}.fb-workspace .fb-detail-rail{align-self:stretch;padding:24px 20px;background:#fafcf8;border-left:1px solid #e3e9de;min-width:0}.fb-workspace .fb-rail-source{display:grid;gap:5px;padding-bottom:18px;border-bottom:1px solid #e3e9de;font-size:12px}.fb-workspace .fb-rail-source small{font-size:11px;color:#7f9180;overflow-wrap:anywhere}.fb-workspace .fb-rail-controls{display:flex;flex-direction:column;gap:18px;margin:20px 0;min-width:0}.fb-workspace .fb-detail-rail .fb-direct-controls{max-width:none;width:100%;gap:10px}.fb-workspace .fb-detail-rail .fb-direct-controls-fields{display:grid;grid-template-columns:1fr;gap:17px}.fb-workspace .fb-detail-rail .fb-direct-field-label{position:static;display:block;width:auto;height:auto;padding:0;margin:0;clip:auto;clip-path:none;white-space:normal;overflow:visible;font-size:11px;color:#7c8e75}.fb-workspace .fb-detail-rail .fb-direct-controls-fields label{display:grid;gap:7px}.fb-workspace .fb-detail-rail .fb-direct-priority{width:100%;max-width:none}.fb-workspace .fb-detail-rail .fb-direct-priority::before{content:'\u4F18\u5148\u7EA7';display:block;font-size:11px;color:#7c8e75;margin-bottom:7px}.fb-workspace .fb-rail-metadata{padding-top:18px;border-top:1px solid #e3e9de;font-size:11px;color:#7f9180}.fb-workspace .fb-rail-metadata>summary{cursor:pointer;color:#52794f;min-height:28px}.fb-workspace .fb-detail-rail .fb-detail-meta{grid-template-columns:1fr;gap:13px;margin-top:12px}.fb-workspace .fb-detail-rail .fb-detail-meta dd{font-size:12px;color:#486346;overflow-wrap:anywhere}.fb-workspace .fb-detail-rail .fb-detail-section{margin-top:16px;padding-bottom:12px}.fb-workspace .fb-detail-rail .fb-mobile-fields{display:grid;grid-template-columns:1fr;gap:10px}.fb-workspace .fb-unified-detail>.fb-drawer-foot{flex:none;padding:14px 24px;border-top:1px solid #e3e9de;background:#fbfcf8;gap:10px;min-height:66px}.fb-workspace .fb-detail-main .fb-detail-section h3{font-size:14px;color:#304f39}.fb-workspace .fb-detail-main .fb-server-original,.fb-workspace .fb-detail-main .fb-detail-description>.fb-text{font-size:14px;line-height:1.95;color:#31493a}.fb-workspace .fb-detail-main .fb-result-region{margin:6px 0 22px}.fb-workspace .fb-detail-main .fb-result-region .fb-preserved-result{padding:15px 18px;border:1px solid #dce8d6;border-left:3px solid #8fb381;border-radius:8px;background:#f0f6eb}.fb-workspace .fb-detail-main .fb-result-region .fb-preserved-result p{display:block;overflow:visible;-webkit-line-clamp:unset;max-height:none;font-size:13px}.fb-workspace .fb-detail-main .fb-latest-progress{padding:14px 17px;border:1px solid #dfe9d6;border-radius:8px;background:#f4f8ef;margin-bottom:10px}.fb-workspace .fb-detail-main .fb-latest-progress p{font-size:13px;-webkit-line-clamp:3;line-height:1.8}.fb-workspace .fb-detail-main .fb-handling-panel{border-bottom:0;margin:0;padding-bottom:0}.fb-workspace .fb-detail-main .fb-handling-panel>h4{font-size:14px;font-weight:600;margin-top:26px;margin-bottom:18px;color:#314d39}.fb-workspace .fb-handling-events{list-style:none;padding:0;margin:0}.fb-workspace .fb-handling-events>li{position:relative;margin:0 0 0 4px;padding:0 0 24px 22px;border-left:1px solid #dce6d3}.fb-workspace .fb-handling-events>li::before{content:'';position:absolute;top:5px;left:-4px;width:7px;height:7px;border-radius:50%;background:#a7ba9d;box-shadow:0 0 0 3px #fff}.fb-workspace .fb-handling-events>li>header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px}.fb-workspace .fb-handling-events>li>header strong{font-size:12px;font-weight:600;color:#43613c}.fb-workspace .fb-handling-events time{font-size:10px;color:#8e9e87;font-variant-numeric:tabular-nums}.fb-workspace .fb-handling-events .fb-text{font-size:12px;line-height:1.8;color:#6b805f}.fb-workspace .fb-history-diffs{display:grid;gap:10px;margin-top:10px;min-width:0}.fb-workspace .fb-history-diff>strong{display:block;font-size:11px;color:#718568;margin-bottom:5px}.fb-workspace .fb-history-diff-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid #e4e9dd;border-radius:6px;overflow:hidden}.fb-workspace .fb-history-diff-columns>section{padding:10px 12px;background:#faf4f1;min-width:0;color:#957a70}.fb-workspace .fb-history-diff-columns>section+section{background:#f0f6eb;border-left:1px solid #e4e9dd;color:#5e8056}.fb-workspace .fb-history-diff-columns small{font-size:10px;color:inherit;opacity:.8}.fb-workspace .fb-history-diff-columns p{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font-size:12px;line-height:1.75;margin:5px 0 0}.fb-workspace .fb-history-diff>details>summary{font-size:11px;color:#5c7d50;cursor:pointer;margin-bottom:6px}.fb-workspace .fb-return-queue{width:100%;margin-top:8px}.fb-workspace .fb-table th{font-weight:500;font-size:11px;color:#84937d;background:#f7faf3}.fb-workspace table.fb-feedback-data-table td{padding-top:18px;padding-bottom:18px}.fb-workspace table.fb-feedback-data-table tbody tr:hover{background:#fafcf7}.fb-workspace .fb-stat-grid .fb-stat{padding:20px 22px;border-radius:10px}.fb-workspace .fb-stat-grid .fb-stat:first-child{background:#edf5e9;border-color:#d4e4cd}.fb-workspace .fb-chart-toolbar{margin-top:18px;margin-bottom:12px}.fb-workspace .fb-server-style-grid,.fb-workspace .fb-handling-overview{gap:20px}.fb-workspace .fb-workflow-dialog{border-radius:12px;box-shadow:0 20px 70px #17362725}.fb-workspace .fb-workflow-dialog .fb-drawer-head{padding:20px 24px}.fb-workspace .fb-workflow-dialog .fb-drawer-foot{background:#fafcf7}
-    @media(max-width:800px){.fb-workspace .fb-unified-detail{width:calc(100vw - 16px);border-radius:8px}.fb-workspace .fb-detail-layout{grid-template-columns:1fr}.fb-workspace .fb-detail-rail{grid-row:1;border-left:0;border-bottom:1px solid #e3e9de;padding:16px 20px}.fb-workspace .fb-rail-source{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px}.fb-workspace .fb-rail-controls{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:12px;margin:12px 0}.fb-workspace .fb-detail-rail .fb-direct-controls-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.fb-workspace .fb-rail-metadata{padding-top:10px}.fb-workspace .fb-detail-rail .fb-detail-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fb-workspace .fb-detail-main{padding:20px}.fb-workspace .fb-history-diff-columns{grid-template-columns:1fr}.fb-workspace .fb-history-diff-columns>section+section{border-left:0;border-top:1px solid #e4e9dd}.fb-workspace .fb-unified-detail>.fb-drawer-head{padding:18px 20px}.fb-workspace .fb-unified-detail>.fb-drawer-foot{padding:12px 20px}.fb-workspace .fb-stat-grid .fb-stat{padding:16px}}
-    @media(max-width:520px){.fb-workspace .fb-rail-controls{grid-template-columns:1fr}.fb-workspace .fb-detail-rail .fb-detail-meta{grid-template-columns:1fr}.fb-workspace .fb-detail-main{padding:18px 16px}.fb-workspace .fb-stat-grid .fb-stat{padding:14px}}
-
-    .fb-workspace .fb-list-followup{margin-top:10px;padding-top:8px;border-top:1px solid #e3e8e4;min-width:0;color:#53645b;font-size:12px}.fb-workspace .fb-list-followup small{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}.fb-workspace .fb-list-followup time{font-variant-numeric:tabular-nums;color:#66766e}.fb-workspace .fb-list-followup p{margin:4px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;line-height:1.5}
-
-    .fb-workspace .fb-app-user-context,.fb-workspace .fb-app-device-context{display:flex;flex-direction:column;gap:5px;min-width:0;overflow-wrap:anywhere}
-    .fb-workspace .fb-app-context-uid{font-variant-numeric:tabular-nums;font-size:13px}.fb-workspace .fb-app-device{padding:5px 0;border-bottom:1px solid #e6ece7}.fb-workspace .fb-app-device strong{font-size:13px}.fb-workspace .fb-app-device small{display:block;margin-top:3px}.fb-workspace .fb-app-device-relation{color:#526a5a}.fb-workspace .fb-app-device-context details summary{cursor:pointer;color:#28734e;font-size:12px}.fb-workspace .fb-app-context-section>header{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}.fb-workspace .fb-app-context-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fb-workspace .fb-app-context-cards>section{padding:12px 14px;border:1px solid #e0e8e0;border-radius:10px;background:#fbfdfb;min-width:0}.fb-workspace .fb-app-context-cards h4{margin:0 0 9px;font-size:14px}.fb-workspace .fb-app-device-technical{margin-top:12px}.fb-workspace .fb-app-device-technical>summary{cursor:pointer;color:#526a5a}.fb-workspace .fb-app-device-technical dl+dl{border-top:1px solid #e2e9e3;padding-top:10px}.fb-workspace .fb-app-device-technical dd{overflow-wrap:anywhere}@media(max-width:800px){.fb-workspace .fb-app-context-cards{grid-template-columns:1fr}}
-
-    .fb-workspace .fb-app-context-example{padding:14px 18px;margin:12px 0}.fb-workspace .fb-app-context-example>summary{cursor:pointer;font-weight:600;color:#355d43}.fb-workspace .fb-app-context-example>summary .fb-pill{margin-left:8px;font-weight:400}.fb-workspace .fb-app-context-example>h3{font-size:15px;margin:18px 0 8px}
-
-    .fb-workspace .fb-app-contact{overflow-wrap:anywhere;line-height:1.45}.fb-workspace .fb-app-device-context{gap:4px}.fb-workspace .fb-app-device{padding:3px 0}.fb-workspace .fb-app-device strong{display:block;line-height:1.4}.fb-workspace .fb-app-device small{font-variant-numeric:tabular-nums;color:#64746b}
-
-    .fb-workspace .fb-app-context-notice{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;font-size:13px}.fb-workspace .fb-context-diagnostic{font-size:12px}.fb-workspace .fb-context-diagnostic summary{cursor:pointer;color:#627469}.fb-workspace .fb-context-diagnostic dl{margin:6px 0;display:grid;gap:5px}.fb-workspace .fb-context-diagnostic dl>div{display:flex;gap:10px}.fb-workspace .fb-context-diagnostic dt{color:#738178}.fb-workspace .fb-context-diagnostic dd{margin:0;font-family:monospace;overflow-wrap:anywhere}
-
-    .fb-app-content{display:grid;gap:9px}.fb-app-content strong{font-size:12px;color:#486054}.fb-original-preview p{margin:4px 0 0}.fb-ai-preview{border-left:3px solid #b5d4c5;padding:4px 10px;background:#f4f9f6;border-radius:0 6px 6px 0}.fb-ai-preview p{margin:4px 0;font-size:13px;line-height:1.65;color:#526259;white-space:pre-wrap;overflow-wrap:anywhere}.fb-content-tags{display:flex;flex-wrap:wrap;gap:5px}.fb-content-tags span{font-size:11px;background:#f1f5f3;border:1px solid #e0e9e4;border-radius:5px;padding:2px 6px;color:#5b6a62}.fb-page-presentation{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #e6ece8}.fb-page-presentation label{display:flex;align-items:center;gap:6px;font-size:12px}.fb-page-presentation select{padding:5px;border:1px solid #dbe5df;border-radius:6px;background:#fff}.fb-page-presentation p{width:100%;margin:0;font-size:12px;color:#627169}.fb-duplicate-group{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0;padding:7px;background:#f5f8fc;border-radius:6px;font-size:12px;color:#52637c}.fb-app-list-table tr[hidden]{display:none}.fb-app-list-table .fb-record-date{white-space:normal;line-height:1.6}.fb-server-original{white-space:pre-wrap;overflow-wrap:anywhere}
-
-    /* Daily App feedback work views: scoped, compact, keyboard-first controls. */
-    .somnus-feedback .fb-work-views { padding: 14px 18px; border: 1px solid #dbe9e2; border-radius: 12px; background: #fff; margin: 12px 0; min-width: 0; }
-    .somnus-feedback .fb-work-view-row, .somnus-feedback .fb-work-view-row nav, .somnus-feedback .fb-work-exception-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
-    .somnus-feedback .fb-work-view-row { justify-content: space-between; gap: 12px; }
-    .somnus-feedback .fb-work-view-row > span, .somnus-feedback .fb-work-exception-row > span { color: #546b60; font-size: 12px; }
-    .somnus-feedback .fb-work-views button { padding: 7px 12px; min-height: 36px; border: 1px solid #cddfd5; border-radius: 8px; color: #315c46; background: #fff; font: inherit; font-size: 13px; cursor: pointer; touch-action: manipulation; }
-    .somnus-feedback .fb-work-views button:hover:not(:disabled) { border-color: #278859; background: #f0f8f3; }
-    .somnus-feedback .fb-work-views button[aria-pressed="true"] { border-color: #247b50; color: #fff; background: #247b50; font-weight: 600; }
-    .somnus-feedback .fb-work-views button[aria-pressed="true"]:hover:not(:disabled), .somnus-feedback .fb-work-views button[aria-pressed="true"]:focus-visible { border-color: #1c6540; color: #fff; background: #1c6540; }
-    .somnus-feedback .fb-work-views button:disabled { cursor: not-allowed; color: #718479; background: #f4f7f5; border-color: #dfe7e2; }
-    .somnus-feedback .fb-work-exception-row { padding-top: 10px; margin-top: 10px; border-top: 1px solid #edf2ef; }
-    .somnus-feedback .fb-work-exception-row button { min-height: 32px; padding: 5px 10px; }
-    .somnus-feedback .fb-work-views p { margin: 10px 0 0; }
-    .somnus-feedback .fb-analysis-progress { margin-top: 12px; width: 100%; min-width: 0; }
-    .somnus-feedback .fb-analysis-progress > div:first-child { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
-    .somnus-feedback .fb-analysis-progress strong { color: #284f3b; font-size: 14px; }
-    .somnus-feedback .fb-analysis-progress b { font-variant-numeric: tabular-nums; }
-    .somnus-feedback .fb-analysis-progress > div:first-child > span { color: #546b60; font-size: 12px; }
-    .somnus-feedback .fb-analysis-progress progress { display: block; width: 100%; height: 7px; margin: 8px 0; accent-color: #278859; border: 0; border-radius: 4px; overflow: hidden; }
-    .somnus-feedback .fb-analysis-progress progress::-webkit-progress-bar { background: #e7efe9; }
-    .somnus-feedback .fb-analysis-progress progress::-webkit-progress-value { background: #278859; border-radius: 4px; }
-    .somnus-feedback .fb-analysis-progress p { color: #546b60; font-size: 12px; line-height: 1.6; margin: 8px 0; overflow-wrap: anywhere; }
-    .somnus-feedback .fb-classification-state-links { display: flex; flex-wrap: wrap; gap: 6px; }
-    .somnus-feedback .fb-classification-state-links button { min-height: 34px; font-variant-numeric: tabular-nums; }
-    .somnus-feedback .fb-server-business-update { display: block; min-width: 0; }
-    .somnus-feedback .fb-server-business-update > div:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-    .somnus-feedback .fb-server-business-update details { margin-top: 10px; }
-    .somnus-feedback .fb-server-stale { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; overflow-wrap: anywhere; }
-    .somnus-feedback .fb-work-empty { padding: 32px 18px; text-align: center; }
-    .somnus-feedback .fb-work-empty > strong { display: block; font-size: 15px; color: #31523f; }
-    .somnus-feedback .fb-work-empty > p { margin: 10px auto 16px; max-width: 42em; color: #546b60; line-height: 1.7; overflow-wrap: anywhere; }
-    .somnus-feedback .fb-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-    .somnus-feedback .fb-work-views button:focus-visible, .somnus-feedback .fb-classification-state-links button:focus-visible, .somnus-feedback .fb-server-business-update summary:focus-visible, .somnus-feedback .fb-work-empty button:focus-visible, .somnus-feedback .fb-server-unavailable button:focus-visible { outline: 2px solid #237b50; outline-offset: 3px; }
-    @media (max-width: 720px) {
-     .somnus-feedback .fb-work-views { padding: 12px; }
-     .somnus-feedback .fb-work-view-row { align-items: flex-start; }
-     .somnus-feedback .fb-work-view-row > nav { width: 100%; }
-     .somnus-feedback .fb-work-view-row > nav button { flex: 1 1 auto; }
-     .somnus-feedback .fb-work-exception-row > span { flex-basis: 100%; }
-     .somnus-feedback .fb-analysis-progress > div:first-child > span { flex-basis: 100%; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-     .somnus-feedback .fb-work-views *, .somnus-feedback .fb-analysis-progress * { animation: none !important; transition: none !important; }
-    }
-
-    /* Feedback list clarity: page-scoped controls, export, and association footnote. */
-    .fb-workspace .fb-page-presentation{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #e6ece8}
-    .fb-workspace .fb-page-presentation-title{font-size:12px;font-weight:600;color:var(--fb-text)}
-    .fb-workspace .fb-page-presentation label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--fb-muted)}
-    .fb-workspace .fb-page-presentation select{padding:5px 8px;border:1px solid #dbe5df;border-radius:6px;background:#fff;font-size:12px;min-height:30px}
-    .fb-workspace .fb-page-presentation p{width:100%;margin:0;font-size:12px;color:var(--fb-muted);line-height:1.6}
-    .fb-workspace .fb-list-header-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-    .fb-workspace .fb-list-header-tools .fb-inline{margin:0}
-    .fb-workspace .fb-list-header-tools .fb-button{white-space:nowrap}
-    .fb-workspace .fb-pagination label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--fb-muted)}
-    .fb-workspace .fb-pagination select{padding:4px 8px;border:1px solid #dbe5df;border-radius:6px;background:#fff;font-size:12px}
-    .fb-workspace .fb-list-footnote{margin:0;padding:10px 18px 4px;font-size:12px}
-    .fb-workspace .fb-server-filters label small{font-weight:400;color:var(--fb-muted);font-size:11px}
-    @media (max-width:720px){
-     .fb-workspace .fb-list-header{flex-wrap:wrap;gap:8px}
-     .fb-workspace .fb-list-header-tools{width:100%;justify-content:flex-start}
-     .fb-workspace .fb-page-presentation{padding:10px 12px;gap:8px}
+        css = `.somnus-feedback { padding:24px; width:100%; height:100%; min-height:0; min-width:0; flex:1 1 auto; overflow-y:auto; overscroll-behavior:contain; color:#23483d; background:#f5f9f7; font:inherit; font-size:14px; line-height:1.6; box-sizing:border-box; }\r
+    .somnus-feedback * { box-sizing:border-box; } .somnus-feedback h1{font-size:25px;margin:0;} .somnus-feedback h2{font-size:18px;margin:0 0 12px;} .somnus-feedback h3{font-size:14px;margin:18px 0 8px;} .somnus-feedback p{margin:8px 0;}\r
+    .somnus-feedback button,.somnus-feedback input,.somnus-feedback select,.somnus-feedback textarea { font:inherit; border:1px solid #d2e1d9; border-radius:7px; color:inherit; background:#fff; }\r
+    .somnus-feedback button { cursor:pointer; padding:7px 12px; } .somnus-feedback button:disabled{opacity:.5;cursor:default;} .somnus-feedback input,.somnus-feedback select,.somnus-feedback textarea{padding:8px 10px;min-width:0;max-width:100%;}\r
+    .somnus-feedback button:focus-visible,.somnus-feedback input:focus-visible,.somnus-feedback textarea:focus-visible,.somnus-feedback select:focus-visible{outline:3px solid #83bfaa;outline-offset:2px;}\r
+    .somnus-feedback .sfb-heading,.somnus-feedback .sfb-inline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;} .somnus-feedback .sfb-eyebrow{font-size:12px;color:#5d8c79;}\r
+    .somnus-feedback .sfb-note{font-size:12px;color:#6c8276;} .somnus-feedback .sfb-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 12px;}\r
+    .somnus-feedback .sfb-overview article,.somnus-feedback .sfb-panel,.somnus-feedback .sfb-detail{background:#fff;border:1px solid #deebe3;border-radius:12px;padding:20px;min-width:0;} .somnus-feedback .sfb-overview article{display:flex;flex-direction:column;gap:6px;}\r
+    .somnus-feedback .sfb-overview strong{font-size:25px;font-weight:650;} .somnus-feedback .sfb-overview span{font-size:12px;color:#6a8475;} .somnus-feedback .sfb-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0 14px;}\r
+    .somnus-feedback .sfb-tabs button[aria-current=page],.somnus-feedback .sfb-primary{background:#277763;border-color:#277763;color:#fff;} .somnus-feedback .sfb-columns{display:grid;grid-template-columns:minmax(280px,1fr) minmax(300px,1fr);gap:18px;align-items:start;}\r
+    .somnus-feedback .sfb-filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px;} .somnus-feedback .sfb-filters input{flex:1;min-width:150px;} .somnus-feedback .sfb-issue-card,.somnus-feedback .sfb-report-card{display:block;text-align:left;width:100%;padding:15px;margin:10px 0;overflow-wrap:anywhere;}\r
+    .somnus-feedback .sfb-issue-card[aria-pressed=true]{border-color:#277763;background:#f1f8f3;} .somnus-feedback .sfb-issue-card strong{display:block;margin-top:7px;font-size:15px;} .somnus-feedback .sfb-issue-card p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;white-space:pre-wrap;}\r
+    .somnus-feedback .sfb-issue-card small,.somnus-feedback .sfb-report-card small{display:block;color:#7b8f83;font-size:11px;} .somnus-feedback .sfb-report-card span{display:block;font-size:12px;margin:6px 0;}\r
+    .somnus-feedback .sfb-tag{display:inline-block;border-radius:5px;padding:1px 7px;background:#edf5ef;color:#3d775c;font-size:11px;} .somnus-feedback .sfb-pagination{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:14px;font-size:12px;}\r
+    .somnus-feedback .sfb-error,.somnus-feedback .sfb-notice{padding:12px 15px;border-radius:8px;overflow-wrap:anywhere;} .somnus-feedback .sfb-error{color:#a23f43;background:#fff0ef;} .somnus-feedback .sfb-notice{color:#28694e;background:#eaf5ed;}\r
+    .somnus-feedback .sfb-draft{max-width:850px;margin:auto;} .somnus-feedback .sfb-draft>label,.somnus-feedback .sfb-private>label,.somnus-feedback .sfb-form-row label{display:flex;flex-direction:column;gap:6px;margin:15px 0;}\r
+    .somnus-feedback .sfb-form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px;} .somnus-feedback .sfb-private{padding:15px;background:#f8faf8;border:1px dashed #cadbd1;border-radius:9px;margin:18px 0;}\r
+    .somnus-feedback .sfb-draft label.sfb-review{display:flex;flex-direction:row;align-items:flex-start;font-size:13px;} .somnus-feedback .sfb-review input{margin-top:5px;flex:0 0 auto;}\r
+    .somnus-feedback pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;font:12px/1.7 ui-monospace,monospace;background:#f0f5f1;border-radius:7px;padding:12px;}\r
+    .somnus-feedback .sfb-text{white-space:pre-wrap;overflow-wrap:anywhere;} .somnus-feedback .sfb-import-preview{border:1px solid #cedfd3;padding:12px;margin:12px 0;border-radius:8px;} .somnus-feedback .sfb-import-preview button{margin:5px;}\r
+    .somnus-feedback .sfb-chips{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0;} .somnus-feedback .sfb-chips>span{background:#f0f5f1;padding:4px 8px;border-radius:5px;font-size:12px;} .somnus-feedback .sfb-chips button{font-size:11px;}\r
+    .somnus-feedback .sfb-question{border-top:1px solid #e4ede7;padding:15px 0;} @media(max-width:1000px){.somnus-feedback .sfb-columns{grid-template-columns:1fr;}} @media(max-width:600px){.somnus-feedback{padding:15px;}.somnus-feedback .sfb-overview{grid-template-columns:repeat(2,1fr);}.somnus-feedback .sfb-form-row{grid-template-columns:1fr;gap:0;}}\r
+    \r
+    /* V2: the approved business dashboard, scoped to its native panel. */\r
+    .somnus-feedback.fb-workspace{height:100%;min-height:0;min-width:0;overflow-y:auto;overscroll-behavior:contain;padding:26px 30px 30px;background:#f5f7f5;color:#2c4437;font-size:16px;line-height:1.65;position:relative;}\r
+    .fb-workspace:has(.fb-overlay){overflow:hidden;}\r
+    .fb-workspace :is(button,input,select,textarea){font:inherit;color:inherit;}\r
+    .fb-workspace button{cursor:pointer;}\r
+    .fb-workspace button:disabled{opacity:.5;cursor:default;}\r
+    .fb-workspace :is(button,input,select,textarea):focus-visible{outline:3px solid #a4c9ad;outline-offset:2px;}\r
+    .fb-workspace .fb-breadcrumb{font-size:13px;color:#7e8e80;display:flex;gap:12px;align-items:center;margin-bottom:12px;}\r
+    .fb-workspace .fb-breadcrumb span{color:#aab8a8;}\r
+    .fb-workspace .fb-page-head{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:18px;}\r
+    .fb-workspace h1{font-size:26px;font-weight:650;letter-spacing:.3px;margin:0;color:#294c36;}\r
+    .fb-workspace .fb-page-head p{font-size:14px;color:#788b79;margin:7px 0 0;}\r
+    .fb-workspace :is(.fb-page-actions,.fb-drawer-foot>div){display:flex;gap:8px;align-items:center;flex-wrap:wrap;}\r
+    .fb-workspace :is(.fb-button,.fb-select){display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:7px 12px;background:white;border:1px solid #dce7dc;border-radius:7px;font-size:14px;white-space:nowrap;}\r
+    .fb-workspace .fb-button:hover{background:#f0f6ee;border-color:#bdd3bd;}\r
+    .fb-workspace .fb-button.primary{background:#458266;color:white;border-color:#458266;}\r
+    .fb-workspace .fb-button.primary:hover{background:#347257;}\r
+    .fb-workspace .fb-account-line{font-size:13px;color:#718975;display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin:0 0 20px;}\r
+    .fb-workspace .fb-account-line span{color:#8b9b89;}\r
+    .fb-workspace :is(.fb-muted,.fb-bottom-note){font-size:13px;color:#788c76;line-height:1.8;}\r
+    .fb-workspace .fb-bottom-note{text-align:center;font-size:13px;margin:24px 0 0;}\r
+    .fb-workspace :is(.fb-error,.fb-notice){padding:12px 15px;border-radius:8px;font-size:14px;overflow-wrap:anywhere;}\r
+    .fb-workspace .fb-error{color:#a14640;background:#fff0ed;}\r
+    .fb-workspace .fb-notice{color:#4e7856;background:#ebf4e7;}\r
+    .fb-workspace .fb-stat-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:18px 0;}\r
+    .fb-workspace .fb-stat{background:white;border:1px solid #e0e9df;border-radius:11px;padding:17px 18px;text-align:left;box-shadow:0 3px 15px #344f2d03;min-width:0;transition:border-color .15s;}\r
+    .fb-workspace .fb-stat:hover{border-color:#a9c8ad;}\r
+    .fb-workspace .fb-stat>span{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#718873;font-size:14px;}\r
+    .fb-workspace .fb-stat i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;background:#edf5e9;color:#729b72;border-radius:7px;}\r
+    .fb-workspace .fb-stat strong{display:block;margin:9px 0;font-size:32px;font-weight:620;letter-spacing:-.4px;font-variant-numeric:tabular-nums;color:#345a40;}\r
+    .fb-workspace .fb-stat small{font-size:13px;color:#84967e;}\r
+    .fb-workspace .fb-analysis-grid{display:grid;grid-template-columns:1fr 1.25fr 1.1fr 1.1fr;gap:15px;margin-bottom:20px;}\r
+    .fb-workspace .fb-card{background:#fff;border:1px solid #e0e9df;border-radius:11px;box-shadow:0 3px 15px #344f2d03;min-width:0;}\r
+    .fb-workspace .fb-card>header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 18px 8px;}\r
+    .fb-workspace h2{font-size:18px;color:#496b4d;font-weight:600;margin:0;}\r
+    .fb-workspace .fb-card>header h2{font-size:16px;white-space:nowrap;}\r
+    .fb-workspace .fb-card>header small{font-size:13px;color:#83957c;}\r
+    .fb-workspace .fb-chart-content{padding:12px 18px 18px;min-height:245px;}\r
+    .fb-workspace .fb-donut{width:124px;height:124px;border-radius:50%;position:relative;margin:0 auto 17px;transform:rotate(-90deg);}\r
+    .fb-workspace .fb-donut:before{content:"";position:absolute;inset:18px;border-radius:50%;background:white;}\r
+    .fb-workspace .fb-donut>div{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;transform:rotate(90deg);}\r
+    .fb-workspace .fb-donut strong{font-size:27px;font-weight:600;color:#567a51;}\r
+    .fb-workspace .fb-donut small{font-size:13px;color:#83997a;}\r
+    .fb-workspace .fb-legend{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;}\r
+    .fb-workspace .fb-legend button{display:flex;gap:6px;align-items:center;font-size:13px;background:none;border:0;padding:0;text-align:left;color:#6b8565;}\r
+    .fb-workspace .fb-legend i{height:6px;width:6px;border-radius:50%;flex:none;}\r
+    .fb-workspace .fb-legend b{font-weight:450;margin-left:auto;}\r
+    .fb-workspace .fb-trend{height:143px;display:flex;gap:4px;align-items:flex-end;background:repeating-linear-gradient(to top,transparent 0,transparent 34px,#eef3e9 35px,#eef3e9 36px);border-bottom:1px solid #e7efdf;margin:7px 0;}\r
+    .fb-workspace .fb-trend>button{display:flex;align-items:flex-end;justify-content:center;gap:2px;padding:0;border:0;background:none;flex:1;min-width:0;height:100%;}\r
+    .fb-workspace .fb-trend i{display:block;background:#8db198;width:42%;border-radius:2px 2px 0 0;}\r
+    .fb-workspace .fb-trend i.resolved{background:#c2d7b6;cursor:default;}\r
+    .fb-workspace .fb-axis{display:flex;justify-content:space-between;color:#80957a;font-size:13px;}\r
+    .fb-workspace .fb-chart-key{display:flex;gap:10px;flex-wrap:wrap;color:#719478;font-size:13px;margin:12px 0 0;}\r
+    .fb-workspace .fb-chart-key>span:last-child{color:#7c976e;}\r
+    .fb-workspace .fb-horizontal-bars{display:flex;flex-direction:column;gap:17px;padding-top:26px;}\r
+    .fb-workspace .fb-bar-row{display:grid;grid-template-columns:minmax(64px,1fr) 1.5fr 24px;gap:8px;align-items:center;width:100%;padding:0;border:0;background:none;color:#6d8668;text-align:left;font-size:13px;}\r
+    .fb-workspace .fb-bar-row>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}\r
+    .fb-workspace .fb-bar-row>i{height:7px;border-radius:6px;overflow:hidden;background:#f0f5eb;}\r
+    .fb-workspace .fb-bar-row b{display:block;height:100%;border-radius:6px;}\r
+    .fb-workspace .fb-bar-row>strong{font-weight:450;text-align:right;}\r
+    .fb-workspace .fb-segment{display:flex;background:#f1f6ec;border-radius:5px;padding:2px;}\r
+    .fb-workspace .fb-segment button{font-size:13px;border:0;padding:4px 6px;background:none;color:#77926e;white-space:nowrap;}\r
+    .fb-workspace .fb-segment button[aria-pressed=true]{background:white;border-radius:4px;box-shadow:0 1px 4px #344f2010;}\r
+    .fb-workspace .fb-bottom-grid{display:grid;grid-template-columns:1.8fr 1fr;gap:18px;}\r
+    .fb-workspace .fb-weekly-intro{padding:10px 20px 20px;color:#6f8967;font-size:14px;line-height:1.95;}\r
+    .fb-workspace .fb-link{padding:3px 0;background:none;border:0;color:#638b62;font-size:14px;white-space:nowrap;}\r
+    .fb-workspace .fb-table-scroll{overflow-x:auto;}\r
+    .fb-workspace .fb-table{border-collapse:collapse;width:100%;min-width:680px;text-align:left;font-size:14px;}\r
+    .fb-workspace .fb-table th{padding:12px 15px;background:#fafcf7;color:#7d9075;border-bottom:1px solid #edf3e6;font-weight:450;font-size:14px;white-space:nowrap;}\r
+    .fb-workspace .fb-table td{padding:14px 15px;border-bottom:1px solid #eff4e8;color:#6f8667;vertical-align:middle;}\r
+    .fb-workspace .fb-table tbody tr{cursor:pointer;}\r
+    .fb-workspace .fb-table tbody tr:hover{background:#f7fbf2;}\r
+    .fb-workspace .fb-table td>strong{display:block;color:#466d47;font-size:14px;font-weight:550;max-width:390px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}\r
+    .fb-workspace .fb-table td>small{display:block;color:#7f9673;font-size:13px;margin-top:5px;}\r
+    .fb-workspace .fb-pill{display:inline-block;padding:2px 8px;border-radius:5px;font-size:13px;white-space:nowrap;}\r
+    .fb-workspace .fb-pill.P0{background:#fbedE8;color:#a76155;}.fb-workspace .fb-pill.P1{background:#faf2df;color:#9b7b38;}.fb-workspace .fb-pill.P2{background:#ecf5e5;color:#62864e;}.fb-workspace .fb-pill.P3{background:#f0f4eb;color:#7b9070;}\r
+    .fb-workspace .fb-pill.new{background:#f7f2e4;color:#97804a;}.fb-workspace .fb-pill.in_progress{background:#edf5f6;color:#56828a;}.fb-workspace .fb-pill.resolved{background:#edf6e6;color:#688e50;}\r
+    .fb-workspace .fb-filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:16px 18px;border-bottom:1px solid #e5ecdf;}\r
+    .fb-workspace .fb-search{flex:1;min-width:180px;max-width:330px;border:1px solid #dfe8d8;border-radius:7px;padding:8px 11px;background:#fafcf7;font-size:14px;}\r
+    .fb-workspace .fb-filter-end{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-left:auto;}\r
+    .fb-workspace .fb-filter-note{display:flex;gap:12px;align-items:center;padding:4px 18px;font-size:13px;color:#759067;}\r
+    .fb-workspace .fb-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px;font-size:14px;color:#7e9473;}\r
+    .fb-workspace .fb-pagination>div{display:flex;align-items:center;gap:10px;}\r
+    .fb-workspace .fb-empty{padding:36px 22px;text-align:center;color:#7a9271;font-size:15px;}\r
+    .fb-workspace .fb-date-range{display:flex;align-items:center;flex-wrap:wrap;gap:15px;margin-bottom:15px;font-size:14px;}\r
+    .fb-workspace .fb-date-range input{padding:6px;border:1px solid #dfe9d6;border-radius:6px;margin-left:8px;background:white;}\r
+    .fb-workspace .fb-overlay{position:fixed;inset:0;z-index:90;}\r
+    .fb-workspace .fb-backdrop{position:absolute;inset:0;background:#19372540;border:0;width:100%;height:100%;border-radius:0;backdrop-filter:blur(2px);}\r
+    .fb-workspace .fb-drawer{position:absolute;inset:0 0 0 auto;width:min(620px,100%);background:#fbfcf8;display:flex;flex-direction:column;box-shadow:-10px 0 40px #203c3215;}\r
+    .fb-workspace .fb-drawer-large{width:min(760px,100%);}\r
+    .fb-workspace .fb-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:23px 28px;background:white;border-bottom:1px solid #e1eadd;}\r
+    .fb-workspace .fb-drawer-head small{font-size:13px;color:#849a78;}.fb-workspace .fb-drawer-head h2{font-size:21px;margin:3px 0 0;}\r
+    .fb-workspace .fb-close{width:32px;height:32px;padding:0;background:none;border:0;font-size:25px;color:#819c74;}\r
+    .fb-workspace .fb-drawer-body{padding:24px 28px;overflow-y:auto;flex:1;min-height:0;overscroll-behavior:contain;}\r
+    .fb-workspace .fb-drawer-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:17px 28px;background:white;border-top:1px solid #e1eadd;}\r
+    .fb-workspace .fb-drawer-foot small{font-size:13px;color:#809776;}\r
+    .fb-workspace .fb-upload{padding:22px 18px;border:1.5px dashed #a8c89b;background:#f0f8e9;border-radius:11px;text-align:center;}\r
+    .fb-workspace .fb-upload.is-over{background:#e2f0d8;border-color:#6f9c5d;box-shadow:inset 0 0 0 2px #bfd7ad;}\r
+    .fb-workspace .fb-upload-symbol{font-size:35px;color:#87ab72;}.fb-workspace .fb-upload h3{font-size:18px;color:#658956;margin:8px 0;}.fb-workspace .fb-upload p{font-size:14px;color:#7f9c6e;}\r
+    .fb-workspace .fb-upload kbd{background:white;padding:2px 6px;border:1px solid #c8dcbc;border-bottom-width:2px;border-radius:4px;font-size:14px;}\r
+    .fb-workspace .fb-upload small{display:block;margin-top:13px;font-size:13px;color:#7f9a6e;}\r
+    .fb-workspace .fb-privacy{padding:13px;border-radius:8px;background:#edf4e5;color:#718c5f;font-size:14px;line-height:1.85;}\r
+    .fb-workspace .fb-field{display:flex;flex-direction:column;gap:7px;font-size:14px;color:#587c4d;margin:18px 0;}\r
+    .fb-workspace .fb-field :is(input,select,textarea),.fb-workspace .fb-raw-input{width:100%;min-width:0;background:#fff;border:1px solid #d9e6d0;border-radius:7px;padding:10px 12px;font-size:15px;color:#4c7142;}\r
+    .fb-workspace .fb-field textarea,.fb-workspace .fb-raw-input{resize:vertical;line-height:1.8;}.fb-workspace .fb-field ::placeholder{color:#94aa85;}\r
+    .fb-workspace .fb-form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}\r
+    .fb-workspace .fb-review{display:flex;align-items:flex-start;gap:9px;font-size:14px;line-height:1.9;color:#718f60;margin:20px 0;}.fb-workspace .fb-review input{margin-top:6px;accent-color:#57834e;flex:none;}\r
+    .fb-workspace .fb-thumbnails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:15px 0;}\r
+    .fb-workspace .fb-thumbnails article{overflow:hidden;min-width:0;border:1px solid #dbe7d1;border-radius:8px;background:white;}\r
+    .fb-workspace .fb-thumb-image{display:block;width:100%;padding:0;border:0;background:#edf4e7;cursor:zoom-in;}.fb-workspace .fb-thumb-image img{width:100%;height:104px;object-fit:cover;display:block;}\r
+    .fb-workspace .fb-thumbnails article>p{font-size:13px;margin:7px 8px 2px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:#6c8b59;}\r
+    .fb-workspace .fb-thumbnails footer{display:flex;justify-content:space-between;align-items:center;padding:5px 7px;font-size:13px;color:#789969;}.fb-workspace .fb-thumbnails footer small{font-size:13px;}\r
+    .fb-workspace .fb-thumbnails footer button{background:none;border:0;padding:2px 6px;color:#73985f;font-size:16px;}\r
+    .fb-workspace .fb-lightbox{position:fixed;inset:0;z-index:120;background:#142b1ef2;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:45px 22px;}\r
+    .fb-workspace .fb-lightbox>button{position:absolute;top:19px;right:25px;font-size:30px;color:#e1ead9;background:none;border:0;}.fb-workspace .fb-lightbox>img{max-height:82vh;max-width:90vw;object-fit:contain;border-radius:5px;}.fb-workspace .fb-lightbox>p{color:#cbd9c1;font-size:14px;}\r
+    .fb-workspace .fb-detail-title{font-size:22px;margin:0 0 19px;}.fb-workspace .fb-detail-meta{display:grid;grid-template-columns:1fr 1fr;gap:15px 20px;border-top:1px solid #e1eadd;border-bottom:1px solid #e1eadd;padding:18px 0;margin:0;}\r
+    .fb-workspace .fb-detail-meta>div{display:flex;justify-content:space-between;gap:10px;align-items:center;min-width:0;font-size:14px;}.fb-workspace .fb-detail-meta dt{color:#809970;flex:none;}.fb-workspace .fb-detail-meta dd{margin:0;text-align:right;color:#527545;overflow-wrap:anywhere;}\r
+    .fb-workspace .fb-detail-section{margin:24px 0;}.fb-workspace .fb-detail-section h3{font-size:16px;font-weight:600;color:#5c824e;margin:0 0 12px;}.fb-workspace .fb-text{white-space:pre-wrap;overflow-wrap:anywhere;}\r
+    .fb-workspace :is(.fb-private-text,.fb-text-preview pre){white-space:pre-wrap;overflow-wrap:anywhere;max-height:380px;overflow:auto;padding:13px;background:#eef4e7;border-radius:7px;font-size:14px;}\r
+    .fb-workspace .fb-text-preview{border:1px solid #d7e6cb;border-radius:8px;padding:12px;margin:12px 0;font-size:14px;}\r
+    .fb-workspace .fb-weekly-list{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0;}\r
+    .fb-workspace .sfb-weekly-detail{font-size:16px;}.fb-workspace .sfb-weekly-detail h2{font-size:21px;}.fb-workspace .sfb-weekly-detail h3{font-size:17px;color:#5b7e50;margin:23px 0 10px;}.fb-workspace .sfb-weekly-detail .sfb-note{font-size:14px;color:#7b936e;}\r
+    @media(max-width:1300px){.fb-workspace .fb-analysis-grid{grid-template-columns:1fr 1.25fr;}.fb-workspace .fb-stat-grid{gap:9px;}.fb-workspace .fb-stat{padding:15px 12px;}.fb-workspace .fb-bottom-grid{grid-template-columns:1fr;}}\r
+    @media(max-width:760px){.somnus-feedback.fb-workspace{padding:19px 16px;}.fb-workspace .fb-page-head{align-items:flex-start;flex-direction:column;gap:14px;}.fb-workspace .fb-stat-grid{grid-template-columns:1fr 1fr;}.fb-workspace .fb-stat:first-child{grid-column:span 2;}.fb-workspace .fb-analysis-grid{grid-template-columns:1fr;}.fb-workspace .fb-filter-end{margin-left:0;}.fb-workspace .fb-form-row{grid-template-columns:1fr;gap:0;}.fb-workspace .fb-thumbnails{grid-template-columns:1fr 1fr;}.fb-workspace .fb-drawer-head,.fb-workspace .fb-drawer-body,.fb-workspace .fb-drawer-foot{padding-left:19px;padding-right:19px;}.fb-workspace .fb-detail-meta{grid-template-columns:1fr;}.fb-workspace .fb-pagination{flex-wrap:wrap;}}\r
+    .somnus-feedback .fb-ai{margin:22px 0;padding:20px;border:1px solid #dce7df;border-radius:16px;background:#f6faf7}\r
+    .somnus-feedback .fb-ai>header{display:flex;align-items:center;justify-content:space-between;gap:14px}\r
+    .somnus-feedback .fb-ai h3,.somnus-feedback .fb-ai h4{margin:0 0 6px;color:#203b30}\r
+    .somnus-feedback .fb-ai header p,.somnus-feedback .fb-ai header>span{font-size:13px;color:#64796b;margin:0}\r
+    .somnus-feedback .fb-ai-disclosure{font-size:14px;line-height:1.7;color:#526c5b}\r
+    .somnus-feedback .fb-ai fieldset{margin:14px 0;padding:10px 14px;border:1px solid #dce7df;border-radius:10px;min-width:0}\r
+    .somnus-feedback .fb-ai legend{font-size:13px;padding:0 6px;color:#526c5b}\r
+    .somnus-feedback .fb-ai-image-choice{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:14px}\r
+    .somnus-feedback .fb-ai-image-choice span{min-width:0;overflow-wrap:anywhere;flex:1}\r
+    .somnus-feedback .fb-ai-image-choice small{font-size:12px;color:#687d70}\r
+    .somnus-feedback .fb-ai-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}\r
+    .somnus-feedback .fb-ai-result{background:white;border:1px solid #dce7df;border-radius:12px;margin-top:18px;padding:18px}\r
+    .somnus-feedback .fb-ai-result dt{font-size:12px;color:#687d70;margin-top:12px}\r
+    .somnus-feedback .fb-ai-result dd{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;color:#203b30}\r
+    .somnus-feedback .fb-weekly-ai{border:1px solid #dce7df;border-radius:16px;padding:20px;margin:24px 0;background:#f6faf7}\r
+    .somnus-feedback .fb-weekly-ai>header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}\r
+    .somnus-feedback .fb-weekly-ai h3,.somnus-feedback .fb-weekly-ai h4{margin:0 0 10px;color:#203b30}\r
+    .somnus-feedback .fb-weekly-ai h4{margin-top:18px;font-size:15px}\r
+    .somnus-feedback .fb-weekly-ai-item{border-top:1px solid #e3ebe5;padding:12px 0}\r
+    .somnus-feedback .fb-weekly-ai summary{cursor:pointer;font-size:13px;color:#526c5b}\r
+    \r
+    /* App record import extends existing feedback pages without changing global layout. */\r
+    .fb-workspace .fb-source-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}\r
+    .fb-workspace .fb-source-heading small{font-size:12px;color:#82917b}\r
+    .fb-workspace .fb-source-mobile_app{background:#e7f0e2;color:#567b49}\r
+    .fb-workspace .fb-source-overview{margin:0 0 20px;padding:18px 22px}\r
+    .fb-workspace .fb-source-overview header{display:flex;justify-content:space-between;gap:16px}\r
+    .fb-workspace .fb-source-overview header small{font-size:12px;color:#8c9982}\r
+    .fb-workspace .fb-source-cards{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0}\r
+    .fb-workspace .fb-source-cards button{display:flex;align-items:center;gap:24px;min-width:170px;border:1px solid #e1e9dc;border-radius:8px;padding:11px 14px;background:#fafcf7;color:#627957}\r
+    .fb-workspace .fb-source-cards strong{font-size:23px;font-weight:600;margin-left:auto}\r
+    .fb-workspace .fb-mobile-import{border:1px solid #dce6d5;border-radius:10px;background:#f7faf3;padding:16px;margin-bottom:20px}\r
+    .fb-workspace .fb-mobile-import header{display:flex;align-items:center;justify-content:space-between;gap:12px}\r
+    .fb-workspace .fb-mobile-import h3{margin:0;font-size:16px}\r
+    .fb-workspace .fb-mobile-import p{font-size:14px;color:#7d9070;line-height:1.8}\r
+    .fb-workspace .fb-mobile-import p.fb-muted{font-size:12px;color:#94a286}\r
+    .fb-workspace .fb-mobile-source-ref{font-size:14px;color:#527548;font-weight:600;margin-top:12px;overflow-wrap:anywhere}\r
+    .fb-workspace .fb-mobile-review{border-top:1px solid #dfe8d7;padding-top:12px;margin-top:14px}\r
+    .fb-workspace .fb-mobile-fields{font-size:12px;border:1px solid #e0e7d9;border-radius:7px;overflow:hidden;margin:12px 0}\r
+    .fb-workspace .fb-mobile-fields>div{display:grid;grid-template-columns:120px minmax(0,1fr);border-bottom:1px solid #e0e7d9}\r
+    .fb-workspace .fb-mobile-fields>div:last-child{border-bottom:0}\r
+    .fb-workspace .fb-mobile-fields dt{font-family:ui-monospace,monospace;background:#f3f7ed;padding:8px 10px;color:#829570}\r
+    .fb-workspace .fb-mobile-fields dd{margin:0;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere;color:#657b55}\r
+    .fb-workspace .fb-mobile-private{border-top:1px solid #e0e7d9;padding-top:17px;margin-top:20px}\r
+    @media(max-width:600px){.fb-workspace .fb-mobile-fields>div{grid-template-columns:100px minmax(0,1fr)}.fb-workspace .fb-source-cards button{min-width:0;flex:1 1 140px}.fb-workspace .fb-source-overview{padding:15px}}\r
+    \r
+    /* Automatic App ingestion status stays visible even before gateway upgrade. */\r
+    .fb-workspace .fb-app-sync{display:flex;flex-wrap:wrap;gap:4px 17px;align-items:center;padding:12px 16px;margin:0 0 18px;border:1px solid #dfe8d7;border-radius:9px;background:#f0f5e9;font-size:13px;color:#758767}\r
+    .fb-workspace .fb-app-sync strong{color:#527345;font-weight:600;font-size:14px}.fb-workspace .fb-app-sync small{width:100%;font-size:12px;color:#8d9c80}\r
+    .fb-workspace .fb-app-sync.is-failed{background:#faf1e9;border-color:#eddac7}.fb-workspace .fb-app-sync.is-failed strong{color:#a57a54}\r
+    .fb-workspace .fb-app-content-preview{display:block!important;max-width:530px;font-size:13px;color:#7d8e70;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;margin:5px 0}\r
+    \r
+    /* Structured sales-feedback workflow, scoped to the existing native feedback panel. */\r
+    .fb-workspace .fb-composer-modes{display:flex;gap:9px;margin-bottom:13px}.fb-workspace .fb-composer-modes [aria-pressed=true]{background:#e7f0e0;border-color:#b4cba7;color:#466b38}\r
+    .fb-workspace .fb-tracker-fields{padding:16px;border:1px solid #e1e9d9;border-radius:10px;background:#fafcf7;margin:12px 0 20px}.fb-workspace .fb-tracker-fields small{font-size:12px;color:#8a9b7a}\r
+    .fb-workspace .fb-tracker-filters{display:flex;gap:12px;flex-wrap:wrap;padding:17px 20px 0}.fb-workspace .fb-tracker-filters label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#869678}.fb-workspace .fb-tracker-filters input,.fb-workspace .fb-tracker-filters select{font-size:14px;max-width:210px;padding:7px 10px}\r
+    .fb-workspace .fb-tracker-count-note{font-size:13px;color:#7b8e6b;margin:0 0 17px}.fb-workspace .fb-aggregate-unavailable{min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;width:100%;color:#8a9b7a}.fb-workspace .fb-aggregate-unavailable strong{font-size:28px;font-weight:500}.fb-workspace .fb-aggregate-unavailable p{font-size:13px;max-width:260px}\r
+    .fb-workspace .fb-bar-row:disabled{opacity:1;cursor:default}.fb-workspace .fb-uid-row{display:flex;justify-content:space-between;gap:18px;padding:8px 0;font-size:14px}.fb-workspace .fb-uid-row span{overflow-wrap:anywhere}\r
+    .fb-workspace .fb-workflow-editor{padding:15px;margin:14px 0;background:#f7f9f2;border:1px solid #e2e9d9;border-radius:9px}.fb-workspace .fb-workflow-editor label{display:flex;flex-direction:column;gap:6px;font-size:14px}.fb-workspace .fb-workflow-editor section{margin-top:12px}.fb-workspace .fb-workflow-editor textarea{width:100%;min-height:80px}.fb-workspace .fb-workflow-editor section>div{display:flex;justify-content:flex-end;gap:9px;margin-top:10px}\r
+    .fb-workspace .fb-list-summary{display:block;max-width:380px;white-space:pre-wrap;overflow-wrap:anywhere}.fb-workspace .fb-issue-editor details{margin:15px 0}.fb-workspace .fb-issue-editor small{font-size:12px;color:#8a9b7b}\r
+    @media(max-width:700px){.fb-workspace .fb-composer-modes{flex-wrap:wrap}.fb-workspace .fb-workflow-editor section>div{flex-wrap:wrap}.fb-workspace .fb-tracker-filters label{flex:1 1 140px}.fb-workspace .fb-tracker-filters input,.fb-workspace .fb-tracker-filters select{max-width:100%}}\r
+    \r
+    .fb-quickchips,.fb-filter-chips,.fb-chart-toolbar,.fb-private-uid-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}\r
+    .fb-chip{border:1px solid #d8e5dc;background:#f4f8f4;color:#375843;border-radius:16px;padding:5px 11px;font:inherit;font-size:13px;cursor:pointer}.fb-chip[aria-pressed=true]{background:#dcebdd;border-color:#78a48a}\r
+    .fb-bulk-actions{padding:16px;background:#edf4ed;border:1px solid #d5e3d6;border-radius:10px;margin:12px 0}.fb-bulk-actions select,.fb-inline-actions select{font:inherit;background:white;border:1px solid #dce6de;border-radius:5px;padding:5px}\r
+    .fb-inline-actions{display:flex;gap:6px;flex-wrap:wrap;min-width:225px}.fb-inline-actions label{display:flex;flex-direction:column;font-size:11px;gap:3px;color:#6a7d70}.fb-inline-reason{width:100%;min-width:210px}.fb-inline-reason textarea{width:100%;box-sizing:border-box}.fb-chart-toolbar{justify-content:space-between}.fb-reporter-states>div{margin:10px 0}.fb-reporter-states strong{display:block}.fb-reporter-states .fb-chip{margin:3px;font-size:11px}.fb-sharing-preview{border:1px solid #dce6de;border-radius:8px;padding:12px;margin:14px 0}.fb-options-link{display:flex;gap:12px;align-items:center;margin:8px 0}\r
+    \r
+    /* Full workbench: responsive to the panel width, including the desktop sidebar. */\r
+    .somnus-feedback.fb-workspace{container-type:inline-size;padding:20px 24px 28px;box-sizing:border-box}\r
+    .fb-workspace .fb-page-head{flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:14px}.fb-workspace .fb-page-head>div:first-child{flex:0 0 auto;min-width:180px}.fb-workspace .fb-page-head h1{font-size:23px;white-space:nowrap}.fb-workspace .fb-page-actions{flex:1 1 440px;display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}.fb-workspace .fb-page-actions button{white-space:nowrap;flex:0 0 auto}.fb-workspace .fb-data-source{display:inline-block;font-size:12px;color:#71856b;white-space:nowrap}\r
+    .fb-workspace .fb-stat-grid{gap:12px;margin:12px 0}.fb-workspace .fb-stat{min-width:0;padding:16px 18px}.fb-workspace .fb-stat span{white-space:nowrap;font-size:13px}.fb-workspace .fb-stat strong{font-size:30px;line-height:1.35}.fb-workspace .fb-chart-toolbar{margin:4px 0 10px;font-size:12px}.fb-workspace .fb-metric-details{font-size:12px;color:#83927a;margin:6px 0 15px}.fb-workspace .fb-metric-details summary{cursor:pointer}\r
+    .fb-workspace .fb-analysis-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch;margin-bottom:10px}.fb-workspace .fb-analysis-grid>.fb-card{min-width:0;padding:0;overflow:hidden;display:flex;flex-direction:column}.fb-workspace .fb-analysis-grid .fb-card>header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:14px 16px 10px;min-height:25px}.fb-workspace .fb-analysis-grid h2{font-size:15px;white-space:nowrap;margin:0}.fb-workspace .fb-analysis-grid header small{font-size:11px;white-space:nowrap;flex:0 0 auto;margin:0}.fb-workspace .fb-chart-content{padding:10px 15px 14px;min-height:150px;min-width:0}.fb-workspace .fb-type-card .fb-donut{width:105px;height:105px;margin:8px auto 12px}.fb-workspace .fb-donut:before{inset:15px}.fb-workspace .fb-donut strong{font-size:25px}.fb-workspace .fb-legend{display:flex;flex-direction:column;gap:7px;padding:0 15px 15px}.fb-workspace .fb-legend button{display:grid;grid-template-columns:7px minmax(0,1fr) auto 43px;gap:7px;align-items:center;white-space:nowrap;font-size:12px}.fb-workspace .fb-legend span{overflow:hidden;text-overflow:ellipsis}.fb-workspace .fb-legend em{font-size:11px;font-style:normal;text-align:right;color:#91a08b}.fb-workspace .fb-legend b{font-weight:600}.fb-workspace .fb-type-card>.fb-muted{padding:0 15px}\r
+    .fb-workspace .fb-trend{height:185px;gap:3px;margin:10px 14px 18px;align-items:stretch;min-width:0}.fb-workspace .fb-trend>button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;gap:5px;height:100%;font:inherit}.fb-workspace .fb-trend>button b{font-size:10px;font-weight:500;color:#789074}.fb-workspace .fb-trend>button i{width:70%;max-width:16px;flex-shrink:0}.fb-workspace .fb-trend>button small{font-size:9px;white-space:nowrap;line-height:1.4;writing-mode:horizontal-tb;letter-spacing:-.5px}.fb-workspace .fb-trend>button:nth-child(even) small{visibility:hidden}\r
+    .fb-workspace .fb-distribution-tabs{display:flex;flex-wrap:wrap;gap:4px;padding:0 12px 8px;min-width:0;width:auto;box-sizing:border-box}.fb-workspace .fb-distribution-tabs button{flex:1 0 auto;white-space:nowrap;font-size:12px;min-width:0;padding:5px 8px}.fb-workspace .fb-status-chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px 14px;margin-top:auto}.fb-workspace .fb-status-chip{background:#f3f6f0;border:1px solid #e2e9dc;border-radius:5px;padding:4px 7px;white-space:nowrap;color:#738568;font:inherit;font-size:11px;cursor:pointer}.fb-workspace .fb-status-chip b{margin-left:3px}.fb-workspace .fb-bar-row{grid-template-columns:minmax(60px,1fr) minmax(40px,1fr) 24px;gap:7px;font-size:12px}.fb-workspace .fb-bar-row>span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.fb-workspace .fb-aggregate-unavailable{min-height:170px;font-size:12px}.fb-workspace .fb-aggregate-unavailable p{padding:0 12px;margin:6px 0}\r
+    .fb-workspace .fb-list-header{display:flex;align-items:center;justify-content:space-between;padding:15px 18px 5px}.fb-workspace .fb-list-header h2{font-size:16px;margin:0}.fb-workspace .fb-list-header h2 span{font-size:12px;font-weight:400;color:#8a9a80;margin-left:8px}.fb-workspace .fb-date-quickchips{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:12px 18px 2px;font-size:12px}.fb-workspace .fb-date-quickchips input{max-width:136px;font:inherit;border:1px solid #dfe7d9;border-radius:5px;padding:5px 7px}.fb-workspace .fb-date-quickchips .fb-chip{font-size:12px;padding:5px 10px}.fb-workspace .fb-tracker-filters{gap:9px;padding:10px 18px 0}.fb-workspace .fb-tracker-filters label{min-width:110px;flex:0 1 140px}.fb-workspace .fb-tracker-filters select,.fb-workspace .fb-tracker-filters input{width:100%;box-sizing:border-box}.fb-workspace .fb-tracker-filters>small{display:none}.fb-workspace .fb-filter-chips{padding:0 18px}.fb-workspace .fb-filters{padding:12px 18px;flex-wrap:wrap}.fb-workspace .fb-filters>input{min-width:180px;flex:1 1 230px}.fb-workspace .fb-workbench-table{width:100%;min-width:1200px;table-layout:fixed;font-size:12px}.fb-workspace .fb-workbench-table th,.fb-workspace .fb-workbench-table td{padding:12px 10px;vertical-align:top;overflow-wrap:break-word}.fb-workspace .fb-workbench-table th:nth-child(1){width:28px}.fb-workspace .fb-workbench-table th:nth-child(2){width:100px}.fb-workspace .fb-workbench-table th:nth-child(3){width:80px}.fb-workspace .fb-workbench-table th:nth-child(4){width:120px}.fb-workspace .fb-workbench-table th:nth-child(5){width:125px}.fb-workspace .fb-workbench-table th:nth-child(6){width:65px}.fb-workspace .fb-workbench-table th:nth-child(7){width:260px}.fb-workspace .fb-workbench-table th:nth-child(8){width:90px}.fb-workspace .fb-workbench-table th:nth-child(9){width:110px}.fb-workspace .fb-workbench-table strong{font-size:12px;line-height:1.6}.fb-workspace .fb-workbench-table .fb-list-summary{font-size:12px;margin:4px 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.fb-workspace .fb-workbench-table .fb-inline-actions{min-width:0;width:100%}.fb-workspace .fb-workbench-table .fb-inline-actions label{min-width:0;width:100%;font-size:0}.fb-workspace .fb-workbench-table .fb-inline-actions select{font-size:11px;max-width:100%;padding:4px 2px}.fb-workspace .fb-attachment-button{border:1px solid #dce6d8;border-radius:5px;background:#f4f7ef;color:#718a66;font:inherit;font-size:11px;padding:5px 8px;cursor:pointer}\r
+    @container(max-width:1150px){.fb-workspace .fb-analysis-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fb-workspace .fb-page-actions{justify-content:flex-start}.fb-workspace .fb-analysis-grid .fb-card{min-height:270px}}\r
+    @container(max-width:610px){.fb-workspace .fb-analysis-grid{grid-template-columns:minmax(0,1fr)}.fb-workspace .fb-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fb-workspace .fb-stat:first-child{grid-column:span 2}.fb-workspace .fb-page-actions{flex-basis:100%}.fb-workspace .fb-page-head h1{font-size:20px}}\r
+    \r
+    /* Chart frames stay aligned; only their content scrolls, including long UID lists. */\r
+    .fb-workspace .fb-analysis-grid>.fb-card{height:460px;min-height:0;max-height:460px;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box}\r
+    .fb-workspace .fb-analysis-grid .fb-card>header,.fb-workspace .fb-analysis-grid .fb-distribution-tabs,.fb-workspace .fb-analysis-grid .fb-status-chips{flex:0 0 auto}\r
+    .fb-workspace .fb-analysis-grid .fb-chart-scroll{flex:1 1 0;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}\r
+    .fb-workspace .fb-chart-scroll>.fb-chart-content{min-height:0}.fb-workspace .fb-analysis-grid .fb-status-chips{margin-top:0}.fb-workspace .fb-chart-scroll>.fb-aggregate-unavailable{min-height:160px}\r
+    @container(max-width:1150px){.fb-workspace .fb-analysis-grid>.fb-card{height:430px;max-height:430px;min-height:0}}\r
+    @container(max-width:610px){.fb-workspace .fb-analysis-grid>.fb-card{height:410px;max-height:410px;min-height:0}}\r
+    \r
+    /* Compact detail controls: one common row, optional advanced fields, no change to query semantics. */\r
+    .fb-workspace .fb-filterbar{padding:14px 18px 8px;margin:0;border:0}.fb-workspace .fb-filter-main{display:flex;align-items:flex-end;flex-wrap:wrap;gap:10px}.fb-workspace .fb-filter-control{display:flex;flex-direction:column;gap:5px;min-width:0;flex:0 1 140px;color:#7b8b72;font-size:12px;line-height:18px}.fb-workspace .fb-filter-control>span{white-space:nowrap}.fb-workspace .fb-filter-control input,.fb-workspace .fb-filter-control select,.fb-workspace .fb-filter-dates input{height:36px;min-height:36px;box-sizing:border-box;width:100%;max-width:none;margin:0;border:1px solid #dce5d6;border-radius:6px;padding:6px 10px;background:#fff;color:#435d3c;font:inherit;font-size:14px;line-height:22px;min-width:0}.fb-workspace .fb-filter-control input:focus,.fb-workspace .fb-filter-control select:focus,.fb-workspace .fb-filter-dates input:focus{outline:2px solid #99b88d;outline-offset:1px}.fb-workspace .fb-filter-main .fb-filter-search{flex:1 1 240px;max-width:420px;min-width:190px}.fb-workspace .fb-filter-main .fb-button{height:36px;min-height:36px;box-sizing:border-box;padding:6px 13px;white-space:nowrap;flex:0 0 auto;margin:0}.fb-workspace .fb-filter-main .fb-clear-filters{height:36px;white-space:nowrap;padding:6px 3px;flex:0 0 auto}.fb-workspace .fb-more-toggle[aria-expanded=true]{background:#edf4e7;border-color:#b6cba9}.fb-workspace .fb-filter-dates{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;padding-top:12px;font-size:12px;color:#7b8b72}.fb-workspace .fb-filter-dates label{display:flex;flex-direction:column;gap:5px;flex:0 1 160px;min-width:130px}.fb-workspace .fb-filter-dates>span{height:36px;display:flex;align-items:center}\r
+    .fb-workspace .fb-more-filters{display:grid;grid-template-columns:repeat(4,minmax(140px,1fr));gap:12px;margin:14px 0 4px;padding:14px;border:1px solid #e1e8db;border-radius:8px;background:#f8faf5;min-width:0;max-height:440px;overflow-y:auto;box-sizing:border-box}.fb-workspace .fb-more-filters[hidden]{display:none}.fb-workspace .fb-more-filters legend{font-size:12px;padding:0 5px;color:#829176}.fb-workspace .fb-more-filters .fb-filter-control{width:auto;max-width:none;min-width:0}.fb-workspace .fb-filter-chips{gap:6px;margin:4px 0 12px}.fb-workspace .fb-filter-chips:empty{display:none}.fb-workspace .fb-filter-chips .fb-chip{font-size:12px;max-width:100%;overflow-wrap:anywhere;padding:4px 9px}.fb-workspace .fb-page-actions .fb-button.primary{height:40px;min-height:40px}\r
+    /* Batch actions deliberately avoid the form's two-column grid. */\r
+    .fb-workspace .fb-bulk-actions{padding:10px 12px;margin:8px 18px 12px;border-radius:7px;min-width:0}.fb-workspace .fb-bulk-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}.fb-workspace .fb-bulk-count{font-size:13px;font-weight:600;white-space:nowrap;margin-right:6px}.fb-workspace .fb-bulk-row select{height:36px;box-sizing:border-box;min-width:112px;max-width:220px;flex:0 1 150px;padding:6px 10px;font-size:13px;background:white;border:1px solid #d8e3d0;border-radius:6px;color:#48613f}.fb-workspace .fb-bulk-row .fb-button{height:36px;min-height:36px;width:auto;flex:0 0 auto;padding:6px 16px;font-size:13px;white-space:nowrap;margin:0}.fb-workspace .fb-bulk-row .fb-link{height:36px;padding:6px 5px;white-space:nowrap;flex:0 0 auto}.fb-workspace .fb-bulk-reason{display:flex;flex-direction:column;gap:5px;max-width:620px;margin-top:10px;font-size:12px;color:#718467}.fb-workspace .fb-bulk-reason textarea{width:100%;height:62px;min-height:62px;box-sizing:border-box;resize:vertical;border:1px solid #d6e1ce;border-radius:6px;padding:8px 10px;font:inherit;font-size:14px;background:white}.fb-workspace .fb-bulk-result{font-size:12px;margin-top:8px}.fb-workspace .fb-bulk-result summary{cursor:pointer}.fb-workspace .fb-bulk-result ul{max-height:180px;overflow:auto;margin:7px 0;padding-left:20px}.fb-workspace .fb-bulk-result p{margin:6px 0;color:#7b8d72}\r
+    @container(max-width:940px){.fb-workspace .fb-more-filters{grid-template-columns:repeat(2,minmax(140px,1fr))}.fb-workspace .fb-filter-main .fb-filter-search{flex-basis:240px}.fb-workspace .fb-filter-control{flex-basis:150px}}\r
+    @container(max-width:530px){.fb-workspace .fb-filterbar{padding-left:12px;padding-right:12px}.fb-workspace .fb-filter-main .fb-filter-search{flex:1 1 calc(100% - 80px);min-width:170px;max-width:none}.fb-workspace .fb-filter-main>.fb-filter-control:not(.fb-filter-search){flex:1 1 125px}.fb-workspace .fb-more-filters{grid-template-columns:minmax(0,1fr);max-height:55vh;padding:12px}.fb-workspace .fb-bulk-actions{margin-left:12px;margin-right:12px}.fb-workspace .fb-bulk-row select{flex:1 1 120px;max-width:none}.fb-workspace .fb-bulk-count{flex-basis:100%;margin:0}.fb-workspace .fb-bulk-row .fb-button{margin-left:auto}.fb-workspace .fb-filter-dates label{flex:1 1 130px}}\r
+    \r
+    /* Shared desktop drawer contract: fixed chrome, one scrolling body, restrained overlay. */\r
+    .fb-workspace .fb-backdrop{background:#1b302b38;backdrop-filter:none}.fb-workspace .fb-drawer{inset:16px 16px 16px auto;width:720px;max-width:calc(100% - 32px);max-height:calc(100% - 32px);box-sizing:border-box;border:1px solid #dce4d7;border-radius:12px;background:#fff;box-shadow:0 12px 42px #20352c28;overflow:hidden}.fb-workspace .fb-drawer-create{width:720px}.fb-workspace .fb-drawer-detail{width:800px}.fb-workspace .fb-drawer-head{flex:0 0 auto;min-height:68px;box-sizing:border-box;padding:16px 24px;gap:14px;background:#fff}.fb-workspace .fb-drawer-head h2{font-size:20px;line-height:1.4;margin:0;font-weight:600;color:#344f3b}.fb-workspace .fb-dialog-subtitle{display:block;font-size:11px;color:#8c9a85;line-height:1.5;margin-top:3px}.fb-workspace .fb-close{width:36px;height:36px;min-width:36px;border:1px solid transparent;border-radius:6px;font-size:24px;line-height:28px;background:transparent;color:#809177;flex:0 0 auto}.fb-workspace .fb-close:hover{border-color:#dce5d7;background:#f3f7ef}.fb-workspace .fb-drawer-body{flex:1 1 0;min-height:0;min-width:0;padding:20px 24px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}.fb-workspace .fb-drawer-foot{flex:0 0 auto;min-height:68px;box-sizing:border-box;padding:12px 24px;gap:10px;background:#fcfdfb;align-items:center}.fb-workspace .fb-drawer-foot>small{font-size:11px;flex:1 1 80px}.fb-workspace .fb-drawer-foot .fb-button{height:36px;min-height:36px;width:auto;padding:6px 15px;flex:0 0 auto;white-space:nowrap}.fb-workspace .fb-drawer-foot .fb-button.primary{height:40px;min-height:40px;padding:8px 20px}.fb-workspace .fb-dialog-secondary{margin-right:auto;display:flex;align-items:center;flex-wrap:wrap;gap:14px}.fb-workspace .fb-caution{color:#a66d51}.fb-workspace .fb-drawer :focus-visible,.fb-workspace .fb-lightbox :focus-visible{outline:2px solid #91b284;outline-offset:2px}\r
+    .fb-workspace .fb-drawer .fb-field{margin:0;gap:6px;font-size:13px;line-height:20px;min-width:0}.fb-workspace .fb-drawer .fb-form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;margin:0 0 14px}.fb-workspace .fb-drawer :is(input:not([type="checkbox"]):not([type="file"]),select){height:36px;min-height:36px;box-sizing:border-box;width:100%;max-width:100%;padding:6px 10px;font:inherit;font-size:14px;line-height:22px;border:1px solid #d9e3d2;border-radius:6px;background:#fff;color:#49633f}.fb-workspace .fb-drawer .fb-field textarea{width:100%;box-sizing:border-box;min-height:82px;border:1px solid #d9e3d2;border-radius:6px;padding:8px 10px;font:inherit;font-size:14px;line-height:1.65;resize:vertical}.fb-workspace .fb-drawer input[readonly]{background:#f5f7f2;color:#839177}.fb-workspace .fb-tracker-fields{margin:0;padding:0;border:0;background:transparent}.fb-workspace .fb-form-section{margin:0 0 20px;padding:0 0 20px;border-bottom:1px solid #e8ede3;min-width:0}.fb-workspace .fb-form-section h3{font-size:14px;font-weight:600;color:#425d38;margin:0 0 12px;line-height:20px}.fb-workspace .fb-form-section>header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.fb-workspace .fb-form-section>header h3{margin:0}.fb-workspace .fb-form-section>header>span{font-size:12px;color:#8b9a80}.fb-workspace .fb-description-field textarea{min-height:150px;max-height:380px}.fb-workspace .fb-form-section details{margin-top:12px;font-size:12px;color:#7d8f71}.fb-workspace .fb-form-section details[open]>summary{margin-bottom:12px}.fb-workspace .fb-quickchips{gap:6px;margin:0 0 14px}.fb-workspace .fb-quickchips .fb-chip{font-size:12px;padding:4px 9px;min-height:28px}.fb-workspace .fb-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}\r
+    .fb-workspace .fb-drawer .fb-upload{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:8px 12px;padding:13px 14px;min-height:0;margin:0;border:1px dashed #c7d8bb;border-radius:8px;background:#f9fbf6;text-align:left}.fb-workspace .fb-drawer .fb-upload-symbol{display:none}.fb-workspace .fb-drawer .fb-upload h3,.fb-workspace .fb-drawer .fb-upload p{font-size:13px;line-height:1.5;font-weight:400;margin:0;color:#7c8f70}.fb-workspace .fb-drawer .fb-upload .fb-button{width:auto;height:36px;padding:6px 12px;margin-left:auto;white-space:nowrap}.fb-workspace .fb-drawer .fb-upload small{flex-basis:100%;font-size:11px;line-height:1.5;color:#91a086}.fb-workspace .fb-drawer .fb-thumbnails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.fb-workspace .fb-drawer .fb-thumbnails article{min-width:0;border:1px solid #e0e7d9;border-radius:7px;overflow:hidden;background:#fff}.fb-workspace .fb-drawer .fb-thumbnails .fb-thumb-image{height:104px;width:100%;padding:0;display:block}.fb-workspace .fb-drawer .fb-thumb-image img{width:100%;height:100%;object-fit:cover}.fb-workspace .fb-drawer .fb-thumbnails article>p{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:6px 8px}.fb-workspace .fb-drawer .fb-thumbnails footer{padding:5px 8px;gap:5px;font-size:10px}.fb-workspace .fb-drawer .fb-thumbnails footer button{width:26px;height:26px;min-width:26px}\r
+    .fb-workspace .fb-drawer .fb-detail-section{margin:0 0 18px;padding:0 0 18px;border-bottom:1px solid #e7ede1;min-width:0}.fb-workspace .fb-detail-section>header,.fb-workspace .fb-detail-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.fb-workspace .fb-detail-section h3{font-size:14px;font-weight:600;line-height:1.5;margin:0 0 12px}.fb-workspace .fb-detail-section>header h3{margin:0}.fb-workspace .fb-detail-overview .fb-detail-heading h3{font-size:17px;margin:0;flex:1 1 320px;overflow-wrap:anywhere}.fb-workspace .fb-detail-badges{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.fb-workspace .fb-drawer .fb-detail-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;margin:16px 0 0;min-width:0}.fb-workspace .fb-detail-meta>div{min-width:0}.fb-workspace .fb-drawer .fb-detail-meta dt{font-size:11px;color:#91a184}.fb-workspace .fb-drawer .fb-detail-meta dd{font-size:13px;line-height:1.6;color:#56704b;margin:3px 0 0;overflow-wrap:anywhere}.fb-workspace .fb-drawer .fb-text,.fb-workspace .fb-drawer .fb-private-text{font-size:14px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;max-width:100%;box-sizing:border-box}.fb-workspace .fb-detail-description>header{margin-bottom:10px}.fb-workspace .fb-detail-section h4{font-size:12px;color:#839576;margin:14px 0 5px}.fb-workspace .fb-detail-section .fb-text{margin:0}.fb-workspace .fb-edit-panel{border:1px solid #e0e7d8;border-radius:8px;padding:12px 14px;margin:0 0 16px;background:#fafcf7}.fb-workspace .fb-edit-panel>summary{font-size:13px;font-weight:500;color:#658254;cursor:pointer}.fb-workspace .fb-edit-panel[open]>summary{margin-bottom:15px}.fb-workspace .fb-edit-panel .fb-issue-editor{margin:0;padding:0;border:0}.fb-workspace .fb-edit-panel .fb-issue-editor>h3{display:none}.fb-workspace .fb-source-text{margin:0 0 16px;padding:10px 0;border-top:1px solid #e6ecdf}.fb-workspace .fb-source-text>summary{cursor:pointer;font-size:12px;color:#849775}.fb-workspace .fb-source-text pre{max-height:300px;overflow:auto;margin:12px 0 0}.fb-workspace .fb-detail-images h3>span{font-weight:400;font-size:12px;color:#8a9c7d;margin-left:4px}.fb-workspace .fb-drawer .fb-button{font-size:13px;min-height:36px}.fb-workspace .fb-drawer .fb-button.primary{min-height:40px}.fb-workspace .fb-draft-saved{display:block;color:#8b9c7d;font-size:11px;margin-bottom:12px}.fb-workspace .fb-lightbox{z-index:110}.fb-workspace .fb-lightbox>button{width:38px;height:38px;border-radius:7px}\r
+    @container(max-width:640px){.fb-workspace .fb-drawer .fb-form-row{grid-template-columns:minmax(0,1fr);gap:12px}.fb-workspace .fb-drawer .fb-detail-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.fb-workspace .fb-drawer .fb-thumbnails{grid-template-columns:repeat(2,minmax(0,1fr))}}\r
+    @media(max-width:640px){.fb-workspace .fb-drawer{inset:8px 8px 8px auto;max-width:calc(100% - 16px);max-height:calc(100% - 16px);border-radius:9px}.fb-workspace .fb-drawer-head,.fb-workspace .fb-drawer-body,.fb-workspace .fb-drawer-foot{padding-left:16px;padding-right:16px}.fb-workspace .fb-drawer .fb-form-row{grid-template-columns:minmax(0,1fr);gap:12px}.fb-workspace .fb-drawer .fb-detail-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.fb-workspace .fb-drawer-foot{gap:8px}}\r
+    \r
+    /* Match the native DSH caption boundary; the host publishes 0px in fullscreen. */\r
+    .fb-workspace{--fb-overlay-chrome-top:var(--dsh-frame-chrome-top,var(--dsh-windows-titlebar-height,env(titlebar-area-height,0px)))}\r
+    html[data-fullscreen] .fb-workspace{--fb-overlay-chrome-top:0px}\r
+    .fb-workspace .fb-overlay,.fb-workspace .fb-lightbox{inset:var(--fb-overlay-chrome-top) 0 0;box-sizing:border-box}\r
+    .fb-workspace .fb-lightbox{height:auto;min-height:0;overflow:hidden;padding:56px 24px 20px}\r
+    .fb-workspace .fb-lightbox>img{flex:1 1 0;min-height:0;min-width:0;width:100%;height:0;max-width:100%;max-height:100%;object-fit:contain}\r
+    .fb-workspace .fb-lightbox>p{flex:0 0 auto;max-width:100%;overflow-wrap:anywhere;margin:12px 0 0}\r
+    .fb-workspace .fb-lightbox>button{top:14px;right:16px}\r
+    @media(max-width:640px){.fb-workspace .fb-lightbox{padding:52px 16px 16px}}\r
+    \r
+    /* Distribution dimension tabs and rows share one compact, keyboard-friendly frame. */\r
+    .fb-workspace .fb-distribution-card{container-type:inline-size}.fb-workspace .fb-distribution-status{font-size:11px;line-height:18px;color:#8a9b7f;white-space:nowrap}.fb-workspace .fb-distribution-card .fb-distribution-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:auto;margin:0 13px 12px;padding:4px;border:1px solid #e0e8d9;border-radius:10px;background:#f5f8f1;flex:0 0 auto}.fb-workspace .fb-distribution-card .fb-distribution-tabs>button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:32px;height:32px;padding:5px 8px;border:1px solid transparent;border-radius:7px;background:transparent;color:#87977a;font:inherit;font-size:12px;line-height:20px;white-space:nowrap;cursor:pointer}.fb-workspace .fb-distribution-tabs>button>span{min-width:0;overflow:hidden;text-overflow:ellipsis}.fb-workspace .fb-distribution-tabs>button>b{font-size:10px;font-weight:500;min-width:18px;padding:0 4px;border-radius:8px;background:#e9efdf;color:#859774;line-height:17px;flex:0 0 auto}.fb-workspace .fb-distribution-card .fb-distribution-tabs>button:hover{color:#5f7f4f;background:#edf3e5}.fb-workspace .fb-distribution-card .fb-distribution-tabs>button[aria-selected=true]{border-color:#c4d8b5;background:#e0edcf;color:#446a30;font-weight:600;box-shadow:0 1px 2px #506d3c0a}.fb-workspace .fb-distribution-tabs>button[aria-selected=true]>b{background:#c8dfb3;color:#4f743d}.fb-workspace .fb-distribution-tabs>button:focus-visible,.fb-workspace .fb-distribution-panel:focus-visible,.fb-workspace .fb-distribution-bar:focus-visible{outline:2px solid #87ad70;outline-offset:2px}.fb-workspace .fb-distribution-card .fb-distribution-panel{padding:0 13px 12px;box-sizing:border-box;scrollbar-gutter:stable;min-width:0}.fb-workspace .fb-distribution-bars{display:flex;flex-direction:column;gap:2px}.fb-workspace .fb-distribution-bar{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(30px,.8fr) auto;align-items:center;gap:9px;min-height:43px;width:100%;padding:8px 5px;border:1px solid transparent;border-radius:6px;background:transparent;font:inherit;font-size:12px;color:#6f8660;text-align:left;cursor:pointer}.fb-workspace .fb-distribution-bar:hover:not(:disabled){background:#f0f6e9;border-color:#e0ebd6}.fb-workspace .fb-distribution-bar[aria-current=true]{background:#eaf3df;border-color:#cdddbe;color:#4d7438}.fb-workspace .fb-distribution-bar:disabled{opacity:1;cursor:default;color:#9aa88f}.fb-workspace .fb-distribution-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fb-workspace .fb-distribution-track{height:6px;border-radius:4px;background:#edf2e6;overflow:hidden}.fb-workspace .fb-distribution-track>i{display:block;height:100%;background:#99b685;border-radius:4px;max-width:100%}.fb-workspace .fb-distribution-count{font-size:13px;line-height:20px;font-weight:600;white-space:nowrap;text-align:right;min-width:35px;color:#647e53}.fb-workspace .fb-distribution-count>small{font-size:10px;font-weight:400;margin-left:4px;color:#9aab8b}.fb-workspace .fb-uid-ranking{list-style:none;margin:0;padding:0}.fb-workspace .fb-distribution-card .fb-uid-row{display:grid;grid-template-columns:23px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:44px;margin:0;padding:7px 3px;border-bottom:1px solid #eff3e9}.fb-workspace .fb-uid-rank{font-size:11px;color:#9aab8b;text-align:center}.fb-workspace .fb-uid-row:nth-child(-n+3) .fb-uid-rank{width:21px;line-height:21px;background:#edf3e4;border-radius:6px;color:#789460}.fb-workspace .fb-uid-identity{min-width:0;display:flex;flex-direction:column;gap:2px}.fb-workspace .fb-uid-value{display:block;min-width:0;font-family:ui-monospace,"Cascadia Code",monospace;font-size:12px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#6e855f}.fb-workspace .fb-uid-identity>small{font-size:10px;color:#9aaa8e}.fb-workspace .fb-distribution-empty{display:flex;min-height:190px;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#99a88d;padding:15px;box-sizing:border-box}.fb-workspace .fb-distribution-empty>span{font-size:25px;font-weight:400;color:#a5b198}.fb-workspace .fb-distribution-empty>p{font-size:12px;line-height:1.7;margin:7px 0 0}.fb-workspace .fb-distribution-footnote{font-size:11px;line-height:1.6;color:#96a688;margin:12px 3px 0}\r
+    @container(min-width:380px){.fb-workspace .fb-distribution-card .fb-distribution-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.fb-workspace .fb-distribution-card .fb-distribution-tabs>button{padding-left:5px;padding-right:5px;gap:5px}}\r
+    \r
+    /* Feedback-only semantic colors: neutral surfaces and type; green denotes intent/selection. */\r
+    .somnus-feedback.fb-workspace{--fb-canvas:#f7faf9;--fb-surface:#fff;--fb-subtle:#f8fbfa;--fb-text:#242a31;--fb-muted:#66717c;--fb-disabled:#8c959f;--fb-border:#d9dee5;--fb-brand:#23764b;--fb-brand-hover:#1b5737;--fb-selected:#e9f3ec;--fb-selected-border:#a8c8b2;--fb-danger:#b74139;--fb-warning:#93621d;--fb-info:#315f9b;background:var(--fb-canvas);color:var(--fb-text)}\r
+    .fb-workspace.fb-workspace :is(.fb-card,.fb-drawer,.fb-edit-panel,.fb-more-filters,.fb-tracker-fields){background:var(--fb-surface);border-color:var(--fb-border)}\r
+    .fb-workspace.fb-workspace :is(h1,h2,h3,h4,.fb-detail-title,.fb-detail-heading h3,.fb-stat strong,.fb-field,.fb-form-section h3,.fb-detail-section h3,.fb-list-header h2,.fb-drawer-head h2,.fb-donut strong){color:var(--fb-text)}\r
+    .fb-workspace.fb-workspace :is(.fb-card header h2,.fb-detail-section h4,.fb-detail-meta dd,.fb-mobile-fields dd,.fb-list-summary,.fb-private-text,.fb-text){color:var(--fb-text)}\r
+    .fb-workspace.fb-workspace :is(.fb-muted,.fb-card header small,.fb-data-source,.fb-chart-toolbar,.fb-filter-control,.fb-filter-dates,.fb-more-filters legend,.fb-stat span,.fb-donut small,.fb-axis,.fb-dialog-subtitle,.fb-detail-meta dt,.fb-drawer-foot small,.fb-draft-saved,.fb-distribution-status,.fb-distribution-footnote,.fb-uid-identity>small,.fb-list-header h2 span,.fb-metric-details){color:var(--fb-muted)}\r
+    .fb-workspace.fb-workspace :is(input,select,textarea){color:var(--fb-text);border-color:var(--fb-border);background:var(--fb-surface)}\r
+    .fb-workspace.fb-workspace .fb-drawer .fb-field :is(input,select,textarea){color:var(--fb-text);border-color:var(--fb-border);background:var(--fb-surface)}\r
+    .fb-workspace.fb-workspace :is(input,textarea)::placeholder{color:var(--fb-muted)}.fb-workspace.fb-workspace input[readonly]{background:var(--fb-subtle);color:var(--fb-muted)}\r
+    .fb-workspace.fb-workspace :is(button,input,select,textarea):focus-visible{outline:2px solid var(--fb-brand);outline-offset:2px}\r
+    .fb-workspace.fb-workspace :is(.fb-button,.fb-page-step,.fb-page-number){border-color:var(--fb-border);background:var(--fb-surface);color:var(--fb-text)}\r
+    .fb-workspace.fb-workspace .fb-button:hover:not(:disabled){background:#edf0f4;border-color:#b9c2cc}.fb-workspace.fb-workspace .fb-button.primary{background:var(--fb-brand);border-color:var(--fb-brand);color:#fff}.fb-workspace.fb-workspace .fb-button.primary:hover:not(:disabled){background:var(--fb-brand-hover);border-color:var(--fb-brand-hover)}\r
+    .fb-workspace.fb-workspace button:disabled{opacity:1;color:var(--fb-disabled);cursor:default}.fb-workspace.fb-workspace .fb-button:disabled{background:var(--fb-subtle);border-color:#e1e5ea}.fb-workspace.fb-workspace .fb-stat:disabled{background:var(--fb-surface)}\r
+    .fb-workspace.fb-workspace .fb-link{color:var(--fb-brand)}.fb-workspace.fb-workspace .fb-caution{color:var(--fb-danger)}\r
+    .fb-workspace.fb-workspace .fb-table{background:var(--fb-surface);border-color:var(--fb-border)}.fb-workspace.fb-workspace .fb-table th{background:#f0f2f5;color:#525e6b;border-color:var(--fb-border)}.fb-workspace.fb-workspace .fb-table td{color:var(--fb-text);border-color:#e6e9ee}.fb-workspace.fb-workspace .fb-table td strong{color:var(--fb-text)}.fb-workspace.fb-workspace .fb-table td small{color:var(--fb-muted)}.fb-workspace.fb-workspace .fb-table tbody tr:hover{background:#f5f7fa}.fb-workspace.fb-workspace .fb-inline-actions label{color:var(--fb-muted)}\r
+    .fb-workspace.fb-workspace :is(.fb-chip,.fb-segment button,.fb-status-chip){background:#f0f2f5;border-color:var(--fb-border);color:var(--fb-muted)}.fb-workspace.fb-workspace :is(.fb-filter-chips .fb-chip,.fb-chip[aria-pressed=true],.fb-more-toggle[aria-expanded=true]){background:var(--fb-selected);border-color:var(--fb-selected-border);color:var(--fb-brand)}\r
+    .fb-workspace.fb-workspace .fb-bulk-actions{background:var(--fb-subtle);border-color:var(--fb-border)}.fb-workspace.fb-workspace :is(.fb-bulk-count,.fb-bulk-row select){color:var(--fb-text)}.fb-workspace.fb-workspace :is(.fb-bulk-reason,.fb-bulk-result p){color:var(--fb-muted)}\r
+    .fb-workspace.fb-workspace .fb-notice{background:#f0f4fa;border-color:#d6e0ee;color:#465a72}.fb-workspace.fb-workspace .fb-error{background:#fff1f0;border-color:#efd2cf;color:var(--fb-danger)}\r
+    .fb-workspace.fb-workspace :is(.fb-pill.new,.fb-pill.closed,.fb-pill.P3){background:#edf0f4;color:#53606e}.fb-workspace.fb-workspace :is(.fb-pill.in_progress,.fb-pill.P2){background:#eaf1fc;color:var(--fb-info)}.fb-workspace.fb-workspace .fb-pill.resolved{background:#e9f5ec;color:#287046}.fb-workspace.fb-workspace :is(.fb-pill.deferred,.fb-pill.P1){background:#fff4e1;color:var(--fb-warning)}.fb-workspace.fb-workspace .fb-pill.P0{background:#fceae8;color:var(--fb-danger)}\r
+    .fb-workspace.fb-workspace .fb-status-chip.in_progress{background:#eaf1fc;color:var(--fb-info)}.fb-workspace.fb-workspace .fb-status-chip.resolved{background:#e9f5ec;color:#287046}.fb-workspace.fb-workspace .fb-status-chip.deferred{background:#fff4e1;color:var(--fb-warning)}\r
+    .fb-workspace.fb-workspace .fb-trend i{background:#3b82f6}.fb-workspace.fb-workspace .fb-trend button :is(b,small){color:var(--fb-muted)}.fb-workspace.fb-workspace .fb-legend button{color:var(--fb-text)}.fb-workspace.fb-workspace .fb-legend em{color:var(--fb-muted)}.fb-workspace.fb-workspace .fb-bar-row{color:var(--fb-text)}\r
+    .fb-workspace.fb-workspace .fb-distribution-card .fb-distribution-tabs{background:#f0f2f5;border-color:var(--fb-border)}.fb-workspace.fb-workspace .fb-distribution-card .fb-distribution-tabs>button{color:var(--fb-muted)}.fb-workspace.fb-workspace .fb-distribution-card .fb-distribution-tabs>button[aria-selected=true]{background:var(--fb-selected);border-color:var(--fb-selected-border);color:var(--fb-brand)}.fb-workspace.fb-workspace .fb-distribution-tabs>button>b{background:#e3e7ed;color:var(--fb-muted)}.fb-workspace.fb-workspace .fb-distribution-tabs>button[aria-selected=true]>b{background:#d1e6d8;color:var(--fb-brand)}\r
+    .fb-workspace.fb-workspace .fb-distribution-bar{color:var(--fb-text)}.fb-workspace.fb-workspace .fb-distribution-track{background:#e9edf2}.fb-workspace.fb-workspace .fb-distribution-track>i{background:#30a46c}.fb-workspace.fb-workspace .fb-distribution-bar[aria-current=true]{background:var(--fb-selected);border-color:var(--fb-selected-border)}.fb-workspace.fb-workspace .fb-distribution-bar[aria-current=true] .fb-distribution-track>i{background:#23764b}.fb-workspace.fb-workspace :is(.fb-distribution-count,.fb-uid-value){color:var(--fb-text)}.fb-workspace.fb-workspace :is(.fb-distribution-count>small,.fb-uid-rank,.fb-distribution-empty){color:var(--fb-muted)}.fb-workspace.fb-workspace .fb-uid-row:nth-child(-n+3) .fb-uid-rank{background:#edf0f4;color:#5c6c80}.fb-workspace.fb-workspace .fb-uid-row{border-color:#e9edf1}\r
+    .fb-workspace.fb-workspace :is(.fb-form-section,.fb-detail-section,.fb-drawer-head,.fb-drawer-foot,.fb-source-text){border-color:var(--fb-border)}.fb-workspace.fb-workspace .fb-drawer-foot{background:var(--fb-subtle)}.fb-workspace.fb-workspace .fb-mobile-fields dt{background:var(--fb-subtle);color:var(--fb-muted)}.fb-workspace.fb-workspace .fb-mobile-fields{border-color:var(--fb-border)}.fb-workspace.fb-workspace .fb-drawer .fb-upload{background:var(--fb-subtle);border-color:#bfcbd4}.fb-workspace.fb-workspace .fb-drawer .fb-upload :is(p,h3,small){color:var(--fb-muted)}\r
+    /* Committed pagination remains visible while a new target is loading. */\r
+    .fb-workspace .fb-page-table{position:relative;min-height:300px}.fb-workspace .fb-page-table.is-pending tbody>tr{cursor:default}.fb-workspace .fb-list-request-error{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 16px;border-top:1px solid #ecd8d5;border-bottom:1px solid #ecd8d5;background:#fff5f4;color:var(--fb-danger);font-size:13px}.fb-workspace .fb-list-request-error .fb-button{white-space:nowrap}\r
+    .fb-workspace .fb-page-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 18px;border-top:1px solid var(--fb-border);background:var(--fb-surface);font-size:12px;color:var(--fb-muted)}.fb-workspace .fb-page-range{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.fb-workspace .fb-page-range strong{color:var(--fb-text);font-weight:600}.fb-workspace .fb-page-size{padding-left:8px;border-left:1px solid var(--fb-border)}.fb-workspace .fb-page-controls nav{display:flex;align-items:center;gap:4px}.fb-workspace .fb-page-number-slot{display:flex;align-items:center;gap:4px}.fb-workspace .fb-page-step,.fb-workspace .fb-page-number{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1px solid transparent;border-radius:6px;font:inherit;font-size:13px;background:var(--fb-surface);color:var(--fb-text)}.fb-workspace .fb-page-step{font-size:22px}.fb-workspace .fb-page-ellipsis{padding:0 3px}.fb-workspace.fb-workspace .fb-page-number[aria-current=page]{background:var(--fb-selected);border-color:var(--fb-selected-border);color:var(--fb-brand);font-weight:600}.fb-workspace .fb-page-number:hover:not(:disabled),.fb-workspace .fb-page-step:hover:not(:disabled){background:#eef1f5}.fb-workspace .fb-page-jump{display:flex;align-items:center;gap:9px;margin:0}.fb-workspace .fb-page-jump label{display:flex;align-items:center;gap:6px;white-space:nowrap}.fb-workspace .fb-page-jump input{height:32px;width:55px;padding:4px 6px;font:inherit;text-align:center;box-sizing:border-box}.fb-workspace .fb-page-jump .fb-button{height:32px;min-height:32px;padding:4px 10px;font-size:12px}\r
+    @container(max-width:700px){.fb-workspace .fb-page-controls{gap:10px}.fb-workspace .fb-page-range{flex-basis:100%}.fb-workspace .fb-page-controls nav{margin-right:auto}.fb-workspace .fb-page-jump>span{display:none}}\r
+    @container(max-width:440px){.fb-workspace .fb-page-controls{padding:12px}.fb-workspace .fb-page-jump{flex-basis:100%;justify-content:flex-end}}\r
+    \r
+    /* Bright chart accents; loading keeps the committed page visually unchanged. */\r
+    .fb-workspace.fb-workspace .fb-distribution-track{background:#eef5f3}.fb-workspace.fb-workspace .fb-distribution-track i{background:#30a46c}.fb-workspace.fb-workspace .fb-bar-row>i{background:#edf4fa}.fb-workspace.fb-workspace .fb-trend i.resolved{background:#30a46c}.fb-workspace .fb-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}\r
+    \r
+    .fb-workspace.fb-workspace .fb-page-table.is-pending :is(button,select):disabled{color:var(--fb-text);opacity:1}\r
+    \r
+    /* Text-labelled accents supplement, rather than replace, real controls. */\r
+    .fb-workspace .fb-list-badges{display:flex;flex-wrap:wrap;gap:5px;max-width:220px}.fb-workspace .fb-field-badge{display:inline-block;max-width:100%;padding:3px 7px;border-radius:5px;font-size:11px;line-height:17px;overflow-wrap:anywhere;font-weight:500}.fb-workspace .fb-field-badge.is-model{background:#f0eafb;color:#7047a3}.fb-workspace .fb-field-badge.is-type{background:#e8f1ff;color:#285caa}.fb-workspace .fb-field-badge:is(.is-firmware,.is-module,.is-unknown){background:#f1f4f6;color:#596774}\r
+    .fb-workspace.fb-workspace .fb-semantic-select{font-weight:600;border-radius:6px;border:1px solid var(--fb-tone-border,#d9dee5);background:var(--fb-tone-bg,#f1f4f6);color:var(--fb-tone-text,#596774)}\r
+    .fb-workspace .fb-priority-P0{--fb-tone-bg:#fff0ee;--fb-tone-text:#b3322a;--fb-tone-border:#f0c4bf}.fb-workspace :is(.fb-priority-P1,.fb-status-deferred){--fb-tone-bg:#fff4e5;--fb-tone-text:#925814;--fb-tone-border:#ebcfaa}.fb-workspace :is(.fb-priority-P2,.fb-status-in_progress){--fb-tone-bg:#eaf2ff;--fb-tone-text:#285caa;--fb-tone-border:#c6d9f3}.fb-workspace .fb-status-new{--fb-tone-bg:#fff1ed;--fb-tone-text:#a5472d;--fb-tone-border:#efc9bc}.fb-workspace .fb-status-resolved{--fb-tone-bg:#eaf7ef;--fb-tone-text:#23764b;--fb-tone-border:#b9dfc8}\r
+    .fb-workspace.fb-workspace .fb-page-table.is-pending .fb-semantic-select:disabled{color:var(--fb-tone-text,#596774)}\r
+    .fb-workspace .fb-processing-preview{margin-top:7px;padding:6px 8px;border-left:3px solid #7fc49c;border-radius:0 4px 4px 0;background:#f0f8f3;font-size:12px;line-height:18px;color:#345945;max-width:420px}.fb-workspace .fb-processing-preview b{font-size:11px;margin-right:7px;font-weight:600}.fb-workspace .fb-processing-preview span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.fb-workspace .fb-processing-preview.is-resolution{border-left-color:#8eb8e6;background:#f1f6fc;color:#365b80}\r
+    \r
+    /* Constrain overflow to the table, with discoverable navigation above long rows. */\r
+    .fb-workspace .fb-table-viewport{min-width:0;max-width:100%;width:100%;overflow:hidden}.fb-workspace .fb-table-viewport .fb-table-scroll{min-width:0;max-width:100%;width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:#98b8aa #edf3f0;scrollbar-width:auto}.fb-workspace .fb-table-scroll:focus-visible{outline:2px solid var(--fb-brand);outline-offset:-2px}.fb-workspace .fb-table-navigation{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:8px 14px;background:#f8fbfa;border-top:1px solid var(--fb-border);border-bottom:1px solid var(--fb-border);font-size:12px;color:var(--fb-muted)}.fb-workspace .fb-table-navigation[hidden]{display:none}.fb-workspace .fb-table-navigation>div{display:flex;gap:6px}.fb-workspace .fb-table-navigation button{height:32px;padding:4px 10px;font-size:12px;width:auto;flex:0 0 auto}\r
+    .fb-workspace .fb-workbench-table{min-width:1338px;table-layout:fixed;font-size:13px}.fb-workspace .fb-workbench-table :is(th,td){box-sizing:border-box;padding:12px 10px}.fb-workspace .fb-workbench-table th:nth-child(1){width:40px}.fb-workspace .fb-workbench-table th:nth-child(2){width:112px}.fb-workspace .fb-workbench-table th:nth-child(3){width:100px}.fb-workspace .fb-workbench-table th:nth-child(4){width:140px}.fb-workspace .fb-workbench-table th:nth-child(5){width:160px}.fb-workspace .fb-workbench-table th:nth-child(6){width:112px}.fb-workspace .fb-workbench-table th:nth-child(7){width:300px}.fb-workspace .fb-workbench-table th:nth-child(8){width:126px}.fb-workspace .fb-workbench-table th:nth-child(9){width:148px}.fb-workspace .fb-workbench-table .fb-inline-actions select{width:100%;max-width:none;min-width:0;height:36px;padding:5px 7px;font-size:13px}.fb-workspace .fb-workbench-table td>strong{white-space:normal;overflow-wrap:anywhere}.fb-workspace .fb-workbench-table .fb-inline-reason{min-width:0;width:100%}.fb-workspace .fb-workbench-table .fb-inline-reason button{max-width:100%;white-space:normal}.fb-workspace .fb-workbench-table .fb-list-summary{max-width:none}\r
+    \r
+    .somnus-feedback.fb-inline-status-modal{display:contents}.fb-inline-status-modal .fb-status-confirm{width:520px;max-width:calc(100vw - 32px);max-height:calc(100% - 32px);height:min(440px,calc(100% - 32px));display:grid;grid-template-rows:auto minmax(0,1fr) auto;bottom:auto;top:50%;left:50%;right:auto;transform:translate(-50%,-50%)}.fb-inline-status-modal .fb-status-confirm textarea{width:100%;margin-top:8px;resize:vertical;min-height:110px}.fb-inline-status-modal .fb-status-confirm-title{overflow-wrap:anywhere;max-height:80px;overflow:auto}.fb-inline-status-modal .fb-drawer-foot{justify-content:flex-end}\r
+    \r
+    .fb-inline-status-modal .fb-status-confirm>.fb-drawer-body{min-height:0;overflow-y:auto;flex:none}.fb-inline-status-modal .fb-status-confirm>.fb-drawer-body label{display:block}\r
+    \r
+    .fb-inline-status-modal .fb-status-confirm .fb-field{margin:12px 0 0}@media(max-height:280px){.fb-inline-status-modal .fb-status-confirm{display:block;overflow-y:auto}.fb-inline-status-modal .fb-status-confirm>.fb-drawer-body{overflow:visible}.fb-inline-status-modal .fb-status-confirm :is(.fb-drawer-head,.fb-drawer-foot){min-height:56px}}\r
+    \r
+    /* Recovery actions stay beside their message, including inside modal windows. */\r
+    .fb-workspace .fb-message,.fb-workspace .fb-inline-feedback-error{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;margin:12px 0}\r
+    .fb-workspace .fb-message>span,.fb-workspace .fb-inline-feedback-error>span{min-width:0;overflow-wrap:anywhere}\r
+    .fb-workspace .fb-message .fb-button,.fb-workspace .fb-inline-feedback-error .fb-button{flex:0 0 auto;min-height:32px;height:32px;padding:4px 10px;font-size:13px}\r
+    .fb-workspace .fb-message-close{flex:0 0 32px;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;background:transparent;color:inherit;font-size:20px;line-height:1}\r
+    .fb-workspace .fb-message-close:hover{background:rgba(0,0,0,.05)}\r
+    .fb-workspace .fb-inline-feedback-error{padding:12px;border:1px solid #f0c4bf;border-radius:8px;background:#fff5f4;color:var(--fb-danger);font-size:13px}\r
+    .fb-workspace .fb-weekly-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}\r
+    .fb-workspace .fb-weekly-browser .fb-weekly-list{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}\r
+    .fb-workspace .fb-weekly-list button[aria-pressed=true]{color:var(--fb-brand);background:var(--fb-selected);border-color:var(--fb-selected-border)}\r
+    @container(max-width:500px){.fb-workspace .fb-inline-feedback-error{flex-wrap:wrap}.fb-workspace .fb-weekly-toolbar{align-items:flex-start}}\r
+    .fb-workspace .fb-overview-filter-panel {padding:14px 18px;margin:0 0 18px}\r
+    .fb-workspace .fb-overview-filters {display:flex;align-items:flex-end;flex-wrap:wrap;gap:10px;min-width:0}\r
+    .fb-workspace .fb-overview-filters label {display:flex;flex-direction:column;gap:5px;min-width:0;flex:0 1 160px;font-size:12px;line-height:18px}\r
+    .fb-workspace .fb-overview-filters label>span {color:var(--fb-muted)}\r
+    .fb-workspace :is(.fb-overview-filters select,.fb-overview-filters input,.fb-filter-control select,.fb-filter-control input,.fb-filter-dates input) {height:36px;min-height:36px;border:1px solid var(--fb-border);border-radius:7px;padding:6px 10px;background:var(--fb-surface);color:var(--fb-text);font:inherit;font-size:14px;line-height:22px;width:100%;max-width:100%;min-width:0}\r
+    .fb-workspace .fb-overview-filters>.fb-link {min-height:36px;padding:6px 3px;white-space:nowrap}\r
+    .fb-workspace .fb-overview-filter-panel .fb-filter-chips {margin:12px 0 0}\r
+    .fb-workspace .fb-list-count {font-size:13px;font-weight:500;color:var(--fb-muted);font-variant-numeric:tabular-nums}\r
+    .fb-workspace.fb-workspace :is(.fb-card,.fb-stat) {box-shadow:none}\r
+    .fb-workspace.fb-workspace .fb-button:hover:not(:disabled) {background:var(--fb-selected);border-color:var(--fb-selected-border)}\r
+    .fb-workspace.fb-workspace .fb-button.primary:hover:not(:disabled) {background:var(--fb-brand-hover);border-color:var(--fb-brand-hover)}\r
+    .fb-workspace .fb-page-head .fb-button {height:36px;min-height:36px;border-radius:7px}\r
+    @container(max-width:530px){.fb-workspace .fb-overview-filter-panel{padding:12px}.fb-workspace .fb-overview-filters label{flex:1 1 130px}}\r
+    \r
+    /* One dialog frame: fixed actions, scrollable content, and explicit size variants. */\r
+    .fb-workspace :is(.fb-drawer-create,.fb-drawer-detail,.fb-weekly-browser) {width:var(--fb-dialog-width,760px);min-width:0}\r
+    .fb-workspace .fb-drawer-create {--fb-dialog-width:760px}\r
+    .fb-workspace .fb-drawer-detail {--fb-dialog-width:840px}\r
+    .fb-workspace .fb-weekly-browser {--fb-dialog-width:960px}\r
+    .fb-workspace :is(.fb-drawer-head,.fb-drawer-foot) {min-width:0;flex-shrink:0;gap:12px}\r
+    .fb-workspace .fb-drawer-head>div {min-width:0}\r
+    .fb-workspace .fb-drawer-head h2 {overflow-wrap:anywhere}\r
+    .fb-workspace .fb-drawer-body {min-height:0;min-width:0;overscroll-behavior:contain;scrollbar-gutter:stable}\r
+    .fb-workspace .fb-drawer-foot>div {max-width:100%;min-width:0;flex-wrap:wrap}\r
+    .fb-workspace .fb-drawer-foot :is(.fb-button,.fb-button.primary) {min-height:36px;height:auto;max-width:100%;padding:7px 14px;border-radius:7px;line-height:20px;white-space:normal;overflow-wrap:anywhere}\r
+    .fb-workspace .fb-drawer-foot>small,.fb-workspace .fb-dialog-meta {min-width:0;font-size:12px;line-height:1.5;color:var(--fb-muted);overflow-wrap:anywhere}\r
+    .fb-workspace .fb-weekly-toolbar {justify-content:flex-end}\r
+    .fb-workspace .fb-weekly-list {max-height:144px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:2px}\r
+    .fb-workspace .fb-weekly-list .fb-button {min-height:36px;border-radius:7px}\r
+    .fb-workspace .fb-drawer .fb-field :is(input:not([type=checkbox]):not([type=radio]),select) {height:36px;min-height:36px;border-radius:7px;padding:6px 10px;line-height:22px}\r
+    .fb-workspace .fb-drawer textarea {border-radius:7px;line-height:1.6;max-width:100%}\r
+    .fb-workspace .fb-drawer .fb-field {min-width:0}\r
+    .fb-workspace .fb-drawer .fb-form-row {min-width:0;align-items:start}\r
+    @media(max-width:640px){.fb-workspace .fb-weekly-browser .fb-drawer-foot .fb-dialog-meta{flex:1 1 100%}.fb-workspace .fb-drawer-foot>div{flex:1 1 auto;justify-content:flex-end}}\r
+    @media(max-height:420px){.fb-workspace .fb-drawer-head,.fb-workspace .fb-drawer-foot{min-height:52px;padding-top:10px;padding-bottom:10px}.fb-workspace .fb-drawer-body{padding-top:12px;padding-bottom:12px}.fb-workspace .fb-weekly-list{max-height:88px}}\r
+    \r
+    /* Weekly reports use the same dialog frame, with editorial hierarchy inside it. */\r
+    .fb-workspace .fb-weekly-report {container-type:inline-size;display:flex;flex-direction:column;gap:18px;min-width:0;color:var(--fb-text);font-size:14px;line-height:1.6}\r
+    .fb-workspace .fb-weekly-report-head {display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 24px;border:1px solid var(--fb-selected-border);border-radius:12px;background:linear-gradient(120deg,#edf8f1,#f5f9fc)}\r
+    .fb-workspace .fb-weekly-eyebrow {font-size:12px;font-weight:600;color:var(--fb-brand)}\r
+    .fb-workspace .fb-weekly-report-head h2 {font-size:24px;line-height:1.35;margin:7px 0;font-weight:600;letter-spacing:-.4px;overflow-wrap:anywhere}\r
+    .fb-workspace .fb-weekly-report-head p {margin:0;color:var(--fb-muted);font-size:13px}\r
+    .fb-workspace .fb-weekly-snapshot {flex:none;font-size:11px;line-height:20px;padding:3px 9px;background:var(--fb-surface);border:1px solid var(--fb-selected-border);color:var(--fb-brand);border-radius:999px;white-space:nowrap}\r
+    .fb-workspace .fb-weekly-kpis {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}\r
+    .fb-workspace .fb-weekly-kpis article {min-width:0;padding:15px 16px;background:var(--fb-surface);border:1px solid var(--fb-border);border-radius:10px}\r
+    .fb-workspace .fb-weekly-kpis article[data-tone=total] {background:var(--fb-selected);border-color:var(--fb-selected-border)}\r
+    .fb-workspace .fb-weekly-kpis article>span {font-size:12px;color:var(--fb-muted)}\r
+    .fb-workspace .fb-weekly-kpis strong {display:block;margin-top:7px;font-size:30px;line-height:1.3;font-weight:550;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}\r
+    .fb-workspace .fb-weekly-kpis strong small {font-size:12px;font-weight:400;color:var(--fb-muted)}\r
+    .fb-workspace .fb-weekly-panel {min-width:0;border:1px solid var(--fb-border);border-radius:10px;background:var(--fb-surface);padding:18px 20px}\r
+    .fb-workspace .fb-weekly-panel>header {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:15px}\r
+    .fb-workspace .fb-weekly-panel h3 {font-size:15px;line-height:1.5;font-weight:600;margin:0}\r
+    .fb-workspace .fb-weekly-meta {font-size:12px;color:var(--fb-muted);font-weight:400;overflow-wrap:anywhere}\r
+    .fb-workspace .fb-weekly-brief p {font-size:14px;line-height:1.8;margin:0 0 14px;overflow-wrap:anywhere}\r
+    .fb-workspace .fb-weekly-brief .fb-status-chips {margin:0;padding:0;border:0;display:flex;flex-wrap:wrap;gap:7px}\r
+    .fb-workspace .fb-weekly-brief .fb-status-chip {font-size:12px;padding:4px 8px;border-radius:6px;background:var(--fb-subtle);border:1px solid var(--fb-border);white-space:nowrap}\r
+    .fb-workspace .fb-weekly-analysis {display:grid;grid-template-columns:1fr 1fr;gap:16px}\r
+    .fb-workspace .fb-weekly-distribution {list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px;max-height:330px;overflow-y:auto;scrollbar-gutter:stable}\r
+    .fb-workspace .fb-weekly-distribution li>div:first-child {display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:13px}\r
+    .fb-workspace .fb-weekly-distribution li>div>span {min-width:0;overflow-wrap:anywhere}\r
+    .fb-workspace .fb-weekly-distribution strong {font-weight:550;flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}\r
+    .fb-workspace .fb-weekly-distribution small {font-size:11px;color:var(--fb-muted);font-weight:400}\r
+    .fb-workspace .fb-weekly-share {display:inline-block;min-width:48px;text-align:right;margin-left:8px}\r
+    .fb-workspace .fb-weekly-track {height:6px;border-radius:4px;overflow:hidden;background:var(--fb-subtle);margin-top:7px}\r
+    .fb-workspace .fb-weekly-track i {display:block;max-width:100%;height:100%;border-radius:inherit;background:#30a46c}\r
+    .fb-workspace .fb-weekly-track i[data-tone="1"] {background:#3b82f6}.fb-workspace .fb-weekly-track i[data-tone="2"] {background:#06a6b8}.fb-workspace .fb-weekly-track i[data-tone="3"] {background:#8b5cf6}\r
+    .fb-workspace .fb-weekly-questions {list-style:none;padding:0;margin:0;display:flex;flex-direction:column}\r
+    .fb-workspace .fb-weekly-questions>li {display:flex;gap:13px;padding:17px 0;border-top:1px solid var(--fb-border);min-width:0}.fb-workspace .fb-weekly-questions>li:first-child {border-top:0;padding-top:0}.fb-workspace .fb-weekly-questions>li:last-child {padding-bottom:0}\r
+    .fb-workspace .fb-weekly-rank {display:grid;place-items:center;flex:0 0 30px;height:30px;background:var(--fb-selected);border-radius:8px;color:var(--fb-brand);font-size:12px;font-variant-numeric:tabular-nums}\r
+    .fb-workspace .fb-weekly-question-body {flex:1;min-width:0}\r
+    .fb-workspace .fb-weekly-question-body>header {display:flex;align-items:baseline;justify-content:space-between;gap:12px}\r
+    .fb-workspace .fb-weekly-question-body h4 {font-size:14px;line-height:1.6;font-weight:600;margin:0;overflow-wrap:anywhere;min-width:0}\r
+    .fb-workspace .fb-weekly-count {font-size:12px;font-weight:550;color:var(--fb-brand);flex:none;white-space:nowrap}\r
+    .fb-workspace .fb-weekly-tags {display:flex;flex-wrap:wrap;gap:6px;margin:7px 0}\r
+    .fb-workspace .fb-weekly-tags span {font-size:11px;padding:2px 7px;border-radius:5px;background:var(--fb-subtle);color:var(--fb-muted);overflow-wrap:anywhere}\r
+    .fb-workspace .fb-weekly-question-body>p {margin:8px 0;font-size:13px;line-height:1.75;color:var(--fb-muted);white-space:pre-wrap;overflow-wrap:anywhere}\r
+    .fb-workspace .fb-weekly-links>summary,.fb-workspace .fb-weekly-rules>summary,.fb-workspace .fb-weekly-ai-methods>summary,.fb-workspace .fb-weekly-ai-unavailable>summary {font-size:12px;color:var(--fb-brand);cursor:pointer}\r
+    .fb-workspace .fb-weekly-source-links {display:flex;flex-wrap:wrap;gap:7px;max-height:190px;overflow-y:auto;margin-top:12px}\r
+    .fb-workspace .fb-weekly-source-links .fb-button {min-height:30px;font-size:12px;padding:4px 8px}\r
+    .fb-workspace .fb-weekly-report-foot {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:0}\r
+    .fb-workspace .fb-weekly-methods {font-size:12px;color:var(--fb-muted);margin-top:12px}.fb-workspace .fb-weekly-methods dl {margin:0}.fb-workspace .fb-weekly-methods dl>div {display:grid;grid-template-columns:80px minmax(0,1fr);gap:10px;margin:8px 0}.fb-workspace .fb-weekly-methods dt {font-weight:500}.fb-workspace .fb-weekly-methods dd {margin:0;overflow-wrap:anywhere}.fb-workspace .fb-weekly-methods .sfb-text {white-space:pre-wrap;font-size:12px;max-height:240px;overflow:auto}\r
+    .fb-workspace .fb-weekly-empty {padding:20px 0;margin:0;text-align:center;font-size:13px;color:var(--fb-muted)}\r
+    .fb-workspace .fb-weekly-report .fb-weekly-ai {padding:18px 20px;border:1px solid var(--fb-selected-border);border-radius:10px;background:#f7fbf8;margin:0}.fb-workspace .fb-weekly-ai h3 {margin:0;font-size:15px}.fb-workspace .fb-weekly-ai>header {display:flex;align-items:center;justify-content:space-between;gap:10px}.fb-workspace .fb-weekly-ai .sfb-note {font-size:12px;color:var(--fb-muted)}.fb-workspace .fb-weekly-ai .sfb-text {font-size:13px;line-height:1.8;overflow-wrap:anywhere}.fb-workspace .fb-weekly-ai-methods {margin:10px 0}\r
+    @container(max-width:620px){.fb-workspace .fb-weekly-analysis{grid-template-columns:1fr}.fb-workspace .fb-weekly-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.fb-workspace .fb-weekly-report-head{padding:18px;flex-wrap:wrap}.fb-workspace .fb-weekly-report-head h2{font-size:20px}.fb-workspace .fb-weekly-panel{padding:16px}}\r
+    \r
+    /* Editorial weekly analysis: evidence-led text with the same dialog controls. */\r
+    .fb-workspace .fb-weekly-report .fb-weekly-ai {padding:22px 24px;background:var(--fb-surface);border-color:var(--fb-border)}\r
+    .fb-workspace .fb-weekly-ai>.sfb-text {font-size:15px;line-height:1.9;color:var(--fb-text);margin:20px 0}\r
+    .fb-workspace .fb-weekly-narrative-section {padding-top:20px;margin-top:20px;border-top:1px solid var(--fb-border);min-width:0}\r
+    .fb-workspace .fb-weekly-narrative-section h4 {font-size:15px;font-weight:600;line-height:1.5;margin:0 0 12px;color:var(--fb-text)}\r
+    .fb-workspace .fb-weekly-narrative-section ol {padding-left:22px;margin:0;display:flex;flex-direction:column;gap:17px}\r
+    .fb-workspace .fb-weekly-narrative-section li {padding-left:5px;min-width:0}\r
+    .fb-workspace .fb-weekly-narrative-section li::marker {color:var(--fb-brand);font-size:12px;font-weight:600}\r
+    .fb-workspace .fb-weekly-narrative-section .sfb-text {margin:0;font-size:14px;line-height:1.9;white-space:pre-wrap;color:var(--fb-text)}\r
+    .fb-workspace .fb-weekly-evidence {display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:7px}\r
+    .fb-workspace .fb-weekly-evidence .fb-link {font-size:12px;min-height:28px;max-width:100%;overflow-wrap:anywhere;padding:2px 0}\r
+    .fb-workspace .fb-weekly-table-wrap {max-width:100%;overflow-x:auto;overscroll-behavior:contain}\r
+    .fb-workspace .fb-weekly-table-wrap table {border-collapse:collapse;width:100%;font-size:12px;line-height:1.7;text-align:left}\r
+    .fb-workspace .fb-weekly-table-wrap :is(td,th) {padding:11px 12px;border-bottom:1px solid var(--fb-border);vertical-align:top;overflow-wrap:anywhere}\r
+    .fb-workspace .fb-weekly-table-wrap th {background:var(--fb-subtle);font-size:11px;font-weight:600;color:var(--fb-muted)}\r
+    .fb-workspace .fb-weekly-table-wrap td:first-child {min-width:105px}\r
+    .fb-workspace .fb-weekly-table-wrap td p {margin:5px 0;white-space:pre-wrap}\r
+    .fb-workspace .fb-weekly-resolution {padding:8px 10px;border-left:2px solid var(--fb-brand);background:var(--fb-selected);border-radius:0 5px 5px 0}\r
+    .fb-workspace .fb-weekly-flow {padding:12px 14px;background:var(--fb-subtle);border-radius:7px}\r
+    .fb-workspace .fb-weekly-flow strong {font-variant-numeric:tabular-nums;margin-left:12px}\r
+    @container(max-width:620px){.fb-workspace .fb-weekly-report .fb-weekly-ai{padding:16px}.fb-workspace .fb-weekly-table-wrap :is(td,th){padding:9px 8px}.fb-workspace .fb-weekly-narrative-section ol{padding-left:18px}}\r
+    \r
+    .fb-workspace .fb-sync-compact {padding:12px 16px;border:1px solid var(--fb-border);border-radius:8px;background:var(--fb-surface);margin:0 0 16px;min-width:0}\r
+    .fb-workspace .fb-sync-line {display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;min-width:0}\r
+    .fb-workspace .fb-sync-line strong {font-size:13px;font-weight:550}\r
+    .fb-workspace .fb-sync-line span,.fb-workspace .fb-sync-message {font-size:12px;color:var(--fb-muted);overflow-wrap:anywhere}\r
+    .fb-workspace .fb-sync-line .fb-button {margin-left:auto;min-height:32px;font-size:12px}\r
+    .fb-workspace .fb-sync-compact .fb-error {margin:10px 0 0}\r
+    .fb-workspace .fb-app-review.pending {color:#9a650b;background:#fff6df;border-color:#ecd5a1}\r
+    .fb-workspace .fb-app-review.organized {color:var(--fb-brand);background:var(--fb-selected);border-color:var(--fb-selected-border)}\r
+    .fb-workspace .fb-app-organizer>.fb-field {margin-top:12px}\r
+    .fb-workspace .fb-app-organize-actions {display:flex;justify-content:flex-end;margin-top:14px}\r
+    \r
+    /* Two independent source views; App analysis uses original feedback dates. */\r
+    .fb-workspace .fb-source-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px;padding:14px 16px;background:var(--fb-surface);border:1px solid var(--fb-border);border-radius:10px}\r
+    .fb-workspace .fb-source-tabs{display:inline-flex;gap:4px;padding:4px;background:var(--fb-subtle);border-radius:9px}\r
+    .fb-workspace .fb-source-tabs button{min-height:36px;padding:7px 22px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--fb-muted);font:inherit;font-size:14px;font-weight:550;cursor:pointer}\r
+    .fb-workspace .fb-source-tabs button[aria-pressed=true]{background:var(--fb-selected);border-color:var(--fb-selected-border);color:var(--fb-brand);box-shadow:0 1px 2px #14372a08}\r
+    .fb-workspace .fb-source-dates{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}\r
+    .fb-workspace .fb-source-dates label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--fb-muted)}\r
+    .fb-workspace .fb-source-dates :is(input,select){height:36px;padding:6px 10px;background:var(--fb-surface);border:1px solid var(--fb-border);border-radius:7px;font:inherit;font-size:13px;color:var(--fb-text);max-width:100%;min-width:0}\r
+    .fb-workspace .fb-app-dashboard{display:flex;flex-direction:column;gap:18px;min-width:0}\r
+    .fb-workspace .fb-app-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}\r
+    .fb-workspace .fb-app-kpis .fb-stat{min-width:0;padding:18px 20px;display:flex;flex-direction:column;gap:8px}\r
+    .fb-workspace .fb-app-kpis .fb-stat>span{font-size:13px;color:var(--fb-muted)}\r
+    .fb-workspace .fb-app-kpis .fb-stat>strong{font-size:30px;line-height:1.3;font-weight:550;color:var(--fb-text);font-variant-numeric:tabular-nums}\r
+    .fb-workspace .fb-app-kpis .fb-stat>small{font-size:12px;color:var(--fb-muted);line-height:1.5}\r
+    .fb-workspace .fb-app-primary-grid,.fb-workspace .fb-app-secondary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;min-width:0}\r
+    .fb-workspace .fb-app-bottom-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(250px,1fr);gap:18px;min-width:0}\r
+    .fb-workspace .fb-app-chart,.fb-workspace .fb-app-queue,.fb-workspace .fb-app-users{padding:20px;min-width:0}\r
+    .fb-workspace .fb-app-chart{height:320px;display:flex;flex-direction:column}\r
+    .fb-workspace .fb-app-dashboard .fb-card>header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}\r
+    .fb-workspace .fb-app-dashboard h2{font-size:16px;line-height:1.5;font-weight:600;margin:0}\r
+    .fb-workspace .fb-app-dashboard header>small{font-size:12px;color:var(--fb-muted)}\r
+    .fb-workspace .fb-app-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:30px 12px;min-width:0}\r
+    .fb-workspace .fb-app-empty strong{font-size:14px;font-weight:500;color:var(--fb-text)}\r
+    .fb-workspace .fb-app-empty p{font-size:12px;color:var(--fb-muted);margin:0;line-height:1.6}\r
+    .fb-workspace .fb-app-empty-range{min-height:260px}\r
+    .fb-workspace .fb-app-trend{display:flex;align-items:flex-end;gap:6px;height:210px;min-height:0;overflow-x:auto;padding:0 2px;scrollbar-gutter:stable}\r
+    .fb-workspace .fb-app-trend button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;flex:1 0 22px;height:100%;padding:0;background:none;border:0;cursor:pointer;color:var(--fb-muted);font:inherit;min-width:0}\r
+    .fb-workspace .fb-app-trend button>span{font-size:11px;line-height:14px;font-variant-numeric:tabular-nums}\r
+    .fb-workspace .fb-app-trend button>i{display:block;width:100%;max-width:24px;max-height:calc(100% - 34px);border-radius:4px 4px 0 0;background:#3b82f6;flex-shrink:0}\r
+    .fb-workspace .fb-app-trend button>small{font-size:10px;line-height:15px;white-space:nowrap}\r
+    .fb-workspace .fb-app-chart-note{font-size:11px;color:var(--fb-muted);margin-top:10px}\r
+    .fb-workspace .fb-app-statuses{display:flex;flex-direction:column;gap:9px;overflow-y:auto;min-height:0}\r
+    .fb-workspace .fb-app-status{display:flex;align-items:center;justify-content:space-between;gap:12px;background:none;border:1px solid var(--fb-border);border-radius:7px;padding:8px 11px;cursor:pointer;color:var(--fb-text)}\r
+    .fb-workspace .fb-app-status strong{font-size:15px;font-weight:550;font-variant-numeric:tabular-nums}\r
+    .fb-workspace .fb-app-rankings{display:flex;flex-direction:column;gap:15px;overflow-y:auto;min-height:0}\r
+    .fb-workspace .fb-app-ranking{display:grid;grid-template-columns:minmax(75px,1fr) minmax(60px,2fr) auto;align-items:center;gap:12px;border:0;background:none;padding:0;cursor:pointer;color:var(--fb-text);text-align:left;font:inherit;font-size:13px}\r
+    .fb-workspace .fb-app-ranking>span{overflow-wrap:anywhere;min-width:0}\r
+    .fb-workspace .fb-app-ranking strong{font-size:13px;text-align:right;font-weight:550;font-variant-numeric:tabular-nums}\r
+    .fb-workspace .fb-app-ranking strong small{display:block;color:var(--fb-muted);font-size:11px;font-weight:400}\r
+    .fb-workspace .fb-app-ranking .fb-weekly-track{margin:0;height:7px}\r
+    .fb-workspace :is(.fb-app-queue,.fb-app-users) ol{list-style:none;padding:0;margin:0;max-height:420px;overflow-y:auto;scrollbar-gutter:stable}\r
+    .fb-workspace .fb-app-queue li+li,.fb-workspace .fb-app-users li+li{border-top:1px solid var(--fb-border)}\r
+    .fb-workspace .fb-app-queue li>button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:center;border:0;width:100%;background:none;padding:13px 0;text-align:left;cursor:pointer;color:var(--fb-text);font:inherit}\r
+    .fb-workspace .fb-app-queue li>button>div{display:flex;gap:8px;align-items:baseline;min-width:0}\r
+    .fb-workspace .fb-app-queue li strong{font-size:13px;font-weight:550;overflow-wrap:anywhere;min-width:0}\r
+    .fb-workspace .fb-app-queue li p{font-size:12px;color:var(--fb-muted);margin:0;grid-row:2;overflow-wrap:anywhere}\r
+    .fb-workspace .fb-app-queue li>button>.fb-pill{grid-column:2;grid-row:1 / span 2;align-self:center}\r
+    .fb-workspace .fb-app-users li>button{display:flex;justify-content:space-between;gap:12px;border:0;width:100%;padding:14px 0;background:none;cursor:pointer;color:var(--fb-text);font:inherit;font-size:13px}\r
+    .fb-workspace .fb-app-users li span{min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}\r
+    .fb-workspace .fb-app-users li strong{white-space:nowrap;font-size:12px;font-weight:550;color:var(--fb-brand)}\r
+    .fb-workspace .fb-app-unorganized,.fb-workspace .fb-app-organize-callout{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 20px}\r
+    .fb-workspace .fb-app-unorganized p{font-size:12px;color:var(--fb-muted);margin:6px 0 0}\r
+    .fb-workspace .fb-app-organize-callout{background:var(--fb-selected);border:1px solid var(--fb-selected-border);border-radius:9px;font-size:13px;color:var(--fb-brand)}\r
+    @container(max-width:850px){.fb-workspace .fb-app-bottom-grid{grid-template-columns:1fr}.fb-workspace .fb-app-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}\r
+    @container(max-width:600px){.fb-workspace .fb-app-primary-grid,.fb-workspace .fb-app-secondary-grid{grid-template-columns:1fr}.fb-workspace .fb-source-toolbar{padding:12px}.fb-workspace .fb-source-dates{width:100%}.fb-workspace .fb-source-tabs{width:100%}.fb-workspace .fb-source-tabs button{flex:1;padding:7px 12px}.fb-workspace .fb-app-kpis .fb-stat{padding:14px}.fb-workspace .fb-app-chart{height:300px}}\r
+    \r
+    .fb-workspace .fb-app-ai-actions{padding:14px 16px;margin:0 0 18px;border:1px solid var(--fb-selected-border);border-radius:9px;background:var(--fb-surface)}\r
+    .fb-workspace .fb-app-ai-main{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}\r
+    .fb-workspace .fb-app-ai-main>div{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;min-width:0}\r
+    .fb-workspace .fb-app-ai-main strong{font-size:13px;font-weight:600}\r
+    .fb-workspace .fb-app-ai-main small,.fb-workspace .fb-app-ai-result{font-size:12px;color:var(--fb-muted)}\r
+    .fb-workspace .fb-app-ai-result{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:wrap}\r
+    .fb-workspace .fb-app-ai-actions>.fb-error{margin:12px 0 0}\r
+    .fb-workspace .fb-app-ai-actions>.fb-muted{margin:8px 0 0;font-size:12px}\r
+    \r
+    /* App classification uses exact counts from the current server projection. */\r
+    .fb-app-type-chart{display:flex;justify-content:center;padding:16px 0 10px}.fb-app-type-chart svg{width:160px;height:160px}.fb-app-type-total{font-size:23px;font-weight:650;fill:currentColor}.fb-app-type-caption{font-size:10px;fill:#77837b}.fb-app-type-legend{display:grid;gap:5px;padding:0 20px 12px}.fb-app-type-legend button,.fb-app-type-remaining{display:grid;grid-template-columns:8px minmax(0,1fr) 32px 52px;align-items:center;gap:10px;border:0;background:transparent;text-align:left;color:inherit;font:inherit;padding:7px 0;border-radius:5px}.fb-app-type-legend button{cursor:pointer}.fb-app-type-legend button:hover{background:#f1f7f3}.fb-app-type-legend i{width:7px;height:7px;border-radius:2px;background:#dce5df}.fb-app-type-legend strong,.fb-app-type-legend small{text-align:right}.fb-app-type-legend small{color:#77837b;font-size:12px}.fb-app-type-remaining{color:#77837b;font-size:12px}.fb-app-type-card .fb-app-chart-note{padding:0 20px 15px;margin:0;line-height:1.7}\r
+    \r
+    /* App board: natural card heights, one page scroll, explicit classification coverage. */\r
+    .fb-workspace .fb-app-dashboard{gap:16px}.fb-workspace .fb-app-dashboard .fb-app-chart{height:auto;min-height:0;overflow:visible}\r
+    .fb-workspace .fb-app-primary-grid{grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr);align-items:stretch}.fb-workspace .fb-app-secondary-grid{grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr);align-items:start}\r
+    .fb-workspace .fb-app-dashboard .fb-card>header{margin-bottom:16px}.fb-workspace .fb-app-dashboard header>div>small,.fb-workspace .fb-app-card-meta{font-size:12px;color:var(--fb-muted);font-weight:400}.fb-workspace .fb-app-dashboard header>div>small{display:block;margin-top:4px}\r
+    .fb-workspace .fb-app-statuses,.fb-workspace .fb-app-rankings{overflow:visible;gap:10px}.fb-workspace .fb-app-status{border:0;background:var(--fb-surface-soft,#f7f9f7);padding:10px;min-height:38px}.fb-workspace .fb-app-status-track{flex:1;height:5px;background:#e9eee9;border-radius:5px;max-width:90px;margin-left:auto}.fb-workspace .fb-app-status-track i{display:block;height:100%;background:var(--fb-brand);border-radius:5px}\r
+    .fb-workspace .fb-app-trend-plot{display:grid;grid-template-columns:25px minmax(0,1fr);gap:8px;height:204px;padding-top:10px}.fb-workspace .fb-app-trend-y{display:flex;flex-direction:column;justify-content:space-between;padding-bottom:30px;font-size:10px;color:var(--fb-muted);text-align:right}.fb-workspace .fb-app-trend-bars{display:flex;gap:5px;min-width:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(50% - 1px),#edf0ec calc(50% - 1px),#edf0ec 50%);background-size:100% calc(100% - 28px)}\r
+    .fb-workspace .fb-app-trend-bars>button{flex:1 1 0;min-width:0;padding:0;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;cursor:pointer;position:relative;font:inherit;color:var(--fb-muted)}.fb-workspace .fb-app-trend-bar-space{height:174px;width:100%;position:relative;display:flex;align-items:flex-end;justify-content:center}.fb-workspace .fb-app-trend-bar-space i{width:100%;max-width:30px;background:#4f88e7;border-radius:3px 3px 0 0;min-height:1px}.fb-workspace .fb-app-trend-bars button:hover i,.fb-workspace .fb-app-trend-bars button:focus-visible i{background:#2767c8}.fb-workspace .fb-app-trend-bar-space b{position:absolute;bottom:100%;font-size:10px;font-weight:400}.fb-workspace .fb-app-trend-bars small{height:28px;display:flex;align-items:end;justify-content:center;font-size:10px;white-space:nowrap}.fb-workspace .fb-app-card-footnote{font-size:11px;line-height:1.6;color:var(--fb-muted);margin:14px 0 0}\r
+    .fb-workspace .fb-app-type-layout{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center}.fb-workspace .fb-app-type-chart{padding:10px 0}.fb-workspace .fb-app-type-chart svg{width:145px;height:145px;flex-shrink:0}.fb-workspace .fb-app-type-legend{padding:0;gap:2px}.fb-workspace .fb-app-type-legend button,.fb-workspace .fb-app-type-remaining{font-size:12px;padding:8px 0;grid-template-columns:7px minmax(0,1fr) 28px 46px;gap:8px}.fb-workspace .fb-app-type-legend span{overflow-wrap:anywhere}.fb-workspace .fb-app-type-card .fb-app-chart-note{padding:0;margin:14px 0 0}\r
+    .fb-workspace .fb-app-classification-summary{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:12px;margin-bottom:10px}.fb-workspace .fb-app-classification-summary strong{font-weight:550}.fb-workspace .fb-app-classification-summary span{color:var(--fb-muted)}.fb-workspace .fb-app-classification-warning{font-size:12px;color:#a16d32;margin:12px 0 0;line-height:1.6}\r
+    .fb-workspace .fb-app-product-unknown{display:grid;gap:10px;padding:8px 0}.fb-workspace .fb-app-product-unknown>span{font-size:13px;color:var(--fb-muted)}.fb-workspace .fb-app-product-unknown>strong{font-size:28px;font-weight:550}.fb-workspace .fb-app-product-unknown small{font-size:12px;color:var(--fb-muted);font-weight:400}.fb-workspace .fb-app-unknown-track{height:7px;background:#e1e7e1;border-radius:7px}.fb-workspace .fb-app-product-unknown p{font-size:12px;line-height:1.7;color:var(--fb-muted);margin:4px 0 0}\r
+    .fb-workspace .fb-app-dashboard :is(.fb-app-queue,.fb-app-users) ol{max-height:none;overflow:visible;scrollbar-gutter:auto}.fb-workspace .fb-app-queue li strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.6}.fb-workspace .fb-app-users li>button{padding:13px 0}.fb-workspace .fb-app-bottom-grid{align-items:start;grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr)}\r
+    .fb-workspace .fb-app-service-status{display:flex;flex-wrap:wrap;gap:8px 20px;border:1px solid var(--fb-border);border-radius:8px;padding:12px 16px;margin:0 0 16px;background:var(--fb-surface)}.fb-workspace .fb-app-service-status:empty{display:none}.fb-workspace .fb-app-service-status .fb-app-sync{margin:0;padding:0;border:0;background:none;flex:1 1 320px;gap:5px}.fb-workspace .fb-app-service-status .fb-sync-line{gap:8px;font-size:12px}.fb-workspace .fb-app-service-status strong{font-size:12px}.fb-workspace .fb-app-service-status .fb-sync-message{font-size:11px;line-height:1.6;margin:4px 0 0}.fb-workspace .fb-app-service-status details{font-size:11px;color:var(--fb-muted);margin-top:4px}.fb-workspace .fb-app-service-status summary{cursor:pointer}.fb-workspace .fb-app-scope-note{font-size:12px;margin:0 0 12px}\r
+    @container(max-width:1000px){.fb-workspace .fb-app-type-layout{grid-template-columns:1fr;gap:4px}.fb-workspace .fb-app-type-chart svg{width:125px;height:125px}}\r
+    @container(max-width:720px){.fb-workspace .fb-app-primary-grid,.fb-workspace .fb-app-secondary-grid,.fb-workspace .fb-app-bottom-grid{grid-template-columns:1fr}.fb-workspace .fb-app-type-layout{grid-template-columns:130px minmax(0,1fr);gap:16px}}\r
+    @container(max-width:430px){.fb-workspace .fb-app-type-layout{grid-template-columns:1fr}.fb-workspace .fb-app-chart,.fb-workspace .fb-app-queue,.fb-workspace .fb-app-users{padding:16px}.fb-workspace .fb-app-trend-bars{gap:3px}}\r
+    \r
+    .fb-workspace .fb-app-ai-counts{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--fb-muted);width:100%}.fb-workspace .fb-app-ai-counts .is-failed{color:#a05f31}\r
+    \r
+    .fb-workspace .fb-app-kpis .fb-stat{text-align:left;background:var(--fb-surface);border:1px solid var(--fb-border);border-radius:9px;font:inherit;cursor:pointer}.fb-workspace .fb-app-kpis .fb-stat:hover{border-color:var(--fb-selected-border);background:#fbfdfb}.fb-workspace .fb-app-ai-counts .fb-link{font:inherit;padding:0;border:0;background:none}.fb-workspace .fb-app-retry{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;margin-bottom:14px;background:var(--fb-surface);border:1px solid var(--fb-border);border-radius:8px;font-size:12px}.fb-workspace .fb-app-retry>div{flex:1;min-width:200px}.fb-workspace .fb-app-retry strong{font-weight:550}.fb-workspace .fb-app-retry small{display:block;color:var(--fb-muted);font-size:11px;margin-top:3px}.fb-workspace .fb-app-retry>p{width:100%;margin:0}\r
+    \r
+    /* Server App feedback is a read-only view; manual workspace remains independent. */\r
+    .fb-workspace .fb-server-filters{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px;padding:16px;margin-bottom:16px}.fb-workspace .fb-server-filters label{display:grid;gap:5px;min-width:140px;font-size:12px;color:var(--fb-muted)}.fb-workspace .fb-server-filters select{min-width:140px}\r
+    .fb-workspace .fb-server-service>div{display:grid;gap:4px;flex:1 1 180px}.fb-workspace .fb-server-service small{font-size:11px;color:var(--fb-muted)}.fb-workspace .fb-server-service .is-failed strong{color:#a05f31}.fb-workspace .fb-server-service details{width:100%}.fb-workspace .fb-server-service p{font-size:12px;color:var(--fb-muted)}\r
+    .fb-workspace .fb-server-unavailable{padding:24px;line-height:1.8}.fb-workspace .fb-server-unavailable h2{font-size:17px}.fb-workspace .fb-server-distribution-rows{display:grid;gap:9px}.fb-workspace .fb-server-distribution-rows>button{display:grid;grid-template-columns:7px minmax(80px,1fr) minmax(50px,1fr) 28px 48px;align-items:center;gap:10px;border:0;background:none;font-size:12px;padding:6px 0;text-align:left}.fb-workspace .fb-server-distribution-rows>button>i{width:7px;height:7px;border-radius:2px}.fb-workspace .fb-server-distribution-rows strong,.fb-workspace .fb-server-distribution-rows small{text-align:right}.fb-workspace .fb-server-distribution-track{height:6px;background:#eff2ef;border-radius:5px}.fb-workspace .fb-server-distribution-track b{height:100%;display:block;border-radius:5px}.fb-workspace .fb-server-original{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.9}.fb-workspace .fb-server-evidence blockquote{border-left:3px solid var(--fb-selected-border);padding:8px 14px;background:var(--fb-selected);margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.fb-workspace .fb-server-analysis{background:#f8faf7;border:1px solid var(--fb-border);border-radius:8px;padding:18px}.fb-workspace .fb-server-analysis details{font-size:12px;overflow-wrap:anywhere}.fb-workspace .fb-server-image-unavailable{border:1px dashed var(--fb-border);padding:16px;min-height:100px;font-size:12px;overflow-wrap:anywhere}.fb-workspace .fb-server-image-unavailable p{color:var(--fb-muted);line-height:1.7}.fb-workspace .fb-server-table td{vertical-align:top}.fb-workspace .fb-server-table th:nth-child(3){width:35%}.fb-workspace .fb-server-table th:nth-child(4){width:22%}.fb-workspace .fb-server-table .fb-list-summary{white-space:pre-wrap;overflow-wrap:anywhere}.fb-workspace .fb-server-dashboard .fb-app-primary-grid{grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr)}\r
+    @container(max-width:720px){.fb-workspace .fb-server-dashboard .fb-app-primary-grid{grid-template-columns:1fr}.fb-workspace .fb-server-filters label{flex:1 1 130px}.fb-workspace .fb-server-distribution-rows>button{grid-template-columns:7px minmax(70px,1fr) minmax(25px,1fr) 28px 42px;gap:7px}}\r
+    \r
+    .fb-workspace .fb-server-dashboard .fb-app-kpis .fb-stat:disabled{opacity:1;cursor:default}.fb-workspace .fb-server-dashboard .fb-app-kpis .fb-stat:disabled:hover{background:var(--fb-surface);border-color:var(--fb-border)}\r
+    \r
+    /* App overview follows the manual-feedback visual language, with classification metrics. */\r
+    .fb-workspace .fb-server-unified .fb-stat-grid{grid-template-columns:repeat(5,minmax(0,1fr));margin:12px 0 16px;gap:12px}.fb-workspace .fb-server-unified .fb-stat{min-width:0;padding:16px 18px;display:flex;flex-direction:column;align-items:flex-start;gap:9px;text-align:left;background:var(--fb-surface);border:1px solid var(--fb-border);border-radius:9px}.fb-workspace .fb-server-unified .fb-stat span{font-size:13px;white-space:normal}.fb-workspace .fb-server-unified .fb-stat strong{font-size:30px;font-weight:550;line-height:1.35;font-variant-numeric:tabular-nums}.fb-workspace .fb-server-unified .fb-stat:disabled{opacity:1;cursor:default}.fb-workspace .fb-server-unified .fb-stat:not(:disabled):hover{border-color:var(--fb-selected-border)}\r
+    .fb-workspace .fb-server-unified .fb-chart-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:var(--fb-muted);margin:4px 0 10px}.fb-workspace .fb-server-unified .fb-chart-toolbar small{font-size:11px}.fb-workspace .fb-server-style-grid{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,1.25fr);gap:12px;align-items:stretch;margin-bottom:12px}.fb-workspace .fb-server-style-grid>.fb-card{padding:0;min-width:0;overflow:visible;height:auto;max-height:none;display:flex;flex-direction:column}.fb-workspace .fb-server-style-grid .fb-card>header{padding:16px 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0}.fb-workspace .fb-server-style-grid h2{font-size:15px;margin:0;font-weight:600}.fb-workspace .fb-server-style-grid header small,.fb-workspace .fb-server-style-grid .fb-app-card-meta{font-size:11px;color:var(--fb-muted)}\r
+    .fb-workspace .fb-server-ring-tabs{display:flex;gap:4px;border-bottom:1px solid var(--fb-border);padding:0 18px 10px}.fb-workspace .fb-server-ring-tabs button{border:0;background:transparent;padding:5px 10px;font-size:12px;border-radius:5px;color:var(--fb-muted)}.fb-workspace .fb-server-ring-tabs button[aria-selected=true]{color:var(--fb-brand);background:var(--fb-selected);font-weight:550}.fb-workspace .fb-server-ring-body{padding:14px 18px 0;min-width:0}.fb-workspace .fb-server-ring .fb-donut{width:142px;height:142px;margin:4px auto 16px}.fb-workspace .fb-server-ring .fb-donut:before{inset:19px;background:var(--fb-surface)}.fb-workspace .fb-server-ring .fb-donut strong{font-size:28px}.fb-workspace .fb-server-ring .fb-legend{padding:0;gap:10px}.fb-workspace .fb-server-ring .fb-legend button{grid-template-columns:8px minmax(0,1fr) 38px 48px;gap:8px;font-size:12px;white-space:normal;min-height:21px}.fb-workspace .fb-server-ring .fb-legend span{overflow:visible;white-space:normal;text-overflow:clip;overflow-wrap:anywhere}.fb-workspace .fb-server-ring .fb-legend b{text-align:right;font-weight:550}.fb-workspace .fb-server-ring .fb-legend em{font-size:11px}.fb-workspace .fb-server-style-grid .fb-app-card-footnote{padding:0 18px 16px;margin:13px 0 0;font-size:11px;line-height:1.6;color:var(--fb-muted)}\r
+    .fb-workspace .fb-server-style-grid .fb-app-trend-plot{margin:0 18px 0 12px;height:216px;padding-top:18px}.fb-workspace .fb-server-style-grid .fb-app-trend-bar-space{height:174px}.fb-workspace .fb-server-style-grid .fb-app-trend-card>header{margin-bottom:12px}.fb-workspace .fb-server-style-grid .fb-app-trend-card>header small{display:block;margin-top:4px}\r
+    .fb-workspace .fb-server-business-update{font-size:12px;line-height:1.7;color:var(--fb-muted);padding:11px 14px;background:var(--fb-surface);border:1px solid var(--fb-border);border-radius:8px}.fb-workspace .fb-server-business-update>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.fb-workspace .fb-server-business-update strong{font-size:12px;font-weight:500;color:var(--fb-text)}.fb-workspace .fb-server-business-update small{font-size:11px}.fb-workspace .fb-server-update-dot{width:6px;height:6px;border-radius:50%;background:#30a46c}.fb-workspace .fb-server-business-update.has-issue .fb-server-update-dot{background:#d89533}.fb-workspace .fb-server-business-update details{margin-top:5px}.fb-workspace .fb-server-business-update summary{cursor:pointer;font-size:11px}.fb-workspace .fb-server-update-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}.fb-workspace .fb-server-update-details>div{display:grid;gap:4px}.fb-workspace .fb-server-update-details small{overflow-wrap:anywhere}.fb-workspace .fb-server-business-update details p{margin-bottom:0;font-size:11px}\r
+    .fb-workspace .fb-server-source-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.fb-workspace .fb-server-source-tags span{font-size:12px;color:var(--fb-brand);background:var(--fb-selected);border:1px solid var(--fb-selected-border);padding:3px 8px;border-radius:5px}.fb-workspace details.fb-server-analysis>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;font-size:13px}.fb-workspace details.fb-server-analysis>summary strong{font-weight:550}.fb-workspace .fb-server-analysis-body{padding-top:12px}\r
+    @container(max-width:850px){.fb-workspace .fb-server-unified .fb-stat-grid{gap:8px}.fb-workspace .fb-server-unified .fb-stat{padding:14px 12px}.fb-workspace .fb-server-unified .fb-stat strong{font-size:27px}}\r
+    @container(max-width:720px){.fb-workspace .fb-server-style-grid{grid-template-columns:1fr}.fb-workspace .fb-server-unified .fb-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.fb-workspace .fb-server-unified .fb-stat:first-child{grid-column:auto}.fb-workspace .fb-server-update-details{grid-template-columns:1fr}.fb-workspace .fb-server-unified .fb-chart-toolbar{align-items:flex-start;flex-direction:column;gap:3px}}\r
+    @container(max-width:430px){.fb-workspace .fb-server-unified .fb-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fb-workspace .fb-server-unified .fb-stat:first-child{grid-column:span 2}}\r
+    \r
+    .fb-workspace .fb-server-analysis-toggle{display:inline-flex;align-items:center;gap:6px;color:var(--fb-brand);font-size:12px;margin-left:auto;flex-shrink:0}.fb-workspace .fb-server-analysis-toggle i{width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 3px 3px 0}.fb-workspace details.fb-server-analysis:not([open]) .fb-when-open,.fb-workspace details.fb-server-analysis[open] .fb-when-closed{display:none}.fb-workspace details.fb-server-analysis[open] .fb-server-analysis-toggle i{transform:rotate(225deg);margin-top:5px}.fb-workspace details.fb-server-analysis>summary:focus-visible{outline:2px solid var(--fb-brand);outline-offset:5px;border-radius:4px}\r
+    \r
+    /* Server App human workflow: the source text remains the primary content. */\r
+    .fb-handling-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin:18px 0}.fb-handling-overview .fb-card{padding:22px;min-width:0}.fb-handling-overview header{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:16px}.fb-handling-overview h2{font-size:18px;margin:0}.fb-handling-overview small{color:var(--fb-muted,#6d7974)}.fb-handling-statuses{display:grid;gap:8px}.fb-handling-statuses button{display:grid;grid-template-columns:10px 1fr auto 58px;gap:10px;align-items:center;text-align:left;padding:10px 12px;border:1px solid #e1e8e3;border-radius:7px;background:#fff;color:inherit}.fb-handling-statuses small{text-align:right}.fb-handling-dot{height:8px;width:8px;border-radius:50%;background:#83978b}.fb-handling-dot.in_progress{background:#397ff0}.fb-handling-dot.resolved{background:#2da677}.fb-handling-dot.deferred{background:#e9a426}.fb-handling-dot.closed{background:#89909b}.fb-handling-quickviews{display:flex;gap:15px;flex-wrap:wrap;margin-bottom:12px}.fb-handling-top{padding:0;list-style:none;margin:0 0 12px}.fb-handling-top li{border-bottom:1px solid #edf0ed;padding:10px 0;min-width:0}.fb-handling-top li button{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}.fb-handling-top small{display:block;margin-top:5px}.fb-handling-filter-chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.fb-handling-filter-chips>span{background:#eef4ef;border-radius:5px;padding:5px 9px;font-size:13px}.fb-handling-form{display:grid;gap:13px;max-width:100%;margin:16px 0}.fb-handling-form label{display:grid;gap:6px;font-size:14px;font-weight:600;min-width:0}.fb-handling-form textarea,.fb-handling-form select{box-sizing:border-box;max-width:100%;width:100%;border:1px solid #d5ded7;border-radius:6px;padding:9px;background:#fff;color:inherit;font:inherit;font-weight:400}.fb-handling-form textarea{min-height:88px;resize:vertical}.fb-handling-form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fb-handling-events{padding:0;list-style:none;margin:12px 0}.fb-handling-events li{padding:14px 0;border-top:1px solid #e6ebe7;overflow-wrap:anywhere}.fb-handling-events header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}.fb-handling-events time{font-size:12px;color:#6e7d73}.fb-handling-events small{display:block;margin:6px 0}.fb-handling-events p{white-space:pre-wrap;overflow-wrap:anywhere}.fb-handling-in_progress{background:#eaf2ff;color:#356bb0}.fb-handling-resolved{background:#e5f3eb;color:#237850}.fb-handling-deferred{background:#fff3dc;color:#956715}.fb-handling-closed{background:#edf0f3;color:#637082}.fb-handling-new{background:#f3f0e7;color:#8a7142}.fb-server-table td{vertical-align:top}.fb-server-table td:nth-child(3){min-width:230px}.fb-server-table td:nth-child(4){min-width:140px}.fb-server-table td:nth-child(5){min-width:125px}.fb-server-table td small{overflow-wrap:anywhere}.fb-server-refreshing{font-size:12px;color:#6d7974}.fb-server-stale{display:flex;gap:12px;justify-content:space-between;align-items:center}.fb-server-unified .fb-stat small{font-size:12px;color:#6d7974;margin-top:9px;font-weight:400}.fb-handling-panel .fb-notice{overflow-wrap:anywhere}.fb-handling-panel .fb-inline{flex-wrap:wrap}.fb-handling-overview button:focus-visible,.fb-handling-form :focus-visible{outline:2px solid #287956;outline-offset:3px}.fb-server-unified strong,.fb-handling-overview strong{font-variant-numeric:tabular-nums}@media(max-width:1050px){.fb-handling-overview{grid-template-columns:1fr}.fb-handling-overview .fb-card{padding:18px}.fb-handling-form-row{grid-template-columns:1fr}}\r
+    \r
+    .fb-handling-followup-preview{max-width:200px;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal!important}\r
+    \r
+    .fb-app-inline-handling{min-width:142px;max-width:240px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.fb-app-inline-handling .fb-button{white-space:normal}.fb-app-inline-handling form{width:100%;display:grid;gap:8px}.fb-app-inline-handling label{font-size:13px;font-weight:600;display:grid;gap:5px}.fb-app-inline-handling textarea{box-sizing:border-box;width:100%;min-width:0;border:1px solid #d7e1d9;border-radius:5px;padding:8px;font:inherit;font-weight:400;resize:vertical}.fb-app-inline-handling label small{font-weight:400;color:#6d7974}.fb-app-inline-handling .fb-inline-handling-message{font-size:12px;line-height:1.5;white-space:normal;overflow-wrap:anywhere;margin:0;color:#56665b}.fb-app-inline-handling :focus-visible{outline:2px solid #287956;outline-offset:3px}.fb-inline-claim{color:#256d4e;border-color:#9fc7af;background:#edf6ef}\r
+    \r
+    /* Shared feedback workbench: business actions, original material, human history. */\r
+    .somnus-feedback{font-family:inherit;font-size:14px;line-height:1.55;color:#26372d}.somnus-feedback button,.somnus-feedback input,.somnus-feedback select,.somnus-feedback textarea{font:inherit}.somnus-feedback .fb-button{border-radius:7px;font-weight:600;min-height:36px}.somnus-feedback .fb-link{line-height:1.5;text-underline-offset:3px}.fb-table.fb-server-table{table-layout:auto;font-size:14px}.fb-server-table th{font-weight:600;color:#65736a;white-space:normal;font-size:13px;padding:13px 16px}.fb-server-table td{padding:18px 16px;line-height:1.55}.fb-server-table .fb-list-summary{margin:0 0 8px;line-height:1.65;color:#283a2e;max-width:520px}.fb-server-table td small{font-size:12px;margin-top:6px;color:#748078}.fb-server-table td:nth-child(3){width:35%;min-width:260px}.fb-server-table td:last-child{min-width:150px;max-width:190px}.fb-app-inline-handling{gap:7px;min-width:135px;max-width:185px}.fb-app-inline-handling>.fb-link{font-size:13px;font-weight:600;text-align:left}.fb-app-inline-handling>.fb-link:last-child{color:#6a786e;font-weight:400}.fb-app-inline-handling>.fb-inline-claim{padding:6px 10px;min-height:34px;font-size:13px}.fb-resolve-action{color:#25805a}.fb-manual-bulk-note{font-size:12px;margin:8px 0 12px}.fb-pill[class*="fb-handling-"]{font-size:12px;font-weight:600;line-height:1.5;padding:4px 8px;border-radius:5px;white-space:nowrap}.fb-processing-field{display:grid;gap:8px;min-width:0;font-weight:600;font-size:14px}.fb-processing-field>span{display:flex;gap:8px;align-items:center}.fb-processing-field b{font-size:11px;color:#8b6750;background:#f7f0e5;padding:1px 5px;border-radius:3px;font-weight:400}.fb-processing-field textarea{font-weight:400;box-sizing:border-box;width:100%;min-height:112px;border:1px solid #cfdad1;border-radius:7px;background:#fff;color:inherit;padding:11px 12px;line-height:1.65;resize:vertical}.fb-processing-field small{font-weight:400;color:#7b867f;text-align:right;font-variant-numeric:tabular-nums}.fb-processing-form-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px}.fb-quick-action-dialog{width:min(540px,calc(100vw - 32px));height:auto;max-height:calc(100dvh - 90px);align-self:center;position:relative}.fb-quick-action-overlay{display:flex;justify-content:center;align-items:center}.fb-quick-action-dialog .fb-drawer-body{padding:22px 24px}.fb-quick-action-dialog .fb-drawer-head{padding:18px 24px}.fb-quick-action-dialog h2{font-size:19px}.fb-quick-action-dialog .fb-processing-form-actions .fb-button{min-height:42px}.fb-unified-detail{width:min(960px,calc(100vw - 32px))!important;max-width:960px!important;display:flex!important;flex-direction:column;overflow:visible!important}.fb-unified-detail>.fb-drawer-head{flex:none;padding:17px 24px;border-bottom:1px solid #e5ebe6;background:#fff;border-radius:12px 12px 0 0}.fb-unified-detail>.fb-drawer-head h2{font-size:20px;margin:0}.fb-unified-detail>.fb-drawer-body{flex:1;min-height:0;overflow-y:auto;padding:22px 28px;scroll-padding:20px;overscroll-behavior:contain}.fb-unified-detail>.fb-drawer-body>.fb-detail-section{padding:18px 0;margin:0;border-bottom:1px solid #e9eee9}.fb-unified-detail .fb-detail-description .fb-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;font-size:15px;margin:12px 0 4px;max-height:none;overflow:visible}.fb-feedback-summary{padding:0 0 15px;margin-bottom:2px}.fb-feedback-summary-main{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.fb-feedback-summary-main>strong{font-size:17px}.fb-feedback-summary-main>span:not(.fb-pill){font-size:12px;color:#6b7b70}.fb-feedback-summary-meta{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:9px;color:#6a796f;font-size:12px}.fb-feedback-summary-meta>span{overflow-wrap:anywhere;max-width:100%}.fb-secondary-source-info{font-size:12px;color:#718077;padding:5px 0 12px}.fb-secondary-source-info>.fb-detail-overview{padding:12px 0}.fb-secondary-source-info .fb-detail-meta{grid-template-columns:repeat(3,minmax(0,1fr));font-size:12px}.fb-empty-image-line{font-size:12px;color:#7b877e;padding:9px 0;margin:0;border-bottom:1px solid #e9eee9}.fb-unified-detail .fb-detail-images{padding:15px 0}.fb-unified-detail .fb-thumbnails:empty{display:none}.fb-unified-detail .fb-handling-panel>.fb-detail-meta{display:none}.fb-unified-detail .fb-handling-panel>header{display:flex;gap:10px;align-items:center}.fb-unified-detail .fb-handling-panel>header h3{font-size:17px}.fb-unified-detail .fb-handling-panel>header>.fb-pill{font-size:11px}.fb-unified-detail .fb-handling-panel>h4{font-size:15px;margin-top:20px}.fb-handling-form{background:#f5f8f4;border:1px solid #dce7dc;border-radius:9px;padding:18px;margin:16px 0}.fb-handling-form>header{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.fb-handling-form>header>h4{margin:0 auto 0 0;font-size:16px}.fb-handling-form .fb-processing-field{margin:0}.fb-handling-commandbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.fb-unified-detail-footer{position:relative;flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px!important;border-top:1px solid #dfe7e0;background:#fff;z-index:4;border-radius:0 0 12px 12px}.fb-unified-detail-footer .fb-button{min-height:48px;padding:9px 15px}.fb-footer-command-slot{min-width:0;flex:1}.fb-handling-more{position:relative}.fb-handling-more>summary{list-style:none;cursor:pointer}.fb-handling-more>summary::-webkit-details-marker{display:none}.fb-handling-more-menu{position:absolute;bottom:calc(100% + 10px);left:0;min-width:180px;background:#fff;border:1px solid #d9e3da;border-radius:9px;box-shadow:0 8px 28px #1b392328;padding:6px;z-index:12;display:grid;gap:2px}.fb-handling-more-menu button{background:#fff;border:0;border-radius:5px;color:#34493b;text-align:left;padding:10px 12px;white-space:nowrap}.fb-handling-more-menu button:hover{background:#eff5ef}.fb-handling-more-menu button:disabled{opacity:.5;cursor:default}.fb-source-management{font-size:12px;color:#758179;margin:14px 0}.fb-source-management .fb-dialog-secondary{display:flex;gap:14px;padding-top:10px}.fb-handling-events li{position:relative;padding:15px 0 15px 16px;border-left:2px solid #e1ebe2;border-top:0;margin-left:3px}.fb-handling-events li:before{content:'';position:absolute;left:-5px;top:23px;width:8px;height:8px;border-radius:50%;background:#8eb59c;border:1px solid #fff}.fb-handling-events p{font-size:14px;line-height:1.75;margin:7px 0}.fb-handling-events header strong{font-size:13px;font-weight:600}.fb-handling-events time{font-size:11px}.somnus-feedback :focus-visible{outline:2px solid #2b7a54;outline-offset:3px}.fb-unified-detail .fb-server-analysis{margin-top:14px}.fb-unified-detail .fb-server-analysis summary{font-size:13px}.fb-quick-action-root .fb-overlay{z-index:1200}\r
+    @media(max-width:1050px){.fb-server-table td:nth-child(3){min-width:220px}.fb-server-table td:last-child{min-width:140px}.fb-unified-detail>.fb-drawer-body{padding:18px 22px}.fb-feedback-summary-meta{gap:5px 12px}.fb-unified-detail-footer{padding:10px 16px!important}.fb-unified-detail-footer .fb-button{padding:8px 12px}.fb-handling-commandbar{gap:7px}.fb-unified-detail{width:calc(100vw - 24px)!important}.fb-quick-action-dialog{width:min(540px,calc(100vw - 24px))}}\r
+    \r
+    /* Direct-list reference layout: no action dialogs or claim workflow. */\r
+    .fb-app-direct-table{table-layout:auto;width:100%}.fb-app-direct-table th:nth-child(1),.fb-app-direct-table td:nth-child(1){width:140px;min-width:120px}.fb-app-direct-table th:nth-child(2),.fb-app-direct-table td:nth-child(2){width:150px;min-width:120px;overflow-wrap:anywhere}.fb-app-direct-table td:nth-child(3){width:auto;min-width:260px;max-width:700px}.fb-app-direct-table td:last-child{width:280px;min-width:250px;max-width:330px}.fb-direct-controls{min-width:225px;max-width:330px}.fb-direct-controls-fields{display:grid;grid-template-columns:minmax(94px,1fr) minmax(112px,1.2fr);gap:8px}.fb-direct-controls label{display:grid;gap:4px;font-size:11px;color:#738075;font-weight:400}.fb-direct-controls select,.fb-direct-priority select{box-sizing:border-box;width:100%;min-width:0;min-height:36px;border:1px solid #d9e1db;border-radius:5px;background:#fff;color:#34483b;padding:7px 8px;font-size:13px}.fb-direct-controls select:disabled,.fb-direct-priority select:disabled{background:#f4f6f4;color:#738075;opacity:1}.fb-direct-controls small{display:block;white-space:normal;line-height:1.45;max-width:100%;margin:5px 0 0!important;font-size:11px}.fb-direct-note{margin-top:6px;font-size:11px;color:#7d887f}.fb-direct-note summary{cursor:pointer}.fb-direct-note input{width:100%;box-sizing:border-box;min-width:0;border:1px solid #d9e1db;border-radius:5px;padding:7px 8px;margin-top:5px;font-size:12px}.fb-direct-message{color:#4c6c56}.fb-direct-controls .fb-link{font-size:11px;margin:4px 10px 0 0}.fb-direct-priority{width:108px}.fb-description-preview{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden!important;white-space:pre-wrap;overflow-wrap:anywhere;max-height:none!important}.fb-direct-attachment{margin-left:12px!important}.fb-manual-reference-table{font-size:13px;min-width:1160px}.fb-manual-reference-table th{white-space:nowrap;font-size:12px;padding:12px 13px}.fb-manual-reference-table td{vertical-align:top;padding:15px 13px;line-height:1.55}.fb-manual-reference-table td:nth-child(1){min-width:116px;width:116px}.fb-manual-reference-table td:nth-child(2){min-width:90px;max-width:110px;overflow-wrap:anywhere}.fb-manual-reference-table td:nth-child(3){min-width:120px;max-width:150px;overflow-wrap:anywhere}.fb-manual-reference-table td:nth-child(4){min-width:140px;max-width:170px}.fb-manual-reference-table td:nth-child(5){min-width:108px;width:108px}.fb-manual-reference-table td:nth-child(6){min-width:240px;width:30%;max-width:480px}.fb-manual-reference-table td:nth-child(7){min-width:245px;width:245px}.fb-manual-reference-table td:nth-child(8){min-width:88px;width:88px}.fb-manual-reference-table .fb-list-badges{gap:4px}.fb-manual-reference-table .fb-field-badge{font-size:11px;padding:3px 6px}.fb-manual-reference-table .fb-list-summary{margin:0 0 6px;line-height:1.6}.fb-manual-reference-table td small{display:block;font-size:11px;color:#79857d;margin-top:5px}.fb-original-edit-panel[open]{border:1px solid #dce6dc;border-radius:7px;padding:12px 16px;margin-top:12px}.fb-original-edit-panel[open]>summary{font-weight:600;color:#2e6d4c}.fb-original-edit-panel .fb-issue-editor{padding:14px 0}.fb-app-direct-table .fb-link,.fb-manual-reference-table .fb-link{font-size:12px;line-height:1.5}.fb-direct-controls :focus-visible,.fb-direct-priority :focus-visible{outline:2px solid #2b7a54;outline-offset:2px}\r
+    @media(max-width:1050px){.fb-app-direct-table td:nth-child(3){min-width:230px}.fb-app-direct-table td:last-child{min-width:220px;width:235px}.fb-direct-controls{min-width:210px}.fb-direct-controls-fields{gap:6px;grid-template-columns:minmax(85px,1fr) minmax(100px,1.1fr)}}\r
+    \r
+    /* Independent App (4 columns) and manual (8 columns) table geometry.\r
+       These tables deliberately carry neither legacy fb-workbench-table nor fb-server-table. */\r
+    .fb-workspace table.fb-feedback-data-table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:13px;line-height:1.55}\r
+    .fb-workspace table.fb-feedback-data-table :is(th,td){box-sizing:border-box;width:auto;min-width:0;max-width:none;padding:13px 12px;vertical-align:top;overflow:hidden;text-overflow:ellipsis}\r
+    .fb-workspace table.fb-feedback-data-table th{background:#f5f7f3;color:#66766a;font-size:12px;font-weight:600;line-height:20px;white-space:nowrap;border-bottom:1px solid #dfe7df}\r
+    .fb-workspace table.fb-feedback-data-table td{border-bottom:1px solid #e8ede7;color:#33463a;overflow-wrap:normal;word-break:normal}\r
+    .fb-workspace table.fb-feedback-data-table td>strong{display:block;max-width:100%;font-size:13px;font-weight:600;color:#304b3a;line-height:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\r
+    .fb-workspace table.fb-feedback-data-table td small{display:block;font-size:11px;color:#7b887e;line-height:18px;margin-top:4px;max-width:100%;overflow:hidden;text-overflow:ellipsis}\r
+    .fb-workspace table.fb-feedback-data-table td.fb-cell-record,.fb-workspace table.fb-feedback-data-table .fb-record-date,.fb-workspace table.fb-feedback-data-table .fb-record-reference{white-space:nowrap;word-break:normal;overflow-wrap:normal}\r
+    .fb-workspace table.fb-feedback-data-table .fb-record-reference{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}\r
+    .fb-workspace table.fb-feedback-data-table .fb-record-date{font-variant-numeric:tabular-nums}\r
+    .fb-workspace table.fb-app-list-table{min-width:1140px}\r
+    .fb-workspace table.fb-app-list-table col.fb-col-record{width:128px}\r
+    .fb-workspace table.fb-app-list-table col.fb-col-uid{width:188px}\r
+    .fb-workspace table.fb-app-list-table col.fb-col-app-device{width:192px}\r
+    .fb-workspace table.fb-app-list-table col.fb-col-description{width:auto}\r
+    .fb-workspace table.fb-app-list-table col.fb-col-processing{width:232px}\r
+    .fb-workspace table.fb-manual-list-table{min-width:1280px}\r
+    .fb-workspace table.fb-manual-list-table col.fb-col-record{width:128px}\r
+    .fb-workspace table.fb-manual-list-table col.fb-col-author{width:104px}\r
+    .fb-workspace table.fb-manual-list-table col.fb-col-customer{width:144px}\r
+    .fb-workspace table.fb-manual-list-table col.fb-col-device{width:154px}\r
+    .fb-workspace table.fb-manual-list-table col.fb-col-priority{width:108px}\r
+    .fb-workspace table.fb-manual-list-table col.fb-col-description{width:auto}\r
+    .fb-workspace table.fb-manual-list-table col.fb-col-processing{width:216px}\r
+    .fb-workspace table.fb-manual-list-table col.fb-col-actions{width:92px}\r
+    .fb-workspace table.fb-manual-list-table td:nth-child(3),.fb-workspace table.fb-app-list-table td:nth-child(2){overflow-wrap:anywhere}\r
+    .fb-workspace table.fb-feedback-data-table .fb-list-summary{margin:0 0 6px;max-width:100%;font-size:13px;line-height:1.65;color:#304137}\r
+    .fb-workspace table.fb-feedback-data-table .fb-description-preview{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;-webkit-line-clamp:3;max-width:100%}\r
+    .fb-workspace table.fb-feedback-data-table .fb-list-badges{gap:4px;min-width:0;max-width:100%}\r
+    .fb-workspace table.fb-feedback-data-table .fb-field-badge{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;padding:3px 5px;line-height:17px}\r
+    .fb-workspace table.fb-feedback-data-table .fb-link{font-size:12px;line-height:19px;white-space:nowrap}\r
+    .fb-workspace table.fb-feedback-data-table .fb-direct-controls{width:100%;min-width:0;max-width:none}\r
+    .fb-workspace table.fb-feedback-data-table .fb-direct-controls-fields{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:6px;align-items:center}\r
+    .fb-workspace table.fb-feedback-data-table .fb-direct-controls-fields label{position:relative;display:block;min-width:0;max-width:100%;margin:0}\r
+    .fb-workspace table.fb-feedback-data-table .fb-direct-field-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}\r
+    .fb-workspace table.fb-feedback-data-table .fb-direct-controls select{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:33px;min-height:33px;padding:5px 19px 5px 7px;border-radius:6px;font-size:12px;font-weight:500;line-height:20px;text-overflow:ellipsis}\r
+    .fb-workspace table.fb-feedback-data-table .fb-direct-priority{width:100%;min-width:0;max-width:100%}\r
+    .fb-workspace table.fb-feedback-data-table .fb-direct-priority select{box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:33px;min-height:33px;padding:5px 17px 5px 6px;font-size:12px;border-radius:6px}\r
+    .fb-workspace table.fb-feedback-data-table .fb-direct-note{font-size:10px;line-height:16px;margin-top:5px}\r
+    .fb-workspace table.fb-feedback-data-table .fb-direct-note input{font-size:12px}\r
+    .fb-workspace table.fb-feedback-data-table .fb-direct-controls small{white-space:normal;overflow-wrap:anywhere;font-size:11px;margin-top:5px}\r
+    .fb-workspace.fb-workspace select.fb-direct-status[data-status="new"],.fb-workspace.fb-workspace .fb-handling-new,.fb-workspace.fb-workspace .fb-pill.new,.fb-workspace.fb-workspace .fb-status-chip.new{background:#fff1f2;color:#9f2635;border-color:#e7a3ad}\r
+    .fb-workspace.fb-workspace select.fb-direct-status[data-status="in_progress"],.fb-workspace.fb-workspace .fb-handling-in_progress,.fb-workspace.fb-workspace .fb-pill.in_progress,.fb-workspace.fb-workspace .fb-status-chip.in_progress{background:#edf4ff;color:#235da8;border-color:#aac5eb}\r
+    .fb-workspace.fb-workspace select.fb-direct-status[data-status="resolved"],.fb-workspace.fb-workspace .fb-handling-resolved,.fb-workspace.fb-workspace .fb-pill.resolved,.fb-workspace.fb-workspace .fb-status-chip.resolved{background:#edf7ef;color:#24653b;border-color:#a9cdb1}\r
+    .fb-workspace.fb-workspace select.fb-direct-status[data-status="deferred"],.fb-workspace.fb-workspace .fb-handling-deferred,.fb-workspace.fb-workspace .fb-pill.deferred,.fb-workspace.fb-workspace .fb-status-chip.deferred{background:#fff4e5;color:#8b5016;border-color:#e5bf89}\r
+    .fb-workspace.fb-workspace select.fb-direct-status[data-status="closed"],.fb-workspace.fb-workspace .fb-handling-closed,.fb-workspace.fb-workspace .fb-pill.closed,.fb-workspace.fb-workspace .fb-status-chip.closed{background:#f0f2f4;color:#525d6c;border-color:#c3cad3}\r
+    .fb-workspace .fb-direct-controls select.fb-direct-status:disabled{opacity:1;cursor:default}\r
+    .fb-workspace.fb-workspace select.fb-direct-status option{background:#fff;color:#293b30;font-weight:400}\r
+    .fb-workspace.fb-workspace .fb-handling-dot.new{background:#c54b5c}.fb-workspace.fb-workspace .fb-handling-dot.in_progress{background:#397ac9}.fb-workspace.fb-workspace .fb-handling-dot.resolved{background:#398653}.fb-workspace.fb-workspace .fb-handling-dot.deferred{background:#c38632}.fb-workspace.fb-workspace .fb-handling-dot.closed{background:#7d8794}\r
+    .fb-workspace table.fb-feedback-data-table select:focus-visible{outline:2px solid #2b7a54;outline-offset:2px}\r
+    \r
+    .fb-workspace table.fb-feedback-data-table .fb-preserved-result{margin:7px 0;padding:6px 8px;border:1px solid #d7e6d4;border-radius:5px;background:#f0f7eb;color:#41613c;font-size:11px;line-height:17px;max-width:100%;overflow:hidden}.fb-workspace table.fb-feedback-data-table .fb-preserved-result b{display:inline;font-weight:600;margin-right:6px}.fb-workspace table.fb-feedback-data-table .fb-preserved-result span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}\r
+    \r
+    .fb-workspace .fb-progress-composer{display:grid;gap:8px;margin-top:6px;min-width:0}.fb-workspace .fb-progress-composer>label{display:grid;gap:4px;min-width:0}.fb-workspace .fb-progress-composer textarea{box-sizing:border-box;width:100%;min-width:0;resize:vertical;min-height:64px;border:1px solid #b8c8be;border-radius:6px;padding:8px;font:inherit;line-height:1.45;background:#fff;color:#24372c}.fb-workspace .fb-progress-composer .fb-progress-attach{display:flex;align-items:flex-start;font-size:11px;line-height:1.5;gap:5px}.fb-workspace .fb-progress-actions{display:flex;gap:6px;flex-wrap:wrap}.fb-workspace .fb-progress-actions .fb-button{min-height:32px;padding:5px 8px}.fb-workspace .fb-latest-progress{margin-top:7px;padding:6px 8px;border-left:2px solid #81b995;background:#f1f7f2;border-radius:4px;min-width:0}.fb-workspace .fb-latest-progress header{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline;font-size:11px;color:#466650}.fb-workspace .fb-latest-progress time{color:#607368;font-variant-numeric:tabular-nums}.fb-workspace .fb-latest-progress p{margin:3px 0 0;font-size:12px;line-height:1.5;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.fb-workspace .fb-progress-composer textarea:focus-visible,.fb-workspace .fb-progress-attach input:focus-visible{outline:2px solid #2b8053;outline-offset:2px}\r
+    \r
+    .fb-workspace .fb-direct-note .fb-progress-attach input{width:14px;height:14px;min-width:14px;padding:0;margin:2px 0 0;accent-color:#2b8053}\r
+    .fb-workspace .fb-analysis-grid.fb-overview-chart-pair{grid-template-columns:repeat(2,minmax(0,1fr))}\r
+    .fb-workspace .fb-overview-chart-pair>.fb-card{height:auto;max-height:none;min-height:235px}\r
+    .fb-workspace .fb-overview-chart-pair .fb-chart-scroll{flex:1 1 auto;max-height:360px}\r
+    .fb-followup-coverage{border-top:1px solid var(--fb-border);padding-top:15px;margin-top:14px}\r
+    .fb-followup-coverage>div:first-child{display:flex;align-items:baseline;justify-content:space-between;gap:8px}\r
+    .fb-followup-coverage>div:first-child b{font-variant-numeric:tabular-nums}\r
+    .fb-classification-state-links,.fb-followup-cohorts{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0}\r
+    .fb-workspace .fb-classification-state-links button,.fb-workspace .fb-followup-cohorts button{font:inherit;font-size:12px;line-height:1.4;border:1px solid var(--fb-border);border-radius:5px;background:var(--fb-surface,#fff);color:var(--fb-text);padding:5px 9px;cursor:pointer}\r
+    .fb-workspace .fb-classification-state-links button:disabled,.fb-workspace .fb-followup-cohorts button:disabled{color:var(--fb-muted);cursor:default}\r
+    .fb-workspace .fb-classification-state-links button:hover:enabled,.fb-workspace .fb-followup-cohorts button:hover:enabled{border-color:#588a70;background:#eff7f2}\r
+    .fb-followup-coverage details{font-size:12px;color:var(--fb-muted);line-height:1.6}\r
+    .fb-followup-coverage summary,.fb-server-business-update summary{cursor:pointer}\r
+    .fb-workspace .fb-handling-dot.new{background:#bc574d}\r
+    @container(max-width:680px){.fb-workspace .fb-analysis-grid.fb-overview-chart-pair{grid-template-columns:minmax(0,1fr)}}\r
+    \r
+    .fb-classification-form fieldset { display: grid; gap: 12px; min-width: 0; margin: 0; padding: 12px 16px 16px; border: 1px solid #d4dfd8; border-radius: 8px; }\r
+    .fb-classification-form legend { padding: 0 5px; font-weight: 600; }\r
+    .fb-classification-form .fb-field { min-width: 0; }\r
+    .fb-classification-form textarea { resize: vertical; }\r
+    .fb-classification-review > .fb-inline, .fb-classification-form .fb-inline { flex-wrap: wrap; gap: 8px; }\r
+    \r
+    /* Keep input focus rings clear of the original-content save action. */\r
+    .fb-workspace .fb-issue-editor{display:flex;flex-direction:column;gap:14px;min-width:0}.fb-workspace .fb-issue-editor>h3,.fb-workspace .fb-issue-editor>.fb-form-row{margin-bottom:0}.fb-workspace .fb-issue-editor>.fb-field{padding:2px;min-width:0}.fb-workspace .fb-original-edit-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:4px;padding:6px 2px 2px;min-width:0}.fb-workspace .fb-original-edit-actions>.fb-notice{margin:0;flex:1 1 200px}.fb-workspace .fb-direct-controls{display:flex;flex-direction:column;gap:9px;min-width:0}.fb-workspace table.fb-feedback-data-table .fb-direct-controls-fields{gap:7px}.fb-workspace table.fb-feedback-data-table .fb-direct-note{margin-top:0;padding-top:7px;border-top:1px solid #e4ebe6}.fb-workspace .fb-direct-controls>.fb-latest-progress{margin-top:0}.fb-workspace .fb-direct-controls .fb-add-progress{margin:0;min-height:28px;text-align:left}.fb-workspace .fb-direct-controls>.fb-direct-message:not(.fb-sr-only){padding:6px 8px;border-radius:4px;background:#f5f7f5;margin:0!important;overflow-wrap:anywhere}.fb-workspace .fb-direct-controls .fb-progress-composer{padding:3px 2px 2px;gap:10px}.fb-workspace .fb-direct-controls .fb-progress-actions{padding-top:2px;gap:8px}.fb-workspace .fb-direct-controls .fb-progress-actions .fb-link{margin:0;min-height:32px}.fb-workspace .fb-direct-controls>.fb-sr-only{margin:0!important}\r
+    @media(max-width:600px){.fb-workspace .fb-original-edit-actions{align-items:stretch}.fb-workspace .fb-original-edit-actions>.fb-button{min-height:40px}.fb-workspace .fb-progress-actions>.fb-button{flex:1 1 80px}}\r
+    \r
+    .fb-workspace .fb-workflow-dialog-overlay{z-index:1300}.fb-workspace .fb-workflow-dialog{width:min(620px,calc(100vw - 32px));height:auto;max-height:calc(100dvh - var(--fb-host-caption-inset,0px) - 40px);display:flex;flex-direction:column;min-width:0}.fb-workspace .fb-workflow-dialog .fb-drawer-head,.fb-workspace .fb-workflow-dialog .fb-drawer-foot{flex:none}.fb-workspace .fb-workflow-dialog .fb-drawer-body{overflow:auto;min-height:0;padding:20px;display:flex;flex-direction:column;gap:14px}.fb-workspace .fb-workflow-dialog .fb-drawer-foot{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;padding:14px 20px;border-top:1px solid #e1e8e2}.fb-workspace .fb-workflow-dialog textarea{box-sizing:border-box;width:100%;min-width:0;padding:10px;line-height:1.6;resize:vertical}.fb-workspace .fb-workflow-dialog .fb-field{margin:0;padding:2px;display:grid;gap:7px}.fb-workspace .fb-previous-value{padding:12px;background:#f2f6f3;border-radius:6px;overflow-wrap:anywhere}.fb-workspace .fb-result-region{margin-top:8px;min-width:0}.fb-workspace .fb-result-region .fb-preserved-result p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}.fb-workspace .fb-event-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}.fb-workspace .fb-workflow-dialog textarea:focus-visible{outline:2px solid #2b8053;outline-offset:2px}@media(max-width:600px){.fb-workspace .fb-workflow-dialog{width:calc(100vw - 16px);max-height:calc(100dvh - 24px)}.fb-workspace .fb-workflow-dialog .fb-drawer-body{padding:16px}.fb-workspace .fb-workflow-dialog .fb-drawer-foot{padding:12px 16px}.fb-workspace .fb-workflow-dialog .fb-drawer-foot>.fb-button{flex:1 1 130px;min-height:42px}}\r
+    \r
+    .fb-workspace .fb-latest-progress-actions{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}.fb-workspace .fb-latest-progress-actions .fb-event-actions{margin:0;gap:10px}.fb-workspace .fb-latest-progress-actions .fb-link{margin:0;min-height:28px}.fb-workspace .fb-latest-progress-status{font-size:11px;line-height:1.5;margin-top:5px;color:#607368;overflow-wrap:anywhere}.fb-workspace .fb-latest-progress-status .fb-link{margin:0 0 0 6px}\r
+    \r
+    /* Test workspace design: original content and history stay primary; controls have one rail. */\r
+    .fb-workspace .fb-unified-detail{width:min(1020px,calc(100vw - 32px));max-width:none;border-radius:12px 0 0 12px;background:#fff;box-shadow:-12px 0 50px #17362725}.fb-workspace .fb-unified-detail>.fb-drawer-head{padding:22px 26px;border-bottom:1px solid #e3e9de}.fb-workspace .fb-unified-detail>.fb-drawer-head h2{font-size:19px;font-weight:600;line-height:1.5}.fb-workspace .fb-unified-detail>.fb-drawer-body{padding:0;min-height:0;overflow:auto}.fb-workspace .fb-detail-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;align-items:start;min-height:100%;min-width:0}.fb-workspace .fb-detail-main{padding:24px 28px 32px;min-width:0}.fb-workspace .fb-detail-rail{align-self:stretch;padding:24px 20px;background:#fafcf8;border-left:1px solid #e3e9de;min-width:0}.fb-workspace .fb-rail-source{display:grid;gap:5px;padding-bottom:18px;border-bottom:1px solid #e3e9de;font-size:12px}.fb-workspace .fb-rail-source small{font-size:11px;color:#7f9180;overflow-wrap:anywhere}.fb-workspace .fb-rail-controls{display:flex;flex-direction:column;gap:18px;margin:20px 0;min-width:0}.fb-workspace .fb-detail-rail .fb-direct-controls{max-width:none;width:100%;gap:10px}.fb-workspace .fb-detail-rail .fb-direct-controls-fields{display:grid;grid-template-columns:1fr;gap:17px}.fb-workspace .fb-detail-rail .fb-direct-field-label{position:static;display:block;width:auto;height:auto;padding:0;margin:0;clip:auto;clip-path:none;white-space:normal;overflow:visible;font-size:11px;color:#7c8e75}.fb-workspace .fb-detail-rail .fb-direct-controls-fields label{display:grid;gap:7px}.fb-workspace .fb-detail-rail .fb-direct-priority{width:100%;max-width:none}.fb-workspace .fb-detail-rail .fb-direct-priority::before{content:'\u4F18\u5148\u7EA7';display:block;font-size:11px;color:#7c8e75;margin-bottom:7px}.fb-workspace .fb-rail-metadata{padding-top:18px;border-top:1px solid #e3e9de;font-size:11px;color:#7f9180}.fb-workspace .fb-rail-metadata>summary{cursor:pointer;color:#52794f;min-height:28px}.fb-workspace .fb-detail-rail .fb-detail-meta{grid-template-columns:1fr;gap:13px;margin-top:12px}.fb-workspace .fb-detail-rail .fb-detail-meta dd{font-size:12px;color:#486346;overflow-wrap:anywhere}.fb-workspace .fb-detail-rail .fb-detail-section{margin-top:16px;padding-bottom:12px}.fb-workspace .fb-detail-rail .fb-mobile-fields{display:grid;grid-template-columns:1fr;gap:10px}.fb-workspace .fb-unified-detail>.fb-drawer-foot{flex:none;padding:14px 24px;border-top:1px solid #e3e9de;background:#fbfcf8;gap:10px;min-height:66px}.fb-workspace .fb-detail-main .fb-detail-section h3{font-size:14px;color:#304f39}.fb-workspace .fb-detail-main .fb-server-original,.fb-workspace .fb-detail-main .fb-detail-description>.fb-text{font-size:14px;line-height:1.95;color:#31493a}.fb-workspace .fb-detail-main .fb-result-region{margin:6px 0 22px}.fb-workspace .fb-detail-main .fb-result-region .fb-preserved-result{padding:15px 18px;border:1px solid #dce8d6;border-left:3px solid #8fb381;border-radius:8px;background:#f0f6eb}.fb-workspace .fb-detail-main .fb-result-region .fb-preserved-result p{display:block;overflow:visible;-webkit-line-clamp:unset;max-height:none;font-size:13px}.fb-workspace .fb-detail-main .fb-latest-progress{padding:14px 17px;border:1px solid #dfe9d6;border-radius:8px;background:#f4f8ef;margin-bottom:10px}.fb-workspace .fb-detail-main .fb-latest-progress p{font-size:13px;-webkit-line-clamp:3;line-height:1.8}.fb-workspace .fb-detail-main .fb-handling-panel{border-bottom:0;margin:0;padding-bottom:0}.fb-workspace .fb-detail-main .fb-handling-panel>h4{font-size:14px;font-weight:600;margin-top:26px;margin-bottom:18px;color:#314d39}.fb-workspace .fb-handling-events{list-style:none;padding:0;margin:0}.fb-workspace .fb-handling-events>li{position:relative;margin:0 0 0 4px;padding:0 0 24px 22px;border-left:1px solid #dce6d3}.fb-workspace .fb-handling-events>li::before{content:'';position:absolute;top:5px;left:-4px;width:7px;height:7px;border-radius:50%;background:#a7ba9d;box-shadow:0 0 0 3px #fff}.fb-workspace .fb-handling-events>li>header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px}.fb-workspace .fb-handling-events>li>header strong{font-size:12px;font-weight:600;color:#43613c}.fb-workspace .fb-handling-events time{font-size:10px;color:#8e9e87;font-variant-numeric:tabular-nums}.fb-workspace .fb-handling-events .fb-text{font-size:12px;line-height:1.8;color:#6b805f}.fb-workspace .fb-history-diffs{display:grid;gap:10px;margin-top:10px;min-width:0}.fb-workspace .fb-history-diff>strong{display:block;font-size:11px;color:#718568;margin-bottom:5px}.fb-workspace .fb-history-diff-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid #e4e9dd;border-radius:6px;overflow:hidden}.fb-workspace .fb-history-diff-columns>section{padding:10px 12px;background:#faf4f1;min-width:0;color:#957a70}.fb-workspace .fb-history-diff-columns>section+section{background:#f0f6eb;border-left:1px solid #e4e9dd;color:#5e8056}.fb-workspace .fb-history-diff-columns small{font-size:10px;color:inherit;opacity:.8}.fb-workspace .fb-history-diff-columns p{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font-size:12px;line-height:1.75;margin:5px 0 0}.fb-workspace .fb-history-diff>details>summary{font-size:11px;color:#5c7d50;cursor:pointer;margin-bottom:6px}.fb-workspace .fb-return-queue{width:100%;margin-top:8px}.fb-workspace .fb-table th{font-weight:500;font-size:11px;color:#84937d;background:#f7faf3}.fb-workspace table.fb-feedback-data-table td{padding-top:18px;padding-bottom:18px}.fb-workspace table.fb-feedback-data-table tbody tr:hover{background:#fafcf7}.fb-workspace .fb-stat-grid .fb-stat{padding:20px 22px;border-radius:10px}.fb-workspace .fb-stat-grid .fb-stat:first-child{background:#edf5e9;border-color:#d4e4cd}.fb-workspace .fb-chart-toolbar{margin-top:18px;margin-bottom:12px}.fb-workspace .fb-server-style-grid,.fb-workspace .fb-handling-overview{gap:20px}.fb-workspace .fb-workflow-dialog{border-radius:12px;box-shadow:0 20px 70px #17362725}.fb-workspace .fb-workflow-dialog .fb-drawer-head{padding:20px 24px}.fb-workspace .fb-workflow-dialog .fb-drawer-foot{background:#fafcf7}\r
+    @media(max-width:800px){.fb-workspace .fb-unified-detail{width:calc(100vw - 16px);border-radius:8px}.fb-workspace .fb-detail-layout{grid-template-columns:1fr}.fb-workspace .fb-detail-rail{grid-row:1;border-left:0;border-bottom:1px solid #e3e9de;padding:16px 20px}.fb-workspace .fb-rail-source{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px}.fb-workspace .fb-rail-controls{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:12px;margin:12px 0}.fb-workspace .fb-detail-rail .fb-direct-controls-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.fb-workspace .fb-rail-metadata{padding-top:10px}.fb-workspace .fb-detail-rail .fb-detail-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fb-workspace .fb-detail-main{padding:20px}.fb-workspace .fb-history-diff-columns{grid-template-columns:1fr}.fb-workspace .fb-history-diff-columns>section+section{border-left:0;border-top:1px solid #e4e9dd}.fb-workspace .fb-unified-detail>.fb-drawer-head{padding:18px 20px}.fb-workspace .fb-unified-detail>.fb-drawer-foot{padding:12px 20px}.fb-workspace .fb-stat-grid .fb-stat{padding:16px}}\r
+    @media(max-width:520px){.fb-workspace .fb-rail-controls{grid-template-columns:1fr}.fb-workspace .fb-detail-rail .fb-detail-meta{grid-template-columns:1fr}.fb-workspace .fb-detail-main{padding:18px 16px}.fb-workspace .fb-stat-grid .fb-stat{padding:14px}}\r
+    \r
+    .fb-workspace .fb-list-followup{margin-top:10px;padding-top:8px;border-top:1px solid #e3e8e4;min-width:0;color:#53645b;font-size:12px}.fb-workspace .fb-list-followup small{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}.fb-workspace .fb-list-followup time{font-variant-numeric:tabular-nums;color:#66766e}.fb-workspace .fb-list-followup p{margin:4px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;line-height:1.5}\r
+    \r
+    .fb-workspace .fb-app-user-context,.fb-workspace .fb-app-device-context{display:flex;flex-direction:column;gap:5px;min-width:0;overflow-wrap:anywhere}\r
+    .fb-workspace .fb-app-context-uid{font-variant-numeric:tabular-nums;font-size:13px}.fb-workspace .fb-app-device{padding:5px 0;border-bottom:1px solid #e6ece7}.fb-workspace .fb-app-device strong{font-size:13px}.fb-workspace .fb-app-device small{display:block;margin-top:3px}.fb-workspace .fb-app-device-relation{color:#526a5a}.fb-workspace .fb-app-device-context details summary{cursor:pointer;color:#28734e;font-size:12px}.fb-workspace .fb-app-context-section>header{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}.fb-workspace .fb-app-context-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fb-workspace .fb-app-context-cards>section{padding:12px 14px;border:1px solid #e0e8e0;border-radius:10px;background:#fbfdfb;min-width:0}.fb-workspace .fb-app-context-cards h4{margin:0 0 9px;font-size:14px}.fb-workspace .fb-app-device-technical{margin-top:12px}.fb-workspace .fb-app-device-technical>summary{cursor:pointer;color:#526a5a}.fb-workspace .fb-app-device-technical dl+dl{border-top:1px solid #e2e9e3;padding-top:10px}.fb-workspace .fb-app-device-technical dd{overflow-wrap:anywhere}@media(max-width:800px){.fb-workspace .fb-app-context-cards{grid-template-columns:1fr}}\r
+    \r
+    .fb-workspace .fb-app-context-example{padding:14px 18px;margin:12px 0}.fb-workspace .fb-app-context-example>summary{cursor:pointer;font-weight:600;color:#355d43}.fb-workspace .fb-app-context-example>summary .fb-pill{margin-left:8px;font-weight:400}.fb-workspace .fb-app-context-example>h3{font-size:15px;margin:18px 0 8px}\r
+    \r
+    .fb-workspace .fb-app-contact{overflow-wrap:anywhere;line-height:1.45}.fb-workspace .fb-app-device-context{gap:4px}.fb-workspace .fb-app-device{padding:3px 0}.fb-workspace .fb-app-device strong{display:block;line-height:1.4}.fb-workspace .fb-app-device small{font-variant-numeric:tabular-nums;color:#64746b}\r
+    \r
+    .fb-workspace .fb-app-context-notice{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;font-size:13px}.fb-workspace .fb-context-diagnostic{font-size:12px}.fb-workspace .fb-context-diagnostic summary{cursor:pointer;color:#627469}.fb-workspace .fb-context-diagnostic dl{margin:6px 0;display:grid;gap:5px}.fb-workspace .fb-context-diagnostic dl>div{display:flex;gap:10px}.fb-workspace .fb-context-diagnostic dt{color:#738178}.fb-workspace .fb-context-diagnostic dd{margin:0;font-family:monospace;overflow-wrap:anywhere}\r
+    \r
+    .fb-app-content{display:grid;gap:9px}.fb-app-content strong{font-size:12px;color:#486054}.fb-original-preview p{margin:4px 0 0}.fb-ai-preview{border-left:3px solid #b5d4c5;padding:4px 10px;background:#f4f9f6;border-radius:0 6px 6px 0}.fb-ai-preview p{margin:4px 0;font-size:13px;line-height:1.65;color:#526259;white-space:pre-wrap;overflow-wrap:anywhere}.fb-content-tags{display:flex;flex-wrap:wrap;gap:5px}.fb-content-tags span{font-size:11px;background:#f1f5f3;border:1px solid #e0e9e4;border-radius:5px;padding:2px 6px;color:#5b6a62}.fb-page-presentation{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #e6ece8}.fb-page-presentation label{display:flex;align-items:center;gap:6px;font-size:12px}.fb-page-presentation select{padding:5px;border:1px solid #dbe5df;border-radius:6px;background:#fff}.fb-page-presentation p{width:100%;margin:0;font-size:12px;color:#627169}.fb-duplicate-group{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0;padding:7px;background:#f5f8fc;border-radius:6px;font-size:12px;color:#52637c}.fb-app-list-table tr[hidden]{display:none}.fb-app-list-table .fb-record-date{white-space:normal;line-height:1.6}.fb-server-original{white-space:pre-wrap;overflow-wrap:anywhere}\r
+    \r
+    /* Daily App feedback work views: scoped, compact, keyboard-first controls. */\r
+    .somnus-feedback .fb-work-views { padding: 14px 18px; border: 1px solid #dbe9e2; border-radius: 12px; background: #fff; margin: 12px 0; min-width: 0; }\r
+    .somnus-feedback .fb-work-view-row, .somnus-feedback .fb-work-view-row nav, .somnus-feedback .fb-work-exception-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }\r
+    .somnus-feedback .fb-work-view-row { justify-content: space-between; gap: 12px; }\r
+    .somnus-feedback .fb-work-view-row > span, .somnus-feedback .fb-work-exception-row > span { color: #546b60; font-size: 12px; }\r
+    .somnus-feedback .fb-work-views button { padding: 7px 12px; min-height: 36px; border: 1px solid #cddfd5; border-radius: 8px; color: #315c46; background: #fff; font: inherit; font-size: 13px; cursor: pointer; touch-action: manipulation; }\r
+    .somnus-feedback .fb-work-views button:hover:not(:disabled) { border-color: #278859; background: #f0f8f3; }\r
+    .somnus-feedback .fb-work-views button[aria-pressed="true"] { border-color: #247b50; color: #fff; background: #247b50; font-weight: 600; }\r
+    .somnus-feedback .fb-work-views button[aria-pressed="true"]:hover:not(:disabled), .somnus-feedback .fb-work-views button[aria-pressed="true"]:focus-visible { border-color: #1c6540; color: #fff; background: #1c6540; }\r
+    .somnus-feedback .fb-work-views button:disabled { cursor: not-allowed; color: #718479; background: #f4f7f5; border-color: #dfe7e2; }\r
+    .somnus-feedback .fb-work-exception-row { padding-top: 10px; margin-top: 10px; border-top: 1px solid #edf2ef; }\r
+    .somnus-feedback .fb-work-exception-row button { min-height: 32px; padding: 5px 10px; }\r
+    .somnus-feedback .fb-work-views p { margin: 10px 0 0; }\r
+    .somnus-feedback .fb-analysis-progress { margin-top: 12px; width: 100%; min-width: 0; }\r
+    .somnus-feedback .fb-analysis-progress > div:first-child { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 8px; }\r
+    .somnus-feedback .fb-analysis-progress strong { color: #284f3b; font-size: 14px; }\r
+    .somnus-feedback .fb-analysis-progress b { font-variant-numeric: tabular-nums; }\r
+    .somnus-feedback .fb-analysis-progress > div:first-child > span { color: #546b60; font-size: 12px; }\r
+    .somnus-feedback .fb-analysis-progress progress { display: block; width: 100%; height: 7px; margin: 8px 0; accent-color: #278859; border: 0; border-radius: 4px; overflow: hidden; }\r
+    .somnus-feedback .fb-analysis-progress progress::-webkit-progress-bar { background: #e7efe9; }\r
+    .somnus-feedback .fb-analysis-progress progress::-webkit-progress-value { background: #278859; border-radius: 4px; }\r
+    .somnus-feedback .fb-analysis-progress p { color: #546b60; font-size: 12px; line-height: 1.6; margin: 8px 0; overflow-wrap: anywhere; }\r
+    .somnus-feedback .fb-classification-state-links { display: flex; flex-wrap: wrap; gap: 6px; }\r
+    .somnus-feedback .fb-classification-state-links button { min-height: 34px; font-variant-numeric: tabular-nums; }\r
+    .somnus-feedback .fb-server-business-update { display: block; min-width: 0; }\r
+    .somnus-feedback .fb-server-business-update > div:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }\r
+    .somnus-feedback .fb-server-business-update details { margin-top: 10px; }\r
+    .somnus-feedback .fb-server-stale { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; overflow-wrap: anywhere; }\r
+    .somnus-feedback .fb-work-empty { padding: 32px 18px; text-align: center; }\r
+    .somnus-feedback .fb-work-empty > strong { display: block; font-size: 15px; color: #31523f; }\r
+    .somnus-feedback .fb-work-empty > p { margin: 10px auto 16px; max-width: 42em; color: #546b60; line-height: 1.7; overflow-wrap: anywhere; }\r
+    .somnus-feedback .fb-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }\r
+    .somnus-feedback .fb-work-views button:focus-visible, .somnus-feedback .fb-classification-state-links button:focus-visible, .somnus-feedback .fb-server-business-update summary:focus-visible, .somnus-feedback .fb-work-empty button:focus-visible, .somnus-feedback .fb-server-unavailable button:focus-visible { outline: 2px solid #237b50; outline-offset: 3px; }\r
+    @media (max-width: 720px) {\r
+     .somnus-feedback .fb-work-views { padding: 12px; }\r
+     .somnus-feedback .fb-work-view-row { align-items: flex-start; }\r
+     .somnus-feedback .fb-work-view-row > nav { width: 100%; }\r
+     .somnus-feedback .fb-work-view-row > nav button { flex: 1 1 auto; }\r
+     .somnus-feedback .fb-work-exception-row > span { flex-basis: 100%; }\r
+     .somnus-feedback .fb-analysis-progress > div:first-child > span { flex-basis: 100%; }\r
     }\r
+    @media (prefers-reduced-motion: reduce) {\r
+     .somnus-feedback .fb-work-views *, .somnus-feedback .fb-analysis-progress * { animation: none !important; transition: none !important; }\r
+    }\r
+    \r
+    /* Fixed-size page navigation and optional page actions. */\r
+    .fb-workspace .fb-list-header-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}\r
+    .fb-workspace .fb-list-header-tools .fb-inline{margin:0}\r
+    .fb-workspace .fb-numbered-pagination{display:flex;flex-wrap:wrap;align-items:center;gap:12px}\r
+    .fb-workspace .fb-numbered-pagination nav,.fb-workspace .fb-page-jump{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0}\r
+    .fb-workspace .fb-numbered-pagination .fb-page-number{min-width:36px;padding-inline:9px}\r
+    .fb-workspace .fb-page-number[aria-current=page]{color:#fff;background:#2f725c;border-color:#2f725c;opacity:1}\r
+    .fb-workspace .fb-page-jump label{display:flex;align-items:center;gap:6px;white-space:nowrap}\r
+    .fb-workspace .fb-page-jump input{width:64px;min-width:0;text-align:center;padding:6px}\r
+    .fb-workspace .fb-numbered-pagination>p{flex-basis:100%;margin:0}\r
+    .fb-workspace .fb-page-more{margin:8px 18px;align-self:flex-end}\r
+    .fb-workspace .fb-page-more>summary{cursor:pointer;list-style:none;min-height:36px;padding:7px 12px;border:1px solid #dbe5df;border-radius:7px;text-align:right}\r
+    .fb-workspace .fb-page-more>summary::after{content:' \u25BE'}\r
+    .fb-workspace .fb-page-more>div{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-block:12px}\r
+    .fb-workspace .fb-page-more label{display:flex;align-items:center;gap:6px}\r
+    .fb-workspace .fb-page-more p{flex-basis:100%;max-width:680px;margin:0;font-size:12px;line-height:1.6}\r
+    .fb-workspace .fb-list-footnote{margin:0;padding:10px 18px 4px;font-size:12px}\r
+    .fb-workspace .fb-server-filters label small{font-weight:400;color:var(--fb-muted);font-size:11px}\r
+    @media(max-width:720px){.fb-workspace .fb-list-header{flex-wrap:wrap;gap:8px}.fb-workspace .fb-list-header-tools{width:100%;justify-content:flex-start}.fb-workspace .fb-page-more{align-self:stretch;margin-inline:12px}.fb-workspace .fb-page-more>summary{text-align:left}.fb-workspace .fb-numbered-pagination{justify-content:flex-start}}\r
+    \r
+    .fb-options-notice{padding:12px 14px;border:1px solid var(--fb-border,#d9e4dd);border-radius:8px;background:var(--fb-surface,#f5f9f6)}\r
+    .fb-options-notice p{margin:0 0 8px;line-height:1.6}.fb-options-notice>div:last-child{display:flex;gap:12px;align-items:center;flex-wrap:wrap}\r
     `;
         if (typeof document !== "undefined") {
           const key = "D:\\dshdev\\myapp\\company\\page_design\\frontend\\src\\feedback\\feedback.css";
@@ -901,6 +905,370 @@ window.__ModuleLoader__.load({
           }
         }
         feedback_default = css;
+      }
+    });
+
+    // ../../page_design/frontend/src/feedback/feedbackOptionsState.mjs
+    function validFeedbackOptionsPacket(packet) {
+      return packet && typeof packet.can_manage === "boolean" && packet.options && Object.keys(feedbackOptionLabels).every((key) => Array.isArray(packet.options[key]) && packet.options[key].length <= 100 && packet.options[key].every((value2) => typeof value2 === "string" && value2.trim() === value2 && value2.length > 0 && [...value2].length <= 80) && new Set(packet.options[key]).size === packet.options[key].length);
+    }
+    function feedbackChoiceValidation(options, product, detail) {
+      if (!options) return "\u5E38\u7528\u9009\u9879\u5C1A\u672A\u8BFB\u53D6\uFF0C\u8BF7\u5148\u91CD\u65B0\u8BFB\u53D6\u9009\u9879\u3002";
+      if (!options.issue_types.length) return "\u95EE\u9898\u7C7B\u578B\u5C1A\u672A\u914D\u7F6E\uFF0C\u8BF7\u8054\u7CFB\u7BA1\u7406\u5458\u914D\u7F6E\u540E\u63D0\u4EA4\u3002";
+      const selected = { product_models: product, firmware_versions: detail.firmware_version, issue_types: detail.issue_type, modules: detail.module || "", customer_tiers: detail.customer_tier };
+      if (!selected.issue_types?.trim()) return "\u8BF7\u9009\u62E9\u95EE\u9898\u7C7B\u578B\u3002";
+      for (const [key, value2] of Object.entries(selected)) if (value2 && !options[key].includes(value2)) return `${feedbackOptionLabels[key]}\u5DF2\u505C\u7528\u6216\u4E0D\u5728\u5F53\u524D\u9009\u9879\u4E2D\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9\uFF1B\u9009\u586B\u9879\u4E5F\u53EF\u7559\u7A7A\u3002`;
+      return "";
+    }
+    var feedbackOptionLabels;
+    var init_feedbackOptionsState = __esm({
+      "../../page_design/frontend/src/feedback/feedbackOptionsState.mjs"() {
+        feedbackOptionLabels = { product_models: "\u4EA7\u54C1\u578B\u53F7", firmware_versions: "\u56FA\u4EF6\u7248\u672C", issue_types: "\u95EE\u9898\u7C7B\u578B", modules: "\u95EE\u9898\u6A21\u5757", customer_tiers: "\u5BA2\u6237\u7B49\u7EA7" };
+      }
+    });
+
+    // ../../page_design/frontend/src/shared/nativeFetch.mjs
+    async function nativeFetch(path, init = {}) {
+      const bridge = globalThis.window?.somnusApi;
+      if (!bridge?.request) return fetch(path, init);
+      if (typeof path !== "string" || !path.startsWith("/api/") || path.startsWith("//")) {
+        throw new Error("Invalid domain API path");
+      }
+      init.signal?.throwIfAborted();
+      const headers = new Headers(init.headers);
+      let body = init.body;
+      if (body instanceof Blob) body = await body.arrayBuffer();
+      if (body instanceof FormData) {
+        const encoded = new Response(body);
+        headers.set("Content-Type", encoded.headers.get("Content-Type"));
+        body = await encoded.arrayBuffer();
+      }
+      init.signal?.throwIfAborted();
+      const reply = await bridge.request(path, { method: init.method || "GET", headers: Object.fromEntries(headers), body, signal: init.signal, somnusErrorHandled: init.somnusErrorHandled === true });
+      init.signal?.throwIfAborted();
+      return new Response(reply.status === 204 || reply.status === 205 || reply.status === 304 ? null : reply.body, {
+        status: reply.status,
+        headers: reply.headers
+      });
+    }
+    var init_nativeFetch = __esm({
+      "../../page_design/frontend/src/shared/nativeFetch.mjs"() {
+      }
+    });
+
+    // ../../page_design/frontend/src/feedback/feedbackApi.ts
+    async function feedbackTransport(operation, signal, timeoutMs = 45e3) {
+      signal?.throwIfAborted();
+      const control = new AbortController();
+      let timedOut = false;
+      const abort = () => control.abort(signal?.reason);
+      signal?.addEventListener("abort", abort, { once: true });
+      let rejectAbort = () => {
+      };
+      const interrupted = new Promise((_, reject) => {
+        rejectAbort = reject;
+      });
+      const stop = () => rejectAbort(timedOut ? new FeedbackError("request_timeout", "\u8BF7\u6C42\u8D85\u65F6\uFF0C\u8BF7\u68C0\u67E5\u8FDE\u63A5\u540E\u91CD\u8BD5\u3002") : control.signal.reason || new DOMException("\u5DF2\u53D6\u6D88\u8BF7\u6C42", "AbortError"));
+      control.signal.addEventListener("abort", stop, { once: true });
+      const timer = setTimeout(() => {
+        timedOut = true;
+        control.abort();
+      }, timeoutMs);
+      try {
+        return await Promise.race([operation(control.signal), interrupted]);
+      } finally {
+        clearTimeout(timer);
+        signal?.removeEventListener("abort", abort);
+        control.signal.removeEventListener("abort", stop);
+      }
+    }
+    async function readFeedbackBytes(response, maxBytes, signal) {
+      if (Number(response.headers?.get("content-length")) > maxBytes) throw new FeedbackError("invalid_response", "\u670D\u52A1\u8FD4\u56DE\u5185\u5BB9\u8FC7\u5927\uFF0C\u8BF7\u7F29\u5C0F\u67E5\u8BE2\u8303\u56F4\u540E\u91CD\u8BD5\u3002");
+      const reader = response.body?.getReader();
+      if (!reader) {
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        if (bytes.byteLength > maxBytes) throw new FeedbackError("invalid_response", "\u670D\u52A1\u8FD4\u56DE\u5185\u5BB9\u8FC7\u5927\uFF0C\u8BF7\u7F29\u5C0F\u67E5\u8BE2\u8303\u56F4\u540E\u91CD\u8BD5\u3002");
+        return bytes;
+      }
+      const chunks = [];
+      let size = 0;
+      const cancel = () => {
+        void reader.cancel().catch(() => {
+        });
+      };
+      signal?.addEventListener("abort", cancel, { once: true });
+      try {
+        for (; ; ) {
+          signal?.throwIfAborted();
+          const result = await reader.read();
+          signal?.throwIfAborted();
+          if (result.done) break;
+          size += result.value.byteLength;
+          if (size > maxBytes) {
+            cancel();
+            throw new FeedbackError("invalid_response", "\u670D\u52A1\u8FD4\u56DE\u5185\u5BB9\u8FC7\u5927\uFF0C\u8BF7\u7F29\u5C0F\u67E5\u8BE2\u8303\u56F4\u540E\u91CD\u8BD5\u3002");
+          }
+          chunks.push(result.value);
+        }
+        const bytes = new Uint8Array(size);
+        let offset = 0;
+        for (const chunk of chunks) {
+          bytes.set(chunk, offset);
+          offset += chunk.byteLength;
+        }
+        return bytes;
+      } finally {
+        signal?.removeEventListener("abort", cancel);
+        reader.releaseLock();
+      }
+    }
+    async function readFeedbackPacket(response, signal) {
+      const fallback = response.status === 401 ? "not_authenticated" : response.status === 413 ? "request_too_large" : response.status === 429 ? "rate_limited" : "feedback_unavailable";
+      const maxResponseBytes = 2 * 1024 * 1024;
+      let packet;
+      try {
+        if (Number(response.headers?.get("content-length")) > maxResponseBytes) throw new FeedbackError("invalid_response", "\u670D\u52A1\u8FD4\u56DE\u5185\u5BB9\u8FC7\u5927\uFF0C\u8BF7\u7F29\u5C0F\u67E5\u8BE2\u8303\u56F4\u540E\u91CD\u8BD5\u3002");
+        if (response.body?.getReader) {
+          const text = new TextDecoder("utf-8", { fatal: true }).decode(await readFeedbackBytes(response, maxResponseBytes, signal));
+          packet = JSON.parse(text);
+        } else if (typeof response.text === "function") {
+          const text = await response.text();
+          if (text.length > maxResponseBytes || new TextEncoder().encode(text).byteLength > maxResponseBytes) throw new FeedbackError("invalid_response", "\u670D\u52A1\u8FD4\u56DE\u5185\u5BB9\u8FC7\u5927\uFF0C\u8BF7\u7F29\u5C0F\u67E5\u8BE2\u8303\u56F4\u540E\u91CD\u8BD5\u3002");
+          packet = JSON.parse(text);
+        } else packet = await response.json();
+      } catch (failure) {
+        signal?.throwIfAborted();
+        if (failure instanceof FeedbackError) throw failure;
+        throw new FeedbackError(response.ok ? "invalid_response" : fallback, response.ok ? "\u670D\u52A1\u8FD4\u56DE\u4E86\u65E0\u6CD5\u8BC6\u522B\u7684\u7ED3\u679C\uFF0C\u8BF7\u91CD\u8BD5\u3002" : "\u53CD\u9988\u670D\u52A1\u6682\u65F6\u65E0\u6CD5\u8FDE\u63A5\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002");
+      }
+      signal?.throwIfAborted();
+      if (!response.ok) {
+        const error = packet && typeof packet === "object" ? packet.error : void 0;
+        throw new FeedbackError(typeof error?.code === "string" ? error.code : fallback, typeof error?.message === "string" ? error.message : "\u53CD\u9988\u670D\u52A1\u6682\u65F6\u4E0D\u53EF\u7528\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002", response.status);
+      }
+      if (packet === null || typeof packet !== "object" || Array.isArray(packet)) throw new FeedbackError("invalid_response", "\u670D\u52A1\u8FD4\u56DE\u4E86\u65E0\u6CD5\u8BC6\u522B\u7684\u7ED3\u679C\uFF0C\u8BF7\u91CD\u8BD5\u3002");
+      return packet;
+    }
+    function normalizeManualIssuePacket(packet) {
+      if (!packet || typeof packet !== "object" || !("issue" in packet)) return packet;
+      const value2 = packet, nested = value2.issue;
+      if (!nested || typeof nested !== "object" || Array.isArray(nested)) throw new FeedbackError("invalid_response", "\u53CD\u9988\u8BE6\u60C5\u683C\u5F0F\u4E0D\u5B8C\u6574\u3002");
+      const issue = { ...nested };
+      const context = {};
+      for (const key of ["workflow_version", "direct_workflow_version", "lifecycle_version"]) {
+        if (value2[key] === void 0) continue;
+        if (value2[key] !== 1) throw new FeedbackError("invalid_response", "\u5904\u7406\u529F\u80FD\u4FE1\u606F\u4E0D\u5B8C\u6574\u3002");
+        context[key] = 1;
+      }
+      if (value2.handling_supported !== void 0) {
+        if (typeof value2.handling_supported !== "boolean") throw new FeedbackError("invalid_response", "\u5904\u7406\u529F\u80FD\u4FE1\u606F\u4E0D\u5B8C\u6574\u3002");
+        context.handling_supported = value2.handling_supported;
+      }
+      if (value2.viewer_scope !== void 0) {
+        if (typeof value2.viewer_scope !== "string" || !value2.viewer_scope || value2.viewer_scope.length > 256) throw new FeedbackError("invalid_response", "\u8D26\u53F7\u4FE1\u606F\u4E0D\u5B8C\u6574\u3002");
+        if (issue.viewer_scope && issue.viewer_scope !== value2.viewer_scope) throw new FeedbackError("settings_changed", "\u8D26\u53F7\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u3002");
+        context.viewer_scope = value2.viewer_scope;
+      }
+      if (value2.current_actor !== void 0) {
+        const actor2 = value2.current_actor;
+        if (!actor2 || typeof actor2.id !== "string" || !actor2.id || typeof actor2.username !== "string" || typeof actor2.display_name !== "string") throw new FeedbackError("invalid_response", "\u8D26\u53F7\u4FE1\u606F\u4E0D\u5B8C\u6574\u3002");
+        if (issue.current_actor?.id && issue.current_actor.id !== actor2.id) throw new FeedbackError("settings_changed", "\u8D26\u53F7\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u3002");
+        context.current_actor = actor2;
+      }
+      const deletion = {};
+      if (value2.deletion_version !== void 0) {
+        if (value2.deletion_version !== 1) throw new FeedbackError("invalid_response", "\u5220\u9664\u529F\u80FD\u4FE1\u606F\u4E0D\u5B8C\u6574\u3002");
+        deletion.deletion_version = 1;
+      }
+      for (const key of ["deleted", "can_delete", "can_restore"]) {
+        if (value2[key] !== void 0) {
+          if (typeof value2[key] !== "boolean") throw new FeedbackError("invalid_response", "\u5220\u9664\u529F\u80FD\u4FE1\u606F\u4E0D\u5B8C\u6574\u3002");
+          deletion[key] = value2[key];
+        }
+      }
+      return { ...value2, issue: { ...issue, ...context, ...deletion } };
+    }
+    async function request(path, body, signal, maxBytes = 512 * 1024, errorHandled = false) {
+      const serialized = body === void 0 ? void 0 : JSON.stringify(body);
+      if (serialized && new TextEncoder().encode(serialized).byteLength > maxBytes) throw new FeedbackError("request_too_large", maxBytes === 512 * 1024 ? "\u63D0\u4EA4\u5185\u5BB9\u7F16\u7801\u540E\u8D85\u8FC7512KB\uFF0C\u8BF7\u7F29\u77ED\u539F\u6587\uFF1B\u4E0D\u4F1A\u81EA\u52A8\u622A\u65AD\u3002" : "AI\u8BF7\u6C42\u8D85\u8FC712MiB\uFF0C\u8BF7\u51CF\u5C11\u6587\u672C\u6216\u56FE\u7247\uFF1B\u4E0D\u4F1A\u81EA\u52A8\u622A\u65AD\u3002");
+      return feedbackTransport(async (current2) => {
+        const response = await nativeFetch(root + path, { signal: current2, somnusErrorHandled: errorHandled, cache: "no-store", ...serialized === void 0 ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: serialized } });
+        return normalizeManualIssuePacket(await readFeedbackPacket(response, current2));
+      }, signal, path === "/ai/draft" || path === "/app-analysis" ? 18e4 : 45e3);
+    }
+    function query(filters2) {
+      const params = new URLSearchParams();
+      for (const [key, value2] of Object.entries(filters2)) if (value2) params.set(key, value2);
+      return params;
+    }
+    function feedbackErrorMessage(error) {
+      if (error instanceof FeedbackError) {
+        if (error.code === "workflow_upgrade_required") return "\u5904\u7406\u529F\u80FD\u5F85\u5347\u7EA7\uFF0C\u539F\u6587\u548C\u5386\u53F2\u8D44\u6599\u4ECD\u53EF\u67E5\u770B\u3002";
+        if (error.code === "handling_version_conflict") return "\u5904\u7406\u8BB0\u5F55\u5DF2\u66F4\u65B0\uFF0C\u8BF7\u6838\u5BF9\u6700\u65B0\u8BB0\u5F55\u540E\u7EE7\u7EED\uFF1B\u8F93\u5165\u5DF2\u4FDD\u7559\u3002";
+        if (error.code === "source_changed") return "\u539F\u6587\u5DF2\u66F4\u65B0\uFF0C\u8BF7\u6838\u5BF9\u6700\u65B0\u5185\u5BB9\u540E\u7EE7\u7EED\uFF1B\u8F93\u5165\u5DF2\u4FDD\u7559\u3002";
+        if (error.code === "operation_conflict") return "\u64CD\u4F5C\u7F16\u53F7\u53D1\u751F\u51B2\u7A81\uFF0C\u8BF7\u6838\u5BF9\u672C\u6B21\u7ED3\u679C\u540E\u7EE7\u7EED\uFF0C\u52FF\u91CD\u590D\u63D0\u4EA4\u3002";
+        if (error.code === "draft_not_found" || error.code === "draft_expired") return "\u53CD\u9988\u8349\u7A3F\u5DF2\u5931\u6548\uFF0C\u8BF7\u56DE\u5230\u4F1A\u8BDD\u91CD\u65B0\u6574\u7406";
+        if (error.code === "draft_scope_changed") return "\u8D26\u53F7\u6216\u670D\u52A1\u5668\u5DF2\u5207\u6362\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u53CD\u9988\u8349\u7A3F";
+        if (error.code === "draft_submission_locked") return "\u8FD9\u4EFD\u8349\u7A3F\u5DF2\u6709\u63D0\u4EA4\u5C1D\u8BD5\uFF0C\u8BF7\u5173\u95ED\u540E\u91CD\u65B0\u6253\u5F00\u4EE5\u7EE7\u7EED\u539F\u63D0\u4EA4";
+        if (error.code === "draft_capacity_reached") return "\u53CD\u9988\u8349\u7A3F\u6570\u91CF\u5DF2\u8FBE\u4E0A\u9650\uFF0C\u8BF7\u6253\u5F00\u5E76\u4E22\u5F03\u4E0D\u9700\u8981\u7684\u8349\u7A3F\u540E\u91CD\u8BD5";
+        if (error.code === "draft_storage_failed") return "\u8349\u7A3F\u6682\u65F6\u65E0\u6CD5\u4FDD\u5B58\uFF0C\u8F93\u5165\u5DF2\u4FDD\u7559\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5";
+        if (error.code === "issue_version_conflict") return "\u8FD9\u6761\u53CD\u9988\u5DF2\u88AB\u5176\u4ED6\u4EBA\u66F4\u65B0\uFF0C\u672C\u6B21\u8F93\u5165\u5DF2\u4FDD\u7559\u3002\u8BF7\u52A0\u8F7D\u6700\u65B0\u8BB0\u5F55\u540E\u5BF9\u6BD4\uFF0C\u518D\u51B3\u5B9A\u662F\u5426\u91CD\u65B0\u5E94\u7528\u3002";
+        if (error.code === "issue_version_required") return "\u8BF7\u5148\u52A0\u8F7D\u6700\u65B0\u53CD\u9988\u7248\u672C\u540E\u518D\u4FDD\u5B58\u3002";
+        if (error.code === "invalid_feedback_option") return "\u6240\u9009\u5E38\u7528\u9009\u9879\u5DF2\u66F4\u65B0\u6216\u505C\u7528\uFF0C\u8BF7\u5237\u65B0\u9009\u9879\u540E\u91CD\u65B0\u9009\u62E9\uFF1B\u63CF\u8FF0\u548C\u622A\u56FE\u5DF2\u4FDD\u7559\u3002";
+        if (error.code === "export_too_large") return "\u5F53\u524D\u7B5B\u9009\u8D85\u8FC7 1000 \u6761\uFF0C\u8BF7\u7F29\u5C0F\u8303\u56F4\u540E\u5BFC\u51FA\u3002";
+        if (error.code === "mobile_source_conflict") return "\u8BE5 App \u539F\u59CB\u7F16\u53F7\u5DF2\u63A5\u5165\uFF0C\u4F46\u539F\u59CB\u5185\u5BB9\u53D1\u751F\u53D8\u5316\u3002\u672C\u6B21\u672A\u8986\u76D6\u5DF2\u6709\u8DDF\u8FDB\u8BB0\u5F55\uFF0C\u8BF7\u6838\u5BF9\u6765\u6E90\u6570\u636E\u3002";
+        if (error.code === "feature_upgrade_required") return "\u670D\u52A1\u5668\u5C1A\u672A\u652F\u6301\u6B64\u529F\u80FD\uFF0C\u8BF7\u8054\u7CFB\u7BA1\u7406\u5458\u5347\u7EA7\u3002";
+        if (error.code === "feedback_unavailable") return "\u53CD\u9988\u670D\u52A1\u6682\u65F6\u4E0D\u53EF\u7528\uFF0C\u8BF7\u68C0\u67E5\u8FDE\u63A5\u540E\u91CD\u8BD5\u3002";
+        if (error.code === "not_authenticated" || error.code === "session_expired") return "\u767B\u5F55\u5DF2\u8FC7\u671F\uFF0C\u8BF7\u91CD\u65B0\u767B\u5F55\u3002\u672A\u63D0\u4EA4\u7684\u8349\u7A3F\u4F1A\u4FDD\u7559\u3002";
+        if (error.code === "rate_limited") return "\u64CD\u4F5C\u8F83\u9891\u7E41\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002";
+        if (error.code === "request_timeout") return "\u8BF7\u6C42\u8D85\u65F6\uFF0C\u8BF7\u68C0\u67E5\u8FDE\u63A5\u540E\u91CD\u8BD5\u3002\u672A\u63D0\u4EA4\u7684\u5185\u5BB9\u4F1A\u4FDD\u7559\u3002";
+        if (error.code === "request_too_large") return "\u63D0\u4EA4\u5185\u5BB9\u8FC7\u5927\uFF0C\u8BF7\u7F29\u77ED\u6587\u672C\u6216\u51CF\u5C11\u9644\u4EF6\u540E\u91CD\u8BD5\u3002";
+        if (error.code === "forbidden") return "\u4F60\u65E0\u6743\u67E5\u770B\u8BE5\u539F\u6587\u6216\u6267\u884C\u6B64\u64CD\u4F5C\u3002";
+        if (error.code === "issue_withdrawn") return "\u53CD\u9988\u5DF2\u64A4\u56DE\uFF0C\u4E0D\u80FD\u4FEE\u6539\u6216\u4E0A\u4F20\u3002\u539F\u6587\u548C\u622A\u56FE\u4ECD\u4FDD\u7559\uFF0C\u63D0\u4EA4\u4EBA\u6216\u7BA1\u7406\u5458\u6062\u590D\u540E\u53EF\u7EE7\u7EED\u3002";
+        const safeValidationCodes = ["invalid_request", "invalid_image", "invalid_attachment", "invalid_feedback_option", "invalid_response", "image_unavailable", "upload_failed", "export_failed", "invalid_feedback", "ai_not_enabled", "ai_unavailable", "ai_timeout", "ai_response_invalid", "vision_not_supported"];
+        return safeValidationCodes.includes(error.code) && error.message.length <= 240 && !/[<>]|Traceback|\bat\s+\S+\([^)]*:\d+|https?:\/\/|SQLITE_|\bSELECT\b/i.test(error.message) ? error.message : "\u64CD\u4F5C\u6682\u65F6\u672A\u5B8C\u6210\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002";
+      }
+      if (error instanceof TypeError) return "\u65E0\u6CD5\u8FDE\u63A5\u53CD\u9988\u670D\u52A1\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5\u3002\u672A\u63D0\u4EA4\u7684\u5185\u5BB9\u4F1A\u4FDD\u7559\u3002";
+      if (error instanceof Error && error.name === "TimeoutError") return "\u8BF7\u6C42\u8D85\u65F6\uFF0C\u8BF7\u68C0\u67E5\u8FDE\u63A5\u540E\u91CD\u8BD5\u3002\u672A\u63D0\u4EA4\u7684\u5185\u5BB9\u4F1A\u4FDD\u7559\u3002";
+      if (error instanceof Error && error.message.length <= 240 && /[\u3400-\u9fff]/.test(error.message) && !/[<>\r\n]|Traceback|\bat\s+\S+\([^)]*:\d+|https?:\/\/|SQLITE_|\bSELECT\b|invoking remote method/i.test(error.message)) return error.message;
+      return "\u64CD\u4F5C\u6682\u65F6\u672A\u5B8C\u6210\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002";
+    }
+    var sourceGroupLabels, sourceLabels, businessIssueTypes, root, FeedbackError, feedbackApi, categoryLabels, statusLabels, statusOptions, appAiStateLabels, appReviewStateLabels;
+    var init_feedbackApi = __esm({
+      "../../page_design/frontend/src/feedback/feedbackApi.ts"() {
+        init_feedbackOptionsState();
+        init_nativeFetch();
+        sourceGroupLabels = { manual: "\u4EBA\u5DE5\u53CD\u9988", mobile_app: "App\u53CD\u9988" };
+        sourceLabels = { manual: "Somnus \u624B\u52A8\u63D0\u4EA4", chat_import: "\u6587\u672C / \u804A\u5929\u5BFC\u5165", mobile_app: "\u624B\u673A App" };
+        businessIssueTypes = ["\u4EA7\u54C1Bug", "\u547C\u5438\u8212\u9002\u5EA6", "\u6E7F\u5316\u4E0E\u914D\u4EF6", "\u4F7F\u7528\u54A8\u8BE2", "\u529F\u80FD\u9700\u6C42", "\u6570\u636E\u6392\u67E5", "\u5176\u4ED6"];
+        root = "/api/assistant/team-feedback";
+        FeedbackError = class extends Error {
+          constructor(code, message, status) {
+            super(message);
+            this.code = code;
+            this.status = status;
+          }
+        };
+        feedbackApi = {
+          handlingState: (id, signal) => request("/issues/" + encodeURIComponent(id) + "/handling", void 0, signal),
+          handling: (id, body) => request("/issues/" + encodeURIComponent(id) + "/handling", body),
+          handlingEvents: (id, offset = 0, signal) => request("/issues/" + encodeURIComponent(id) + "/handling/events?offset=" + offset + "&limit=10", void 0, signal),
+          handlingOperation: (id, operation) => request("/issues/" + encodeURIComponent(id) + "/handling/operations/" + encodeURIComponent(operation)),
+          retryApp: (items) => request("/app-analysis/retry", { items, retry_failed: true }),
+          analyzeApp: (items, retry_failed = false, signal) => request("/app-analysis", { items, ...retry_failed ? { retry_failed: true } : {} }, signal),
+          appSyncStatus: (signal) => request("/app-sync/status", void 0, signal),
+          syncApp: (signal) => request("/app-sync", {}, signal),
+          discardChatDraft: (ref, scope2, signal) => request("/ai/chat-drafts/" + encodeURIComponent(ref) + "/discard", { expected_draft_scope: scope2 }, signal, 512 * 1024, true),
+          chatDraft: (ref, signal, handled = false) => request("/ai/chat-drafts/" + encodeURIComponent(ref), void 0, signal, 512 * 1024, handled),
+          options: async (signal) => {
+            const packet = await request("/options", void 0, signal);
+            if (!validFeedbackOptionsPacket(packet)) throw new FeedbackError("invalid_feedback_response", "\u5E38\u7528\u9009\u9879\u683C\u5F0F\u65E0\u6548\uFF0C\u8BF7\u91CD\u65B0\u8BFB\u53D6\u6216\u8054\u7CFB\u7BA1\u7406\u5458\u3002");
+            return packet;
+          },
+          saveOptions: async (options) => {
+            const packet = await request("/options", { options });
+            if (!validFeedbackOptionsPacket(packet)) throw new FeedbackError("invalid_feedback_response", "\u9009\u9879\u4FDD\u5B58\u7ED3\u679C\u6682\u65E0\u6CD5\u786E\u8BA4\uFF0C\u8BF7\u91CD\u65B0\u8BFB\u53D6\u6838\u5BF9\u3002");
+            return packet;
+          },
+          bulk: (body, signal, handled = false) => request("/issues/bulk", body, signal, 512 * 1024, handled),
+          aiStatus: (signal) => request("/ai/status", void 0, signal),
+          aiProfile: (profile_id, signal) => request("/ai/profile", { profile_id }, signal),
+          aiDraft: (body, signal) => request("/ai/draft", body, signal, 12 * 1024 * 1024),
+          overview: (signal) => request("/overview", void 0, signal),
+          overviewFiltered: (filters2, signal) => request("/overview?" + query(filters2), void 0, signal),
+          assignees: (signal) => request("/assignees", void 0, signal),
+          issues(filters2, offset = 0, signal) {
+            const params = new URLSearchParams({ offset: String(offset), limit: "8" });
+            for (const [key, value2] of Object.entries(filters2)) if (value2) params.set(key, value2);
+            return request("/issues?" + params, void 0, signal);
+          },
+          issue: (id, signal) => request("/issues/" + encodeURIComponent(id), void 0, signal),
+          raw: (id, signal) => request("/issues/" + encodeURIComponent(id) + "/raw", void 0, signal),
+          create: (body) => request("/issues", body),
+          status: (id, status, reason, expected_version) => request("/issues/" + encodeURIComponent(id) + "/status", { status, ...reason === void 0 ? {} : { reason }, ...expected_version === void 0 ? {} : { expected_version } }),
+          organize: (id, body) => request("/issues/" + encodeURIComponent(id) + "/organize", body),
+          edit: (id, body) => request("/issues/" + encodeURIComponent(id) + "/edit", body),
+          async exportCsv(filters2) {
+            return feedbackTransport(async (signal) => {
+              const response = await nativeFetch(root + "/issues/export.csv?" + query(filters2), { signal, cache: "no-store" });
+              if (!response.ok) await readFeedbackPacket(response, signal);
+              const bytes = await readFeedbackBytes(response, 8 * 1024 * 1024, signal);
+              return new Blob([bytes], { type: response.headers.get("content-type") || "text/csv" });
+            });
+          },
+          manage: (id, body) => request("/issues/" + encodeURIComponent(id) + "/manage", body),
+          withdraw: (id, withdrawn, expected_version) => request("/issues/" + encodeURIComponent(id) + "/withdraw", { withdrawn, ...expected_version === void 0 ? {} : { expected_version } }),
+          attachments: (id, signal) => request("/issues/" + encodeURIComponent(id) + "/attachments", void 0, signal),
+          async upload(id, image) {
+            return feedbackTransport(async (signal) => {
+              const response = await nativeFetch(root + "/issues/" + encodeURIComponent(id) + "/attachments", { signal, method: "POST", headers: { "Content-Type": image.file.type, "X-Attachment-Id": image.id }, body: image.file });
+              return readFeedbackPacket(response, signal);
+            });
+          },
+          async image(id, aid, signal) {
+            return feedbackTransport(async (current2) => {
+              const response = await nativeFetch(root + "/issues/" + encodeURIComponent(id) + "/attachments/" + encodeURIComponent(aid), { signal: current2, cache: "no-store" });
+              if (!response.ok) await readFeedbackPacket(response, current2);
+              const bytes = await readFeedbackBytes(response, 5 * 1024 * 1024, current2), blob = new Blob([bytes], { type: response.headers.get("content-type") || "" });
+              current2.throwIfAborted();
+              if (!["image/png", "image/jpeg", "image/webp"].includes(blob.type) || blob.size > 5 * 1024 * 1024) throw new FeedbackError("invalid_image", "\u56FE\u7247\u54CD\u5E94\u65E0\u6548\u3002");
+              return blob;
+            }, signal);
+          },
+          reports: (offset = 0, signal) => request("/weekly-reports?offset=" + offset + "&limit=10", void 0, signal),
+          report: (id, signal) => request("/weekly-reports/" + encodeURIComponent(id), void 0, signal)
+        };
+        categoryLabels = { auto: "\u81EA\u52A8\uFF08\u516C\u5F00\u6458\u8981\u5173\u952E\u8BCD\u89C4\u5219\uFF09", product: "\u4EA7\u54C1\u95EE\u9898", bug: "\u6545\u969C\u7F3A\u9677", service: "\u670D\u52A1\u54A8\u8BE2", feature: "\u529F\u80FD\u5EFA\u8BAE", other: "\u5176\u4ED6" };
+        statusLabels = { new: "\u5F85\u5904\u7406", in_progress: "\u8DDF\u8FDB\u4E2D", resolved: "\u5DF2\u89E3\u51B3", deferred: "\u6682\u7F13", closed: "\u5DF2\u5173\u95ED" };
+        statusOptions = (extended = false) => Object.entries(statusLabels).filter(([value2]) => extended || !["deferred", "closed"].includes(value2));
+        appAiStateLabels = { ready: "\u5DF2\u6574\u7406", failed: "\u5931\u8D25", pending: "\u8FDB\u884C\u4E2D", stale: "\u5F85\u66F4\u65B0", unprocessed: "\u672A\u5F00\u59CB" };
+        appReviewStateLabels = { organized: "\u5DF2\u6574\u7406", pending: "\u5F85\u6574\u7406" };
+      }
+    });
+
+    // ../../page_design/frontend/src/feedback/useFeedbackOptions.ts
+    function useFeedbackOptions(enabled, actor2, revision) {
+      const [state, setState] = (0, import_react4.useState)({ actor: "", status: "idle", canManage: false, error: "" }), currentActor = (0, import_react4.useRef)(actor2), epoch = (0, import_react4.useRef)(0), control = (0, import_react4.useRef)();
+      currentActor.current = actor2;
+      const refresh = (0, import_react4.useCallback)(async () => {
+        if (!enabled) return;
+        const token = ++epoch.current, abort = new AbortController();
+        control.current?.abort();
+        control.current = abort;
+        setState({ actor: actor2, status: "loading", canManage: false, error: "" });
+        try {
+          const packet = await feedbackApi.options(abort.signal);
+          if (!abort.signal.aborted && token === epoch.current && currentActor.current === actor2) setState({ actor: actor2, status: "ready", options: packet.options, canManage: packet.can_manage, error: "" });
+        } catch (failure) {
+          if (!abort.signal.aborted && token === epoch.current && currentActor.current === actor2) setState({ actor: actor2, status: "error", canManage: false, error: feedbackErrorMessage(failure) });
+        } finally {
+          if (control.current === abort) control.current = void 0;
+        }
+      }, [enabled, actor2]);
+      (0, import_react4.useEffect)(() => {
+        if (enabled) void refresh();
+        else setState({ actor: actor2, status: "idle", canManage: false, error: "" });
+        return () => {
+          epoch.current++;
+          control.current?.abort();
+        };
+      }, [refresh, enabled, actor2, revision]);
+      const adopt = (0, import_react4.useCallback)((options, canManage) => {
+        if (actor2 === currentActor.current) {
+          epoch.current++;
+          control.current?.abort();
+          control.current = void 0;
+          setState((previous) => previous.actor === actor2 ? { ...previous, options, status: "ready", error: "", canManage: typeof canManage === "boolean" ? canManage : previous.canManage } : previous);
+        }
+      }, [actor2]);
+      const visible = state.actor === actor2 ? state : { actor: actor2, status: enabled ? "loading" : "idle", canManage: false, error: "" };
+      return { options: visible.options, loading: visible.status === "loading", error: visible.error, canManage: visible.canManage, refresh, adopt };
+    }
+    var import_react4;
+    var init_useFeedbackOptions = __esm({
+      "../../page_design/frontend/src/feedback/useFeedbackOptions.ts"() {
+        import_react4 = require("react");
+        init_feedbackApi();
       }
     });
 
@@ -15112,8 +15480,8 @@ window.__ModuleLoader__.load({
       } };
     }
     function useActionConfirmation(scope2 = "") {
-      const ref = (0, import_react4.useRef)();
-      (0, import_react4.useEffect)(() => () => {
+      const ref = (0, import_react5.useRef)();
+      (0, import_react5.useEffect)(() => () => {
         ref.current?.dispose();
         ref.current = void 0;
       }, [scope2]);
@@ -15122,10 +15490,10 @@ window.__ModuleLoader__.load({
         return ref.current.confirm(options);
       };
     }
-    var import_react4, import_client, import_dsh_client_ui_primitives;
+    var import_react5, import_client, import_dsh_client_ui_primitives;
     var init_ActionConfirmation = __esm({
       "../../page_design/frontend/src/shared/ActionConfirmation.tsx"() {
-        import_react4 = require("react");
+        import_react5 = require("react");
         import_client = __toESM(require_client());
         import_dsh_client_ui_primitives = require("@deepseek-ai/dsh-client-ui-primitives");
         init_actionConfirmation();
@@ -15134,9 +15502,9 @@ window.__ModuleLoader__.load({
 
     // ../../page_design/frontend/src/shared/useServiceRecovery.ts
     function useServiceRecovery(refresh) {
-      const callback = (0, import_react5.useRef)(refresh);
+      const callback = (0, import_react6.useRef)(refresh);
       callback.current = refresh;
-      (0, import_react5.useEffect)(() => {
+      (0, import_react6.useEffect)(() => {
         const scope2 = window.__somnusGateState?.accountScope;
         let active = true, pending = false;
         const recover = () => {
@@ -15157,10 +15525,10 @@ window.__ModuleLoader__.load({
         };
       }, []);
     }
-    var import_react5;
+    var import_react6;
     var init_useServiceRecovery = __esm({
       "../../page_design/frontend/src/shared/useServiceRecovery.ts"() {
-        import_react5 = require("react");
+        import_react6 = require("react");
       }
     });
 
@@ -15248,26 +15616,26 @@ window.__ModuleLoader__.load({
       };
     }
     function FeedbackDialogFocus({ onClose }) {
-      const marker = (0, import_react6.useRef)(null), close = (0, import_react6.useRef)(onClose);
+      const marker = (0, import_react7.useRef)(null), close = (0, import_react7.useRef)(onClose);
       close.current = onClose;
-      (0, import_react6.useEffect)(() => {
+      (0, import_react7.useEffect)(() => {
         if (typeof document === "undefined") return;
         const dialog = marker.current?.closest('[role="dialog"]');
         if (dialog) return installFeedbackDialogFocus(dialog, () => close.current(), document);
       }, []);
       return /* @__PURE__ */ React.createElement("span", { ref: marker, hidden: true, "aria-hidden": "true" });
     }
-    var import_react6, focusable;
+    var import_react7, focusable;
     var init_FeedbackDialogFocus = __esm({
       "../../page_design/frontend/src/feedback/FeedbackDialogFocus.tsx"() {
-        import_react6 = require("react");
+        import_react7 = require("react");
         focusable = 'button:not([disabled]),a[href],input:not([disabled]):not([type="hidden"]):not([readonly]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
       }
     });
 
     // ../../page_design/frontend/src/feedback/FeedbackWorkflowDialog.tsx
     function FeedbackWorkflowDialog({ title, reference, children, footer, busy = false, dirty = false, preservesDraft = false, onClose }) {
-      const id = (0, import_react7.useId)(), [confirm, setConfirm] = (0, import_react7.useState)(false), body = (0, import_react7.useRef)(null), previousField = (0, import_react7.useRef)(null);
+      const id = (0, import_react8.useId)(), [confirm, setConfirm] = (0, import_react8.useState)(false), body = (0, import_react8.useRef)(null), previousField = (0, import_react8.useRef)(null);
       const continueEditing = () => {
         setConfirm(false);
         setTimeout(() => previousField.current?.focus(), 0);
@@ -15279,7 +15647,7 @@ window.__ModuleLoader__.load({
           setConfirm(true);
         } else onClose();
       };
-      (0, import_react7.useEffect)(() => {
+      (0, import_react8.useEffect)(() => {
         if (confirm) body.current?.querySelector("[data-close-confirm]")?.focus();
       }, [confirm]);
       return /* @__PURE__ */ React.createElement("div", { className: "fb-overlay fb-workflow-dialog-overlay" }, /* @__PURE__ */ React.createElement("button", { type: "button", tabIndex: -1, className: "fb-backdrop", "aria-label": "\u5173\u95ED\u64CD\u4F5C\u7A97\u53E3", onClick: close }), /* @__PURE__ */ React.createElement("section", { className: "fb-drawer fb-workflow-dialog", role: "dialog", "aria-modal": "true", "aria-labelledby": id }, /* @__PURE__ */ React.createElement(FeedbackDialogFocus, { onClose: () => confirm ? continueEditing() : close() }), /* @__PURE__ */ React.createElement("header", { className: "fb-drawer-head" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", { id }, title), reference && /* @__PURE__ */ React.createElement("span", { className: "fb-dialog-subtitle" }, "\u53CD\u9988 #", reference)), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-close", "aria-label": "\u5173\u95ED\u64CD\u4F5C\u7A97\u53E3", disabled: busy, onClick: close }, "\xD7")), /* @__PURE__ */ React.createElement("div", { ref: body, className: "fb-drawer-body", onFocusCapture: (event) => {
@@ -15287,10 +15655,10 @@ window.__ModuleLoader__.load({
         if (!confirm && ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) previousField.current = target;
       } }, confirm && /* @__PURE__ */ React.createElement("div", { className: "fb-notice", role: "status" }, /* @__PURE__ */ React.createElement("p", null, preservesDraft ? "\u5C1A\u6709\u672A\u4FDD\u5B58\u7684\u5185\u5BB9\u3002\u5173\u95ED\u540E\u4FDD\u7559\u8349\u7A3F\uFF0C\u53EF\u91CD\u65B0\u6253\u5F00\u7EE7\u7EED\u7F16\u8F91\u3002" : "\u5C1A\u6709\u672A\u4FDD\u5B58\u7684\u4FEE\u6539\uFF0C\u5173\u95ED\u5C06\u653E\u5F03\u672C\u6B21\u4FEE\u6539\u3002"), /* @__PURE__ */ React.createElement("button", { type: "button", "data-close-confirm": true, className: "fb-button", onClick: continueEditing }, "\u7EE7\u7EED\u7F16\u8F91"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: onClose }, preservesDraft ? "\u4FDD\u7559\u8349\u7A3F\u5E76\u5173\u95ED" : "\u653E\u5F03\u4FEE\u6539\u5E76\u5173\u95ED")), /* @__PURE__ */ React.createElement("div", { className: "fb-workflow-dialog-fields", hidden: confirm }, children)), /* @__PURE__ */ React.createElement("footer", { className: "fb-drawer-foot" }, !confirm && (typeof footer === "function" ? footer(close) : footer))));
     }
-    var import_react7;
+    var import_react8;
     var init_FeedbackWorkflowDialog = __esm({
       "../../page_design/frontend/src/feedback/FeedbackWorkflowDialog.tsx"() {
-        import_react7 = require("react");
+        import_react8 = require("react");
         init_FeedbackDialogFocus();
       }
     });
@@ -15364,35 +15732,6 @@ window.__ModuleLoader__.load({
       }
     });
 
-    // ../../page_design/frontend/src/shared/nativeFetch.mjs
-    async function nativeFetch(path, init = {}) {
-      const bridge = globalThis.window?.somnusApi;
-      if (!bridge?.request) return fetch(path, init);
-      if (typeof path !== "string" || !path.startsWith("/api/") || path.startsWith("//")) {
-        throw new Error("Invalid domain API path");
-      }
-      init.signal?.throwIfAborted();
-      const headers = new Headers(init.headers);
-      let body = init.body;
-      if (body instanceof Blob) body = await body.arrayBuffer();
-      if (body instanceof FormData) {
-        const encoded = new Response(body);
-        headers.set("Content-Type", encoded.headers.get("Content-Type"));
-        body = await encoded.arrayBuffer();
-      }
-      init.signal?.throwIfAborted();
-      const reply = await bridge.request(path, { method: init.method || "GET", headers: Object.fromEntries(headers), body, signal: init.signal, somnusErrorHandled: init.somnusErrorHandled === true });
-      init.signal?.throwIfAborted();
-      return new Response(reply.status === 204 || reply.status === 205 || reply.status === 304 ? null : reply.body, {
-        status: reply.status,
-        headers: reply.headers
-      });
-    }
-    var init_nativeFetch = __esm({
-      "../../page_design/frontend/src/shared/nativeFetch.mjs"() {
-      }
-    });
-
     // ../../page_design/frontend/src/feedback/serverAppFeedbackApi.ts
     function serverServiceReason(part, label) {
       const reasons2 = { ai_output_truncated: "\u5206\u7C7B\u7ED3\u679C\u672A\u5B8C\u6574\u8FD4\u56DE\uFF0C\u6682\u672A\u5B8C\u6210\u5206\u7C7B\u3002", ai_unexpected_finish: "\u5206\u7C7B\u670D\u52A1\u672A\u6B63\u5E38\u5B8C\u6210\u672C\u6B21\u8BF7\u6C42\u3002", ai_empty_content: "\u5206\u7C7B\u670D\u52A1\u6CA1\u6709\u8FD4\u56DE\u53EF\u7528\u7ED3\u679C\u3002", ai_invalid_json: "\u5206\u7C7B\u670D\u52A1\u8FD4\u56DE\u7684\u683C\u5F0F\u4E0D\u7B26\u5408\u8981\u6C42\u3002", ai_response_shape: "\u5206\u7C7B\u7ED3\u679C\u7ED3\u6784\u672A\u901A\u8FC7\u6821\u9A8C\u3002", ai_item_validation_failed: "\u90E8\u5206\u5206\u7C7B\u7ED3\u679C\u672A\u901A\u8FC7\u5185\u5BB9\u6838\u9A8C\uFF0C\u539F\u6587\u5DF2\u4FDD\u7559\u3002", ai_auth_failed: "\u6A21\u578B\u670D\u52A1\u9274\u6743\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u670D\u52A1\u5668\u6A21\u578B\u914D\u7F6E\u3002", ai_request_rejected: "\u6A21\u578B\u670D\u52A1\u62D2\u7EDD\u8BF7\u6C42\uFF0C\u8BF7\u68C0\u67E5\u670D\u52A1\u5668\u6A21\u578B\u914D\u7F6E\u4E0E\u989D\u5EA6\u3002", rate_limited: "\u6A21\u578B\u670D\u52A1\u9650\u6D41\uFF0C\u670D\u52A1\u5668\u5C06\u6309\u6062\u590D\u65F6\u95F4\u7EE7\u7EED\u5904\u7406\u3002", ai_provider_failed: "\u6A21\u578B\u670D\u52A1\u8FD4\u56DE\u5F02\u5E38\uFF0C\u9700\u8981\u786E\u8BA4\u672C\u6B21\u4EFB\u52A1\u7ED3\u679C\u3002", provider_transport_error: "\u6A21\u578B\u8C03\u7528\u8FDE\u63A5\u4E2D\u65AD\uFF0C\u9700\u8981\u786E\u8BA4\u672C\u6B21\u4EFB\u52A1\u7ED3\u679C\u3002", ai_output_budget_too_small: "\u6A21\u578B\u8F93\u51FA\u9884\u7B97\u4E0D\u8DB3\uFF0C\u8BF7\u8C03\u6574\u670D\u52A1\u5668\u53CD\u9988\u6A21\u578B\u914D\u7F6E\u3002", source_not_configured: "\u670D\u52A1\u5668\u5C1A\u672A\u914D\u7F6E\u53CD\u9988\u6570\u636E\u5E93\u8FDE\u63A5\u3002", source_read_failed: "\u53CD\u9988\u6570\u636E\u5E93\u8BFB\u53D6\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u670D\u52A1\u5668\u8BFB\u53D6\u6743\u9650\u4E0E\u8FDE\u63A5\u3002", ai_not_configured: "\u670D\u52A1\u5668\u5C1A\u672A\u914D\u7F6E\u53CD\u9988\u5206\u6790\u6A21\u578B\u3002", ai_not_enabled: "\u670D\u52A1\u5668\u5C1A\u672A\u542F\u7528\u53CD\u9988\u5206\u6790\u6A21\u578B\u3002", ai_rate_limited: "\u6A21\u578B\u670D\u52A1\u9650\u6D41\uFF0C\u670D\u52A1\u5668\u5C06\u6309\u6062\u590D\u65F6\u95F4\u7EE7\u7EED\u5904\u7406\u3002", ai_timeout: "\u6A21\u578B\u54CD\u5E94\u8D85\u65F6\uFF0C\u539F\u59CB\u53CD\u9988\u5DF2\u4FDD\u7559\u3002", invalid_ai_response: "\u6A21\u578B\u7ED3\u679C\u672A\u901A\u8FC7\u6821\u9A8C\uFF0C\u9700\u8981\u670D\u52A1\u5668\u5904\u7406\u6216\u590D\u6838\u3002", ai_response_invalid: "\u6A21\u578B\u7ED3\u679C\u672A\u901A\u8FC7\u6821\u9A8C\uFF0C\u9700\u8981\u670D\u52A1\u5668\u5904\u7406\u6216\u590D\u6838\u3002", source_unavailable: "\u6570\u636E\u5E93\u6E90\u6682\u4E0D\u53EF\u7528\uFF0C\u8BF7\u68C0\u67E5\u670D\u52A1\u5668\u8FDE\u63A5\u3002", source_forbidden: "\u670D\u52A1\u5668\u8BFB\u53D6\u8D26\u53F7\u6CA1\u6709\u8BBF\u95EE\u53CD\u9988\u6E90\u7684\u6743\u9650\u3002" };
@@ -15420,13 +15759,13 @@ window.__ModuleLoader__.load({
       if (code === "image_unavailable") return "\u539F\u622A\u56FE\u6682\u4E0D\u53EF\u7528\uFF0C\u670D\u52A1\u5668\u5C1A\u672A\u53D6\u5F97\u53EF\u8BBF\u95EE\u7684\u56FE\u7247\u3002";
       return "\u670D\u52A1\u5668 App \u53CD\u9988\u6682\u4E0D\u53EF\u7528\uFF0C\u8BF7\u68C0\u67E5\u8FDE\u63A5\u540E\u5237\u65B0\u3002";
     }
-    function query(filters2) {
+    function query2(filters2) {
       const q = new URLSearchParams();
       for (const [key, value2] of Object.entries(filters2)) if (value2) q.set(key, value2);
       return q;
     }
     async function get(path, signal) {
-      const response = await nativeFetch(root + path, { method: "GET", cache: "no-store", signal });
+      const response = await nativeFetch(root2 + path, { method: "GET", cache: "no-store", signal });
       let packet;
       try {
         packet = await response.json();
@@ -15485,7 +15824,7 @@ window.__ModuleLoader__.load({
     }
     async function classificationWrite(id, scope2, action, body, signal) {
       if (!/^[a-f0-9]{64}$/.test(scope2)) throw new AppServerError("settings_changed", "Missing viewer scope", 409);
-      const response = await nativeFetch(root + "/items/" + encodeURIComponent(id) + "/" + action, {
+      const response = await nativeFetch(root2 + "/items/" + encodeURIComponent(id) + "/" + action, {
         method: "POST",
         cache: "no-store",
         signal,
@@ -15514,7 +15853,7 @@ window.__ModuleLoader__.load({
       }
       return "\u8D44\u6599\u8BFB\u53D6\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5";
     }
-    var AppServerError, root, moduleLabels, problemTypeLabels, analysisStateLabels, count, invalid, contextErrorCodes, serverAppFeedbackApi;
+    var AppServerError, root2, moduleLabels, problemTypeLabels, analysisStateLabels, count, invalid, contextErrorCodes, serverAppFeedbackApi;
     var init_serverAppFeedbackApi = __esm({
       "../../page_design/frontend/src/feedback/serverAppFeedbackApi.ts"() {
         init_appUserContext();
@@ -15527,7 +15866,7 @@ window.__ModuleLoader__.load({
             this.status = status;
           }
         };
-        root = "/api/assistant/app-feedback/v1";
+        root2 = "/api/assistant/app-feedback/v1";
         moduleLabels = { app: "App", device: "\u8BBE\u5907", connectivity: "\u8FDE\u63A5", data: "\u6570\u636E\u4E0E\u62A5\u544A", other: "\u5176\u4ED6\u6A21\u5757", unknown: "\u6A21\u5757\u5F85\u786E\u8BA4", unclassified: "\u672A\u5206\u7C7B" };
         problemTypeLabels = { bug: "Bug", usage: "\u4F7F\u7528\u95EE\u9898", feature: "\u529F\u80FD\u9700\u6C42", other: "\u5176\u4ED6\u7C7B\u578B", unknown: "\u7C7B\u578B\u5F85\u786E\u8BA4", unclassified: "\u672A\u5206\u7C7B" };
         analysisStateLabels = { queued: "\u5F85\u5206\u7C7B", processing: "\u5206\u7C7B\u4E2D", ready: "\u5DF2\u5206\u7C7B", failed: "\u6682\u672A\u5B8C\u6210", needs_review: "\u5F85\u786E\u8BA4", stale: "\u539F\u53CD\u9988\u5DF2\u66F4\u65B0" };
@@ -15539,7 +15878,7 @@ window.__ModuleLoader__.load({
         serverAppFeedbackApi = {
           async userContexts(uids, scope2, signal) {
             if (!/^[a-f0-9]{64}$/.test(scope2) || !uids.length || uids.length > 25 || new Set(uids).size !== uids.length || uids.some((uid) => typeof uid !== "string" || !/^(?:0|[1-9][0-9]{0,19})$/.test(uid))) throw new AppServerError("invalid_request", "Invalid profile batch");
-            const response = await nativeFetch(root + "/user-context", { method: "POST", cache: "no-store", signal, headers: { "Content-Type": "application/json", "X-Somnus-Viewer-Scope": scope2 }, body: JSON.stringify({ uids }) });
+            const response = await nativeFetch(root2 + "/user-context", { method: "POST", cache: "no-store", signal, headers: { "Content-Type": "application/json", "X-Somnus-Viewer-Scope": scope2 }, body: JSON.stringify({ uids }) });
             const value2 = await response.json().catch(() => {
               throw new AppServerError("invalid_response", "Invalid profile response");
             });
@@ -15567,9 +15906,9 @@ window.__ModuleLoader__.load({
           },
           review: (id, scope2, body, signal) => classificationWrite(id, scope2, "review", body, signal),
           retry: (id, scope2, body, signal) => classificationWrite(id, scope2, "retry", body, signal),
-          overview: async (filters2, signal) => validateServerAppOverview(await get("/overview?" + query(filters2), signal)),
+          overview: async (filters2, signal) => validateServerAppOverview(await get("/overview?" + query2(filters2), signal)),
           async items(filters2, offset = 0, signal, limit = 20) {
-            const value2 = version(await get("/items?" + query({ ...filters2 }) + "&offset=" + offset + "&limit=" + limit, signal));
+            const value2 = version(await get("/items?" + query2({ ...filters2 }) + "&offset=" + offset + "&limit=" + limit, signal));
             if (!value2.scope || value2.scope.from !== "2026-11-01" || !count(value2.total) || value2.offset !== offset || !count(value2.limit) || value2.limit !== limit || !Array.isArray(value2.items) || value2.items.length > value2.limit || value2.items.length > value2.total) invalid();
             value2.items = value2.items.map(validateServerAppItem);
             if (new Set(value2.items.map((item) => item.id)).size !== value2.items.length) invalid();
@@ -15583,7 +15922,7 @@ window.__ModuleLoader__.load({
           raw: (id, signal) => get("/items/" + encodeURIComponent(id) + "/raw", signal),
           attachments: (id, signal) => get("/items/" + encodeURIComponent(id) + "/attachments", signal),
           async handling(id, body) {
-            const response = await nativeFetch(root + "/items/" + encodeURIComponent(id) + "/handling", { method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+            const response = await nativeFetch(root2 + "/items/" + encodeURIComponent(id) + "/handling", { method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
             let packet;
             try {
               packet = await response.json();
@@ -15603,7 +15942,7 @@ window.__ModuleLoader__.load({
           assignees: (signal) => get("/assignees", signal),
           serviceStatus: (signal) => get("/service-status", signal),
           async image(id, aid, signal) {
-            const response = await nativeFetch(root + "/items/" + encodeURIComponent(id) + "/attachments/" + encodeURIComponent(aid), { method: "GET", cache: "no-store", signal });
+            const response = await nativeFetch(root2 + "/items/" + encodeURIComponent(id) + "/attachments/" + encodeURIComponent(aid), { method: "GET", cache: "no-store", signal });
             if (!response.ok) throw new AppServerError(response.status === 403 ? "forbidden" : "image_unavailable", "Image unavailable");
             const blob = await response.blob();
             signal?.throwIfAborted();
@@ -15627,11 +15966,11 @@ window.__ModuleLoader__.load({
       return value2;
     }
     function FeedbackDirectHandling({ item, context, scopeKey, sourceNamespace = "app", mode = "processing", event, eventShortcut = false, summaryActions, summaryStatus, showProgressSummary = true, deletionInfo, onDeletionConfirmed, transport = serverAppFeedbackApi, people, peopleError, onBusy, onDirty, onLatest, onRefresh, onMessage, onIdentityLost }) {
-      const [session] = (0, import_react8.useState)(() => obtain(sourceNamespace + ":direct:" + scopeKey + ":" + item.id)), [, render] = (0, import_react8.useState)(0), alive = (0, import_react8.useRef)(true), current2 = (0, import_react8.useRef)(item), noteInput = (0, import_react8.useRef)(null), noteTrigger = (0, import_react8.useRef)(null), instance = (0, import_react8.useRef)(crypto.randomUUID()), deletionCurrent = (0, import_react8.useRef)(deletionInfo), contextCurrent = (0, import_react8.useRef)(context);
+      const [session] = (0, import_react9.useState)(() => obtain(sourceNamespace + ":direct:" + scopeKey + ":" + item.id)), [, render] = (0, import_react9.useState)(0), alive = (0, import_react9.useRef)(true), current2 = (0, import_react9.useRef)(item), noteInput = (0, import_react9.useRef)(null), noteTrigger = (0, import_react9.useRef)(null), instance = (0, import_react9.useRef)(crypto.randomUUID()), deletionCurrent = (0, import_react9.useRef)(deletionInfo), contextCurrent = (0, import_react9.useRef)(context);
       deletionCurrent.current = deletionInfo;
       contextCurrent.current = context;
       current2.current = item;
-      (0, import_react8.useEffect)(() => {
+      (0, import_react9.useEffect)(() => {
         alive.current = true;
         const notify = () => render((n) => n + 1);
         session.listeners.add(notify);
@@ -15640,10 +15979,10 @@ window.__ModuleLoader__.load({
           session.listeners.delete(notify);
         };
       }, []);
-      (0, import_react8.useEffect)(() => {
+      (0, import_react9.useEffect)(() => {
         if (session.composerOpen) noteInput.current?.focus();
       }, [session.composerOpen]);
-      (0, import_react8.useEffect)(() => {
+      (0, import_react9.useEffect)(() => {
         if (mode !== "result") return;
         const hosts = session.resultHosts || (session.resultHosts = /* @__PURE__ */ new Set());
         hosts.add(instance.current);
@@ -15824,11 +16163,11 @@ window.__ModuleLoader__.load({
           change({ busy: false });
         }
       }
-      (0, import_react8.useEffect)(() => {
+      (0, import_react9.useEffect)(() => {
         onBusy?.(session.busy);
         return () => onBusy?.(false);
       }, [session.busy, onBusy]);
-      (0, import_react8.useEffect)(() => {
+      (0, import_react9.useEffect)(() => {
         onDirty?.(Boolean(session.note.trim() || session.transitionReason?.trim() || session.resultDraft !== void 0 && session.resultDraft.trim() !== (h?.resolution || "").trim() || session.eventOpen && Boolean(session.eventText !== void 0 && (session.eventAction === "retract_progress" ? Boolean(session.eventText.trim()) : session.eventText !== session.eventOriginal))));
         return () => onDirty?.(false);
       }, [session.note, session.transitionReason, session.resultDraft, session.eventText, session.eventOriginal, session.eventAction, session.eventOpen, h?.resolution, onDirty]);
@@ -15859,13 +16198,13 @@ window.__ModuleLoader__.load({
         if (session.pending) void perform(session.pending);
       } }, "\u6309\u539F\u7F16\u53F7\u91CD\u8BD5"));
     }
-    var import_react8, sessions, identityFailure;
+    var import_react9, sessions, identityFailure;
     var init_FeedbackDirectHandling = __esm({
       "../../page_design/frontend/src/feedback/FeedbackDirectHandling.tsx"() {
         init_FeedbackDeletionDialog();
         init_FeedbackWorkflowDialog();
         init_FeedbackProgressSummary();
-        import_react8 = require("react");
+        import_react9 = require("react");
         init_serverAppFeedbackApi();
         init_appHandlingTypes();
         sessions = /* @__PURE__ */ new Map();
@@ -15875,13 +16214,13 @@ window.__ModuleLoader__.load({
 
     // ../../page_design/frontend/src/feedback/FeedbackProcessingForm.tsx
     function FeedbackProcessingField({ kind, value: value2, limit, disabled, onChange, autoFocus = false }) {
-      const id = (0, import_react9.useId)(), label = kind === "resolve" ? "\u89E3\u51B3\u8BF4\u660E" : "\u8DDF\u8FDB\u8BF4\u660E";
+      const id = (0, import_react10.useId)(), label = kind === "resolve" ? "\u89E3\u51B3\u8BF4\u660E" : "\u8DDF\u8FDB\u8BF4\u660E";
       return /* @__PURE__ */ React.createElement("label", { className: "fb-processing-field", htmlFor: id }, /* @__PURE__ */ React.createElement("span", null, label, /* @__PURE__ */ React.createElement("b", null, "\u5FC5\u586B")), /* @__PURE__ */ React.createElement("textarea", { id, rows: 3, required: true, maxLength: limit, disabled, value: value2, "data-dialog-initial-focus": autoFocus ? true : void 0, placeholder: kind === "resolve" ? "\u8BF4\u660E\u5982\u4F55\u89E3\u51B3\u3001\u9A8C\u8BC1\u7ED3\u679C\u548C\u7528\u6237\u786E\u8BA4\u60C5\u51B5" : "\u8BB0\u5F55\u672C\u6B21\u6C9F\u901A\u3001\u6392\u67E5\u8FDB\u5C55\u6216\u4E0B\u4E00\u6B65\u5B89\u6392", onChange: (event) => onChange(event.target.value) }), /* @__PURE__ */ React.createElement("small", null, value2.length, "/", limit));
     }
-    var import_react9, import_react_dom;
+    var import_react10, import_react_dom;
     var init_FeedbackProcessingForm = __esm({
       "../../page_design/frontend/src/feedback/FeedbackProcessingForm.tsx"() {
-        import_react9 = require("react");
+        import_react10 = require("react");
         import_react_dom = __toESM(require_react_dom());
         init_FeedbackDialogFocus();
       }
@@ -15897,11 +16236,11 @@ window.__ModuleLoader__.load({
         return item;
       }) };
     }
-    var import_react10;
+    var import_react11;
     var init_AppInlineHandling = __esm({
       "../../page_design/frontend/src/feedback/AppInlineHandling.tsx"() {
         init_FeedbackProcessingForm();
-        import_react10 = require("react");
+        import_react11 = require("react");
         init_appHandlingTypes();
         init_serverAppFeedbackApi();
       }
@@ -16028,9 +16367,6 @@ window.__ModuleLoader__.load({
       if (p?.version === 1 && Object.hasOwn(feedbackLanguageLabels, p.language)) return { version: 1, language: p.language, duplicate: p.duplicate && typeof p.duplicate.key === "string" && p.duplicate.key.length <= 128 && Number.isSafeInteger(p.duplicate.count) && p.duplicate.count > 1 ? p.duplicate : null };
       return { version: 1, language: "unknown", duplicate: null };
     }
-    function filterFeedbackPage(items, language) {
-      return items.filter((item) => !language || feedbackPresentation(item).language === language);
-    }
     function duplicatePageGroups(items) {
       const groups = /* @__PURE__ */ new Map();
       for (const item of items) {
@@ -16065,11 +16401,11 @@ window.__ModuleLoader__.load({
 
     // ../../page_design/frontend/src/feedback/useAppUserContexts.ts
     function useAppUserContexts(items, scope2, cohort, refresh, onIdentityLost) {
-      const uids = [...new Set((items || []).map((item) => item.source.userid).filter(contextUID))], eligible = Boolean(items && scope2 && /^[a-f0-9]{64}$/.test(scope2) && uids.length && uids.length <= 25), key = JSON.stringify([scope2, cohort, uids, eligible, refresh]), current2 = (0, import_react11.useRef)(key), identity = (0, import_react11.useRef)(onIdentityLost);
+      const uids = [...new Set((items || []).map((item) => item.source.userid).filter(contextUID))], eligible = Boolean(items && scope2 && /^[a-f0-9]{64}$/.test(scope2) && uids.length && uids.length <= 25), key = JSON.stringify([scope2, cohort, uids, eligible, refresh]), current2 = (0, import_react12.useRef)(key), identity = (0, import_react12.useRef)(onIdentityLost);
       current2.current = key;
       identity.current = onIdentityLost;
-      const [state, setState] = (0, import_react11.useState)(() => empty(""));
-      (0, import_react11.useEffect)(() => {
+      const [state, setState] = (0, import_react12.useState)(() => empty(""));
+      (0, import_react12.useEffect)(() => {
         if (!eligible) {
           setState(uids.length > 25 ? { ...empty(key, "failed"), message: "\u5F53\u524D\u9875\u9762\u8D44\u6599\u8FC7\u591A\uFF0C\u8BF7\u7F29\u5C0F\u8303\u56F4" } : empty(key));
           return;
@@ -16103,10 +16439,10 @@ window.__ModuleLoader__.load({
       if (state.status === "ready" && !state.byUID[item.source.userid]) return state.complete ? "\u672A\u5339\u914D\u5230\u8D44\u6599" : "\u8D44\u6599\u672A\u5B8C\u6574\u8FD4\u56DE";
       return "";
     }
-    var import_react11, empty, contextUID;
+    var import_react12, empty, contextUID;
     var init_useAppUserContexts = __esm({
       "../../page_design/frontend/src/feedback/useAppUserContexts.ts"() {
-        import_react11 = require("react");
+        import_react12 = require("react");
         init_serverAppFeedbackApi();
         empty = (key, status = "idle") => ({ key, status, byUID: /* @__PURE__ */ Object.create(null), message: "", complete: false, truncated: false });
         contextUID = (value2) => typeof value2 === "string" && /^(?:0|[1-9][0-9]{0,19})$/.test(value2);
@@ -16226,15 +16562,15 @@ window.__ModuleLoader__.load({
     }
     function ServerAppClassificationReview({ item, scope: scope2, onItem, onChanged, onBusy, onDirty, onIdentityLost }) {
       const actions = classificationActions(item, scope2);
-      const [mode, setMode] = (0, import_react12.useState)(null), [draft, setDraft] = (0, import_react12.useState)(() => initialReview(item));
-      const [busy, setBusy] = (0, import_react12.useState)(false), [needsRead, setNeedsRead] = (0, import_react12.useState)(false), [message, setMessage] = (0, import_react12.useState)("");
-      const controller = (0, import_react12.useRef)(null), base = (0, import_react12.useRef)(item), firstField = (0, import_react12.useRef)(null), confirm = (0, import_react12.useRef)(null);
-      (0, import_react12.useEffect)(() => () => {
+      const [mode, setMode] = (0, import_react13.useState)(null), [draft, setDraft] = (0, import_react13.useState)(() => initialReview(item));
+      const [busy, setBusy] = (0, import_react13.useState)(false), [needsRead, setNeedsRead] = (0, import_react13.useState)(false), [message, setMessage] = (0, import_react13.useState)("");
+      const controller = (0, import_react13.useRef)(null), base = (0, import_react13.useRef)(item), firstField = (0, import_react13.useRef)(null), confirm = (0, import_react13.useRef)(null);
+      (0, import_react13.useEffect)(() => () => {
         controller.current?.abort();
         onBusy(false);
         onDirty(false);
       }, [scope2, item.id, onBusy, onDirty]);
-      (0, import_react12.useEffect)(() => {
+      (0, import_react13.useEffect)(() => {
         if (mode === "review") firstField.current?.focus();
         if (mode === "retry") confirm.current?.focus();
       }, [mode]);
@@ -16245,7 +16581,7 @@ window.__ModuleLoader__.load({
         setMode(next);
       }
       const reviewDirty = mode === "review" && JSON.stringify(draft) !== JSON.stringify(initialReview(base.current));
-      (0, import_react12.useEffect)(() => {
+      (0, import_react13.useEffect)(() => {
         onDirty(reviewDirty);
         return () => onDirty(false);
       }, [reviewDirty, onDirty]);
@@ -16338,11 +16674,11 @@ window.__ModuleLoader__.load({
         void submit();
       } }, /* @__PURE__ */ React.createElement("fieldset", { disabled: busy || needsRead }, /* @__PURE__ */ React.createElement("legend", null, "\u4EBA\u5DE5\u590D\u6838\u5206\u7C7B"), /* @__PURE__ */ React.createElement("div", { className: "fb-inline" }, /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u6D89\u53CA\u529F\u80FD", /* @__PURE__ */ React.createElement("select", { ref: firstField, value: draft.module, onChange: (e) => edit("module", e.target.value) }, Object.entries(moduleLabels).filter(([key]) => key !== "unclassified").map(([key, label]) => /* @__PURE__ */ React.createElement("option", { key, value: key }, label)))), /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u95EE\u9898\u6027\u8D28", /* @__PURE__ */ React.createElement("select", { value: draft.problem_type, onChange: (e) => edit("problem_type", e.target.value) }, Object.entries(problemTypeLabels).filter(([key]) => key !== "unclassified").map(([key, label]) => /* @__PURE__ */ React.createElement("option", { key, value: key }, label))))), /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u5206\u7C7B\u6807\u9898", /* @__PURE__ */ React.createElement("input", { required: true, maxLength: 120, value: draft.title, onChange: (e) => edit("title", e.target.value) })), /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u95EE\u9898\u6458\u8981", /* @__PURE__ */ React.createElement("textarea", { required: true, maxLength: 1200, rows: 3, value: draft.summary, onChange: (e) => edit("summary", e.target.value) }))))), mode === "retry" && !needsRead && /* @__PURE__ */ React.createElement(FeedbackWorkflowDialog, { title: "\u91CD\u8BD5\u5206\u7C7B", reference: item.source_id, busy, onClose: cancel, footer: (close) => /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: busy, onClick: close }, "\u53D6\u6D88"), /* @__PURE__ */ React.createElement("button", { ref: confirm, type: "button", className: "fb-button primary", disabled: busy, onClick: () => void submit() }, "\u786E\u8BA4\u91CD\u8BD5")) }, /* @__PURE__ */ React.createElement("p", null, "\u6B64\u64CD\u4F5C\u5C06\u8BF7\u6C42\u670D\u52A1\u5668\u91CD\u65B0\u5206\u7C7B\uFF0C\u539F\u59CB\u53CD\u9988\u5185\u5BB9\u4FDD\u6301\u4E0D\u53D8\u3002")), (busy || message) && /* @__PURE__ */ React.createElement("p", { role: "status" }, busy ? "\u6B63\u5728\u5904\u7406\u2026" : message), needsRead && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: busy, onClick: () => void reload() }, mode === "review" ? "\u653E\u5F03\u672C\u6B21\u8349\u7A3F\u5E76\u8BFB\u53D6\u6700\u65B0\u5206\u7C7B" : "\u8BFB\u53D6\u6700\u65B0\u5206\u7C7B"));
     }
-    var import_react12, scopeError;
+    var import_react13, scopeError;
     var init_ServerAppClassificationReview = __esm({
       "../../page_design/frontend/src/feedback/ServerAppClassificationReview.tsx"() {
         init_FeedbackWorkflowDialog();
-        import_react12 = require("react");
+        import_react13 = require("react");
         init_AppFeedbackClassificationTags();
         init_serverAppFeedbackApi();
         scopeError = (error) => error instanceof AppServerError && (["settings_changed", "not_authenticated", "session_expired", "desktop_login_required", "unauthorized", "forbidden"].includes(error.code) || [401, 403].includes(error.status || 0));
@@ -16372,9 +16708,9 @@ window.__ModuleLoader__.load({
       return /* @__PURE__ */ React.createElement("details", { className: "fb-detail-section fb-server-analysis" }, /* @__PURE__ */ React.createElement("summary", { "aria-label": human ? "\u4EBA\u5DE5\u590D\u6838\u7ED3\u679C\uFF0C\u53EF\u5C55\u5F00\u6216\u6536\u8D77" : "\u5206\u7C7B\u8BF4\u660E\u4E0E AI \u6458\u8981\uFF0C\u53EF\u5C55\u5F00\u6216\u6536\u8D77" }, /* @__PURE__ */ React.createElement("strong", null, human ? "\u4EBA\u5DE5\u590D\u6838\u7ED3\u679C" : "\u5206\u7C7B\u8BF4\u660E\u4E0E AI \u6458\u8981"), /* @__PURE__ */ React.createElement("span", { className: "fb-pill " + state }, state === "unverified" ? "\u5F85\u6838\u9A8C" : analysisStateLabels[state]), /* @__PURE__ */ React.createElement("span", { className: "fb-server-analysis-toggle", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", { className: "fb-when-closed" }, "\u5C55\u5F00"), /* @__PURE__ */ React.createElement("span", { className: "fb-when-open" }, "\u6536\u8D77"), /* @__PURE__ */ React.createElement("i", null))), /* @__PURE__ */ React.createElement("div", { className: "fb-server-analysis-body" }, hasCurrentChineseSummary(item, sourceRevision) && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u670D\u52A1\u5668\u5DF2\u5C06\u6458\u8981\u8BD1\u4E3A\u4E2D\u6587\uFF0C\u539F\u59CB\u5206\u6790\u4FDD\u7559\u3002"), /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u4EE5\u4E0B\u4E3A\u670D\u52A1\u5668\u5206\u6790\u7ED3\u679C\uFF0C\u4E0E\u7528\u6237\u539F\u6587\u5206\u5F00\u4FDD\u5B58\u3002"), verified && a.method === "reused" && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u6CBF\u7528\u540C\u6587\u5206\u6790\uFF0C\u672C\u6B21\u672A\u91CD\u65B0\u8C03\u7528\u6A21\u578B\u3002"), revisionMismatch && /* @__PURE__ */ React.createElement("p", { className: "fb-error" }, "\u539F\u53CD\u9988\u7248\u672C\u5DF2\u53D8\u5316\uFF0C\u9700\u8981\u91CD\u65B0\u5206\u6790\u6216\u590D\u6838\u3002"), verified && a.title && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("h4", null, a.method === "human_review" ? "\u590D\u6838\u6807\u9898" : hasCurrentChineseSummary(item, sourceRevision) ? "AI \u4E2D\u6587\u6807\u9898" : "AI \u6807\u9898"), /* @__PURE__ */ React.createElement("p", { className: "fb-text" }, a.title)), verified && a.summary && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("h4", null, a.method === "human_review" ? "\u590D\u6838\u6458\u8981" : hasCurrentChineseSummary(item, sourceRevision) ? "AI \u4E2D\u6587\u6458\u8981" : "AI \u6458\u8981"), /* @__PURE__ */ React.createElement("p", { className: "fb-text" }, a.summary)), verified && (a.module || a.problem_type) && /* @__PURE__ */ React.createElement("dl", { className: "fb-detail-meta" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "\u6D89\u53CA\u529F\u80FD"), /* @__PURE__ */ React.createElement("dd", null, moduleLabels[a.module || "unknown"])), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "\u95EE\u9898\u6027\u8D28"), /* @__PURE__ */ React.createElement("dd", null, problemTypeLabels[a.problem_type || "unknown"]))), state === "unverified" && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u670D\u52A1\u5668\u5C1A\u672A\u6838\u9A8C\u539F\u6587\u4E0E\u5206\u7C7B\u7ED3\u679C\u7684\u7248\u672C\u3002"), (!verified || !a.title && !a.summary) && state !== "unverified" && !revisionMismatch && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, a.state === "failed" ? "\u672C\u6761\u5206\u6790\u672A\u6210\u529F\uFF0C\u539F\u59CB\u53CD\u9988\u4ECD\u53EF\u6B63\u5E38\u67E5\u770B\u3002" : a.state === "queued" ? "\u7B49\u5F85\u670D\u52A1\u5668\u5206\u6790\u3002" : a.state === "processing" ? "\u670D\u52A1\u5668\u6B63\u5728\u5206\u6790\u3002" : "\u6682\u65E0\u53EF\u5C55\u793A\u7684\u6709\u6548\u5206\u6790\u5185\u5BB9\u3002"), /* @__PURE__ */ React.createElement("h4", null, "\u539F\u6587\u4F9D\u636E"), verified && evidence.length ? /* @__PURE__ */ React.createElement("div", { className: "fb-server-evidence" }, evidence.map((part, index) => /* @__PURE__ */ React.createElement("blockquote", { key: index }, part.text))) : /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, revisionMismatch ? "\u539F\u6587\u7248\u672C\u4E0D\u4E00\u81F4\uFF0C\u6682\u4E0D\u5C55\u793A\u65E7\u7248\u672C\u8BC1\u636E\u3002" : "\u670D\u52A1\u5668\u5C1A\u672A\u63D0\u4F9B\u53EF\u5B9A\u4F4D\u5230\u5F53\u524D\u539F\u6587\u7684\u8BC1\u636E\u7247\u6BB5\u3002"), /* @__PURE__ */ React.createElement("dl", { className: "fb-detail-meta" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "\u5206\u6790\u65F6\u95F4"), /* @__PURE__ */ React.createElement("dd", null, serverAppTime(a.generated_at))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "\u590D\u6838\u72B6\u6001"), /* @__PURE__ */ React.createElement("dd", null, ["approved", "reviewed"].includes(a.review_state || "") ? "\u5DF2\u590D\u6838" : a.review_state === "rejected" ? "\u5DF2\u9000\u56DE" : "\u672A\u590D\u6838"))), /* @__PURE__ */ React.createElement("details", null, /* @__PURE__ */ React.createElement("summary", null, "\u5206\u6790\u8BB0\u5F55"), /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u7ED3\u679C\u7F16\u53F7\uFF1A", a.result_id || "\u5C1A\u672A\u751F\u6210"), /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u6765\u6E90\u7248\u672C\uFF1A", a.source_hash || "\u672A\u63D0\u4F9B"), a.method && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u5206\u6790\u65B9\u6CD5\uFF1A", { server_ai: "\u670D\u52A1\u5668 AI \u5206\u6790", human_review: "\u4EBA\u5DE5\u590D\u6838", reused: "\u6CBF\u7528\u540C\u6587\u5206\u6790" }[a.method] || "\u670D\u52A1\u5668\u5904\u7406"), a.origin_result_id && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u539F\u5206\u6790\u8BB0\u5F55\uFF1A", a.origin_result_id))));
     }
     function ServerAppFeedbackDetail({ id, onClose, viewerScope = "unavailable", onChanged }) {
-      const closePrompt = (0, import_react13.useRef)(null);
-      const [footerTarget, setFooterTarget] = (0, import_react13.useState)(null), [handlingBusy, setHandlingBusy] = (0, import_react13.useState)(false), [handlingDirty, setDirty] = (0, import_react13.useState)(false), [reviewDirty, setReviewDirty] = (0, import_react13.useState)(false), [reviewBusy, setReviewBusy] = (0, import_react13.useState)(false), [revisionReload, setRevisionReload] = (0, import_react13.useState)(0), [contextRefresh, setContextRefresh] = (0, import_react13.useState)(0), [closing, setClosing] = (0, import_react13.useState)(false);
-      (0, import_react13.useEffect)(() => {
+      const closePrompt = (0, import_react14.useRef)(null);
+      const [footerTarget, setFooterTarget] = (0, import_react14.useState)(null), [handlingBusy, setHandlingBusy] = (0, import_react14.useState)(false), [handlingDirty, setDirty] = (0, import_react14.useState)(false), [reviewDirty, setReviewDirty] = (0, import_react14.useState)(false), [reviewBusy, setReviewBusy] = (0, import_react14.useState)(false), [revisionReload, setRevisionReload] = (0, import_react14.useState)(0), [contextRefresh, setContextRefresh] = (0, import_react14.useState)(0), [closing, setClosing] = (0, import_react14.useState)(false);
+      (0, import_react14.useEffect)(() => {
         if (closing) {
           closePrompt.current?.focus();
           closePrompt.current?.scrollIntoView({ block: "nearest" });
@@ -16386,7 +16722,7 @@ window.__ModuleLoader__.load({
         if (dirty) setClosing(true);
         else onClose();
       };
-      (0, import_react13.useEffect)(() => {
+      (0, import_react14.useEffect)(() => {
         const guard = (event) => {
           if (dirty) {
             event.preventDefault();
@@ -16396,10 +16732,10 @@ window.__ModuleLoader__.load({
         window.addEventListener("beforeunload", guard);
         return () => window.removeEventListener("beforeunload", guard);
       }, [dirty]);
-      const [people, setPeople] = (0, import_react13.useState)(), [peopleError, setPeopleError] = (0, import_react13.useState)("");
-      const [item, setItem] = (0, import_react13.useState)(), [error, setError] = (0, import_react13.useState)(""), [images, setImages] = (0, import_react13.useState)([]), [loading, setLoading] = (0, import_react13.useState)(true), [imageLoading, setImageLoading] = (0, import_react13.useState)(false), [imageError, setImageError] = (0, import_react13.useState)(""), [revision, setRevision] = (0, import_react13.useState)(), [zoom, setZoom] = (0, import_react13.useState)();
+      const [people, setPeople] = (0, import_react14.useState)(), [peopleError, setPeopleError] = (0, import_react14.useState)("");
+      const [item, setItem] = (0, import_react14.useState)(), [error, setError] = (0, import_react14.useState)(""), [images, setImages] = (0, import_react14.useState)([]), [loading, setLoading] = (0, import_react14.useState)(true), [imageLoading, setImageLoading] = (0, import_react14.useState)(false), [imageError, setImageError] = (0, import_react14.useState)(""), [revision, setRevision] = (0, import_react14.useState)(), [zoom, setZoom] = (0, import_react14.useState)();
       const contexts = useAppUserContexts(item ? [item] : void 0, item?.viewer_scope && item.viewer_scope === viewerScope ? viewerScope : "", JSON.stringify(["detail", id, viewerScope, revisionReload, contextRefresh]), revisionReload, () => onClose());
-      (0, import_react13.useEffect)(() => {
+      (0, import_react14.useEffect)(() => {
         setPeople(void 0);
         setPeopleError("");
         if (item?.direct_workflow_version !== 1) return;
@@ -16413,10 +16749,10 @@ window.__ModuleLoader__.load({
         });
         return () => control.abort();
       }, [item?.id, item?.viewer_scope, item?.direct_workflow_version]);
-      (0, import_react13.useEffect)(() => {
+      (0, import_react14.useEffect)(() => {
         if (item?.viewer_scope && viewerScope !== "unavailable" && item.viewer_scope !== viewerScope) onClose();
       }, [item?.viewer_scope, viewerScope]);
-      (0, import_react13.useEffect)(() => {
+      (0, import_react14.useEffect)(() => {
         const control = new AbortController(), urls = [];
         setItem(void 0);
         setImages([]);
@@ -16480,7 +16816,7 @@ window.__ModuleLoader__.load({
         onChanged?.();
       }, onRefresh: () => onChanged?.(), onIdentityLost: onClose }))), " "), /* @__PURE__ */ React.createElement("footer", { className: "fb-drawer-foot fb-unified-detail-footer" }, /* @__PURE__ */ React.createElement("div", { ref: setFooterTarget, className: "fb-footer-command-slot" }), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: busy, onClick: close }, "\u5173\u95ED"))), zoom?.url && /* @__PURE__ */ React.createElement("div", { className: "fb-lightbox", role: "dialog", "aria-modal": "true", "aria-label": "\u539F\u59CB\u622A\u56FE\u9884\u89C8" }, /* @__PURE__ */ React.createElement(FeedbackDialogFocus, { onClose: () => setZoom(void 0) }), /* @__PURE__ */ React.createElement("button", { type: "button", "data-dialog-initial-focus": true, onClick: () => setZoom(void 0) }, "\u5173\u95ED\u539F\u56FE"), /* @__PURE__ */ React.createElement("img", { src: zoom.url, alt: zoom.name || "\u7528\u6237\u53CD\u9988\u539F\u56FE" })));
     }
-    var import_react13;
+    var import_react14;
     var init_ServerAppFeedbackDetail = __esm({
       "../../page_design/frontend/src/feedback/ServerAppFeedbackDetail.tsx"() {
         init_appFeedbackPresentation();
@@ -16492,7 +16828,7 @@ window.__ModuleLoader__.load({
         init_ServerAppClassificationReview();
         init_AppFeedbackClassificationTags();
         init_AppHandlingPanel();
-        import_react13 = require("react");
+        import_react14 = require("react");
         init_FeedbackDialogFocus();
         init_serverAppFeedbackApi();
       }
@@ -16541,32 +16877,32 @@ window.__ModuleLoader__.load({
     }
     function AppHandlingPanel({ item, scopeKey, onItem, onDirty, onIdentityLost, readOnlyPresentation = false, actionsDisabled = false, footerTarget, onBusy, sourceNamespace = "app", limits = { note: 4e3, resolution: 4e3, reason: 2e3 }, transport = serverAppFeedbackApi }) {
       const cacheKey = sourceNamespace + ":" + scopeKey + ":" + item.id, h = item.handling, permission = h?.permissions;
-      const [draft, setDraft] = (0, import_react14.useState)(() => drafts.get(cacheKey) || { ...empty2, action: permission?.can_claim ? "claim" : empty2.action }), [events, setEvents] = (0, import_react14.useState)([]), [eventTotal, setEventTotal] = (0, import_react14.useState)(0), [eventError, setEventError] = (0, import_react14.useState)(""), [roster, setRoster] = (0, import_react14.useState)([]), [rosterState, setRosterState] = (0, import_react14.useState)("loading"), [rosterRefresh, setRosterRefresh] = (0, import_react14.useState)(0), [conflictFresh, setConflictFresh] = (0, import_react14.useState)(false), [busy, setBusy] = (0, import_react14.useState)(false), [message, setMessage] = (0, import_react14.useState)(""), [conflict, setConflict] = (0, import_react14.useState)(false), [uncertain, setUncertain] = (0, import_react14.useState)(Boolean(pendingOperations.get(cacheKey))), [historyRefresh, setHistoryRefresh] = (0, import_react14.useState)(0), [readStale, setReadStale] = (0, import_react14.useState)(false);
-      const [latestProgress, setLatestProgress] = (0, import_react14.useState)(), [latestProgressLoading, setLatestProgressLoading] = (0, import_react14.useState)(false), [latestProgressStatus, setLatestProgressStatus] = (0, import_react14.useState)("");
-      const [formOpen, setFormOpen] = (0, import_react14.useState)(() => footerTarget === void 0 || drafts.has(cacheKey) || pendingOperations.has(cacheKey)), [formMode, setFormMode] = (0, import_react14.useState)(() => draft.action === "update" ? draft.status === "resolved" ? "resolve" : draft.status ? "status" : "priority" : draft.action);
-      const formRef = (0, import_react14.useRef)(null), writeLock = (0, import_react14.useRef)(false), actionTrigger = (0, import_react14.useRef)(null);
-      (0, import_react14.useEffect)(() => {
+      const [draft, setDraft] = (0, import_react15.useState)(() => drafts.get(cacheKey) || { ...empty2, action: permission?.can_claim ? "claim" : empty2.action }), [events, setEvents] = (0, import_react15.useState)([]), [eventTotal, setEventTotal] = (0, import_react15.useState)(0), [eventError, setEventError] = (0, import_react15.useState)(""), [roster, setRoster] = (0, import_react15.useState)([]), [rosterState, setRosterState] = (0, import_react15.useState)("loading"), [rosterRefresh, setRosterRefresh] = (0, import_react15.useState)(0), [conflictFresh, setConflictFresh] = (0, import_react15.useState)(false), [busy, setBusy] = (0, import_react15.useState)(false), [message, setMessage] = (0, import_react15.useState)(""), [conflict, setConflict] = (0, import_react15.useState)(false), [uncertain, setUncertain] = (0, import_react15.useState)(Boolean(pendingOperations.get(cacheKey))), [historyRefresh, setHistoryRefresh] = (0, import_react15.useState)(0), [readStale, setReadStale] = (0, import_react15.useState)(false);
+      const [latestProgress, setLatestProgress] = (0, import_react15.useState)(), [latestProgressLoading, setLatestProgressLoading] = (0, import_react15.useState)(false), [latestProgressStatus, setLatestProgressStatus] = (0, import_react15.useState)("");
+      const [formOpen, setFormOpen] = (0, import_react15.useState)(() => footerTarget === void 0 || drafts.has(cacheKey) || pendingOperations.has(cacheKey)), [formMode, setFormMode] = (0, import_react15.useState)(() => draft.action === "update" ? draft.status === "resolved" ? "resolve" : draft.status ? "status" : "priority" : draft.action);
+      const formRef = (0, import_react15.useRef)(null), writeLock = (0, import_react15.useRef)(false), actionTrigger = (0, import_react15.useRef)(null);
+      (0, import_react15.useEffect)(() => {
         onBusy?.(busy);
         return () => onBusy?.(false);
       }, [busy, onBusy]);
-      (0, import_react14.useEffect)(() => {
+      (0, import_react15.useEffect)(() => {
         if (formOpen) {
           const field = formRef.current?.querySelector("textarea,select,input") || formRef.current?.querySelector("button");
           field?.focus();
           formRef.current?.scrollIntoView({ block: "nearest" });
         }
       }, [formOpen, formMode]);
-      const alive = (0, import_react14.useRef)(true);
-      (0, import_react14.useEffect)(() => {
+      const alive = (0, import_react15.useRef)(true);
+      (0, import_react15.useEffect)(() => {
         alive.current = true;
         return () => {
           alive.current = false;
         };
       }, []);
-      const editingBase = (0, import_react14.useRef)(editingBases.get(cacheKey) || { version: h?.version || 0, hash: item.source.source_hash || "" });
-      const latestItem = (0, import_react14.useRef)(item);
-      const pending = (0, import_react14.useRef)(pendingOperations.get(cacheKey)), dirty = Boolean(draft.note || draft.reason || draft.resolution || draft.priority || draft.assignee !== empty2.assignee || draft.closedReason !== empty2.closedReason);
-      (0, import_react14.useEffect)(() => {
+      const editingBase = (0, import_react15.useRef)(editingBases.get(cacheKey) || { version: h?.version || 0, hash: item.source.source_hash || "" });
+      const latestItem = (0, import_react15.useRef)(item);
+      const pending = (0, import_react15.useRef)(pendingOperations.get(cacheKey)), dirty = Boolean(draft.note || draft.reason || draft.resolution || draft.priority || draft.assignee !== empty2.assignee || draft.closedReason !== empty2.closedReason);
+      (0, import_react15.useEffect)(() => {
         onDirty(actionsDisabled ? false : dirty);
         if (dirty) {
           drafts.set(cacheKey, draft);
@@ -16577,7 +16913,7 @@ window.__ModuleLoader__.load({
         }
         return () => onDirty(false);
       }, [draft, cacheKey, dirty, onDirty, actionsDisabled]);
-      (0, import_react14.useEffect)(() => {
+      (0, import_react15.useEffect)(() => {
         setLatestProgress(void 0);
         setLatestProgressStatus("");
         if (!workflowAvailable(item) && !(actionsDisabled && item.workflow_version === 1) || !h) return;
@@ -16611,7 +16947,7 @@ window.__ModuleLoader__.load({
         });
         return () => control.abort();
       }, [item.id, item.viewer_scope, item.source.source_hash, h?.version, historyRefresh, actionsDisabled]);
-      (0, import_react14.useEffect)(() => {
+      (0, import_react15.useEffect)(() => {
         if (readOnlyPresentation || permission?.can_assign !== true) return;
         const control = new AbortController();
         setRosterState("loading");
@@ -16815,7 +17151,7 @@ window.__ModuleLoader__.load({
         else setEventError("\u6682\u672A\u8BFB\u53D6\u5230\u66F4\u591A\u8BB0\u5F55\u3002");
       }) }, "\u67E5\u770B\u66F4\u591A\u8BB0\u5F55\uFF08\u5269\u4F59 ", eventTotal - events.length, " \u6761\uFF09"));
     }
-    var import_react_dom2, import_react14, empty2, drafts, editingBases, pendingOperations;
+    var import_react_dom2, import_react15, empty2, drafts, editingBases, pendingOperations;
     var init_AppHandlingPanel = __esm({
       "../../page_design/frontend/src/feedback/AppHandlingPanel.tsx"() {
         init_FeedbackHistoryDiff();
@@ -16824,7 +17160,7 @@ window.__ModuleLoader__.load({
         init_FeedbackProgressSummary();
         import_react_dom2 = __toESM(require_react_dom());
         init_FeedbackProcessingForm();
-        import_react14 = require("react");
+        import_react15 = require("react");
         init_serverAppFeedbackApi();
         init_appHandlingTypes();
         init_ServerAppFeedbackDetail();
@@ -16832,267 +17168,6 @@ window.__ModuleLoader__.load({
         drafts = /* @__PURE__ */ new Map();
         editingBases = /* @__PURE__ */ new Map();
         pendingOperations = /* @__PURE__ */ new Map();
-      }
-    });
-
-    // ../../page_design/frontend/src/feedback/feedbackApi.ts
-    async function feedbackTransport(operation, signal, timeoutMs = 45e3) {
-      signal?.throwIfAborted();
-      const control = new AbortController();
-      let timedOut = false;
-      const abort = () => control.abort(signal?.reason);
-      signal?.addEventListener("abort", abort, { once: true });
-      let rejectAbort = () => {
-      };
-      const interrupted = new Promise((_, reject) => {
-        rejectAbort = reject;
-      });
-      const stop = () => rejectAbort(timedOut ? new FeedbackError("request_timeout", "\u8BF7\u6C42\u8D85\u65F6\uFF0C\u8BF7\u68C0\u67E5\u8FDE\u63A5\u540E\u91CD\u8BD5\u3002") : control.signal.reason || new DOMException("\u5DF2\u53D6\u6D88\u8BF7\u6C42", "AbortError"));
-      control.signal.addEventListener("abort", stop, { once: true });
-      const timer = setTimeout(() => {
-        timedOut = true;
-        control.abort();
-      }, timeoutMs);
-      try {
-        return await Promise.race([operation(control.signal), interrupted]);
-      } finally {
-        clearTimeout(timer);
-        signal?.removeEventListener("abort", abort);
-        control.signal.removeEventListener("abort", stop);
-      }
-    }
-    async function readFeedbackBytes(response, maxBytes, signal) {
-      if (Number(response.headers?.get("content-length")) > maxBytes) throw new FeedbackError("invalid_response", "\u670D\u52A1\u8FD4\u56DE\u5185\u5BB9\u8FC7\u5927\uFF0C\u8BF7\u7F29\u5C0F\u67E5\u8BE2\u8303\u56F4\u540E\u91CD\u8BD5\u3002");
-      const reader = response.body?.getReader();
-      if (!reader) {
-        const bytes = new Uint8Array(await response.arrayBuffer());
-        if (bytes.byteLength > maxBytes) throw new FeedbackError("invalid_response", "\u670D\u52A1\u8FD4\u56DE\u5185\u5BB9\u8FC7\u5927\uFF0C\u8BF7\u7F29\u5C0F\u67E5\u8BE2\u8303\u56F4\u540E\u91CD\u8BD5\u3002");
-        return bytes;
-      }
-      const chunks = [];
-      let size = 0;
-      const cancel = () => {
-        void reader.cancel().catch(() => {
-        });
-      };
-      signal?.addEventListener("abort", cancel, { once: true });
-      try {
-        for (; ; ) {
-          signal?.throwIfAborted();
-          const result = await reader.read();
-          signal?.throwIfAborted();
-          if (result.done) break;
-          size += result.value.byteLength;
-          if (size > maxBytes) {
-            cancel();
-            throw new FeedbackError("invalid_response", "\u670D\u52A1\u8FD4\u56DE\u5185\u5BB9\u8FC7\u5927\uFF0C\u8BF7\u7F29\u5C0F\u67E5\u8BE2\u8303\u56F4\u540E\u91CD\u8BD5\u3002");
-          }
-          chunks.push(result.value);
-        }
-        const bytes = new Uint8Array(size);
-        let offset = 0;
-        for (const chunk of chunks) {
-          bytes.set(chunk, offset);
-          offset += chunk.byteLength;
-        }
-        return bytes;
-      } finally {
-        signal?.removeEventListener("abort", cancel);
-        reader.releaseLock();
-      }
-    }
-    async function readFeedbackPacket(response, signal) {
-      const fallback = response.status === 401 ? "not_authenticated" : response.status === 413 ? "request_too_large" : response.status === 429 ? "rate_limited" : "feedback_unavailable";
-      const maxResponseBytes = 2 * 1024 * 1024;
-      let packet;
-      try {
-        if (Number(response.headers?.get("content-length")) > maxResponseBytes) throw new FeedbackError("invalid_response", "\u670D\u52A1\u8FD4\u56DE\u5185\u5BB9\u8FC7\u5927\uFF0C\u8BF7\u7F29\u5C0F\u67E5\u8BE2\u8303\u56F4\u540E\u91CD\u8BD5\u3002");
-        if (response.body?.getReader) {
-          const text = new TextDecoder("utf-8", { fatal: true }).decode(await readFeedbackBytes(response, maxResponseBytes, signal));
-          packet = JSON.parse(text);
-        } else if (typeof response.text === "function") {
-          const text = await response.text();
-          if (text.length > maxResponseBytes || new TextEncoder().encode(text).byteLength > maxResponseBytes) throw new FeedbackError("invalid_response", "\u670D\u52A1\u8FD4\u56DE\u5185\u5BB9\u8FC7\u5927\uFF0C\u8BF7\u7F29\u5C0F\u67E5\u8BE2\u8303\u56F4\u540E\u91CD\u8BD5\u3002");
-          packet = JSON.parse(text);
-        } else packet = await response.json();
-      } catch (failure) {
-        signal?.throwIfAborted();
-        if (failure instanceof FeedbackError) throw failure;
-        throw new FeedbackError(response.ok ? "invalid_response" : fallback, response.ok ? "\u670D\u52A1\u8FD4\u56DE\u4E86\u65E0\u6CD5\u8BC6\u522B\u7684\u7ED3\u679C\uFF0C\u8BF7\u91CD\u8BD5\u3002" : "\u53CD\u9988\u670D\u52A1\u6682\u65F6\u65E0\u6CD5\u8FDE\u63A5\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002");
-      }
-      signal?.throwIfAborted();
-      if (!response.ok) {
-        const error = packet && typeof packet === "object" ? packet.error : void 0;
-        throw new FeedbackError(typeof error?.code === "string" ? error.code : fallback, typeof error?.message === "string" ? error.message : "\u53CD\u9988\u670D\u52A1\u6682\u65F6\u4E0D\u53EF\u7528\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002", response.status);
-      }
-      if (packet === null || typeof packet !== "object" || Array.isArray(packet)) throw new FeedbackError("invalid_response", "\u670D\u52A1\u8FD4\u56DE\u4E86\u65E0\u6CD5\u8BC6\u522B\u7684\u7ED3\u679C\uFF0C\u8BF7\u91CD\u8BD5\u3002");
-      return packet;
-    }
-    function normalizeManualIssuePacket(packet) {
-      if (!packet || typeof packet !== "object" || !("issue" in packet)) return packet;
-      const value2 = packet, nested = value2.issue;
-      if (!nested || typeof nested !== "object" || Array.isArray(nested)) throw new FeedbackError("invalid_response", "\u53CD\u9988\u8BE6\u60C5\u683C\u5F0F\u4E0D\u5B8C\u6574\u3002");
-      const issue = { ...nested };
-      const context = {};
-      for (const key of ["workflow_version", "direct_workflow_version", "lifecycle_version"]) {
-        if (value2[key] === void 0) continue;
-        if (value2[key] !== 1) throw new FeedbackError("invalid_response", "\u5904\u7406\u529F\u80FD\u4FE1\u606F\u4E0D\u5B8C\u6574\u3002");
-        context[key] = 1;
-      }
-      if (value2.handling_supported !== void 0) {
-        if (typeof value2.handling_supported !== "boolean") throw new FeedbackError("invalid_response", "\u5904\u7406\u529F\u80FD\u4FE1\u606F\u4E0D\u5B8C\u6574\u3002");
-        context.handling_supported = value2.handling_supported;
-      }
-      if (value2.viewer_scope !== void 0) {
-        if (typeof value2.viewer_scope !== "string" || !value2.viewer_scope || value2.viewer_scope.length > 256) throw new FeedbackError("invalid_response", "\u8D26\u53F7\u4FE1\u606F\u4E0D\u5B8C\u6574\u3002");
-        if (issue.viewer_scope && issue.viewer_scope !== value2.viewer_scope) throw new FeedbackError("settings_changed", "\u8D26\u53F7\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u3002");
-        context.viewer_scope = value2.viewer_scope;
-      }
-      if (value2.current_actor !== void 0) {
-        const actor2 = value2.current_actor;
-        if (!actor2 || typeof actor2.id !== "string" || !actor2.id || typeof actor2.username !== "string" || typeof actor2.display_name !== "string") throw new FeedbackError("invalid_response", "\u8D26\u53F7\u4FE1\u606F\u4E0D\u5B8C\u6574\u3002");
-        if (issue.current_actor?.id && issue.current_actor.id !== actor2.id) throw new FeedbackError("settings_changed", "\u8D26\u53F7\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u3002");
-        context.current_actor = actor2;
-      }
-      const deletion = {};
-      if (value2.deletion_version !== void 0) {
-        if (value2.deletion_version !== 1) throw new FeedbackError("invalid_response", "\u5220\u9664\u529F\u80FD\u4FE1\u606F\u4E0D\u5B8C\u6574\u3002");
-        deletion.deletion_version = 1;
-      }
-      for (const key of ["deleted", "can_delete", "can_restore"]) {
-        if (value2[key] !== void 0) {
-          if (typeof value2[key] !== "boolean") throw new FeedbackError("invalid_response", "\u5220\u9664\u529F\u80FD\u4FE1\u606F\u4E0D\u5B8C\u6574\u3002");
-          deletion[key] = value2[key];
-        }
-      }
-      return { ...value2, issue: { ...issue, ...context, ...deletion } };
-    }
-    async function request(path, body, signal, maxBytes = 512 * 1024, errorHandled = false) {
-      const serialized = body === void 0 ? void 0 : JSON.stringify(body);
-      if (serialized && new TextEncoder().encode(serialized).byteLength > maxBytes) throw new FeedbackError("request_too_large", maxBytes === 512 * 1024 ? "\u63D0\u4EA4\u5185\u5BB9\u7F16\u7801\u540E\u8D85\u8FC7512KB\uFF0C\u8BF7\u7F29\u77ED\u539F\u6587\uFF1B\u4E0D\u4F1A\u81EA\u52A8\u622A\u65AD\u3002" : "AI\u8BF7\u6C42\u8D85\u8FC712MiB\uFF0C\u8BF7\u51CF\u5C11\u6587\u672C\u6216\u56FE\u7247\uFF1B\u4E0D\u4F1A\u81EA\u52A8\u622A\u65AD\u3002");
-      return feedbackTransport(async (current2) => {
-        const response = await nativeFetch(root2 + path, { signal: current2, somnusErrorHandled: errorHandled, cache: "no-store", ...serialized === void 0 ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: serialized } });
-        return normalizeManualIssuePacket(await readFeedbackPacket(response, current2));
-      }, signal, path === "/ai/draft" || path === "/app-analysis" ? 18e4 : 45e3);
-    }
-    function query2(filters2) {
-      const params = new URLSearchParams();
-      for (const [key, value2] of Object.entries(filters2)) if (value2) params.set(key, value2);
-      return params;
-    }
-    function feedbackErrorMessage(error) {
-      if (error instanceof FeedbackError) {
-        if (error.code === "workflow_upgrade_required") return "\u5904\u7406\u529F\u80FD\u5F85\u5347\u7EA7\uFF0C\u539F\u6587\u548C\u5386\u53F2\u8D44\u6599\u4ECD\u53EF\u67E5\u770B\u3002";
-        if (error.code === "handling_version_conflict") return "\u5904\u7406\u8BB0\u5F55\u5DF2\u66F4\u65B0\uFF0C\u8BF7\u6838\u5BF9\u6700\u65B0\u8BB0\u5F55\u540E\u7EE7\u7EED\uFF1B\u8F93\u5165\u5DF2\u4FDD\u7559\u3002";
-        if (error.code === "source_changed") return "\u539F\u6587\u5DF2\u66F4\u65B0\uFF0C\u8BF7\u6838\u5BF9\u6700\u65B0\u5185\u5BB9\u540E\u7EE7\u7EED\uFF1B\u8F93\u5165\u5DF2\u4FDD\u7559\u3002";
-        if (error.code === "operation_conflict") return "\u64CD\u4F5C\u7F16\u53F7\u53D1\u751F\u51B2\u7A81\uFF0C\u8BF7\u6838\u5BF9\u672C\u6B21\u7ED3\u679C\u540E\u7EE7\u7EED\uFF0C\u52FF\u91CD\u590D\u63D0\u4EA4\u3002";
-        if (error.code === "draft_not_found" || error.code === "draft_expired") return "\u53CD\u9988\u8349\u7A3F\u5DF2\u5931\u6548\uFF0C\u8BF7\u56DE\u5230\u4F1A\u8BDD\u91CD\u65B0\u6574\u7406";
-        if (error.code === "draft_scope_changed") return "\u8D26\u53F7\u6216\u670D\u52A1\u5668\u5DF2\u5207\u6362\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u53CD\u9988\u8349\u7A3F";
-        if (error.code === "draft_submission_locked") return "\u8FD9\u4EFD\u8349\u7A3F\u5DF2\u6709\u63D0\u4EA4\u5C1D\u8BD5\uFF0C\u8BF7\u5173\u95ED\u540E\u91CD\u65B0\u6253\u5F00\u4EE5\u7EE7\u7EED\u539F\u63D0\u4EA4";
-        if (error.code === "draft_capacity_reached") return "\u53CD\u9988\u8349\u7A3F\u6570\u91CF\u5DF2\u8FBE\u4E0A\u9650\uFF0C\u8BF7\u6253\u5F00\u5E76\u4E22\u5F03\u4E0D\u9700\u8981\u7684\u8349\u7A3F\u540E\u91CD\u8BD5";
-        if (error.code === "draft_storage_failed") return "\u8349\u7A3F\u6682\u65F6\u65E0\u6CD5\u4FDD\u5B58\uFF0C\u8F93\u5165\u5DF2\u4FDD\u7559\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5";
-        if (error.code === "issue_version_conflict") return "\u8FD9\u6761\u53CD\u9988\u5DF2\u88AB\u5176\u4ED6\u4EBA\u66F4\u65B0\uFF0C\u672C\u6B21\u8F93\u5165\u5DF2\u4FDD\u7559\u3002\u8BF7\u52A0\u8F7D\u6700\u65B0\u8BB0\u5F55\u540E\u5BF9\u6BD4\uFF0C\u518D\u51B3\u5B9A\u662F\u5426\u91CD\u65B0\u5E94\u7528\u3002";
-        if (error.code === "issue_version_required") return "\u8BF7\u5148\u52A0\u8F7D\u6700\u65B0\u53CD\u9988\u7248\u672C\u540E\u518D\u4FDD\u5B58\u3002";
-        if (error.code === "invalid_feedback_option") return "\u6240\u9009\u5E38\u7528\u9009\u9879\u5DF2\u66F4\u65B0\u6216\u505C\u7528\uFF0C\u8BF7\u5237\u65B0\u9009\u9879\u540E\u91CD\u65B0\u9009\u62E9\uFF1B\u63CF\u8FF0\u548C\u622A\u56FE\u5DF2\u4FDD\u7559\u3002";
-        if (error.code === "export_too_large") return "\u5F53\u524D\u7B5B\u9009\u8D85\u8FC7 1000 \u6761\uFF0C\u8BF7\u7F29\u5C0F\u8303\u56F4\u540E\u5BFC\u51FA\u3002";
-        if (error.code === "mobile_source_conflict") return "\u8BE5 App \u539F\u59CB\u7F16\u53F7\u5DF2\u63A5\u5165\uFF0C\u4F46\u539F\u59CB\u5185\u5BB9\u53D1\u751F\u53D8\u5316\u3002\u672C\u6B21\u672A\u8986\u76D6\u5DF2\u6709\u8DDF\u8FDB\u8BB0\u5F55\uFF0C\u8BF7\u6838\u5BF9\u6765\u6E90\u6570\u636E\u3002";
-        if (error.code === "feature_upgrade_required") return "\u670D\u52A1\u5668\u5C1A\u672A\u652F\u6301\u6B64\u529F\u80FD\uFF0C\u8BF7\u8054\u7CFB\u7BA1\u7406\u5458\u5347\u7EA7\u3002";
-        if (error.code === "feedback_unavailable") return "\u53CD\u9988\u670D\u52A1\u6682\u65F6\u4E0D\u53EF\u7528\uFF0C\u8BF7\u68C0\u67E5\u8FDE\u63A5\u540E\u91CD\u8BD5\u3002";
-        if (error.code === "not_authenticated" || error.code === "session_expired") return "\u767B\u5F55\u5DF2\u8FC7\u671F\uFF0C\u8BF7\u91CD\u65B0\u767B\u5F55\u3002\u672A\u63D0\u4EA4\u7684\u8349\u7A3F\u4F1A\u4FDD\u7559\u3002";
-        if (error.code === "rate_limited") return "\u64CD\u4F5C\u8F83\u9891\u7E41\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002";
-        if (error.code === "request_timeout") return "\u8BF7\u6C42\u8D85\u65F6\uFF0C\u8BF7\u68C0\u67E5\u8FDE\u63A5\u540E\u91CD\u8BD5\u3002\u672A\u63D0\u4EA4\u7684\u5185\u5BB9\u4F1A\u4FDD\u7559\u3002";
-        if (error.code === "request_too_large") return "\u63D0\u4EA4\u5185\u5BB9\u8FC7\u5927\uFF0C\u8BF7\u7F29\u77ED\u6587\u672C\u6216\u51CF\u5C11\u9644\u4EF6\u540E\u91CD\u8BD5\u3002";
-        if (error.code === "forbidden") return "\u4F60\u65E0\u6743\u67E5\u770B\u8BE5\u539F\u6587\u6216\u6267\u884C\u6B64\u64CD\u4F5C\u3002";
-        if (error.code === "issue_withdrawn") return "\u53CD\u9988\u5DF2\u64A4\u56DE\uFF0C\u4E0D\u80FD\u4FEE\u6539\u6216\u4E0A\u4F20\u3002\u539F\u6587\u548C\u622A\u56FE\u4ECD\u4FDD\u7559\uFF0C\u63D0\u4EA4\u4EBA\u6216\u7BA1\u7406\u5458\u6062\u590D\u540E\u53EF\u7EE7\u7EED\u3002";
-        const safeValidationCodes = ["invalid_request", "invalid_image", "invalid_attachment", "invalid_feedback_option", "invalid_response", "image_unavailable", "upload_failed", "export_failed", "invalid_feedback", "ai_not_enabled", "ai_unavailable", "ai_timeout", "ai_response_invalid", "vision_not_supported"];
-        return safeValidationCodes.includes(error.code) && error.message.length <= 240 && !/[<>]|Traceback|\bat\s+\S+\([^)]*:\d+|https?:\/\/|SQLITE_|\bSELECT\b/i.test(error.message) ? error.message : "\u64CD\u4F5C\u6682\u65F6\u672A\u5B8C\u6210\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002";
-      }
-      if (error instanceof TypeError) return "\u65E0\u6CD5\u8FDE\u63A5\u53CD\u9988\u670D\u52A1\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5\u3002\u672A\u63D0\u4EA4\u7684\u5185\u5BB9\u4F1A\u4FDD\u7559\u3002";
-      if (error instanceof Error && error.name === "TimeoutError") return "\u8BF7\u6C42\u8D85\u65F6\uFF0C\u8BF7\u68C0\u67E5\u8FDE\u63A5\u540E\u91CD\u8BD5\u3002\u672A\u63D0\u4EA4\u7684\u5185\u5BB9\u4F1A\u4FDD\u7559\u3002";
-      if (error instanceof Error && error.message.length <= 240 && /[\u3400-\u9fff]/.test(error.message) && !/[<>\r\n]|Traceback|\bat\s+\S+\([^)]*:\d+|https?:\/\/|SQLITE_|\bSELECT\b|invoking remote method/i.test(error.message)) return error.message;
-      return "\u64CD\u4F5C\u6682\u65F6\u672A\u5B8C\u6210\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002";
-    }
-    var sourceGroupLabels, sourceLabels, businessIssueTypes, root2, FeedbackError, feedbackApi, categoryLabels, statusLabels, statusOptions, appAiStateLabels, appReviewStateLabels;
-    var init_feedbackApi = __esm({
-      "../../page_design/frontend/src/feedback/feedbackApi.ts"() {
-        init_nativeFetch();
-        sourceGroupLabels = { manual: "\u4EBA\u5DE5\u53CD\u9988", mobile_app: "App\u53CD\u9988" };
-        sourceLabels = { manual: "Somnus \u624B\u52A8\u63D0\u4EA4", chat_import: "\u6587\u672C / \u804A\u5929\u5BFC\u5165", mobile_app: "\u624B\u673A App" };
-        businessIssueTypes = ["\u4EA7\u54C1Bug", "\u547C\u5438\u8212\u9002\u5EA6", "\u6E7F\u5316\u4E0E\u914D\u4EF6", "\u4F7F\u7528\u54A8\u8BE2", "\u529F\u80FD\u9700\u6C42", "\u6570\u636E\u6392\u67E5", "\u5176\u4ED6"];
-        root2 = "/api/assistant/team-feedback";
-        FeedbackError = class extends Error {
-          constructor(code, message, status) {
-            super(message);
-            this.code = code;
-            this.status = status;
-          }
-        };
-        feedbackApi = {
-          handlingState: (id, signal) => request("/issues/" + encodeURIComponent(id) + "/handling", void 0, signal),
-          handling: (id, body) => request("/issues/" + encodeURIComponent(id) + "/handling", body),
-          handlingEvents: (id, offset = 0, signal) => request("/issues/" + encodeURIComponent(id) + "/handling/events?offset=" + offset + "&limit=10", void 0, signal),
-          handlingOperation: (id, operation) => request("/issues/" + encodeURIComponent(id) + "/handling/operations/" + encodeURIComponent(operation)),
-          retryApp: (items) => request("/app-analysis/retry", { items, retry_failed: true }),
-          analyzeApp: (items, retry_failed = false, signal) => request("/app-analysis", { items, ...retry_failed ? { retry_failed: true } : {} }, signal),
-          appSyncStatus: (signal) => request("/app-sync/status", void 0, signal),
-          syncApp: (signal) => request("/app-sync", {}, signal),
-          discardChatDraft: (ref, scope2, signal) => request("/ai/chat-drafts/" + encodeURIComponent(ref) + "/discard", { expected_draft_scope: scope2 }, signal, 512 * 1024, true),
-          chatDraft: (ref, signal, handled = false) => request("/ai/chat-drafts/" + encodeURIComponent(ref), void 0, signal, 512 * 1024, handled),
-          options: (signal) => request("/options", void 0, signal),
-          saveOptions: (options) => request("/options", { options }),
-          bulk: (body, signal, handled = false) => request("/issues/bulk", body, signal, 512 * 1024, handled),
-          aiStatus: (signal) => request("/ai/status", void 0, signal),
-          aiProfile: (profile_id, signal) => request("/ai/profile", { profile_id }, signal),
-          aiDraft: (body, signal) => request("/ai/draft", body, signal, 12 * 1024 * 1024),
-          overview: (signal) => request("/overview", void 0, signal),
-          overviewFiltered: (filters2, signal) => request("/overview?" + query2(filters2), void 0, signal),
-          assignees: (signal) => request("/assignees", void 0, signal),
-          issues(filters2, offset = 0, signal) {
-            const params = new URLSearchParams({ offset: String(offset), limit: "8" });
-            for (const [key, value2] of Object.entries(filters2)) if (value2) params.set(key, value2);
-            return request("/issues?" + params, void 0, signal);
-          },
-          issue: (id, signal) => request("/issues/" + encodeURIComponent(id), void 0, signal),
-          raw: (id, signal) => request("/issues/" + encodeURIComponent(id) + "/raw", void 0, signal),
-          create: (body) => request("/issues", body),
-          status: (id, status, reason, expected_version) => request("/issues/" + encodeURIComponent(id) + "/status", { status, ...reason === void 0 ? {} : { reason }, ...expected_version === void 0 ? {} : { expected_version } }),
-          organize: (id, body) => request("/issues/" + encodeURIComponent(id) + "/organize", body),
-          edit: (id, body) => request("/issues/" + encodeURIComponent(id) + "/edit", body),
-          async exportCsv(filters2) {
-            return feedbackTransport(async (signal) => {
-              const response = await nativeFetch(root2 + "/issues/export.csv?" + query2(filters2), { signal, cache: "no-store" });
-              if (!response.ok) await readFeedbackPacket(response, signal);
-              const bytes = await readFeedbackBytes(response, 8 * 1024 * 1024, signal);
-              return new Blob([bytes], { type: response.headers.get("content-type") || "text/csv" });
-            });
-          },
-          manage: (id, body) => request("/issues/" + encodeURIComponent(id) + "/manage", body),
-          withdraw: (id, withdrawn, expected_version) => request("/issues/" + encodeURIComponent(id) + "/withdraw", { withdrawn, ...expected_version === void 0 ? {} : { expected_version } }),
-          attachments: (id, signal) => request("/issues/" + encodeURIComponent(id) + "/attachments", void 0, signal),
-          async upload(id, image) {
-            return feedbackTransport(async (signal) => {
-              const response = await nativeFetch(root2 + "/issues/" + encodeURIComponent(id) + "/attachments", { signal, method: "POST", headers: { "Content-Type": image.file.type, "X-Attachment-Id": image.id }, body: image.file });
-              return readFeedbackPacket(response, signal);
-            });
-          },
-          async image(id, aid, signal) {
-            return feedbackTransport(async (current2) => {
-              const response = await nativeFetch(root2 + "/issues/" + encodeURIComponent(id) + "/attachments/" + encodeURIComponent(aid), { signal: current2, cache: "no-store" });
-              if (!response.ok) await readFeedbackPacket(response, current2);
-              const bytes = await readFeedbackBytes(response, 5 * 1024 * 1024, current2), blob = new Blob([bytes], { type: response.headers.get("content-type") || "" });
-              current2.throwIfAborted();
-              if (!["image/png", "image/jpeg", "image/webp"].includes(blob.type) || blob.size > 5 * 1024 * 1024) throw new FeedbackError("invalid_image", "\u56FE\u7247\u54CD\u5E94\u65E0\u6548\u3002");
-              return blob;
-            }, signal);
-          },
-          reports: (offset = 0, signal) => request("/weekly-reports?offset=" + offset + "&limit=10", void 0, signal),
-          report: (id, signal) => request("/weekly-reports/" + encodeURIComponent(id), void 0, signal)
-        };
-        categoryLabels = { auto: "\u81EA\u52A8\uFF08\u516C\u5F00\u6458\u8981\u5173\u952E\u8BCD\u89C4\u5219\uFF09", product: "\u4EA7\u54C1\u95EE\u9898", bug: "\u6545\u969C\u7F3A\u9677", service: "\u670D\u52A1\u54A8\u8BE2", feature: "\u529F\u80FD\u5EFA\u8BAE", other: "\u5176\u4ED6" };
-        statusLabels = { new: "\u5F85\u5904\u7406", in_progress: "\u8DDF\u8FDB\u4E2D", resolved: "\u5DF2\u89E3\u51B3", deferred: "\u6682\u7F13", closed: "\u5DF2\u5173\u95ED" };
-        statusOptions = (extended = false) => Object.entries(statusLabels).filter(([value2]) => extended || !["deferred", "closed"].includes(value2));
-        appAiStateLabels = { ready: "\u5DF2\u6574\u7406", failed: "\u5931\u8D25", pending: "\u8FDB\u884C\u4E2D", stale: "\u5F85\u66F4\u65B0", unprocessed: "\u672A\u5F00\u59CB" };
-        appReviewStateLabels = { organized: "\u5DF2\u6574\u7406", pending: "\u5F85\u6574\u7406" };
       }
     });
 
@@ -17113,7 +17188,7 @@ window.__ModuleLoader__.load({
       return { lifecycle_version: issue.lifecycle_version, direct_workflow_version: issue.direct_workflow_version, id: issue.id, workflow_version: issue.workflow_version, handling_supported: issue.handling_supported, current_actor: issue.current_actor, viewer_scope: issue.viewer_scope, source: { source_hash: issue.source_hash }, handling: issue.handling };
     }
     function ManualFeedbackHandling({ issue, draftScope, onReload, onDirty, onIdentityLost, footerTarget, onBusy }) {
-      const [subject, setSubject] = (0, import_react15.useState)(() => manualHandlingSubject(issue)), [refreshError, setRefreshError] = (0, import_react15.useState)("");
+      const [subject, setSubject] = (0, import_react16.useState)(() => manualHandlingSubject(issue)), [refreshError, setRefreshError] = (0, import_react16.useState)("");
       async function refreshParent() {
         try {
           await onReload?.();
@@ -17126,7 +17201,7 @@ window.__ModuleLoader__.load({
           setRefreshError("\u5904\u7406\u5DF2\u4FDD\u5B58\uFF0C\u539F\u6587\u4E0E\u5217\u8868\u6682\u672A\u5237\u65B0\uFF0C\u8BF7\u91CD\u65B0\u8BFB\u53D6\u3002");
         }
       }
-      (0, import_react15.useEffect)(() => {
+      (0, import_react16.useEffect)(() => {
         setSubject(manualHandlingSubject(issue));
       }, [issue.id, issue.version, issue.handling, issue.source_hash]);
       return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(AppHandlingPanel, { readOnlyPresentation: true, actionsDisabled: issue.deleted === true, item: subject, scopeKey: draftScope, sourceNamespace: "manual", limits: { note: 2e3, resolution: 2e3, reason: 1e3 }, transport: manualHandlingTransport, footerTarget, onBusy, onDirty, onIdentityLost, onItem: (value2) => {
@@ -17151,13 +17226,13 @@ window.__ModuleLoader__.load({
         onLatest({ ...issue, source_hash: next.source.source_hash, handling: h, status: h.status, priority: h.priority, assignee: h.assignee, version: h.version, resolution: h.resolution, resolved_at: h.resolved_at, closed_at: h.closed_at }, baseHash, scopeKey);
       }, onRefresh, onMessage, onIdentityLost });
     }
-    var import_react15, manualHandlingTransport;
+    var import_react16, manualHandlingTransport;
     var init_ManualFeedbackHandling = __esm({
       "../../page_design/frontend/src/feedback/ManualFeedbackHandling.tsx"() {
         init_FeedbackDirectHandling();
         init_AppInlineHandling();
         init_appHandlingTypes();
-        import_react15 = require("react");
+        import_react16 = require("react");
         init_AppHandlingPanel();
         init_feedbackApi();
         init_serverAppFeedbackApi();
@@ -17189,9 +17264,9 @@ window.__ModuleLoader__.load({
       return issue.source === "mobile_app" && !issue.withdrawn && issue.app_review?.state !== "organized" && issue.app_ai?.state === "failed" && issue.app_ai.can_retry === true && Number.isSafeInteger(issue.version) && Number(issue.version) > 0;
     }
     function FeedbackAppRetry({ selected = [], enabled = false, nextRetryAt, onUpdated, onFilter }) {
-      const [busy, setBusy] = (0, import_react16.useState)(false), [uncertain, setUncertain] = (0, import_react16.useState)(false), [message, setMessage] = (0, import_react16.useState)(""), [now, setNow] = (0, import_react16.useState)(() => Date.now() / 1e3);
-      const lock = (0, import_react16.useRef)(false), alive = (0, import_react16.useRef)(true), submitted = (0, import_react16.useRef)([]);
-      (0, import_react16.useEffect)(() => {
+      const [busy, setBusy] = (0, import_react17.useState)(false), [uncertain, setUncertain] = (0, import_react17.useState)(false), [message, setMessage] = (0, import_react17.useState)(""), [now, setNow] = (0, import_react17.useState)(() => Date.now() / 1e3);
+      const lock = (0, import_react17.useRef)(false), alive = (0, import_react17.useRef)(true), submitted = (0, import_react17.useRef)([]);
+      (0, import_react17.useEffect)(() => {
         alive.current = true;
         const timer = setInterval(() => setNow(Date.now() / 1e3), 3e4);
         return () => {
@@ -17236,10 +17311,10 @@ window.__ModuleLoader__.load({
       }
       return /* @__PURE__ */ React.createElement("section", { className: "fb-app-retry", "aria-label": "\u91CD\u8BD5\u5931\u8D25\u53CD\u9988" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("strong", null, "\u5931\u8D25\u53CD\u9988\u91CD\u8BD5"), /* @__PURE__ */ React.createElement("small", null, cooldown ? `\u670D\u52A1\u6682\u7F13\u91CD\u8BD5\uFF0C${new Date(nextRetryAt * 1e3).toLocaleTimeString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false })} \u540E\u53EF\u91CD\u8BD5` : "\u4EC5\u5904\u7406\u52FE\u9009\u7684\u5931\u8D25\u53CD\u9988\uFF0C\u6BCF\u6B21\u6700\u591A 5 \u6761\uFF1B\u4E0D\u4F1A\u81EA\u52A8\u91CD\u8BD5\u3002")), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", onClick: () => onFilter({ app_ai_state: "failed", app_review_state: "", sort: "feedback_date_desc" }) }, "\u67E5\u770B\u5931\u8D25\u53CD\u9988"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: busy || !uncertain && (!valid || cooldown), onClick: () => void run() }, busy ? "\u5904\u7406\u4E2D\u2026" : uncertain ? "\u5237\u65B0\u7ED3\u679C" : `\u91CD\u8BD5\u5DF2\u9009${eligible.length ? " " + eligible.length + " \u6761" : ""}`), selected.length > 5 && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u6BCF\u6B21\u6700\u591A\u52FE\u9009 5 \u6761\u3002"), message && /* @__PURE__ */ React.createElement("p", { className: "fb-muted", role: "status" }, message));
     }
-    var import_react16;
+    var import_react17;
     var init_FeedbackAppRetry = __esm({
       "../../page_design/frontend/src/feedback/FeedbackAppRetry.tsx"() {
-        import_react16 = require("react");
+        import_react17 = require("react");
         init_feedbackApi();
       }
     });
@@ -17265,9 +17340,9 @@ window.__ModuleLoader__.load({
       return issue.source === "mobile_app" && !issue.withdrawn && issue.app_review?.state !== "organized" && Number.isSafeInteger(issue.version) && Number(issue.version) > 0 && (retry ? issue.app_ai?.state === "failed" && issue.app_ai.can_retry === true : !issue.app_ai || issue.app_ai.state === "not_attempted" || issue.app_ai.state === "stale" && issue.app_ai.can_retry === true);
     }
     function FeedbackAppAiActions({ filters: filters2, selected = [], canManage, supported = false, canRun = false, onUpdated }) {
-      const [phase, setPhase] = (0, import_react17.useState)("idle"), [results, setResults] = (0, import_react17.useState)([]), [error, setError] = (0, import_react17.useState)(""), [retried, setRetried] = (0, import_react17.useState)(false);
-      const alive = (0, import_react17.useRef)(true), lock = (0, import_react17.useRef)(false), control = (0, import_react17.useRef)(), batch = (0, import_react17.useRef)([]);
-      (0, import_react17.useEffect)(() => {
+      const [phase, setPhase] = (0, import_react18.useState)("idle"), [results, setResults] = (0, import_react18.useState)([]), [error, setError] = (0, import_react18.useState)(""), [retried, setRetried] = (0, import_react18.useState)(false);
+      const alive = (0, import_react18.useRef)(true), lock = (0, import_react18.useRef)(false), control = (0, import_react18.useRef)(), batch = (0, import_react18.useRef)([]);
+      (0, import_react18.useEffect)(() => {
         alive.current = true;
         return () => {
           alive.current = false;
@@ -17356,10 +17431,10 @@ window.__ModuleLoader__.load({
       const retryable = !retried && results.some((item) => eligibleAppAi(item, true));
       return /* @__PURE__ */ React.createElement("section", { className: "fb-app-ai-actions", "aria-label": "App AI \u6574\u7406" }, /* @__PURE__ */ React.createElement("div", { className: "fb-app-ai-main" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("strong", null, "AI \u5206\u7C7B\u4E0E\u5F52\u7EB3"), /* @__PURE__ */ React.createElement("small", null, selected.length ? `\u5DF2\u9009 ${selected.length} \u6761\uFF0C\u672C\u6279\u6700\u591A 5 \u6761` : "\u6309\u5F53\u524D\u8303\u56F4\u8BFB\u53D6\uFF0C\u5355\u6279\u6700\u591A 5 \u6761")), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button primary", disabled: busy || !supported || !canRun, onClick: () => void run() }, phase === "preparing" ? "\u8BFB\u53D6\u8BB0\u5F55\u4E2D\u2026" : phase === "running" ? `\u6B63\u5728\u6574\u7406 ${batch.current.length} \u6761\u2026` : phase === "uncertain" ? "\u8BFB\u53D6\u6574\u7406\u72B6\u6001" : "AI \u6574\u7406")), !supported || !canRun ? /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u5F53\u524D\u670D\u52A1\u5C1A\u672A\u542F\u7528 App AI \u6574\u7406") : null, results.length > 0 && phase !== "running" && /* @__PURE__ */ React.createElement("div", { className: "fb-app-ai-result", role: "status" }, /* @__PURE__ */ React.createElement("span", null, phase === "uncertain" ? "\u5DF2\u6709\u6574\u7406\u8BF7\u6C42\uFF0C\u7B49\u5F85\u7ED3\u679C" : `AI \u6574\u7406\u5B8C\u6210 ${done} \u6761 \xB7 \u5931\u8D25 ${failed} \u6761${confirm ? " \xB7 \u7C7B\u578B\u5F85\u786E\u8BA4 " + confirm + " \u6761" : ""}`), retryable && phase === "done" && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: () => void run(true) }, "\u91CD\u8BD5\u5931\u8D25\u9879")), error && /* @__PURE__ */ React.createElement("p", { className: "fb-error", role: "alert" }, error));
     }
-    var import_react17;
+    var import_react18;
     var init_FeedbackAppAiActions = __esm({
       "../../page_design/frontend/src/feedback/FeedbackAppAiActions.tsx"() {
-        import_react17 = require("react");
+        import_react18 = require("react");
         init_feedbackApi();
       }
     });
@@ -17383,7 +17458,7 @@ window.__ModuleLoader__.load({
       return value2 === "today" ? { range: "custom", date_from: day3, date_to: day3, week: "" } : value2 === "month" ? { range: "custom", date_from: day3.slice(0, 7) + "-01", date_to: day3, week: "" } : value2 === "custom" ? { range: "custom", week: "" } : { range: value2, date_from: "", date_to: "", week: "" };
     }
     function FeedbackFilterBar({ filters: filters2, query: query3, overview, options, people, structuredSupported, workflowSupported, v2, v3, manualOnly, onQuery, onApply, onClear }) {
-      const [expanded, setExpanded] = (0, import_react18.useState)(false), panelId = (0, import_react18.useId)(), toggle = (0, import_react18.useRef)(null), count3 = feedbackAdvancedCount(filters2), preset = feedbackDatePreset(filters2);
+      const [expanded, setExpanded] = (0, import_react19.useState)(false), panelId = (0, import_react19.useId)(), toggle = (0, import_react19.useRef)(null), count3 = feedbackAdvancedCount(filters2), preset = feedbackDatePreset(filters2);
       return /* @__PURE__ */ React.createElement("form", { className: "fb-filterbar", onSubmit: (event) => {
         event.preventDefault();
         onApply({ q: query3 });
@@ -17395,10 +17470,10 @@ window.__ModuleLoader__.load({
         }
       } }, /* @__PURE__ */ React.createElement("div", { className: "fb-filter-main" }, /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control fb-filter-search" }, /* @__PURE__ */ React.createElement("span", null, "\u641C\u7D22"), /* @__PURE__ */ React.createElement("input", { "aria-label": "\u641C\u7D22\u53CD\u9988", maxLength: 64, placeholder: "\u641C\u7D22\u53CD\u9988", value: query3, onChange: (e) => onQuery(e.target.value) })), /* @__PURE__ */ React.createElement("button", { className: "fb-button fb-search-submit", type: "submit" }, "\u641C\u7D22"), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u72B6\u6001"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u53CD\u9988\u72B6\u6001", value: filters2.status, onChange: (e) => onApply({ status: e.target.value, status_group: "" }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u72B6\u6001"), statusOptions(structuredSupported).map(([value2, label]) => /* @__PURE__ */ React.createElement("option", { key: value2, value: value2 }, label)))), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u578B\u53F7"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u4EA7\u54C1\u578B\u53F7\u7B5B\u9009", value: filters2.product || "", onChange: (e) => onApply({ product: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u578B\u53F7"), filters2.product && !overview.products.some((row) => row.product === filters2.product) && /* @__PURE__ */ React.createElement("option", null, filters2.product), overview.products.filter((row) => row.product).map((row) => /* @__PURE__ */ React.createElement("option", { key: row.product }, row.product)))), /* @__PURE__ */ React.createElement("button", { ref: toggle, className: "fb-button fb-more-toggle", type: "button", "aria-controls": panelId, "aria-expanded": expanded, onClick: () => setExpanded((value2) => !value2) }, "\u66F4\u591A\u7B5B\u9009", count3 ? "\uFF08" + count3 + "\uFF09" : ""), /* @__PURE__ */ React.createElement("button", { className: "fb-link fb-clear-filters", type: "button", onClick: onClear }, "\u6E05\u9664\u7B5B\u9009")), /* @__PURE__ */ React.createElement("fieldset", { id: panelId, className: "fb-more-filters", hidden: !expanded }, /* @__PURE__ */ React.createElement("legend", null, "\u66F4\u591A\u7B5B\u9009"), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u95EE\u9898\u7C7B\u578B"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u95EE\u9898\u7C7B\u578B\u7B5B\u9009", value: filters2.issue_type || "", disabled: !structuredSupported, onChange: (e) => onApply({ issue_type: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u7C7B\u578B"), filters2.issue_type && !(options?.issue_types || businessIssueTypes).includes(filters2.issue_type) && /* @__PURE__ */ React.createElement("option", null, filters2.issue_type), (options?.issue_types || businessIssueTypes).map((value2) => /* @__PURE__ */ React.createElement("option", { key: value2 }, value2)))), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u56FA\u4EF6\u7248\u672C"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u56FA\u4EF6\u7248\u672C\u7B5B\u9009", value: filters2.firmware_version || "", disabled: !structuredSupported, onChange: (e) => onApply({ firmware_version: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u56FA\u4EF6"), filters2.firmware_version && !overview.firmwares?.some((row) => row.firmware_version === filters2.firmware_version) && /* @__PURE__ */ React.createElement("option", null, filters2.firmware_version), overview.firmwares?.filter((row) => row.firmware_version).map((row) => /* @__PURE__ */ React.createElement("option", { key: row.firmware_version }, row.firmware_version)))), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u95EE\u9898\u6A21\u5757"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u95EE\u9898\u6A21\u5757\u7B5B\u9009", value: filters2.module || "", disabled: !workflowSupported, onChange: (e) => onApply({ module: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u6A21\u5757"), filters2.module && !overview.modules?.some((row) => row.module === filters2.module) && /* @__PURE__ */ React.createElement("option", null, filters2.module), overview.modules?.filter((row) => row.module).map((row) => /* @__PURE__ */ React.createElement("option", { key: row.module }, row.module)))), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u53CD\u9988\u4EBA"), overview.legacy_reporters ? /* @__PURE__ */ React.createElement("select", { "aria-label": "\u9500\u552E\u53CD\u9988\u4EBA\u7B5B\u9009", value: filters2.reporter_label || "", onChange: (e) => onApply({ reporter_label: e.target.value, reporter_id: "" }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u53CD\u9988\u4EBA"), filters2.reporter_label && !overview.legacy_reporters.some((row) => row.reporter_label === filters2.reporter_label) && /* @__PURE__ */ React.createElement("option", null, filters2.reporter_label), overview.legacy_reporters.map((row) => /* @__PURE__ */ React.createElement("option", { key: row.reporter_label }, row.reporter_label))) : /* @__PURE__ */ React.createElement("select", { "aria-label": "\u53CD\u9988\u4EBA\u7B5B\u9009", value: filters2.reporter_id || "", disabled: !structuredSupported, onChange: (e) => onApply({ reporter_id: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u53CD\u9988\u4EBA"), overview.reporters?.map((row) => /* @__PURE__ */ React.createElement("option", { key: row.reporter.id, value: row.reporter.id }, row.reporter.display_name || row.reporter.username)))), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, filters2.source_group === "mobile_app" ? "App \u7528\u6237 UID" : "UID"), /* @__PURE__ */ React.createElement("input", { "aria-label": "UID", maxLength: 80, value: (filters2.source_group === "mobile_app" ? filters2.app_userid : filters2.user_uid) || "", disabled: !structuredSupported, onChange: (e) => onApply(filters2.source_group === "mobile_app" ? { app_userid: e.target.value } : { user_uid: e.target.value }), placeholder: "\u5B8C\u6574 UID" })), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u5BA2\u6237\u7B49\u7EA7"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u5BA2\u6237\u7B49\u7EA7\u7B5B\u9009", value: filters2.customer_tier || "", disabled: !structuredSupported, onChange: (e) => onApply({ customer_tier: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u5BA2\u6237\u7B49\u7EA7"), filters2.customer_tier && !options?.customer_tiers.includes(filters2.customer_tier) && /* @__PURE__ */ React.createElement("option", null, filters2.customer_tier), options?.customer_tiers.map((value2) => /* @__PURE__ */ React.createElement("option", { key: value2 }, value2)))), v2 && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u4F18\u5148\u7EA7"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u4F18\u5148\u7EA7\u7B5B\u9009", value: filters2.priority || "", onChange: (e) => onApply({ priority: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u4F18\u5148\u7EA7"), /* @__PURE__ */ React.createElement("option", { value: "high" }, "P0 / P1"), ["P0", "P1", "P2", "P3"].map((value2) => /* @__PURE__ */ React.createElement("option", { key: value2 }, value2)))), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u8D1F\u8D23\u4EBA"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u8D1F\u8D23\u4EBA\u7B5B\u9009", value: filters2.assignee_id || "", onChange: (e) => onApply({ assignee_id: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u8D1F\u8D23\u4EBA"), /* @__PURE__ */ React.createElement("option", { value: "unassigned" }, "\u672A\u5206\u914D"), people.map((person) => /* @__PURE__ */ React.createElement("option", { key: person.id, value: person.id }, person.display_name || person.username)))), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u8BB0\u5F55\u8303\u56F4"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u8BB0\u5F55\u8303\u56F4", value: filters2.view || "all", onChange: (e) => onApply({ view: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "all" }, "\u672A\u5F52\u6863\u8BB0\u5F55"), /* @__PURE__ */ React.createElement("option", { value: "mine" }, "\u6211\u63D0\u4EA4\u7684"), /* @__PURE__ */ React.createElement("option", { value: "assigned" }, "\u5206\u914D\u7ED9\u6211"), /* @__PURE__ */ React.createElement("option", { value: "archived" }, "\u5DF2\u5F52\u6863"), manualOnly && overview.deletion_version === 1 && overview.deletion_supported === true && overview.can_view_deleted === true ? /* @__PURE__ */ React.createElement("option", { value: "deleted" }, "\u5DF2\u5220\u9664") : filters2.view === "deleted" ? /* @__PURE__ */ React.createElement("option", { value: "deleted", disabled: true }, "\u5DF2\u5220\u9664\uFF08\u4E0D\u53EF\u7528\uFF09") : null, v3 && /* @__PURE__ */ React.createElement("option", { value: "withdrawn" }, "\u5DF2\u64A4\u56DE")))), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u65F6\u95F4\u53E3\u5F84"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u65F6\u95F4\u53E3\u5F84", value: filters2.date_basis || "feedback", disabled: !structuredSupported || filters2.source_group === "mobile_app", onChange: (e) => onApply({ date_basis: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "feedback" }, "\u539F\u53CD\u9988\u65E5\u671F"), /* @__PURE__ */ React.createElement("option", { value: "created" }, "\u7EB3\u5165\u65E5\u671F"))), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u6392\u5E8F"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u5217\u8868\u6392\u5E8F", value: filters2.sort || "feedback_date_desc", disabled: !workflowSupported, onChange: (e) => onApply({ sort: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "feedback_date_desc" }, "\u53CD\u9988\u65E5\u671F\uFF1A\u6700\u65B0\u5728\u524D"), /* @__PURE__ */ React.createElement("option", { value: "feedback_date_asc" }, "\u53CD\u9988\u65E5\u671F\uFF1A\u6700\u65E9\u5728\u524D"), /* @__PURE__ */ React.createElement("option", { value: "priority_asc" }, "\u4F18\u5148\u7EA7\uFF1AP0\u5728\u524D"), /* @__PURE__ */ React.createElement("option", { value: "updated_at_desc" }, "\u6700\u8FD1\u66F4\u65B0"))), (!manualOnly || filters2.category) && /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u53CD\u9988\u5206\u7C7B"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u53CD\u9988\u5206\u7C7B", value: filters2.category || "", onChange: (e) => onApply({ category: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u5206\u7C7B"), Object.entries(categoryLabels).filter(([key]) => key !== "auto").map(([key, label]) => /* @__PURE__ */ React.createElement("option", { value: key, key }, label))))));
     }
-    var import_react18, advancedFeedbackKeys;
+    var import_react19, advancedFeedbackKeys;
     var init_FeedbackFilterBar = __esm({
       "../../page_design/frontend/src/feedback/FeedbackFilterBar.tsx"() {
-        import_react18 = require("react");
+        import_react19 = require("react");
         init_feedbackApi();
         advancedFeedbackKeys = ["app_userid", "issue_type", "firmware_version", "module", "reporter_label", "reporter_id", "user_uid", "customer_tier", "priority", "assignee_id", "category"];
       }
@@ -17446,10 +17521,10 @@ window.__ModuleLoader__.load({
       return results;
     }
     function useManualPendingPreviews(overview, filters2, enabled = true) {
-      const rows = overview.handling?.top_pending || [], base = rows.slice(0, 5).map((row) => manualPendingPreview(row)), scope2 = overview.viewer_scope || "", key = JSON.stringify([enabled, scope2, overview.draft_scope, overview.current_user?.id, filters2, rows.map((row) => [row.id, row.version, row.handling?.version, row.title, row.summary])]), currentKey = (0, import_react19.useRef)(key);
+      const rows = overview.handling?.top_pending || [], base = rows.slice(0, 5).map((row) => manualPendingPreview(row)), scope2 = overview.viewer_scope || "", key = JSON.stringify([enabled, scope2, overview.draft_scope, overview.current_user?.id, filters2, rows.map((row) => [row.id, row.version, row.handling?.version, row.title, row.summary])]), currentKey = (0, import_react20.useRef)(key);
       currentKey.current = key;
-      const [state, setState] = (0, import_react19.useState)({ key: "", rows: [] });
-      (0, import_react19.useEffect)(() => {
+      const [state, setState] = (0, import_react20.useState)({ key: "", rows: [] });
+      (0, import_react20.useEffect)(() => {
         const control = new AbortController();
         let active = true;
         setState({ key, rows: base });
@@ -17469,10 +17544,10 @@ window.__ModuleLoader__.load({
       }, [key]);
       return state.key === key ? state.rows : base;
     }
-    var import_react19;
+    var import_react20;
     var init_manualPendingPreviews = __esm({
       "../../page_design/frontend/src/feedback/manualPendingPreviews.ts"() {
-        import_react19 = require("react");
+        import_react20 = require("react");
         init_feedbackApi();
       }
     });
@@ -17499,7 +17574,7 @@ window.__ModuleLoader__.load({
       return key === "Home" ? 0 : key === "End" ? feedbackDistributionTabs.length - 1 : key === "ArrowRight" ? (index + 1) % feedbackDistributionTabs.length : key === "ArrowLeft" ? (index + feedbackDistributionTabs.length - 1) % feedbackDistributionTabs.length : index;
     }
     function FeedbackDistributionCard({ overview, manualOnly = false, loading = false, activeFilters = {}, onFilter }) {
-      const [tab, setTab] = (0, import_react20.useState)("models"), id = (0, import_react20.useId)(), buttons = (0, import_react20.useRef)([]);
+      const [tab, setTab] = (0, import_react21.useState)("models"), id = (0, import_react21.useId)(), buttons = (0, import_react21.useRef)([]);
       const uidRows = overview.top_uids?.filter((row) => !manualOnly || row.namespace === "manual_uid");
       const groups = { models: overview.products, uids: uidRows, modules: overview.modules, firmwares: overview.firmwares }, rows = groups[tab], groupCount = rows?.length;
       const choose = (index, focus = false) => {
@@ -17523,10 +17598,10 @@ window.__ModuleLoader__.load({
     function DistributionEmpty({ loading, text }) {
       return /* @__PURE__ */ React.createElement("div", { className: "fb-distribution-empty", role: "status" }, /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true" }, "\u2014"), /* @__PURE__ */ React.createElement("p", null, loading ? "\u6B63\u5728\u52A0\u8F7D\u5206\u5E03\u2026" : text));
     }
-    var import_react20, feedbackDistributionTabs;
+    var import_react21, feedbackDistributionTabs;
     var init_FeedbackDistributionCard = __esm({
       "../../page_design/frontend/src/feedback/FeedbackDistributionCard.tsx"() {
-        import_react20 = require("react");
+        import_react21 = require("react");
         feedbackDistributionTabs = [["models", "\u578B\u53F7"], ["uids", "\u9AD8\u9891 UID"], ["modules", "\u6A21\u5757"], ["firmwares", "\u56FA\u4EF6"]];
       }
     });
@@ -17539,12 +17614,12 @@ window.__ModuleLoader__.load({
       return { source_session_expired: "\u6570\u636E\u5E93\u4F1A\u8BDD\u5DF2\u8FC7\u671F\uFF0C\u8BF7\u91CD\u65B0\u767B\u5F55\u540E\u91CD\u8BD5\u3002", source_forbidden: "\u5F53\u524D\u8D26\u53F7\u6CA1\u6709\u8BFB\u53D6\u6570\u636E\u5E93\u53CD\u9988\u7684\u6743\u9650\u3002", source_query_rejected: "\u6570\u636E\u5E93\u62D2\u7EDD\u4E86\u53CD\u9988\u67E5\u8BE2\uFF0C\u8BF7\u68C0\u67E5\u67E5\u8BE2\u6743\u9650\u3002", source_unavailable: "\u6570\u636E\u5E93\u670D\u52A1\u6682\u4E0D\u53EF\u7528\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002", source_read_failed: "\u6682\u65F6\u65E0\u6CD5\u8FDE\u63A5\u6570\u636E\u5E93\uFF0C\u5DF2\u4FDD\u7559\u4E0A\u6B21\u540C\u6B65\u7684\u6570\u636E\u3002" }[code || ""] || "\u540C\u6B65\u672A\u5B8C\u6210\uFF0C\u5DF2\u4FDD\u7559\u4E0A\u6B21\u6570\u636E\u3002";
     }
     function FeedbackSyncStatus({ sync, loading = false, canManage = false, local = false, onUpdated }) {
-      const [current2, setCurrent] = (0, import_react21.useState)(sync), [busy, setBusy] = (0, import_react21.useState)(false), [error, setError] = (0, import_react21.useState)(""), [uncertain, setUncertain] = (0, import_react21.useState)(false);
-      const control = (0, import_react21.useRef)(), alive = (0, import_react21.useRef)(true), epoch = (0, import_react21.useRef)(0), submitting = (0, import_react21.useRef)(false);
-      (0, import_react21.useEffect)(() => {
+      const [current2, setCurrent] = (0, import_react22.useState)(sync), [busy, setBusy] = (0, import_react22.useState)(false), [error, setError] = (0, import_react22.useState)(""), [uncertain, setUncertain] = (0, import_react22.useState)(false);
+      const control = (0, import_react22.useRef)(), alive = (0, import_react22.useRef)(true), epoch = (0, import_react22.useRef)(0), submitting = (0, import_react22.useRef)(false);
+      (0, import_react22.useEffect)(() => {
         setCurrent(sync);
       }, [sync]);
-      (0, import_react21.useEffect)(() => {
+      (0, import_react22.useEffect)(() => {
         alive.current = true;
         return () => {
           alive.current = false;
@@ -17553,7 +17628,7 @@ window.__ModuleLoader__.load({
         };
       }, []);
       const supported = current2?.supported === true, allowed = supported && sync?.supported === true && sync.can_sync === true && current2?.can_sync === true;
-      (0, import_react21.useEffect)(() => {
+      (0, import_react22.useEffect)(() => {
         if (!allowed || current2?.state !== "running") return;
         const controller = new AbortController();
         let pending = false;
@@ -17625,10 +17700,10 @@ window.__ModuleLoader__.load({
     function FeedbackSourceDistribution({ overview, onFilter }) {
       return /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-source-overview" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h2", null, "\u53CD\u9988\u6765\u6E90"), /* @__PURE__ */ React.createElement("small", null, "\u5F53\u524D\u7B5B\u9009\u8303\u56F4\u7684 Somnus \u8BB0\u5F55")), /* @__PURE__ */ React.createElement("div", { className: "fb-source-cards" }, sourceGroupCounts(overview.sources).map((row) => /* @__PURE__ */ React.createElement("button", { key: row.source_group, disabled: row.count === void 0, onClick: () => onFilter(row.source_group) }, /* @__PURE__ */ React.createElement("span", null, sourceGroupLabels[row.source_group]), /* @__PURE__ */ React.createElement("strong", null, row.count ?? "\u2014")))), /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "App\u53CD\u9988\u6765\u81EA\u670D\u52A1\u5668\u81EA\u52A8\u540C\u6B65\uFF1B\u4EBA\u5DE5\u53CD\u9988\u5305\u62EC\u539F\u6709\u6587\u672C / \u804A\u5929\u5BFC\u5165\u3002\u6570\u91CF\u6309\u5DF2\u8FDB\u5165 Somnus \u7684\u8BB0\u5F55\u8BA1\u6570\uFF0C\u4E0D\u80FD\u4EC5\u51ED 0 \u6761\u5224\u65AD\u540C\u6B65\u6210\u529F\u3002"));
     }
-    var import_react21, stateLabels;
+    var import_react22, stateLabels;
     var init_FeedbackSyncStatus = __esm({
       "../../page_design/frontend/src/feedback/FeedbackSyncStatus.tsx"() {
-        import_react21 = require("react");
+        import_react22 = require("react");
         init_feedbackApi();
         stateLabels = { not_configured: "App \u6765\u6E90\u672A\u914D\u7F6E", never_synced: "\u7B49\u5F85\u9996\u6B21\u540C\u6B65", running: "App \u53CD\u9988\u540C\u6B65\u4E2D", success: "App \u53CD\u9988\u5DF2\u540C\u6B65", failed: "App \u53CD\u9988\u540C\u6B65\u672A\u5B8C\u6210" };
       }
@@ -17637,7 +17712,7 @@ window.__ModuleLoader__.load({
     // ../../page_design/frontend/src/feedback/FeedbackTrackerDashboard.tsx
     function FeedbackTrackerDashboard({ overview, onFilter, onTrend, onIssue, dateBasis = "created", manualOnly = false, dateFrom, dateTo, initialChartsOpen = true, loading = false, activeFilters = {} }) {
       const pendingPreviews = useManualPendingPreviews(overview, activeFilters, !loading);
-      const [chartsOpen, setChartsOpen] = (0, import_react22.useState)(initialChartsOpen);
+      const [chartsOpen, setChartsOpen] = (0, import_react23.useState)(initialChartsOpen);
       const c = overview.counts, w = overview.workflow, types = overview.issue_types;
       const trend = overview.recent14_trend, max = Math.max(1, ...(trend || []).map((row) => row.count));
       const h = overview.workflow_version === 1 && overview.handling_supported ? overview.handling : void 0;
@@ -17673,13 +17748,13 @@ window.__ModuleLoader__.load({
       const from = new Date(Date.parse(today2 + "T00:00:00Z") - 6 * 864e5).toISOString().slice(0, 10), start = dateFrom && dateFrom > from ? dateFrom : from, end = dateTo && dateTo < today2 ? dateTo : today2;
       return { from: start, to: end, empty: start > end };
     }
-    var import_react22, colors;
+    var import_react23, colors;
     var init_FeedbackTrackerDashboard = __esm({
       "../../page_design/frontend/src/feedback/FeedbackTrackerDashboard.tsx"() {
         init_manualPendingPreviews();
         init_AppHandlingOverview();
         init_appHandlingTypes();
-        import_react22 = require("react");
+        import_react23 = require("react");
         init_FeedbackDistributionCard();
         init_feedbackApi();
         init_FeedbackSyncStatus();
@@ -17816,6 +17891,17 @@ window.__ModuleLoader__.load({
       }
     });
 
+    // ../../page_design/frontend/src/feedback/FeedbackOptionsNotice.tsx
+    function FeedbackOptionsNotice({ options, loading, error, canManage, disabled, onRetry, onManage }) {
+      const empty3 = options ? Object.keys(feedbackOptionLabels).filter((key) => !options[key].length) : [];
+      return /* @__PURE__ */ React.createElement("section", { className: "fb-options-notice", "aria-label": "\u5E38\u7528\u9009\u9879\u72B6\u6001" }, /* @__PURE__ */ React.createElement("div", { role: error ? "alert" : "status" }, loading ? /* @__PURE__ */ React.createElement("p", null, "\u6B63\u5728\u8BFB\u53D6\u5E38\u7528\u9009\u9879\uFF0C\u6B63\u6587\u4E0E\u622A\u56FE\u4F1A\u4FDD\u7559\u3002") : error ? /* @__PURE__ */ React.createElement("p", null, "\u5E38\u7528\u9009\u9879\u672A\u80FD\u8BFB\u53D6\uFF1A", error) : !options ? /* @__PURE__ */ React.createElement("p", null, "\u5E38\u7528\u9009\u9879\u5C1A\u672A\u5C31\u7EEA\uFF0C\u8BF7\u91CD\u65B0\u8BFB\u53D6\uFF1B\u670D\u52A1\u672A\u542F\u7528\u65F6\u8BF7\u8054\u7CFB\u7BA1\u7406\u5458\u3002") : empty3.length ? /* @__PURE__ */ React.createElement("p", null, "\u5C1A\u672A\u914D\u7F6E\uFF1A", empty3.map((key) => feedbackOptionLabels[key]).join("\u3001"), "\u3002", empty3.includes("issue_types") ? "\u95EE\u9898\u7C7B\u578B\u4E3A\u5FC5\u586B\uFF0C\u914D\u7F6E\u540E\u624D\u80FD\u63D0\u4EA4\u3002" : "\u8FD9\u4E9B\u9009\u586B\u9879\u53EF\u4EE5\u7559\u7A7A\u3002", !canManage ? "\u8BF7\u8054\u7CFB\u7BA1\u7406\u5458\u914D\u7F6E\u9700\u8981\u7684\u9009\u9879\u3002" : "") : /* @__PURE__ */ React.createElement("p", null, "\u9009\u9879\u6765\u81EA\u56E2\u961F\u914D\u7F6E\uFF1B\u95EE\u9898\u7C7B\u578B\u5FC5\u586B\uFF0C\u5176\u4F59\u53EF\u7559\u7A7A\u3002")), /* @__PURE__ */ React.createElement("div", null, onRetry && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", disabled: loading || disabled, onClick: () => void onRetry() }, "\u91CD\u65B0\u8BFB\u53D6\u9009\u9879"), canManage && onManage && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: disabled || loading, onClick: onManage }, "\u914D\u7F6E\u5E38\u7528\u9009\u9879")));
+    }
+    var init_FeedbackOptionsNotice = __esm({
+      "../../page_design/frontend/src/feedback/FeedbackOptionsNotice.tsx"() {
+        init_feedbackOptionsState();
+      }
+    });
+
     // ../../page_design/frontend/src/feedback/FeedbackTrackerFields.tsx
     function emptyStructuredFeedback() {
       const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(/* @__PURE__ */ new Date());
@@ -17842,7 +17928,7 @@ window.__ModuleLoader__.load({
     }
     function FeedbackChoice({ label, value: value2, choices, legacyValue, disabled, onChange, required = false }) {
       const historical = legacyValue && !choices?.includes(legacyValue) ? legacyValue : void 0;
-      return /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, label, /* @__PURE__ */ React.createElement("select", { "aria-label": label, value: value2, disabled: disabled || !choices, onChange: (e) => onChange(e.target.value) }, /* @__PURE__ */ React.createElement("option", { value: "", disabled: required }, required ? "\u8BF7\u9009\u62E9" : "\u672A\u9009\u62E9\uFF08\u53EF\u7559\u7A7A\uFF09"), value2 && choices && !choices.includes(value2) && value2 !== historical && /* @__PURE__ */ React.createElement("option", { value: value2, disabled: true }, value2, "\uFF08\u5DF2\u505C\u7528\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9\uFF09"), historical && /* @__PURE__ */ React.createElement("option", { value: historical }, historical, "\uFF08\u5386\u53F2\u503C\uFF09"), choices?.map((item) => /* @__PURE__ */ React.createElement("option", { key: item, value: item }, item))), !choices && /* @__PURE__ */ React.createElement("small", null, "\u5E38\u7528\u9009\u9879\u5C1A\u672A\u52A0\u8F7D"));
+      return /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, label, /* @__PURE__ */ React.createElement("select", { "aria-label": label, value: value2, required, disabled: disabled || !choices || !choices.length && !value2 && !historical, onChange: (e) => onChange(e.target.value) }, /* @__PURE__ */ React.createElement("option", { value: "", disabled: required }, !choices ? "\u6B63\u5728\u8BFB\u53D6\u9009\u9879" : !choices.length ? required ? "\u7BA1\u7406\u5458\u5C1A\u672A\u914D\u7F6E" : "\u672A\u914D\u7F6E\uFF08\u53EF\u7559\u7A7A\uFF09" : required ? "\u8BF7\u9009\u62E9\uFF08\u5FC5\u586B\uFF09" : "\u672A\u9009\u62E9\uFF08\u53EF\u7559\u7A7A\uFF09"), value2 && choices && !choices.includes(value2) && value2 !== historical && /* @__PURE__ */ React.createElement("option", { value: value2, disabled: true }, value2, "\uFF08\u5DF2\u505C\u7528\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9\uFF09"), historical && /* @__PURE__ */ React.createElement("option", { value: historical }, historical, "\uFF08\u5386\u53F2\u503C\uFF09"), choices?.map((item) => /* @__PURE__ */ React.createElement("option", { key: item, value: item }, item))), !choices && /* @__PURE__ */ React.createElement("small", null, "\u8BF7\u5728\u4E0A\u65B9\u8BFB\u53D6\u5E38\u7528\u9009\u9879"), choices?.length === 0 && /* @__PURE__ */ React.createElement("small", null, required ? "\u8BF7\u8054\u7CFB\u7BA1\u7406\u5458\u914D\u7F6E\u95EE\u9898\u7C7B\u578B" : "\u9009\u586B\uFF0C\u53EF\u7559\u7A7A\uFF1B\u7531\u7BA1\u7406\u5458\u914D\u7F6E"));
     }
     function FeedbackTrackerFields({ value: value2, reporter, product, notes, resolution, disabled, onChange, onProduct, onNotes, onResolution, options }) {
       const set = (key, next) => onChange({ ...value2, [key]: next });
@@ -18062,12 +18148,12 @@ window.__ModuleLoader__.load({
 
     // ../../page_design/frontend/src/feedback/useFeedbackDraft.tsx
     function useFeedbackDraft({ scope: scope2, key, value: value2, empty: empty3, onRestore, onDiscard, beforeDiscard, discardDescription }) {
-      const [candidate, setCandidate] = (0, import_react23.useState)(), [ready, setReady] = (0, import_react23.useState)(false), [error, setError] = (0, import_react23.useState)(""), [saved, setSaved] = (0, import_react23.useState)(false), [busy, setBusy] = (0, import_react23.useState)(false), [bad, setBad] = (0, import_react23.useState)(false);
-      const live = (0, import_react23.useRef)(true), identity = (0, import_react23.useRef)(""), generation = (0, import_react23.useRef)(0), serial = (0, import_react23.useRef)(Promise.resolve()), current2 = (0, import_react23.useRef)(value2), accepted = (0, import_react23.useRef)(false), emptyRef = (0, import_react23.useRef)(empty3), clearedFingerprint = (0, import_react23.useRef)();
+      const [candidate, setCandidate] = (0, import_react24.useState)(), [ready, setReady] = (0, import_react24.useState)(false), [error, setError] = (0, import_react24.useState)(""), [saved, setSaved] = (0, import_react24.useState)(false), [busy, setBusy] = (0, import_react24.useState)(false), [bad, setBad] = (0, import_react24.useState)(false);
+      const live = (0, import_react24.useRef)(true), identity = (0, import_react24.useRef)(""), generation = (0, import_react24.useRef)(0), serial = (0, import_react24.useRef)(Promise.resolve()), current2 = (0, import_react24.useRef)(value2), accepted = (0, import_react24.useRef)(false), emptyRef = (0, import_react24.useRef)(empty3), clearedFingerprint = (0, import_react24.useRef)();
       current2.current = value2;
       emptyRef.current = empty3;
       const confirm = useActionConfirmation(scope2 + ":" + key);
-      const discardLock = (0, import_react23.useRef)(false);
+      const discardLock = (0, import_react24.useRef)(false);
       const name = scope2 + ":" + key;
       if (identity.current !== name) {
         identity.current = name;
@@ -18086,7 +18172,7 @@ window.__ModuleLoader__.load({
         serial.current = task;
         return task;
       }
-      (0, import_react23.useEffect)(() => {
+      (0, import_react24.useEffect)(() => {
         live.current = true;
         const isCurrent = guard();
         setReady(false);
@@ -18132,7 +18218,7 @@ window.__ModuleLoader__.load({
         setSaved(true);
         setError("");
       }
-      (0, import_react23.useEffect)(() => {
+      (0, import_react24.useEffect)(() => {
         if (!ready || !accepted.current) return;
         setSaved(false);
         const isCurrent = guard(), snapshot = value2;
@@ -18144,7 +18230,7 @@ window.__ModuleLoader__.load({
         }, 350);
         return () => clearTimeout(timer);
       }, [fingerprint, empty3, ready, scope2, key]);
-      (0, import_react23.useEffect)(() => () => {
+      (0, import_react24.useEffect)(() => () => {
         if (accepted.current && validDraftScope(scope2) && JSON.stringify(current2.current, (_key, item) => typeof Blob !== "undefined" && item instanceof Blob ? { bytes: item.size, type: item.type, name: item.name } : item) !== clearedFingerprint.current) {
           const snapshot = current2.current, wasEmpty = emptyRef.current;
           void enqueue(() => wasEmpty ? deleteLocalFeedbackDraft(scope2, key) : saveLocalFeedbackDraft(scope2, key, snapshot)).catch(() => {
@@ -18245,11 +18331,11 @@ window.__ModuleLoader__.load({
       const notice = candidate || bad ? /* @__PURE__ */ React.createElement("section", { className: "fb-notice", role: "status" }, /* @__PURE__ */ React.createElement("strong", null, candidate ? "\u53D1\u73B0\u4E0A\u6B21\u672A\u5B8C\u6210\u8349\u7A3F" : "\u8349\u7A3F\u65E0\u6CD5\u6062\u590D"), /* @__PURE__ */ React.createElement("p", null, error || "\u8BF7\u9009\u62E9\u6062\u590D\u6216\u4E22\u5F03\uFF0C\u5C1A\u672A\u6267\u884C\u63D0\u4EA4\u3002"), candidate && /* @__PURE__ */ React.createElement("button", { className: "fb-button", disabled: busy, onClick: () => void restore() }, "\u6062\u590D\u8349\u7A3F"), /* @__PURE__ */ React.createElement("button", { className: "fb-button", disabled: busy, onClick: () => void discard() }, "\u4E22\u5F03\u8349\u7A3F")) : error ? /* @__PURE__ */ React.createElement("p", { className: "fb-error", role: "alert" }, error) : saved ? /* @__PURE__ */ React.createElement("small", { className: "fb-draft-saved", role: "status" }, "\u8349\u7A3F\u5DF2\u4FDD\u5B58\u5230\u672C\u673A") : null;
       return { notice, blocked: busy || !ready || Boolean(candidate) || bad, flush, clear, discard };
     }
-    var import_react23;
+    var import_react24;
     var init_useFeedbackDraft = __esm({
       "../../page_design/frontend/src/feedback/useFeedbackDraft.tsx"() {
         init_ActionConfirmation();
-        import_react23 = require("react");
+        import_react24 = require("react");
         init_feedbackDraftStorage();
       }
     });
@@ -18323,16 +18409,16 @@ window.__ModuleLoader__.load({
       if (retained && chatDraft) applyAuthoritativeChatSnapshot(retained, chatDraft);
       return retained || (retained = { owner, fields: { title: "", summary: "", category: "other", product: "", source: "manual", raw_text: "", priority: "P2", assignee_id: null }, images: [], attempt: newUploadAttempt(), reviewed: false, tracker: emptyStructuredFeedback(), notes: "", resolution: "", previewReady: false });
     }
-    function FeedbackComposer({ owner, people, onClose, onDone, structuredSupported = false, workflowSupported = false, handlingWorkflowSupported = false, options, onRefreshOptions, draftScope = "", reporterName = owner, chatDraft: initialChatDraft }) {
-      const [chatDraft, setChatDraft] = (0, import_react24.useState)(initialChatDraft), [chatRefreshFailed, setChatRefreshFailed] = (0, import_react24.useState)(false);
-      const [session] = (0, import_react24.useState)(() => obtain2(owner + (chatDraft ? ":" + chatDraft.draft_ref : ""), chatDraft));
-      const [, redraw] = (0, import_react24.useState)(0);
-      const [busy, setBusy] = (0, import_react24.useState)(false), [error, setError] = (0, import_react24.useState)(""), [drag, setDrag] = (0, import_react24.useState)(false), [zoom, setZoom] = (0, import_react24.useState)(), [editableRejection, setEditableRejection] = (0, import_react24.useState)(session.editableRejection === true);
+    function FeedbackComposer({ owner, people, onClose, onDone, structuredSupported = false, workflowSupported = false, handlingWorkflowSupported = false, options, optionsLoading = false, optionsError = "", canManageOptions = false, onManageOptions, onRefreshOptions, draftScope = "", reporterName = owner, chatDraft: initialChatDraft }) {
+      const [chatDraft, setChatDraft] = (0, import_react25.useState)(initialChatDraft), [chatRefreshFailed, setChatRefreshFailed] = (0, import_react25.useState)(false);
+      const [session] = (0, import_react25.useState)(() => obtain2(owner + (chatDraft ? ":" + chatDraft.draft_ref : ""), chatDraft));
+      const [, redraw] = (0, import_react25.useState)(0);
+      const [busy, setBusy] = (0, import_react25.useState)(false), [error, setError] = (0, import_react25.useState)(""), [drag, setDrag] = (0, import_react25.useState)(false), [zoom, setZoom] = (0, import_react25.useState)(), [editableRejection, setEditableRejection] = (0, import_react25.useState)(session.editableRejection === true);
       const confirm = useActionConfirmation(draftScope + ":" + owner);
       const completeMode = true;
       const legacyProcessingDraft = handlingWorkflowSupported && !session.attempt.issueId && Boolean(session.notes || session.resolution || session.fields.assignee_id || session.fields.reason || session.fields.resolved_at || session.fields.closed_at || session.fields.status && session.fields.status !== "new");
-      const input = (0, import_react24.useRef)(null), alive = (0, import_react24.useRef)(true), queue = (0, import_react24.useRef)(Promise.resolve()), submitting = (0, import_react24.useRef)(false);
-      const revision = (0, import_react24.useRef)(0), serverDiscarded = (0, import_react24.useRef)(false);
+      const input = (0, import_react25.useRef)(null), alive = (0, import_react25.useRef)(true), queue = (0, import_react25.useRef)(Promise.resolve()), submitting = (0, import_react25.useRef)(false);
+      const revision = (0, import_react25.useRef)(0), serverDiscarded = (0, import_react25.useRef)(false);
       const refresh = () => {
         revision.current++;
         if (alive.current) redraw((value2) => value2 + 1);
@@ -18373,11 +18459,11 @@ window.__ModuleLoader__.load({
         setEditableRejection(false);
         refresh();
       } });
-      const addState = (0, import_react24.useRef)({ blocked: persistence.blocked, scope: draftScope });
+      const addState = (0, import_react25.useRef)({ blocked: persistence.blocked, scope: draftScope });
       addState.current = { blocked: persistence.blocked, scope: draftScope };
       const locked = Boolean(session.snapshot);
       const draft = session.fields;
-      (0, import_react24.useEffect)(() => {
+      (0, import_react25.useEffect)(() => {
         alive.current = true;
         return () => {
           alive.current = false;
@@ -18430,9 +18516,9 @@ window.__ModuleLoader__.load({
           }
         });
       }
-      const addRef = (0, import_react24.useRef)(add);
+      const addRef = (0, import_react25.useRef)(add);
       addRef.current = add;
-      (0, import_react24.useEffect)(() => {
+      (0, import_react25.useEffect)(() => {
         const paste = (event) => {
           if (session.snapshot || submitting.current) return;
           const files = Array.from(event.clipboardData?.items || []).filter((item) => item.kind === "file" && item.type.startsWith("image/")).map((item) => item.getAsFile()).filter((file) => Boolean(file));
@@ -18509,6 +18595,8 @@ window.__ModuleLoader__.load({
         let requestStarted = false;
         if (!session.snapshot) {
           try {
+            const choiceError = feedbackChoiceValidation(options, draft.product, session.tracker);
+            if (choiceError) throw Error(choiceError);
             if (new TextEncoder().encode(draft.raw_text).length > 256 * 1024) throw Error("\u539F\u59CB\u804A\u5929\u6587\u672C\u8D85\u8FC7256KiB\uFF0C\u8BF7\u7F29\u77ED\u540E\u63D0\u4EA4\u3002");
             session.snapshot = prepareFeedbackSubmission(draft, session.tracker, { complete: completeMode, supported: structuredSupported && workflowSupported, reviewed: true, previewReady: true, notes: session.notes, resolution: session.resolution });
             if (handlingWorkflowSupported) {
@@ -18570,7 +18658,7 @@ window.__ModuleLoader__.load({
           if (alive.current) setBusy(false);
         }
       }
-      return /* @__PURE__ */ React.createElement("div", { className: "fb-overlay fb-compose-overlay", role: "presentation" }, /* @__PURE__ */ React.createElement("button", { type: "button", tabIndex: -1, className: "fb-backdrop", "aria-label": "\u6536\u8D77\u65B0\u5EFA\u53CD\u9988", onClick: onClose }), /* @__PURE__ */ React.createElement("section", { className: "fb-drawer fb-drawer-create", role: "dialog", "aria-modal": "true", "aria-labelledby": "feedback-create-title", tabIndex: -1 }, /* @__PURE__ */ React.createElement(FeedbackDialogFocus, { onClose }), /* @__PURE__ */ React.createElement("header", { className: "fb-drawer-head" }, /* @__PURE__ */ React.createElement("h2", { id: "feedback-create-title" }, "\u65B0\u589E\u53CD\u9988"), /* @__PURE__ */ React.createElement("button", { type: "button", "data-dialog-initial-focus": true, className: "fb-close", "aria-label": "\u5173\u95ED\u65B0\u589E\u53CD\u9988\uFF0C\u4FDD\u7559\u8349\u7A3F", onClick: onClose }, "\xD7")), /* @__PURE__ */ React.createElement("div", { className: "fb-drawer-body" }, chatDraft && /* @__PURE__ */ React.createElement("section", { className: "fb-notice" }, /* @__PURE__ */ React.createElement("strong", null, "AI \u6574\u7406\u7684\u53CD\u9988\u8349\u7A3F"), /* @__PURE__ */ React.createElement("p", null, "\u8BF7\u6838\u5BF9\u5E76\u7F16\u8F91\uFF0C\u70B9\u51FB\u63D0\u4EA4\u540E\u624D\u4F1A\u8FDB\u5165\u53CD\u9988\u5217\u8868\u3002\u804A\u5929\u56FE\u7247\u4E0D\u4F1A\u81EA\u52A8\u9644\u52A0\uFF0C\u53EF\u5728\u4E0B\u65B9\u6DFB\u52A0\u622A\u56FE\u3002"), chatDraft.warnings?.map((warning, index) => /* @__PURE__ */ React.createElement("p", { key: index }, warning)), /* @__PURE__ */ React.createElement("details", null, /* @__PURE__ */ React.createElement("summary", null, "\u6838\u5BF9\u4F1A\u8BDD\u539F\u6587"), /* @__PURE__ */ React.createElement("pre", { className: "fb-source-text" }, chatDraft.draft.raw_text))), persistence.notice, (!structuredSupported || !workflowSupported) && /* @__PURE__ */ React.createElement("p", { className: "fb-notice" }, "\u5F53\u524D\u670D\u52A1\u5C1A\u672A\u652F\u6301\u9009\u9879\u6821\u9A8C\uFF0C\u8BF7\u5347\u7EA7\u540E\u4FDD\u5B58\u3002\u672C\u6B21\u8F93\u5165\u4F1A\u4FDD\u7559\u3002"), completeMode && /* @__PURE__ */ React.createElement(FeedbackTrackerFields, { options, value: session.tracker, reporter: reporterName, product: draft.product, notes: session.notes, resolution: session.resolution, disabled: busy || locked || persistence.blocked, onChange: (value2) => {
+      return /* @__PURE__ */ React.createElement("div", { className: "fb-overlay fb-compose-overlay", role: "presentation" }, /* @__PURE__ */ React.createElement("button", { type: "button", tabIndex: -1, className: "fb-backdrop", "aria-label": "\u6536\u8D77\u65B0\u5EFA\u53CD\u9988", onClick: onClose }), /* @__PURE__ */ React.createElement("section", { className: "fb-drawer fb-drawer-create", role: "dialog", "aria-modal": "true", "aria-labelledby": "feedback-create-title", tabIndex: -1 }, /* @__PURE__ */ React.createElement(FeedbackDialogFocus, { onClose }), /* @__PURE__ */ React.createElement("header", { className: "fb-drawer-head" }, /* @__PURE__ */ React.createElement("h2", { id: "feedback-create-title" }, "\u65B0\u589E\u53CD\u9988"), /* @__PURE__ */ React.createElement("button", { type: "button", "data-dialog-initial-focus": true, className: "fb-close", "aria-label": "\u5173\u95ED\u65B0\u589E\u53CD\u9988\uFF0C\u4FDD\u7559\u8349\u7A3F", onClick: onClose }, "\xD7")), /* @__PURE__ */ React.createElement("div", { className: "fb-drawer-body" }, chatDraft && /* @__PURE__ */ React.createElement("section", { className: "fb-notice" }, /* @__PURE__ */ React.createElement("strong", null, "AI \u6574\u7406\u7684\u53CD\u9988\u8349\u7A3F"), /* @__PURE__ */ React.createElement("p", null, "\u8BF7\u6838\u5BF9\u5E76\u7F16\u8F91\uFF0C\u70B9\u51FB\u63D0\u4EA4\u540E\u624D\u4F1A\u8FDB\u5165\u53CD\u9988\u5217\u8868\u3002\u804A\u5929\u56FE\u7247\u4E0D\u4F1A\u81EA\u52A8\u9644\u52A0\uFF0C\u53EF\u5728\u4E0B\u65B9\u6DFB\u52A0\u622A\u56FE\u3002"), chatDraft.warnings?.map((warning, index) => /* @__PURE__ */ React.createElement("p", { key: index }, warning)), /* @__PURE__ */ React.createElement("details", null, /* @__PURE__ */ React.createElement("summary", null, "\u6838\u5BF9\u4F1A\u8BDD\u539F\u6587"), /* @__PURE__ */ React.createElement("pre", { className: "fb-source-text" }, chatDraft.draft.raw_text))), persistence.notice, (!structuredSupported || !workflowSupported) && /* @__PURE__ */ React.createElement("p", { className: "fb-notice" }, "\u5F53\u524D\u670D\u52A1\u5C1A\u672A\u652F\u6301\u9009\u9879\u6821\u9A8C\uFF0C\u8BF7\u5347\u7EA7\u540E\u4FDD\u5B58\u3002\u672C\u6B21\u8F93\u5165\u4F1A\u4FDD\u7559\u3002"), structuredSupported && workflowSupported && !locked && /* @__PURE__ */ React.createElement(FeedbackOptionsNotice, { options, loading: optionsLoading, error: optionsError, canManage: canManageOptions, disabled: busy || persistence.blocked, onRetry: onRefreshOptions, onManage: onManageOptions }), completeMode && /* @__PURE__ */ React.createElement(FeedbackTrackerFields, { options, value: session.tracker, reporter: reporterName, product: draft.product, notes: session.notes, resolution: session.resolution, disabled: busy || locked || persistence.blocked, onChange: (value2) => {
         session.tracker = value2;
         session.reviewed = false;
         session.previewReady = false;
@@ -18666,13 +18754,15 @@ window.__ModuleLoader__.load({
         if (!locked) add(files);
       } })), !!session.images.length && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u5DF2\u6DFB\u52A0 ", session.images.length, "/10 \u5F20 \xB7 \u70B9\u51FB\u653E\u5927\uFF0C\u4E0A\u4F20\u5C06\u6309\u5F53\u524D\u987A\u5E8F\u8FDB\u884C"), /* @__PURE__ */ React.createElement("div", { className: "fb-thumbnails" }, session.images.map((image, index) => /* @__PURE__ */ React.createElement("article", { key: image.id }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-thumb-image", onClick: () => setZoom(image) }, /* @__PURE__ */ React.createElement("img", { src: image.url, alt: "\u7B2C" + (index + 1) + "\u5F20\u622A\u56FE\u672C\u673A\u9884\u89C8" })), /* @__PURE__ */ React.createElement("p", { title: image.file.name }, index + 1, ". ", image.file.name), /* @__PURE__ */ React.createElement("footer", null, /* @__PURE__ */ React.createElement("small", null, Math.ceil(image.file.size / 1024), "KiB ", session.attempt.uploadedIds.has(image.id) ? "\xB7 \u5DF2\u786E\u8BA4\u4E0A\u4F20" : ""), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("button", { type: "button", disabled: locked || index === 0, "aria-label": "\u4E0A\u79FB\u622A\u56FE", onClick: () => move(index, -1) }, "\u2191"), /* @__PURE__ */ React.createElement("button", { type: "button", disabled: locked || index === session.images.length - 1, "aria-label": "\u4E0B\u79FB\u622A\u56FE", onClick: () => move(index, 1) }, "\u2193"), /* @__PURE__ */ React.createElement("button", { type: "button", disabled: locked, "aria-label": "\u79FB\u9664\u622A\u56FE", onClick: () => remove(index) }, "\xD7")))))))), locked && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u63D0\u4EA4\u5FEB\u7167\u5DF2\u9501\u5B9A\uFF0C\u4E0D\u80FD\u4FEE\u6539\u5B57\u6BB5\u6216\u56FE\u7247\u987A\u5E8F\u3002\u6536\u8D77\u7A97\u53E3\u4EC5\u4FDD\u7559\u672C\u6B21\u8349\u7A3F\uFF0C\u4E0D\u4F1A\u64A4\u9500\u5DF2\u4FDD\u5B58\u7684\u670D\u52A1\u5668\u53CD\u9988\uFF1B\u91CD\u65B0\u6253\u5F00\u65B0\u5EFA\u53EF\u7EE7\u7EED\u91CD\u8BD5\u3002")), /* @__PURE__ */ React.createElement("footer", { className: "fb-drawer-foot" }, !locked && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", disabled: busy || persistence.blocked, onClick: () => {
         void persistence.discard();
-      } }, "\u4E22\u5F03\u8349\u7A3F"), /* @__PURE__ */ React.createElement("small", null, busy ? "\u5904\u7406\u4E2D\uFF0C\u5173\u95ED\u540E\u53EF\u7EE7\u7EED" : ""), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: onClose }, "\u6536\u8D77"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button primary", disabled: busy || legacyProcessingDraft || chatRefreshFailed || persistence.blocked || session.withdrawnBlocked || completeMode && (!structuredSupported || !workflowSupported), onClick: () => void submit() }, completeMode && (!structuredSupported || !workflowSupported) ? "\u670D\u52A1\u5F85\u5347\u7EA7\uFF0C\u5B8C\u6574\u5B57\u6BB5\u6682\u4E0D\u80FD\u63D0\u4EA4" : busy ? "\u6B63\u5728\u63D0\u4EA4\u2026" : session.withdrawnBlocked ? "\u5DF2\u64A4\u56DE\uFF0C\u4E0A\u4F20\u6682\u505C" : session.attempt.issueId ? "\u7EE7\u7EED\u4E0A\u4F20\u622A\u56FE" : locked ? "\u91CD\u8BD5\u672C\u6B21\u63D0\u4EA4" : "\u786E\u8BA4\u63D0\u4EA4\u53CD\u9988")))), zoom && /* @__PURE__ */ React.createElement("div", { className: "fb-lightbox", role: "dialog", "aria-modal": "true", tabIndex: -1, "aria-label": "\u672C\u673A\u622A\u56FE\u653E\u5927\u9884\u89C8" }, /* @__PURE__ */ React.createElement(FeedbackDialogFocus, { onClose: () => setZoom(void 0) }), /* @__PURE__ */ React.createElement("button", { type: "button", "aria-label": "\u5173\u95ED\u622A\u56FE", onClick: () => setZoom(void 0) }, "\xD7"), /* @__PURE__ */ React.createElement("img", { src: zoom.url, alt: "\u672C\u673A\u622A\u56FE\u9884\u89C8" }), /* @__PURE__ */ React.createElement("p", null, "\u53CD\u9988\u622A\u56FE \xB7 \u56E2\u961F\u5171\u4EAB")));
+      } }, "\u4E22\u5F03\u8349\u7A3F"), /* @__PURE__ */ React.createElement("small", null, busy ? "\u5904\u7406\u4E2D\uFF0C\u5173\u95ED\u540E\u53EF\u7EE7\u7EED" : ""), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: onClose }, "\u6536\u8D77"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button primary", disabled: busy || legacyProcessingDraft || chatRefreshFailed || persistence.blocked || session.withdrawnBlocked || !locked && completeMode && (!structuredSupported || !workflowSupported || optionsLoading || Boolean(feedbackChoiceValidation(options, draft.product, session.tracker))), onClick: () => void submit() }, completeMode && (!structuredSupported || !workflowSupported) ? "\u670D\u52A1\u5F85\u5347\u7EA7\uFF0C\u5B8C\u6574\u5B57\u6BB5\u6682\u4E0D\u80FD\u63D0\u4EA4" : busy ? "\u6B63\u5728\u63D0\u4EA4\u2026" : session.withdrawnBlocked ? "\u5DF2\u64A4\u56DE\uFF0C\u4E0A\u4F20\u6682\u505C" : session.attempt.issueId ? "\u7EE7\u7EED\u4E0A\u4F20\u622A\u56FE" : locked ? "\u91CD\u8BD5\u672C\u6B21\u63D0\u4EA4" : "\u786E\u8BA4\u63D0\u4EA4\u53CD\u9988")))), zoom && /* @__PURE__ */ React.createElement("div", { className: "fb-lightbox", role: "dialog", "aria-modal": "true", tabIndex: -1, "aria-label": "\u672C\u673A\u622A\u56FE\u653E\u5927\u9884\u89C8" }, /* @__PURE__ */ React.createElement(FeedbackDialogFocus, { onClose: () => setZoom(void 0) }), /* @__PURE__ */ React.createElement("button", { type: "button", "aria-label": "\u5173\u95ED\u622A\u56FE", onClick: () => setZoom(void 0) }, "\xD7"), /* @__PURE__ */ React.createElement("img", { src: zoom.url, alt: "\u672C\u673A\u622A\u56FE\u9884\u89C8" }), /* @__PURE__ */ React.createElement("p", null, "\u53CD\u9988\u622A\u56FE \xB7 \u56E2\u961F\u5171\u4EAB")));
     }
-    var import_react24, retained;
+    var import_react25, retained;
     var init_FeedbackComposer = __esm({
       "../../page_design/frontend/src/feedback/FeedbackComposer.tsx"() {
+        init_FeedbackOptionsNotice();
+        init_feedbackOptionsState();
         init_ActionConfirmation();
-        import_react24 = require("react");
+        import_react25 = require("react");
         init_feedbackChatDraft();
         init_FeedbackDialogFocus();
         init_useFeedbackDraft();
@@ -18712,15 +18802,15 @@ window.__ModuleLoader__.load({
       return { expected_version: issue.version || 0, title: fresh ? "" : issue.title, summary: fresh ? "" : issue.summary, product: issue.product, structured: { issue_type: issue.issue_type || "", module: issue.module || "", firmware_version: issue.firmware_version || "" } };
     }
     function FeedbackAppOrganizer({ issue, options, busy, draftScope, onOrganize }) {
-      const alive = (0, import_react25.useRef)(true), submitting = (0, import_react25.useRef)(false);
-      (0, import_react25.useEffect)(() => {
+      const alive = (0, import_react26.useRef)(true), submitting = (0, import_react26.useRef)(false);
+      (0, import_react26.useEffect)(() => {
         alive.current = true;
         return () => {
           alive.current = false;
         };
       }, []);
-      const [draft, setDraft] = (0, import_react25.useState)(() => initial(issue)), [dirty, setDirty] = (0, import_react25.useState)(false), [error, setError] = (0, import_react25.useState)("");
-      (0, import_react25.useEffect)(() => {
+      const [draft, setDraft] = (0, import_react26.useState)(() => initial(issue)), [dirty, setDirty] = (0, import_react26.useState)(false), [error, setError] = (0, import_react26.useState)("");
+      (0, import_react26.useEffect)(() => {
         if (!dirty) setDraft(initial(issue));
       }, [issue.version, dirty]);
       const persistence = useFeedbackDraft({ scope: draftScope, key: "app-organize:" + issue.id, value: draft, empty: !dirty, onRestore: (value2) => {
@@ -18762,10 +18852,10 @@ window.__ModuleLoader__.load({
         }
       } }, busy ? "\u4FDD\u5B58\u4E2D\u2026" : "\u786E\u8BA4\u6574\u7406")));
     }
-    var import_react25;
+    var import_react26;
     var init_FeedbackAppOrganizer = __esm({
       "../../page_design/frontend/src/feedback/FeedbackAppOrganizer.tsx"() {
-        import_react25 = require("react");
+        import_react26 = require("react");
         init_useFeedbackDraft();
       }
     });
@@ -18921,19 +19011,19 @@ window.__ModuleLoader__.load({
       });
     }
     function FeedbackIssueEditor({ issue, raw, busy, supported, onEdit, onLoadRaw, manualWorkflowSupported = false, dictionaryEnforced = false, options, onReload, draftScope = "", accountId = "", onDirty }) {
-      const [pending, setPending] = (0, import_react26.useState)(() => readFeedbackEditDraft(accountId, issue.id)), [saved, setSaved] = (0, import_react26.useState)(false), [conflict, setConflict] = (0, import_react26.useState)(false), [latest, setLatest] = (0, import_react26.useState)(), [saveError, setSaveError] = (0, import_react26.useState)("");
+      const [pending, setPending] = (0, import_react27.useState)(() => readFeedbackEditDraft(accountId, issue.id)), [saved, setSaved] = (0, import_react27.useState)(false), [conflict, setConflict] = (0, import_react27.useState)(false), [latest, setLatest] = (0, import_react27.useState)(), [saveError, setSaveError] = (0, import_react27.useState)("");
       const canEdit = issue.can_edit_details === true && issue.source !== "mobile_app", canProcess = issue.can_update_processing === true;
       const loaded = issue.can_view_raw && raw?.id === issue.id;
       const dirty = feedbackEditIsDirty(pending, issue, raw);
       const blockedProcessingDraft = !canProcess && (pending.notes !== void 0 || pending.resolution !== void 0);
-      (0, import_react26.useEffect)(() => {
+      (0, import_react27.useEffect)(() => {
         onDirty?.(dirty);
         return () => onDirty?.(false);
       }, [dirty, onDirty]);
-      (0, import_react26.useEffect)(() => {
+      (0, import_react27.useEffect)(() => {
         if (!canEdit) setPending((value2) => ({ ...value2.notes === void 0 ? {} : { notes: value2.notes }, ...value2.resolution === void 0 ? {} : { resolution: value2.resolution } }));
       }, [canEdit]);
-      (0, import_react26.useEffect)(() => writeFeedbackEditDraft(accountId, issue.id, pending), [accountId, issue.id, pending]);
+      (0, import_react27.useEffect)(() => writeFeedbackEditDraft(accountId, issue.id, pending), [accountId, issue.id, pending]);
       const persistence = useFeedbackDraft({ scope: draftScope, key: "edit:" + issue.id, value: pending, empty: !Object.keys(pending).length, onRestore: (value2) => {
         if (!value2 || typeof value2 !== "object" || Array.isArray(value2)) throw Error("\u7F16\u8F91\u8349\u7A3F\u683C\u5F0F\u4E0D\u517C\u5BB9\u3002");
         for (const [key, item] of Object.entries(value2)) {
@@ -19020,7 +19110,7 @@ window.__ModuleLoader__.load({
       return /* @__PURE__ */ React.createElement("section", { className: "fb-detail-section" }, /* @__PURE__ */ React.createElement("h3", null, hideDescription ? "\u5BA2\u6237\u4E0E\u6E20\u9053" : "\u4E1A\u52A1\u95EE\u9898\u63CF\u8FF0\u539F\u6587\uFF08\u56E2\u961F\u53EF\u89C1\uFF09"), !hideDescription && /* @__PURE__ */ React.createElement("pre", { className: "fb-private-text" }, raw.structured.description || "\u672A\u586B\u5199\u4E1A\u52A1\u539F\u6587"), raw.structured.user_uid && /* @__PURE__ */ React.createElement("div", { className: "fb-private-uid-actions" }, /* @__PURE__ */ React.createElement(FeedbackUidCopy, { uid: raw.structured.user_uid }), onSameUid && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: () => onSameUid(raw.structured.user_uid) }, "\u67E5\u540C UID")), /* @__PURE__ */ React.createElement("dl", { className: "fb-mobile-fields" }, ["user_uid", "customer_name", "customer_tier", "channel"].map((key) => /* @__PURE__ */ React.createElement("div", { key }, /* @__PURE__ */ React.createElement("dt", null, { user_uid: "\u7528\u6237UID", customer_name: "\u5BA2\u6237\u540D\u79F0", customer_tier: "\u5BA2\u6237\u7B49\u7EA7", channel: "\u53CD\u9988\u6E20\u9053" }[key]), /* @__PURE__ */ React.createElement("dd", null, raw.structured?.[key] || "\u672A\u586B\u5199")))));
     }
     function FeedbackUidCopy({ uid }) {
-      const [message, setMessage] = (0, import_react26.useState)("");
+      const [message, setMessage] = (0, import_react27.useState)("");
       return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: async () => {
         try {
           await navigator.clipboard.writeText(uid);
@@ -19030,10 +19120,10 @@ window.__ModuleLoader__.load({
         }
       } }, "\u590D\u5236 UID"), /* @__PURE__ */ React.createElement("span", { role: "status" }, message));
     }
-    var import_react26;
+    var import_react27;
     var init_FeedbackIssueEditor = __esm({
       "../../page_design/frontend/src/feedback/FeedbackIssueEditor.tsx"() {
-        import_react26 = require("react");
+        import_react27 = require("react");
         init_useFeedbackDraft();
         init_FeedbackTrackerFields();
         init_feedbackEditorDrafts();
@@ -19058,8 +19148,8 @@ window.__ModuleLoader__.load({
 
     // ../../page_design/frontend/src/feedback/FeedbackIssueDrawer.tsx
     function FeedbackIssueDrawer({ issue, raw, images, privateLoading, busy, people, onClose, onRaw, onImages, onHide, onStatus, onManage, onZoom, withdrawalSupported = false, onWithdraw, structuredSupported = false, onEdit, onSameUid, onReload, draftScope = "", viewerScope = "", initialEditOpen = false, manualWorkflowSupported = false, dictionaryEnforced = false, options, editorAccountId = "", error, onDismissError, onOrganize, onDeletionConfirmed }) {
-      const [withdrawIntent, setWithdrawIntent] = (0, import_react27.useState)(), [withdrawBusy, setWithdrawBusy] = (0, import_react27.useState)(false), [withdrawMessage, setWithdrawMessage] = (0, import_react27.useState)("");
-      const withdrawLock = (0, import_react27.useRef)(false);
+      const [withdrawIntent, setWithdrawIntent] = (0, import_react28.useState)(), [withdrawBusy, setWithdrawBusy] = (0, import_react28.useState)(false), [withdrawMessage, setWithdrawMessage] = (0, import_react28.useState)("");
+      const withdrawLock = (0, import_react28.useRef)(false);
       async function confirmLegacyWithdrawal() {
         if (!withdrawIntent || !onWithdraw || withdrawLock.current || busy || handlingBusy || issue.version !== withdrawIntent.version || issue.source_hash !== withdrawIntent.hash || Boolean(issue.withdrawn) !== withdrawIntent.wasWithdrawn) return;
         withdrawLock.current = true;
@@ -19076,7 +19166,7 @@ window.__ModuleLoader__.load({
           setWithdrawBusy(false);
         }
       }
-      const [railReadError, setRailReadError] = (0, import_react27.useState)("");
+      const [railReadError, setRailReadError] = (0, import_react28.useState)("");
       async function refreshHandling() {
         try {
           await onReload?.();
@@ -19086,22 +19176,22 @@ window.__ModuleLoader__.load({
           else setRailReadError("\u5DF2\u4FDD\u5B58\uFF0C\u8BE6\u60C5\u5F85\u5237\u65B0\u3002");
         }
       }
-      const [footerTarget, setFooterTarget] = (0, import_react27.useState)(null), [handlingBusy, setHandlingBusy] = (0, import_react27.useState)(false);
-      const [handlingDirty, setHandlingDirty] = (0, import_react27.useState)(false), [editorDirty, setEditorDirty] = (0, import_react27.useState)(false), [closing, setClosing] = (0, import_react27.useState)(false);
-      const closePrompt = (0, import_react27.useRef)(null), lastEditingField = (0, import_react27.useRef)(null);
+      const [footerTarget, setFooterTarget] = (0, import_react28.useState)(null), [handlingBusy, setHandlingBusy] = (0, import_react28.useState)(false);
+      const [handlingDirty, setHandlingDirty] = (0, import_react28.useState)(false), [editorDirty, setEditorDirty] = (0, import_react28.useState)(false), [closing, setClosing] = (0, import_react28.useState)(false);
+      const closePrompt = (0, import_react28.useRef)(null), lastEditingField = (0, import_react28.useRef)(null);
       const dirty = handlingDirty || editorDirty;
       const requestClose = () => {
         if (busy || handlingBusy || withdrawBusy) return;
         if (dirty) setClosing(true);
         else onClose();
       };
-      (0, import_react27.useEffect)(() => {
+      (0, import_react28.useEffect)(() => {
         if (closing) {
           closePrompt.current?.focus();
           closePrompt.current?.scrollIntoView({ block: "nearest" });
         }
       }, [closing]);
-      (0, import_react27.useEffect)(() => {
+      (0, import_react28.useEffect)(() => {
         const guard = (event) => {
           if (dirty) {
             event.preventDefault();
@@ -19113,8 +19203,8 @@ window.__ModuleLoader__.load({
       }, [dirty]);
       const rawAllowed = issue.can_view_raw === true, imagesAllowed = rawAllowed || issue.can_manage === true;
       const visibleImages = images.filter((image) => image.issueId === issue.id), loadedRaw = rawAllowed && issue.has_raw !== false && raw?.id === issue.id ? raw : void 0;
-      const editTarget = (0, import_react27.useRef)(null);
-      (0, import_react27.useEffect)(() => {
+      const editTarget = (0, import_react28.useRef)(null);
+      (0, import_react28.useEffect)(() => {
         if (initialEditOpen && loadedRaw && issue.can_edit_details) {
           const field = editTarget.current?.querySelector(".fb-issue-editor textarea");
           field?.focus();
@@ -19149,13 +19239,13 @@ window.__ModuleLoader__.load({
       }, onMessage: () => {
       }, onDeletionConfirmed, onIdentityLost: onClose })), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: busy || handlingBusy, onClick: requestClose }, "\u5173\u95ED"))));
     }
-    var import_react27;
+    var import_react28;
     var init_FeedbackIssueDrawer = __esm({
       "../../page_design/frontend/src/feedback/FeedbackIssueDrawer.tsx"() {
         init_FeedbackDetailRail();
         init_ManualFeedbackHandling();
         init_FeedbackWorkflowDialog();
-        import_react27 = require("react");
+        import_react28 = require("react");
         init_ManualFeedbackHandling();
         init_FeedbackAppScreenshotNote();
         init_feedbackApi();
@@ -19170,11 +19260,11 @@ window.__ModuleLoader__.load({
 
     // ../../page_design/frontend/src/feedback/FeedbackWeeklyBrowser.tsx
     function FeedbackWeeklyBrowser({ onClose, onIssue, onWeek, manualOnly = false, localPreview = false, unknownDateCount = 0 }) {
-      const [offset, setOffset] = (0, import_react28.useState)(0), [reload, setReload] = (0, import_react28.useState)(0), [reports, setReports] = (0, import_react28.useState)();
-      const [loading, setLoading] = (0, import_react28.useState)(true), [error, setError] = (0, import_react28.useState)("");
-      const [selected, setSelected] = (0, import_react28.useState)(""), [detailReload, setDetailReload] = (0, import_react28.useState)(0), [report, setReport] = (0, import_react28.useState)();
-      const [detailLoading, setDetailLoading] = (0, import_react28.useState)(false), [detailError, setDetailError] = (0, import_react28.useState)("");
-      const [previewTicket, setPreviewTicket] = (0, import_react28.useState)(0);
+      const [offset, setOffset] = (0, import_react29.useState)(0), [reload, setReload] = (0, import_react29.useState)(0), [reports, setReports] = (0, import_react29.useState)();
+      const [loading, setLoading] = (0, import_react29.useState)(true), [error, setError] = (0, import_react29.useState)("");
+      const [selected, setSelected] = (0, import_react29.useState)(""), [detailReload, setDetailReload] = (0, import_react29.useState)(0), [report, setReport] = (0, import_react29.useState)();
+      const [detailLoading, setDetailLoading] = (0, import_react29.useState)(false), [detailError, setDetailError] = (0, import_react29.useState)("");
+      const [previewTicket, setPreviewTicket] = (0, import_react29.useState)(0);
       function clearDenied(failure) {
         if (failure instanceof FeedbackError && ["not_authenticated", "session_expired", "forbidden"].includes(failure.code)) {
           setReports(void 0);
@@ -19185,7 +19275,7 @@ window.__ModuleLoader__.load({
         }
         return false;
       }
-      (0, import_react28.useEffect)(() => {
+      (0, import_react29.useEffect)(() => {
         const control = new AbortController();
         setLoading(true);
         setError("");
@@ -19205,7 +19295,7 @@ window.__ModuleLoader__.load({
         });
         return () => control.abort();
       }, [offset, reload, localPreview]);
-      (0, import_react28.useEffect)(() => {
+      (0, import_react29.useEffect)(() => {
         if (!selected || localPreview && previewTicket === 0) {
           setReport(void 0);
           setDetailLoading(false);
@@ -19239,10 +19329,10 @@ window.__ModuleLoader__.load({
         if (reports) page(reports.offset + reports.limit);
       } }, "\u4E0B\u4E00\u9875")), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button primary", onClick: onClose }, "\u5173\u95ED"))));
     }
-    var import_react28;
+    var import_react29;
     var init_FeedbackWeeklyBrowser = __esm({
       "../../page_design/frontend/src/feedback/FeedbackWeeklyBrowser.tsx"() {
-        import_react28 = require("react");
+        import_react29 = require("react");
         init_feedbackApi();
         init_FeedbackDialogFocus();
         init_FeedbackDetails();
@@ -19274,12 +19364,12 @@ window.__ModuleLoader__.load({
       throw Error("\u8BB0\u5F55\u6570\u91CF\u6B63\u5728\u53D8\u5316\uFF0C\u8BF7\u91CD\u8BD5\u52A0\u8F7D\u3002");
     }
     function useFeedbackPagination({ filters: filters2, actor: actor2, enabled, refresh, page, onCommit, onUserCommit, onFailure }) {
-      const identity = actor2 + "\n" + JSON.stringify(filters2), [target, setTarget] = (0, import_react29.useState)({ identity: "", offset: 0, ticket: 0, scroll: false }), [phase, setPhase] = (0, import_react29.useState)({ signature: "", state: "idle", error: "" }), [committedIdentity, setCommittedIdentity] = (0, import_react29.useState)("");
+      const identity = actor2 + "\n" + JSON.stringify(filters2), [target, setTarget] = (0, import_react30.useState)({ identity: "", offset: 0, ticket: 0, scroll: false }), [phase, setPhase] = (0, import_react30.useState)({ signature: "", state: "idle", error: "" }), [committedIdentity, setCommittedIdentity] = (0, import_react30.useState)("");
       const offset = target.identity === identity ? target.offset : 0, ticket = target.identity === identity ? target.ticket : 0, signature = identity + "\n" + offset + ":" + refresh + ":" + ticket;
-      const current2 = (0, import_react29.useRef)(signature), generation = (0, import_react29.useRef)(0), settled = (0, import_react29.useRef)(""), callbacks = (0, import_react29.useRef)({ onCommit, onUserCommit, onFailure });
+      const current2 = (0, import_react30.useRef)(signature), generation = (0, import_react30.useRef)(0), settled = (0, import_react30.useRef)(""), callbacks = (0, import_react30.useRef)({ onCommit, onUserCommit, onFailure });
       current2.current = signature;
       callbacks.current = { onCommit, onUserCommit, onFailure };
-      (0, import_react29.useEffect)(() => {
+      (0, import_react30.useEffect)(() => {
         if (!enabled) {
           settled.current = "";
           return;
@@ -19317,38 +19407,69 @@ window.__ModuleLoader__.load({
       const busy = enabled && (phase.signature !== signature || phase.state === "loading");
       return { busy, error: phase.signature === signature ? phase.error : "", pendingOffset: offset, matchesQuery: committedIdentity === identity, goTo, retry };
     }
-    var import_react29;
+    var import_react30;
     var init_useFeedbackPagination = __esm({
       "../../page_design/frontend/src/feedback/useFeedbackPagination.ts"() {
-        import_react29 = require("react");
+        import_react30 = require("react");
         init_feedbackApi();
       }
     });
 
+    // ../../page_design/frontend/src/feedback/feedbackPagination.mjs
+    function feedbackPageCount(total) {
+      return Math.min(5001, Math.max(1, Math.ceil(Math.max(0, total) / APP_FEEDBACK_PAGE_SIZE)));
+    }
+    function feedbackPageTokens(current2, totalPages) {
+      const last = Math.max(1, totalPages), page = Math.min(last, Math.max(1, current2)), values = /* @__PURE__ */ new Set([1, last, page - 1, page, page + 1]);
+      if (page <= 2) values.add(3);
+      if (page >= last - 1) values.add(last - 2);
+      const numbers = [...values].filter((value2) => value2 >= 1 && value2 <= last).sort((a, b) => a - b), result = [];
+      for (const value2 of numbers) {
+        const previous = result.at(-1);
+        if (typeof previous === "number" && value2 - previous > 1) result.push("gap-" + previous);
+        result.push(value2);
+      }
+      return result;
+    }
+    function feedbackJumpPage(value2, totalPages) {
+      if (!/^[1-9]\d{0,8}$/.test(value2.trim())) return null;
+      const page = Number(value2);
+      return Number.isSafeInteger(page) && page >= 1 && page <= totalPages ? page : null;
+    }
+    var APP_FEEDBACK_PAGE_SIZE;
+    var init_feedbackPagination = __esm({
+      "../../page_design/frontend/src/feedback/feedbackPagination.mjs"() {
+        APP_FEEDBACK_PAGE_SIZE = 20;
+      }
+    });
+
     // ../../page_design/frontend/src/feedback/FeedbackPagination.tsx
-    function feedbackPageNumbers(current2, total) {
-      const values = /* @__PURE__ */ new Set([1, total, current2 - 1, current2, current2 + 1]);
-      return [...values].filter((value2) => value2 >= 1 && value2 <= total).sort((a, b) => a - b);
-    }
-    function FeedbackPagination({ page, busy, pendingOffset, onOffset }) {
-      const pages = Math.ceil(page.total / page.limit), current2 = page.total ? Math.floor(page.offset / page.limit) + 1 : 0, [jump, setJump] = (0, import_react30.useState)(String(current2 || 1));
-      (0, import_react30.useEffect)(() => setJump(String(current2 || 1)), [current2]);
-      const numbers = feedbackPageNumbers(current2, pages);
-      if (!page.total) return /* @__PURE__ */ React.createElement("footer", { className: "fb-pagination" }, /* @__PURE__ */ React.createElement("span", null, "0 \u6761\u53CD\u9988"));
-      return /* @__PURE__ */ React.createElement("footer", { className: "fb-pagination fb-page-controls" }, /* @__PURE__ */ React.createElement("div", { className: "fb-page-range" }, /* @__PURE__ */ React.createElement("strong", null, page.total ? page.offset + 1 : 0, "\u2013", page.total ? Math.min(page.offset + page.items.length, page.total) : 0), /* @__PURE__ */ React.createElement("span", null, "\u5171 ", page.total, " \u6761"), /* @__PURE__ */ React.createElement("span", { className: "fb-page-size" }, "\u6BCF\u9875 ", page.limit, " \u6761"), busy && /* @__PURE__ */ React.createElement("span", { className: "fb-sr-only", role: "status" }, "\u6B63\u5728\u52A0\u8F7D\u7B2C ", Math.floor(pendingOffset / page.limit) + 1, " \u9875\u2026")), /* @__PURE__ */ React.createElement("nav", { "aria-label": "\u53CD\u9988\u5217\u8868\u5206\u9875" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-page-step", "aria-label": "\u4E0A\u4E00\u9875", disabled: busy || current2 <= 1, onClick: () => onOffset(Math.max(0, page.offset - page.limit)) }, "\u2039"), numbers.map((number2, index) => /* @__PURE__ */ React.createElement("span", { key: number2, className: "fb-page-number-slot" }, index > 0 && number2 > numbers[index - 1] + 1 && /* @__PURE__ */ React.createElement("span", { className: "fb-page-ellipsis", "aria-hidden": "true" }, "\u2026"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-page-number", "aria-label": "\u7B2C " + number2 + " \u9875", "aria-current": number2 === current2 ? "page" : void 0, disabled: busy || number2 === current2, onClick: () => onOffset((number2 - 1) * page.limit) }, number2))), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-page-step", "aria-label": "\u4E0B\u4E00\u9875", disabled: busy || !pages || current2 >= pages, onClick: () => onOffset(page.offset + page.limit) }, "\u203A")), /* @__PURE__ */ React.createElement("form", { className: "fb-page-jump", onSubmit: (event) => {
+    function FeedbackPagination({ total, offset, count: count3, loading, onPage }) {
+      const pages = feedbackPageCount(total), current2 = Math.min(pages, Math.floor(offset / APP_FEEDBACK_PAGE_SIZE) + 1), [jump, setJump] = (0, import_react31.useState)(String(current2)), [error, setError] = (0, import_react31.useState)("");
+      (0, import_react31.useEffect)(() => {
+        setJump(String(current2));
+        setError("");
+      }, [current2, pages]);
+      return /* @__PURE__ */ React.createElement("footer", { className: "fb-pagination fb-numbered-pagination" }, /* @__PURE__ */ React.createElement("span", null, loading ? `\u6B63\u5728\u8BFB\u53D6\u7B2C ${current2} \u9875\u2026` : `${count3 ? offset + 1 : 0}\u2013${count3 ? Math.min(offset + count3, total) : 0} / ${total} \u6761`, " \xB7 \u6BCF\u9875 20 \u6761"), /* @__PURE__ */ React.createElement("nav", { "aria-label": "\u53CD\u9988\u5206\u9875" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: loading || current2 === 1, "aria-label": "\u4E0A\u4E00\u9875\u53CD\u9988", onClick: () => onPage(current2 - 1) }, "\u4E0A\u4E00\u9875"), feedbackPageTokens(current2, pages).map((token) => typeof token === "number" ? /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button fb-page-number", key: token, "aria-label": `\u7B2C ${token} \u9875\u53CD\u9988`, "aria-current": token === current2 ? "page" : void 0, disabled: loading || token === current2, onClick: () => onPage(token) }, token) : /* @__PURE__ */ React.createElement("span", { key: token, "aria-hidden": "true" }, "\u2026")), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: loading || current2 >= pages, "aria-label": "\u4E0B\u4E00\u9875\u53CD\u9988", onClick: () => onPage(current2 + 1) }, "\u4E0B\u4E00\u9875")), /* @__PURE__ */ React.createElement("form", { className: "fb-page-jump", "aria-label": "\u8DF3\u8F6C\u53CD\u9988\u9875", onSubmit: (event) => {
         event.preventDefault();
-        const value2 = Number(jump);
-        if (!busy && pages && Number.isSafeInteger(value2)) {
-          const target = Math.max(1, Math.min(value2, pages));
-          setJump(String(target));
-          onOffset((target - 1) * page.limit);
+        if (loading) return;
+        const value2 = feedbackJumpPage(jump, pages);
+        if (value2 === null) {
+          setError(`\u8BF7\u8F93\u5165 1\u2013${pages} \u4E4B\u95F4\u7684\u9875\u7801\u3002`);
+          return;
         }
-      } }, /* @__PURE__ */ React.createElement("span", null, "\u7B2C ", current2, " / ", pages, " \u9875"), /* @__PURE__ */ React.createElement("label", null, "\u8DF3\u81F3", /* @__PURE__ */ React.createElement("input", { "aria-label": "\u8DF3\u81F3\u9875\u7801", type: "number", inputMode: "numeric", min: 1, max: Math.max(1, pages), value: jump, disabled: busy || !pages, onChange: (event) => setJump(event.target.value) })), /* @__PURE__ */ React.createElement("button", { type: "submit", className: "fb-button", disabled: busy || !pages || !jump.trim() }, "\u524D\u5F80")));
+        setError("");
+        onPage(value2);
+      } }, /* @__PURE__ */ React.createElement("label", null, "\u7B2C ", /* @__PURE__ */ React.createElement("input", { "aria-label": "\u8DF3\u8F6C\u5230\u53CD\u9988\u9875\u7801", "aria-invalid": Boolean(error), "aria-describedby": error ? "fb-page-jump-error" : void 0, inputMode: "numeric", value: jump, maxLength: 9, disabled: loading, onChange: (event) => {
+        setJump(event.target.value);
+        setError("");
+      } }), " / ", pages, " \u9875"), /* @__PURE__ */ React.createElement("button", { type: "submit", className: "fb-button", disabled: loading }, "\u8DF3\u8F6C")), Math.ceil(total / APP_FEEDBACK_PAGE_SIZE) > pages && /* @__PURE__ */ React.createElement("p", { className: "fb-muted fb-page-range-note" }, "\u5171 ", Math.ceil(total / APP_FEEDBACK_PAGE_SIZE), " \u9875\uFF0C\u76EE\u524D\u6700\u591A\u53EF\u6D4F\u89C8\u524D ", pages, " \u9875\uFF1B\u8BF7\u7F29\u5C0F\u7B5B\u9009\u8303\u56F4\u67E5\u627E\u66F4\u591A\u8BB0\u5F55\u3002"), error && /* @__PURE__ */ React.createElement("p", { id: "fb-page-jump-error", className: "fb-inline-error", role: "alert" }, error));
     }
-    var import_react30;
+    var import_react31;
     var init_FeedbackPagination = __esm({
       "../../page_design/frontend/src/feedback/FeedbackPagination.tsx"() {
-        import_react30 = require("react");
+        import_react31 = require("react");
+        init_feedbackPagination();
       }
     });
 
@@ -19364,12 +19485,12 @@ window.__ModuleLoader__.load({
       return { overflow: maximum > 1, start: left <= 1, end: left >= maximum - 1 };
     }
     function FeedbackTableViewport({ children, busy = false, blocked = false }) {
-      const ref = (0, import_react31.useRef)(null), id = (0, import_react31.useId)(), [position, setPosition] = (0, import_react31.useState)({ overflow: false, start: true, end: true });
+      const ref = (0, import_react32.useRef)(null), id = (0, import_react32.useId)(), [position, setPosition] = (0, import_react32.useState)({ overflow: false, start: true, end: true });
       const measure = () => {
         const node = ref.current;
         if (node) setPosition(feedbackHorizontalState(node.scrollWidth, node.clientWidth, node.scrollLeft));
       };
-      (0, import_react31.useEffect)(() => {
+      (0, import_react32.useEffect)(() => {
         measure();
         const node = ref.current;
         if (!node) return;
@@ -19398,10 +19519,10 @@ window.__ModuleLoader__.load({
         }
       } }, children));
     }
-    var import_react31;
+    var import_react32;
     var init_FeedbackTableViewport = __esm({
       "../../page_design/frontend/src/feedback/FeedbackTableViewport.tsx"() {
-        import_react31 = require("react");
+        import_react32 = require("react");
       }
     });
 
@@ -19422,30 +19543,38 @@ window.__ModuleLoader__.load({
 
     // ../../page_design/frontend/src/feedback/FeedbackOptionsEditor.tsx
     function FeedbackOptionsEditor({ value: value2, canManage, onClose, onSaved }) {
-      const [draft, setDraft] = (0, import_react32.useState)(() => Object.fromEntries(Object.entries(value2).map(([key, items]) => [key, items.join("\n")]))), [busy, setBusy] = (0, import_react32.useState)(false), [error, setError] = (0, import_react32.useState)("");
+      const [draft, setDraft] = (0, import_react33.useState)(() => Object.fromEntries(Object.entries(value2).map(([key, items]) => [key, items.join("\n")]))), [busy, setBusy] = (0, import_react33.useState)(false), [error, setError] = (0, import_react33.useState)("");
+      const alive = (0, import_react33.useRef)(true), saving = (0, import_react33.useRef)(false);
+      (0, import_react33.useEffect)(() => () => {
+        alive.current = false;
+      }, []);
       async function save() {
-        if (!canManage || busy) return;
+        if (!canManage || saving.current) return;
+        saving.current = true;
         setBusy(true);
         setError("");
         try {
           const options = Object.fromEntries(Object.entries(draft).map(([key, text]) => [key, Array.from(new Set(text.split(/\r?\n/).map((item) => item.trim()).filter(Boolean)))]));
           const response = await feedbackApi.saveOptions(options);
-          onSaved(response.options);
-          onClose();
+          if (alive.current) {
+            onSaved(response.options, response.can_manage);
+            onClose();
+          }
         } catch (failure) {
-          setError(feedbackErrorMessage(failure));
+          if (alive.current) setError(feedbackErrorMessage(failure));
         } finally {
-          setBusy(false);
+          saving.current = false;
+          if (alive.current) setBusy(false);
         }
       }
       return /* @__PURE__ */ React.createElement("div", { className: "fb-overlay" }, /* @__PURE__ */ React.createElement("button", { className: "fb-backdrop", "aria-label": "\u5173\u95ED\u5E38\u7528\u9009\u9879", disabled: busy, onClick: onClose }), /* @__PURE__ */ React.createElement("section", { className: "fb-drawer", role: "dialog", "aria-modal": "true", "aria-label": "\u5E38\u7528\u9009\u9879\u8BBE\u7F6E", "aria-busy": busy, tabIndex: -1 }, /* @__PURE__ */ React.createElement(FeedbackDialogFocus, { onClose: () => {
         if (!busy) onClose();
       } }), /* @__PURE__ */ React.createElement("header", { className: "fb-drawer-head" }, /* @__PURE__ */ React.createElement("h2", null, "\u5E38\u7528\u9009\u9879"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-close", "aria-label": "\u5173\u95ED\u5E38\u7528\u9009\u9879", disabled: busy, onClick: onClose }, "\xD7")), /* @__PURE__ */ React.createElement("div", { className: "fb-drawer-body" }, /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u6BCF\u884C\u4E00\u9879\u3002\u505C\u7528\u9009\u9879\u4E0D\u4F1A\u4FEE\u6539\u5386\u53F2\u8BB0\u5F55\u3002"), Object.keys(labels2).map((key) => /* @__PURE__ */ React.createElement("label", { className: "fb-field", key }, labels2[key], /* @__PURE__ */ React.createElement("textarea", { rows: 5, maxLength: 1e4, value: draft[key], disabled: busy || !canManage, onChange: (e) => setDraft({ ...draft, [key]: e.target.value }) }))), !canManage && /* @__PURE__ */ React.createElement("p", { className: "fb-notice" }, "\u4EC5\u7BA1\u7406\u5458\u53EF\u4FEE\u6539\u5E38\u7528\u9009\u9879\u3002"), error && /* @__PURE__ */ React.createElement("p", { role: "alert", className: "fb-error" }, error)), /* @__PURE__ */ React.createElement("footer", { className: "fb-drawer-foot" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: busy, onClick: onClose }, "\u53D6\u6D88"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button primary", disabled: busy || !canManage, onClick: () => void save() }, busy ? "\u4FDD\u5B58\u4E2D\u2026" : "\u4FDD\u5B58\u9009\u9879"))));
     }
-    var import_react32, labels2;
+    var import_react33, labels2;
     var init_FeedbackOptionsEditor = __esm({
       "../../page_design/frontend/src/feedback/FeedbackOptionsEditor.tsx"() {
-        import_react32 = require("react");
+        import_react33 = require("react");
         init_feedbackApi();
         init_FeedbackDialogFocus();
         labels2 = { product_models: "\u4EA7\u54C1\u578B\u53F7", firmware_versions: "\u56FA\u4EF6\u7248\u672C", issue_types: "\u95EE\u9898\u7C7B\u578B", modules: "\u95EE\u9898\u6A21\u5757", customer_tiers: "\u5BA2\u6237\u7B49\u7EA7" };
@@ -19480,23 +19609,14 @@ window.__ModuleLoader__.load({
       const confirm = useActionConfirmation();
       useServiceRecovery(() => setRefresh((value2) => value2 + 1));
       const isOverview = initialPage === "dashboard";
-      const shared = useFeedbackFilters(), sourceGroup = !manualOnly && shared.source_group === "mobile_app" ? "mobile_app" : "manual", isApp = sourceGroup === "mobile_app", filters2 = (0, import_react33.useMemo)(() => ({ ...defaults(), ...shared, source_group: sourceGroup, source: "", ...sourceGroup === "mobile_app" ? { date_basis: "feedback" } : { date_basis: shared.date_basis || "feedback" } }), [shared, sourceGroup]);
-      const [overviewSource, setOverviewSource] = (0, import_react33.useState)(), [appQueue, setAppQueue] = (0, import_react33.useState)([]), [appQueueError, setAppQueueError] = (0, import_react33.useState)(""), [appQueueLoading, setAppQueueLoading] = (0, import_react33.useState)(false);
+      const shared = useFeedbackFilters(), sourceGroup = !manualOnly && shared.source_group === "mobile_app" ? "mobile_app" : "manual", isApp = sourceGroup === "mobile_app", filters2 = (0, import_react34.useMemo)(() => ({ ...defaults(), ...shared, source_group: sourceGroup, source: "", ...sourceGroup === "mobile_app" ? { date_basis: "feedback" } : { date_basis: shared.date_basis || "feedback" } }), [shared, sourceGroup]);
+      const [overviewSource, setOverviewSource] = (0, import_react34.useState)(), [appQueue, setAppQueue] = (0, import_react34.useState)([]), [appQueueError, setAppQueueError] = (0, import_react34.useState)(""), [appQueueLoading, setAppQueueLoading] = (0, import_react34.useState)(false);
       const scopeMatches = overviewSource === sourceGroup;
-      const peopleErrorRef = (0, import_react33.useRef)("");
-      const pageActor = (0, import_react33.useRef)(""), detailActor = (0, import_react33.useRef)(""), activeActor = (0, import_react33.useRef)(""), optionsActor = (0, import_react33.useRef)(""), mutationError = (0, import_react33.useRef)();
-      const [overview, setOverview] = (0, import_react33.useState)(), [page, setPage] = (0, import_react33.useState)(), [people, setPeople] = (0, import_react33.useState)([]);
-      const [options, setOptions] = (0, import_react33.useState)(), [optionsOpen, setOptionsOpen] = (0, import_react33.useState)(false), [canManageOptions, setCanManageOptions] = (0, import_react33.useState)(false), [selected, setSelected] = (0, import_react33.useState)([]);
+      const peopleErrorRef = (0, import_react34.useRef)("");
+      const pageActor = (0, import_react34.useRef)(""), detailActor = (0, import_react34.useRef)(""), activeActor = (0, import_react34.useRef)(""), mutationError = (0, import_react34.useRef)();
+      const [overview, setOverview] = (0, import_react34.useState)(), [page, setPage] = (0, import_react34.useState)(), [people, setPeople] = (0, import_react34.useState)([]);
+      const [optionsOpen, setOptionsOpen] = (0, import_react34.useState)(false), [selected, setSelected] = (0, import_react34.useState)([]);
       activeActor.current = (overview?.viewer_scope || "") + ":" + (overview?.draft_scope || (overview?.current_user?.id || "") + ":" + (overview?.current_user?.role || ""));
-      optionsActor.current = activeActor.current;
-      async function refreshOptions() {
-        const actor2 = optionsActor.current;
-        const response = await feedbackApi.options();
-        if (actor2 === optionsActor.current && alive.current) {
-          setOptions(response.options);
-          setCanManageOptions(response.can_manage);
-        }
-      }
       const versionSupported = overview?.version_conflicts_supported === true;
       function writable(item) {
         return versionSupported && Number.isInteger(item.version) ? item : { ...item, can_update_status: false, can_manage: false, can_edit_details: false, can_update_processing: false, can_withdraw: false, can_organize: false };
@@ -19504,17 +19624,18 @@ window.__ModuleLoader__.load({
       const localTestData = overview?.data_source?.kind === "local_legacy_test";
       const localWeeklyPreview = localTestData && overview?.local_weekly_preview_supported === true && overview?.local_weekly_date_basis === "feedback_date";
       const canOpenWeekly = Boolean(overview) && scopeMatches && overview?.weekly_supported === true && (!localTestData || localWeeklyPreview);
-      const deletionSupported = overview?.deletion_version === 1 && overview?.deletion_supported === true, canViewDeleted = deletionSupported && overview?.can_view_deleted === true, deletedView = !isApp && filters2.view === "deleted", deletedViewReady = (0, import_react33.useRef)("");
+      const deletionSupported = overview?.deletion_version === 1 && overview?.deletion_supported === true, canViewDeleted = deletionSupported && overview?.can_view_deleted === true, deletedView = !isApp && filters2.view === "deleted", deletedViewReady = (0, import_react34.useRef)("");
       const handlingSupported = overview?.workflow_version === 1 && overview?.handling_supported === true;
       const workflowSupported = overview?.manual_workflow_supported === true;
       const structuredSupported = overview?.structured_feedback_supported === true, sourceSupported = Array.isArray(overview?.sources);
-      const common = (0, import_react33.useMemo)(() => ({ ...manualWorkflowFilters(filters2, handlingSupported), assignee_id: handlingSupported ? filters2.assignee_id : void 0, priority: handlingSupported ? filters2.priority : void 0, q: handlingSupported ? filters2.q : void 0, status: handlingSupported ? filters2.status : void 0, status_group: handlingSupported ? filters2.status_group : void 0, app_ai_state: isApp ? filters2.app_ai_state : void 0, app_review_state: isApp ? filters2.app_review_state : void 0, app_userid: isApp ? filters2.app_userid : void 0, reporter_label: workflowSupported ? filters2.reporter_label : void 0, module: workflowSupported ? filters2.module : void 0, range: filters2.range, date_from: filters2.range === "custom" ? filters2.date_from : void 0, date_to: filters2.range === "custom" ? filters2.date_to : void 0, product: filters2.product, category: filters2.category, ...feedbackSourceScope(filters2, manualOnly, sourceSupported), date_basis: structuredSupported ? filters2.date_basis : void 0, firmware_version: structuredSupported ? filters2.firmware_version : void 0, issue_type: structuredSupported ? filters2.issue_type : void 0, reporter_id: structuredSupported ? filters2.reporter_id : void 0, user_uid: structuredSupported ? filters2.user_uid : void 0, customer_tier: structuredSupported ? filters2.customer_tier : void 0 }), [handlingSupported, filters2.handling_status, filters2.followed, filters2.backlog, filters2.assignee_id, filters2.priority, filters2.q, filters2.status, filters2.status_group, isApp, filters2.app_ai_state, filters2.app_review_state, filters2.app_userid, filters2.range, filters2.date_from, filters2.date_to, filters2.product, filters2.category, filters2.source, filters2.source_group, filters2.date_basis, filters2.firmware_version, filters2.issue_type, filters2.reporter_id, filters2.user_uid, filters2.customer_tier, structuredSupported, sourceSupported, manualOnly, workflowSupported, filters2.module, filters2.reporter_label]);
-      const requestFilters = (0, import_react33.useMemo)(() => ({ ...filters2, ...common, q: filters2.q, priority: filters2.priority, assignee_id: manualWorkflowFilters(filters2, handlingSupported).assignee_id, view: deletedView && (!canViewDeleted || deletedViewReady.current !== activeActor.current) ? "all" : filters2.view, sort: workflowSupported ? filters2.sort : void 0, status: !structuredSupported && ["deferred", "closed"].includes(filters2.status) ? "" : filters2.status, status_group: structuredSupported ? filters2.status_group : void 0 }), [filters2, common, structuredSupported, workflowSupported, handlingSupported, deletedView, canViewDeleted]);
-      const overviewQuery = (0, import_react33.useRef)();
-      const [exporting, setExporting] = (0, import_react33.useState)(false);
-      const listAnchor = (0, import_react33.useRef)(null);
-      const [overviewLoading, setOverviewLoading] = (0, import_react33.useState)(true), [overviewError, setOverviewError] = (0, import_react33.useState)(""), [error, setError] = (0, import_react33.useState)(""), [notice, setNotice] = (0, import_react33.useState)(""), [refresh, setRefresh] = (0, import_react33.useState)(0), [query3, setQuery] = (0, import_react33.useState)(filters2.q);
-      (0, import_react33.useEffect)(() => {
+      const common = (0, import_react34.useMemo)(() => ({ ...manualWorkflowFilters(filters2, handlingSupported), assignee_id: handlingSupported ? filters2.assignee_id : void 0, priority: handlingSupported ? filters2.priority : void 0, q: handlingSupported ? filters2.q : void 0, status: handlingSupported ? filters2.status : void 0, status_group: handlingSupported ? filters2.status_group : void 0, app_ai_state: isApp ? filters2.app_ai_state : void 0, app_review_state: isApp ? filters2.app_review_state : void 0, app_userid: isApp ? filters2.app_userid : void 0, reporter_label: workflowSupported ? filters2.reporter_label : void 0, module: workflowSupported ? filters2.module : void 0, range: filters2.range, date_from: filters2.range === "custom" ? filters2.date_from : void 0, date_to: filters2.range === "custom" ? filters2.date_to : void 0, product: filters2.product, category: filters2.category, ...feedbackSourceScope(filters2, manualOnly, sourceSupported), date_basis: structuredSupported ? filters2.date_basis : void 0, firmware_version: structuredSupported ? filters2.firmware_version : void 0, issue_type: structuredSupported ? filters2.issue_type : void 0, reporter_id: structuredSupported ? filters2.reporter_id : void 0, user_uid: structuredSupported ? filters2.user_uid : void 0, customer_tier: structuredSupported ? filters2.customer_tier : void 0 }), [handlingSupported, filters2.handling_status, filters2.followed, filters2.backlog, filters2.assignee_id, filters2.priority, filters2.q, filters2.status, filters2.status_group, isApp, filters2.app_ai_state, filters2.app_review_state, filters2.app_userid, filters2.range, filters2.date_from, filters2.date_to, filters2.product, filters2.category, filters2.source, filters2.source_group, filters2.date_basis, filters2.firmware_version, filters2.issue_type, filters2.reporter_id, filters2.user_uid, filters2.customer_tier, structuredSupported, sourceSupported, manualOnly, workflowSupported, filters2.module, filters2.reporter_label]);
+      const requestFilters = (0, import_react34.useMemo)(() => ({ ...filters2, ...common, q: filters2.q, priority: filters2.priority, assignee_id: manualWorkflowFilters(filters2, handlingSupported).assignee_id, view: deletedView && (!canViewDeleted || deletedViewReady.current !== activeActor.current) ? "all" : filters2.view, sort: workflowSupported ? filters2.sort : void 0, status: !structuredSupported && ["deferred", "closed"].includes(filters2.status) ? "" : filters2.status, status_group: structuredSupported ? filters2.status_group : void 0 }), [filters2, common, structuredSupported, workflowSupported, handlingSupported, deletedView, canViewDeleted]);
+      const overviewQuery = (0, import_react34.useRef)();
+      const [exporting, setExporting] = (0, import_react34.useState)(false);
+      const listAnchor = (0, import_react34.useRef)(null);
+      const [overviewLoading, setOverviewLoading] = (0, import_react34.useState)(true), [overviewError, setOverviewError] = (0, import_react34.useState)(""), [error, setError] = (0, import_react34.useState)(""), [notice, setNotice] = (0, import_react34.useState)(""), [refresh, setRefresh] = (0, import_react34.useState)(0), [query3, setQuery] = (0, import_react34.useState)(filters2.q);
+      const optionState = useFeedbackOptions(!isOverview && workflowSupported, activeActor.current, refresh), options = optionState.options, canManageOptions = optionState.canManage, refreshOptions = optionState.refresh, setOptions = optionState.adopt;
+      (0, import_react34.useEffect)(() => {
         setAppQueue([]);
         setAppQueueError("");
         setAppQueueLoading(false);
@@ -19530,12 +19651,12 @@ window.__ModuleLoader__.load({
         });
         return () => controller.abort();
       }, [isOverview, isApp, scopeMatches, sourceSupported, common, refresh]);
-      const handoffGeneration = (0, import_react33.useRef)(0);
-      const handoff = useChatFeedbackHandoff(), [chatDraft, setChatDraft] = (0, import_react33.useState)(), [chatDraftLoading, setChatDraftLoading] = (0, import_react33.useState)(false);
-      const [composer, setComposer] = (0, import_react33.useState)(false), [issue, setIssue] = (0, import_react33.useState)(), [raw, setRaw] = (0, import_react33.useState)(), [images, setImages] = (0, import_react33.useState)([]), [zoom, setZoom] = (0, import_react33.useState)(), [editIntent, setEditIntent] = (0, import_react33.useState)();
-      const [privateLoading, setPrivateLoading] = (0, import_react33.useState)(false), [busy, setBusy] = (0, import_react33.useState)(false), [detailLoading, setDetailLoading] = (0, import_react33.useState)(false), [weeklyOpen, setWeeklyOpen] = (0, import_react33.useState)(false);
-      const alive = (0, import_react33.useRef)(true), selection = (0, import_react33.useRef)(0), privateEpoch = (0, import_react33.useRef)(0), detailControl = (0, import_react33.useRef)(), privateControl = (0, import_react33.useRef)(), ownedUrls = (0, import_react33.useRef)([]);
-      const clearPrivate = (0, import_react33.useCallback)(() => {
+      const handoffGeneration = (0, import_react34.useRef)(0);
+      const handoff = useChatFeedbackHandoff(), [chatDraft, setChatDraft] = (0, import_react34.useState)(), [chatDraftLoading, setChatDraftLoading] = (0, import_react34.useState)(false);
+      const [composer, setComposer] = (0, import_react34.useState)(false), [issue, setIssue] = (0, import_react34.useState)(), [raw, setRaw] = (0, import_react34.useState)(), [images, setImages] = (0, import_react34.useState)([]), [zoom, setZoom] = (0, import_react34.useState)(), [editIntent, setEditIntent] = (0, import_react34.useState)();
+      const [privateLoading, setPrivateLoading] = (0, import_react34.useState)(false), [busy, setBusy] = (0, import_react34.useState)(false), [detailLoading, setDetailLoading] = (0, import_react34.useState)(false), [weeklyOpen, setWeeklyOpen] = (0, import_react34.useState)(false);
+      const alive = (0, import_react34.useRef)(true), selection = (0, import_react34.useRef)(0), privateEpoch = (0, import_react34.useRef)(0), detailControl = (0, import_react34.useRef)(), privateControl = (0, import_react34.useRef)(), ownedUrls = (0, import_react34.useRef)([]);
+      const clearPrivate = (0, import_react34.useCallback)(() => {
         privateEpoch.current++;
         privateControl.current?.abort();
         for (const url of ownedUrls.current) URL.revokeObjectURL(url);
@@ -19545,15 +19666,15 @@ window.__ModuleLoader__.load({
         setZoom(void 0);
         setPrivateLoading(false);
       }, []);
-      const closeDetail = (0, import_react33.useCallback)(() => {
+      const closeDetail = (0, import_react34.useCallback)(() => {
         selection.current++;
         detailControl.current?.abort();
         clearPrivate();
         setIssue(void 0);
         setDetailLoading(false);
       }, [clearPrivate]);
-      const committedSelection = (0, import_react33.useRef)();
-      (0, import_react33.useEffect)(() => {
+      const committedSelection = (0, import_react34.useRef)();
+      (0, import_react34.useEffect)(() => {
         if (!deletedView) {
           deletedViewReady.current = "";
           return;
@@ -19583,7 +19704,7 @@ window.__ModuleLoader__.load({
       }, onFailure: (failure) => {
         if (failure instanceof FeedbackError && ["session_expired", "not_authenticated", "settings_changed", "unauthorized", "desktop_login_required", "forbidden"].includes(failure.code)) setOverview(void 0);
       } });
-      (0, import_react33.useEffect)(() => {
+      (0, import_react34.useEffect)(() => {
         if (isOverview || !handoff || !overview?.current_user || !overview.draft_scope) return;
         const controller = new AbortController(), actor2 = activeActor.current, scope2 = overview.draft_scope, intent = ++handoffGeneration.current;
         let active = true;
@@ -19638,7 +19759,7 @@ window.__ModuleLoader__.load({
         setSelected([]);
         pagination.goTo(next);
       }
-      (0, import_react33.useEffect)(() => {
+      (0, import_react34.useEffect)(() => {
         alive.current = true;
         return () => {
           alive.current = false;
@@ -19649,7 +19770,7 @@ window.__ModuleLoader__.load({
           for (const url of ownedUrls.current) URL.revokeObjectURL(url);
         };
       }, []);
-      (0, import_react33.useEffect)(() => {
+      (0, import_react34.useEffect)(() => {
         closeDetail();
         setComposer(false);
         setChatDraft(void 0);
@@ -19658,16 +19779,16 @@ window.__ModuleLoader__.load({
         setOptionsOpen(false);
         setWeeklyOpen(false);
       }, [isOverview, overview?.viewer_scope, overview?.draft_scope, overview?.current_user?.id, closeDetail]);
-      (0, import_react33.useEffect)(() => setQuery(filters2.q), [filters2.q]);
-      (0, import_react33.useEffect)(() => {
+      (0, import_react34.useEffect)(() => setQuery(filters2.q), [filters2.q]);
+      (0, import_react34.useEffect)(() => {
         closeDetail();
       }, [shared, isOverview, closeDetail]);
-      (0, import_react33.useEffect)(() => {
+      (0, import_react34.useEffect)(() => {
         if (isOverview || !issueHandoff || !overview?.current_user) return;
         void openIssue(issueHandoff.id);
         clearFeedbackIssueHandoff(issueHandoff);
       }, [isOverview, issueHandoff, overview?.current_user?.id]);
-      (0, import_react33.useEffect)(() => {
+      (0, import_react34.useEffect)(() => {
         const control = new AbortController();
         setOverviewLoading(true);
         void feedbackApi.overviewFiltered(common, control.signal).then((value2) => {
@@ -19687,7 +19808,7 @@ window.__ModuleLoader__.load({
         });
         return () => control.abort();
       }, [common, refresh]);
-      (0, import_react33.useEffect)(() => {
+      (0, import_react34.useEffect)(() => {
         setPeople([]);
         peopleErrorRef.current = "";
         if (isOverview || (overview?.schema_version || 0) < 2) return;
@@ -19706,22 +19827,7 @@ window.__ModuleLoader__.load({
         });
         return () => control.abort();
       }, [isOverview, overview?.schema_version, overview?.viewer_scope, overview?.draft_scope, refresh]);
-      (0, import_react33.useEffect)(() => {
-        setOptionsOpen(false);
-        setCanManageOptions(false);
-        if (isOverview || !workflowSupported) return;
-        const control = new AbortController();
-        void feedbackApi.options(control.signal).then((value2) => {
-          if (!control.signal.aborted) {
-            setOptions(value2.options);
-            setCanManageOptions(value2.can_manage);
-          }
-        }).catch((failure) => {
-          if (!control.signal.aborted) setError(feedbackErrorMessage(failure));
-        });
-        return () => control.abort();
-      }, [isOverview, workflowSupported, overview?.current_user?.id, overview?.current_user?.role]);
-      (0, import_react33.useEffect)(() => setSelected([]), [shared, overview?.draft_scope, overview?.current_user?.id]);
+      (0, import_react34.useEffect)(() => setSelected([]), [shared, overview?.draft_scope, overview?.current_user?.id]);
       async function openIssue(id) {
         closeDetail();
         const actor2 = activeActor.current;
@@ -19805,7 +19911,7 @@ window.__ModuleLoader__.load({
           if (current2()) setPrivateLoading(false);
         }
       }
-      (0, import_react33.useEffect)(() => {
+      (0, import_react34.useEffect)(() => {
         if (issue?.can_view_raw && issue.has_raw && detailActor.current === activeActor.current) void loadPrivate("raw");
       }, [issue?.id, issue?.version, overview?.draft_scope]);
       async function mutate(operation, success) {
@@ -19861,7 +19967,7 @@ window.__ModuleLoader__.load({
           if (alive.current) setBusy(false);
         }
       }
-      (0, import_react33.useEffect)(() => {
+      (0, import_react34.useEffect)(() => {
         if (!issue) return;
         const id = issue.id, epoch = selection.current, control = new AbortController();
         const timer = window.setInterval(() => {
@@ -19937,14 +20043,14 @@ window.__ModuleLoader__.load({
           if (alive.current) setExporting(false);
         }
       }
-      (0, import_react33.useEffect)(() => {
+      (0, import_react34.useEffect)(() => {
         if (!canOpenWeekly) setWeeklyOpen(false);
       }, [canOpenWeekly]);
       const privatePageCurrent = pageActor.current === activeActor.current;
       const v2 = (overview?.schema_version || 0) >= 2, v3 = (overview?.schema_version || 0) >= 3, period = filters2.range === "custom" && filters2.date_from === day(-13) && filters2.date_to === day() ? "14d" : filters2.range || "all";
       const canSelectRow = (item) => canSelectFeedbackIssue(writable(item)) || Boolean(isApp && overview?.app_ai?.can_retry_failed && retryableAppIssue(item));
       const selectableRows = (page?.items || []).filter(canSelectRow);
-      (0, import_react33.useEffect)(() => {
+      (0, import_react34.useEffect)(() => {
         if (!isApp || !overview?.current_user) return;
         const timer = window.setInterval(() => {
           if (document.visibilityState === "visible") setRefresh((value2) => value2 + 1);
@@ -20013,10 +20119,10 @@ window.__ModuleLoader__.load({
         ownedUrls.current = [];
         setImages([]);
         setZoom(void 0);
-      }, onZoom: setZoom, withdrawalSupported: v3 && versionSupported, onWithdraw: (withdrawn, expectedVersion) => mutate(() => feedbackApi.withdraw(issue.id, withdrawn, expectedVersion ?? issue.version), withdrawn ? "\u53CD\u9988\u5DF2\u64A4\u56DE\uFF0C\u5185\u5BB9\u4ECD\u4FDD\u7559\uFF0C\u53EF\u4ECE\u5DF2\u64A4\u56DE\u89C6\u56FE\u6062\u590D\u3002" : "\u53CD\u9988\u5DF2\u6062\u590D\uFF0C\u56E2\u961F\u53EF\u518D\u6B21\u67E5\u770B\u5171\u4EAB\u6458\u8981\u3002"), onStatus: (status, reason, expected) => mutate(() => feedbackApi.status(issue.id, status, reason, expected ?? issue.version)), onManage: (body) => void mutate(() => feedbackApi.manage(issue.id, { ...body, expected_version: issue.version })) }), !isOverview && chatDraftLoading && /* @__PURE__ */ React.createElement("p", { className: "fb-notice", role: "status" }, "\u6B63\u5728\u6253\u5F00\u53CD\u9988\u8349\u7A3F\u2026"), !isOverview && composer && v2 && overview?.current_user && /* @__PURE__ */ React.createElement(FeedbackComposer, { key: (overview.draft_scope || "no-verified-scope") + ":" + (chatDraft?.draft_ref || "manual"), chatDraft, handlingWorkflowSupported: handlingSupported, draftScope: overview.draft_scope || "", onRefreshOptions: refreshOptions, options, workflowSupported: workflowSupported && overview?.dictionary_options_enforced === true && Boolean(options), structuredSupported, reporterName: overview.current_user.display_name || overview.current_user.username, owner: overview.draft_scope || "no-verified-scope", people, onClose: () => {
+      }, onZoom: setZoom, withdrawalSupported: v3 && versionSupported, onWithdraw: (withdrawn, expectedVersion) => mutate(() => feedbackApi.withdraw(issue.id, withdrawn, expectedVersion ?? issue.version), withdrawn ? "\u53CD\u9988\u5DF2\u64A4\u56DE\uFF0C\u5185\u5BB9\u4ECD\u4FDD\u7559\uFF0C\u53EF\u4ECE\u5DF2\u64A4\u56DE\u89C6\u56FE\u6062\u590D\u3002" : "\u53CD\u9988\u5DF2\u6062\u590D\uFF0C\u56E2\u961F\u53EF\u518D\u6B21\u67E5\u770B\u5171\u4EAB\u6458\u8981\u3002"), onStatus: (status, reason, expected) => mutate(() => feedbackApi.status(issue.id, status, reason, expected ?? issue.version)), onManage: (body) => void mutate(() => feedbackApi.manage(issue.id, { ...body, expected_version: issue.version })) }), !isOverview && chatDraftLoading && /* @__PURE__ */ React.createElement("p", { className: "fb-notice", role: "status" }, "\u6B63\u5728\u6253\u5F00\u53CD\u9988\u8349\u7A3F\u2026"), !isOverview && composer && v2 && overview?.current_user && /* @__PURE__ */ React.createElement(FeedbackComposer, { key: (overview.draft_scope || "no-verified-scope") + ":" + (chatDraft?.draft_ref || "manual"), chatDraft, handlingWorkflowSupported: handlingSupported, draftScope: overview.draft_scope || "", onRefreshOptions: refreshOptions, options, optionsLoading: optionState.loading, optionsError: optionState.error, canManageOptions: canManageOptions && overview?.current_user?.role === "admin", onManageOptions: () => setOptionsOpen(true), workflowSupported: workflowSupported && overview?.dictionary_options_enforced === true, structuredSupported, reporterName: overview.current_user.display_name || overview.current_user.username, owner: overview.draft_scope || "no-verified-scope", people, onClose: () => {
         setComposer(false);
         setChatDraft(void 0);
-      }, onDone: submitted }), !isOverview && optionsOpen && options && /* @__PURE__ */ React.createElement(FeedbackOptionsEditor, { value: options, canManage: canManageOptions && overview?.current_user?.role === "admin", onClose: () => setOptionsOpen(false), onSaved: setOptions }), !isOverview && zoom && overview?.current_user && detailActor.current === activeActor.current && /* @__PURE__ */ React.createElement("div", { className: "fb-lightbox", role: "dialog", "aria-modal": "true", tabIndex: -1, "aria-label": "\u622A\u56FE\u653E\u5927" }, /* @__PURE__ */ React.createElement(FeedbackDialogFocus, { onClose: () => setZoom(void 0) }), /* @__PURE__ */ React.createElement("button", { type: "button", "aria-label": "\u5173\u95ED\u622A\u56FE", onClick: () => setZoom(void 0) }, "\xD7"), /* @__PURE__ */ React.createElement("img", { src: zoom.url, alt: "\u6388\u6743\u53CD\u9988\u622A\u56FE" }), /* @__PURE__ */ React.createElement("p", null, "\u539F\u6587\u4E0E\u622A\u56FE \xB7 \u56E2\u961F\u5171\u4EAB")), weeklyOpen && canOpenWeekly && /* @__PURE__ */ React.createElement(FeedbackWeeklyBrowser, { unknownDateCount: overview?.local_weekly_unknown_date_count, localPreview: localWeeklyPreview, manualOnly: !isApp, onClose: () => setWeeklyOpen(false), onIssue: (id) => {
+      }, onDone: submitted }), !isOverview && optionsOpen && options && /* @__PURE__ */ React.createElement(FeedbackOptionsEditor, { key: activeActor.current, value: options, canManage: canManageOptions && overview?.current_user?.role === "admin", onClose: () => setOptionsOpen(false), onSaved: setOptions }), !isOverview && zoom && overview?.current_user && detailActor.current === activeActor.current && /* @__PURE__ */ React.createElement("div", { className: "fb-lightbox", role: "dialog", "aria-modal": "true", tabIndex: -1, "aria-label": "\u622A\u56FE\u653E\u5927" }, /* @__PURE__ */ React.createElement(FeedbackDialogFocus, { onClose: () => setZoom(void 0) }), /* @__PURE__ */ React.createElement("button", { type: "button", "aria-label": "\u5173\u95ED\u622A\u56FE", onClick: () => setZoom(void 0) }, "\xD7"), /* @__PURE__ */ React.createElement("img", { src: zoom.url, alt: "\u6388\u6743\u53CD\u9988\u622A\u56FE" }), /* @__PURE__ */ React.createElement("p", null, "\u539F\u6587\u4E0E\u622A\u56FE \xB7 \u56E2\u961F\u5171\u4EAB")), weeklyOpen && canOpenWeekly && /* @__PURE__ */ React.createElement(FeedbackWeeklyBrowser, { unknownDateCount: overview?.local_weekly_unknown_date_count, localPreview: localWeeklyPreview, manualOnly: !isApp, onClose: () => setWeeklyOpen(false), onIssue: (id) => {
         setWeeklyOpen(false);
         if (isOverview) openFeedbackIssue(id);
         else void openIssue(id);
@@ -20030,9 +20136,10 @@ window.__ModuleLoader__.load({
         openFeedbackIssues({ ...defaults(), ...localWeeklyPreview ? local : { range: "all", week } });
       } }));
     }
-    var import_react33, normalDeletionViews;
+    var import_react34, normalDeletionViews;
     var init_FeedbackWorkspace = __esm({
       "../../page_design/frontend/src/feedback/FeedbackWorkspace.tsx"() {
+        init_useFeedbackOptions();
         init_ActionConfirmation();
         init_useServiceRecovery();
         init_FeedbackListFollowup();
@@ -20045,7 +20152,7 @@ window.__ModuleLoader__.load({
         init_FeedbackSourceTabs();
         init_FeedbackAppDashboard();
         init_weeklyPresentation();
-        import_react33 = require("react");
+        import_react34 = require("react");
         init_feedbackApi();
         init_FeedbackComposer();
         init_FeedbackDashboard();
@@ -20146,9 +20253,9 @@ window.__ModuleLoader__.load({
       return { key, data: !invalidIdentity && previous.key === key ? previous.data : void 0, pending: false, error: appServerErrorText(error), lastSuccessAt: !invalidIdentity && previous.key === key ? previous.lastSuccessAt : null, failures: previous.key === key ? previous.failures + 1 : 1 };
     }
     function useServerAppSnapshot(key, refresh, load) {
-      const [snapshot, setSnapshot] = (0, import_react34.useState)({ key: "", pending: true, error: "", lastSuccessAt: null, failures: 0 });
-      const request2 = (0, import_react34.useRef)();
-      (0, import_react34.useEffect)(() => {
+      const [snapshot, setSnapshot] = (0, import_react35.useState)({ key: "", pending: true, error: "", lastSuccessAt: null, failures: 0 });
+      const request2 = (0, import_react35.useRef)();
+      (0, import_react35.useEffect)(() => {
         const control = new AbortController();
         request2.current = { key, control };
         setSnapshot((previous) => beginServerSnapshot(previous, key));
@@ -20162,18 +20269,18 @@ window.__ModuleLoader__.load({
           if (request2.current?.control === control) request2.current = void 0;
         };
       }, [key, refresh, load]);
-      const updateData = (0, import_react34.useCallback)((update) => setSnapshot((previous) => previous.key === key && previous.data ? { ...previous, data: update(previous.data) } : previous), [key]);
-      const reject = (0, import_react34.useCallback)((error) => {
+      const updateData = (0, import_react35.useCallback)((update) => setSnapshot((previous) => previous.key === key && previous.data ? { ...previous, data: update(previous.data) } : previous), [key]);
+      const reject = (0, import_react35.useCallback)((error) => {
         if (serverSnapshotIdentityFailure(error) && request2.current?.key === key) request2.current.control.abort();
         setSnapshot((previous) => previous.key === key ? failServerSnapshot(previous, key, error) : previous);
       }, [key]);
       const current2 = snapshot.key === key;
       return { ...snapshot, updateData, reject, data: current2 ? snapshot.data : void 0, error: current2 ? snapshot.error : "", lastSuccessAt: current2 ? snapshot.lastSuccessAt : null, initialLoading: !current2 || snapshot.pending && !snapshot.data, refreshing: current2 && snapshot.pending && Boolean(snapshot.data) };
     }
-    var import_react34;
+    var import_react35;
     var init_useServerAppSnapshot = __esm({
       "../../page_design/frontend/src/feedback/useServerAppSnapshot.ts"() {
-        import_react34 = require("react");
+        import_react35 = require("react");
         init_serverAppFeedbackApi();
       }
     });
@@ -20191,7 +20298,7 @@ window.__ModuleLoader__.load({
       }
     }
     function ServerAppClassificationRing({ overview, onFilter }) {
-      const [dimension, setDimension] = (0, import_react35.useState)(savedDimension), id = (0, import_react35.useId)(), rows = serverRingRows(overview, dimension), total = overview.counts.total;
+      const [dimension, setDimension] = (0, import_react36.useState)(savedDimension), id = (0, import_react36.useId)(), rows = serverRingRows(overview, dimension), total = overview.counts.total;
       let cursor = 0;
       const segments = rows.map((row) => {
         const start = cursor;
@@ -20214,32 +20321,25 @@ window.__ModuleLoader__.load({
         }
       } }, label))), /* @__PURE__ */ React.createElement("div", { className: "fb-server-ring-body", role: "tabpanel", id: id + "-panel", "aria-labelledby": id + "-" + dimension }, /* @__PURE__ */ React.createElement("div", { className: "fb-donut", style: { background: total && segments.length ? "conic-gradient(" + segments.join(",") + ")" : "#edf0f4" }, role: "img", "aria-label": `${total} \u6761\u53CD\u9988\uFF0C\u5DF2\u5206\u7C7B ${overview.coverage.classified} \u6761` }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("strong", null, total), /* @__PURE__ */ React.createElement("small", null, "\u603B\u53CD\u9988"))), /* @__PURE__ */ React.createElement("div", { className: "fb-legend" }, rows.map((row) => /* @__PURE__ */ React.createElement("button", { type: "button", key: row.key, title: `\u67E5\u770B${row.label}\u53CD\u9988`, onClick: () => onFilter({ [dimension]: row.key }) }, /* @__PURE__ */ React.createElement("i", { style: { background: row.color } }), /* @__PURE__ */ React.createElement("span", null, row.label), /* @__PURE__ */ React.createElement("b", null, row.count), /* @__PURE__ */ React.createElement("em", null, total ? (row.count / total * 100).toFixed(1) : "0.0", "%")))), !rows.length && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u5F53\u524D\u8303\u56F4\u6682\u65E0\u53CD\u9988\u3002")), /* @__PURE__ */ React.createElement("p", { className: "fb-app-card-footnote" }, dimension === "analysis_type" ? "\u6309\u95EE\u9898\u6027\u8D28\u5206\u7C7B\uFF1B\u6A21\u5757\u53EF\u72EC\u7ACB\u5207\u6362\u67E5\u770B\u3002" : "\u6309\u95EE\u9898\u6D89\u53CA\u7684\u90E8\u5206\u5206\u7C7B\uFF0C\u4E0E\u95EE\u9898\u6027\u8D28\u72EC\u7ACB\u3002", "\u672A\u5206\u7C7B\u53CD\u9988\u4FDD\u7559\u5728\u7070\u8272\u533A\u57DF\u3002"));
     }
-    var import_react35, palettes;
+    var import_react36, palettes;
     var init_ServerAppClassificationRing = __esm({
       "../../page_design/frontend/src/feedback/ServerAppClassificationRing.tsx"() {
-        import_react35 = require("react");
+        import_react36 = require("react");
         init_serverAppFeedbackApi();
         palettes = { analysis_type: { usage: "#30a46c", bug: "#3b82f6", feature: "#ec6d8a", other: "#8b5cf6", unknown: "#f59e0b", unclassified: "#dce4e0" }, analysis_module: { app: "#30a46c", device: "#3b82f6", connectivity: "#06a6b8", data: "#f59e0b", other: "#8b5cf6", unknown: "#a7b5ad", unclassified: "#dce4e0" } };
       }
     });
 
     // ../../page_design/frontend/src/feedback/appFeedbackList.ts
-    function sortFeedbackPage(items, sort) {
-      if (sort === "default") return items;
-      const list = [...items];
-      if (sort === "priority") list.sort((a, b) => (priorityRank[a.handling?.priority || "P2"] ?? 2) - (priorityRank[b.handling?.priority || "P2"] ?? 2));
-      if (sort === "status") list.sort((a, b) => (statusRank[a.handling?.status || "new"] ?? 0) - (statusRank[b.handling?.status || "new"] ?? 0));
-      return list;
-    }
     function deviceSummary(item) {
-      const devices = item.user_context?.devices?.items || [];
+      const context = feedbackUserContext(item), devices = context?.devices?.items || [];
       return devices.map((d) => {
         const name = productDisplayName(d), firmware = d.firmware ? ` \u56FA\u4EF6 ${d.firmware}` : "";
         return name + firmware;
       }).join(" / ");
     }
     function feedbackCsv(items) {
-      const header = ["\u53CD\u9988\u65E5\u671F", "\u7F16\u53F7", "UID", "\u8BBE\u5907", "\u539F\u6587", "AI \u6458\u8981", "\u5904\u7406\u72B6\u6001", "\u8D1F\u8D23\u4EBA", "\u4F18\u5148\u7EA7", "\u8BED\u8A00"];
+      const header = ["\u53CD\u9988\u65E5\u671F", "\u7F16\u53F7", "UID", "\u8BBE\u5907\uFF08\u5386\u53F2\u5173\u8054\uFF09", "\u539F\u6587\u9884\u89C8", "\u6458\u8981\u6765\u6E90", "\u5F53\u524D\u6709\u6548\u6458\u8981", "\u5904\u7406\u72B6\u6001", "\u8D1F\u8D23\u4EBA", "\u4F18\u5148\u7EA7", "\u8BED\u8A00"];
       const rows = items.map((item) => {
         const a = item.analysis, h = item.handling, p = feedbackPresentation(item);
         return [
@@ -20247,43 +20347,43 @@ window.__ModuleLoader__.load({
           "#" + item.source_id,
           item.source.userid || "",
           deviceSummary(item),
-          item.source.content_preview || item.source.content || "",
-          hasCurrentChineseSummary(item) ? a.summary || "" : a.summary || "",
+          item.source.content ?? item.source.content_preview ?? "",
+          classificationResultState(a, item.source.source_hash) === "ready" ? a.method === "human_review" ? "\u4EBA\u5DE5\u590D\u6838" : hasCurrentChineseSummary(item) ? "AI \u4E2D\u6587\u6458\u8981" : "AI \u6458\u8981" : "",
+          classificationResultState(a, item.source.source_hash) === "ready" ? a.summary || "" : "",
           h ? handlingLabels[h.status] || h.status : "",
           h?.assignee ? handlingActorName(h.assignee) : "",
           h ? priorityLabels[h.priority] || h.priority : "",
           feedbackLanguageLabels[p.language] || ""
         ];
       });
-      return "\uFEFF" + [header, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n");
+      return "\uFEFF" + [header, ...rows].map((row) => row.map(feedbackCsvCell).join(",")).join("\r\n");
     }
     function downloadFeedbackCsv(items) {
       const blob = new Blob([feedbackCsv(items)], { type: "text/csv;charset=utf-8" });
-      const url = URL.createObjectURL(blob), anchor = document.createElement("a");
-      anchor.href = url;
-      anchor.download = `Somnus-\u53CD\u9988-${(/* @__PURE__ */ new Date()).toISOString().slice(0, 10)}.csv`;
-      document.body.appendChild(anchor);
-      anchor.click();
-      anchor.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1e3);
+      const url = URL.createObjectURL(blob);
+      let anchor;
+      try {
+        anchor = document.createElement("a");
+        anchor.href = url;
+        anchor.download = `Somnus-\u53CD\u9988-${new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" }).format(/* @__PURE__ */ new Date())}.csv`;
+        document.body.appendChild(anchor);
+        anchor.click();
+      } finally {
+        anchor?.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1e3);
+      }
     }
-    var APP_FEEDBACK_PAGE_SIZES, APP_FEEDBACK_SORTS, priorityRank, statusRank, csvCell;
+    var feedbackCsvCell;
     var init_appFeedbackList = __esm({
       "../../page_design/frontend/src/feedback/appFeedbackList.ts"() {
         init_appHandlingTypes();
         init_appFeedbackPresentation();
         init_AppFeedbackUserContext();
+        init_AppFeedbackClassificationTags();
         init_ServerAppFeedbackDetail();
-        APP_FEEDBACK_PAGE_SIZES = [20, 50, 100];
-        APP_FEEDBACK_SORTS = [
-          ["default", "\u9ED8\u8BA4\uFF08\u6700\u65B0\u53CD\u9988\u5728\u524D\uFF09"],
-          ["priority", "\u4F18\u5148\u7EA7\uFF08\u9AD8\u2192\u4F4E\uFF09"],
-          ["status", "\u5904\u7406\u72B6\u6001\uFF08\u5F85\u5904\u7406\u4F18\u5148\uFF09"]
-        ];
-        priorityRank = { P0: 0, P1: 1, P2: 2, P3: 3 };
-        statusRank = { new: 0, in_progress: 1, deferred: 2, resolved: 3, closed: 4 };
-        csvCell = (value2) => {
-          const text = value2 === null || value2 === void 0 ? "" : String(value2);
+        feedbackCsvCell = (value2) => {
+          const raw = value2 === null || value2 === void 0 ? "" : String(value2);
+          const text = /^[\s\u0000-\u001f\u007f\u200b-\u200d\u2060]*[=+@-]/u.test(raw) ? "'" + raw : raw;
           return /[",\r\n]/.test(text) ? '"' + text.replaceAll('"', '""') + '"' : text;
         };
       }
@@ -20357,19 +20457,24 @@ window.__ModuleLoader__.load({
     }
     function ServerAppFeedback({ initialPage = "issues" }) {
       useServiceRecovery(() => setRefresh((value2) => value2 + 1));
-      const [contentLanguage, setContentLanguage] = (0, import_react36.useState)(""), [foldDuplicates, setFoldDuplicates] = (0, import_react36.useState)(false), [expandedGroups, setExpandedGroups] = (0, import_react36.useState)(/* @__PURE__ */ new Set());
-      const [pageSize, setPageSize] = (0, import_react36.useState)(APP_FEEDBACK_PAGE_SIZES[0]), [pageSort, setPageSort] = (0, import_react36.useState)("default");
+      const [foldDuplicates, setFoldDuplicates] = (0, import_react37.useState)(false), [expandedGroups, setExpandedGroups] = (0, import_react37.useState)(/* @__PURE__ */ new Set());
+      const exportOwnerScope = (0, import_react37.useRef)(window.__somnusGateState?.accountScope).current;
+      const [exportMessage, setExportMessage] = (0, import_react37.useState)(""), [exportError, setExportError] = (0, import_react37.useState)("");
       const handoff = useFeedbackIssueHandoff();
-      const shared = useFeedbackFilters(), filters2 = (0, import_react36.useMemo)(() => appServerFilters(shared), [shared]), [refresh, setRefresh] = (0, import_react36.useState)(0), [contextRefresh, setContextRefresh] = (0, import_react36.useState)(0), [offset, setOffset] = (0, import_react36.useState)(0), [query3, setQuery] = (0, import_react36.useState)(shared.q || ""), [id, setId] = (0, import_react36.useState)(), [handlingNotice, setHandlingNotice] = (0, import_react36.useState)(""), [directPeople, setDirectPeople] = (0, import_react36.useState)(), [directPeopleError, setDirectPeopleError] = (0, import_react36.useState)("");
-      const dashboard = initialPage === "dashboard", snapshotKey = JSON.stringify([dashboard, filters2, offset, pageSize]);
-      const load = (0, import_react36.useCallback)(async (signal) => {
+      const shared = useFeedbackFilters(), filters2 = (0, import_react37.useMemo)(() => appServerFilters(shared), [shared]), [refresh, setRefresh] = (0, import_react37.useState)(0), [contextRefresh, setContextRefresh] = (0, import_react37.useState)(0), [pagination, setPagination] = (0, import_react37.useState)({ key: "", offset: 0 }), [query3, setQuery] = (0, import_react37.useState)(shared.q || ""), [id, setId] = (0, import_react37.useState)(), [handlingNotice, setHandlingNotice] = (0, import_react37.useState)(""), [directPeople, setDirectPeople] = (0, import_react37.useState)(), [directPeopleError, setDirectPeopleError] = (0, import_react37.useState)("");
+      const dashboard = initialPage === "dashboard", paginationKey = JSON.stringify([dashboard, filters2]), offset = pagination.key === paginationKey ? pagination.offset : 0;
+      const setOffset = (value2) => setPagination({ key: paginationKey, offset: value2 });
+      const snapshotKey = JSON.stringify([dashboard, filters2, offset]);
+      const load = (0, import_react37.useCallback)(async (signal) => {
         if (dashboard) return serverAppFeedbackApi.overview(filters2, signal);
-        const [items, totals] = await Promise.all([serverAppFeedbackApi.items(filters2, offset, signal, pageSize), serverAppFeedbackApi.overview(filters2, signal)]);
+        const [items, totals] = await Promise.all([serverAppFeedbackApi.items(filters2, offset, signal, APP_FEEDBACK_PAGE_SIZE), serverAppFeedbackApi.overview(filters2, signal)]);
         return appFeedbackPageSnapshot(items, totals);
-      }, [dashboard, filters2, offset, pageSize]);
+      }, [dashboard, filters2, offset]);
       const snapshot = useServerAppSnapshot(snapshotKey, refresh, load), overview = dashboard ? snapshot.data : snapshot.data?.overview, page = !dashboard ? snapshot.data : void 0, error = snapshot.error, loading = snapshot.pending || snapshot.key !== snapshotKey;
+      const lastPageTotal = (0, import_react37.useRef)({ key: "", total: 0 });
+      if (page) lastPageTotal.current = { key: paginationKey, total: page.total };
       const contexts = useAppUserContexts(!dashboard && !loading ? page?.items : void 0, !dashboard && !loading ? page?.viewer_scope || "" : "", JSON.stringify([snapshotKey, contextRefresh]), refresh, (failure) => snapshot.reject(failure));
-      (0, import_react36.useEffect)(() => {
+      (0, import_react37.useEffect)(() => {
         setDirectPeople(void 0);
         setDirectPeopleError("");
         if (dashboard || page?.direct_workflow_version !== 1 || !page.viewer_scope) return;
@@ -20383,20 +20488,22 @@ window.__ModuleLoader__.load({
         });
         return () => control.abort();
       }, [dashboard, page?.direct_workflow_version, page?.viewer_scope, refresh]);
-      (0, import_react36.useEffect)(() => {
+      (0, import_react37.useEffect)(() => {
         setOffset(0);
         setId(void 0);
         setHandlingNotice("");
+        setExportMessage("");
+        setExportError("");
         setQuery(shared.q || "");
       }, [filters2, initialPage]);
-      (0, import_react36.useEffect)(() => {
+      (0, import_react37.useEffect)(() => {
         if (loading) return;
         return installAppResultPolling(document, window, () => setRefresh((value2) => value2 + 1), error ? snapshot.failures : 0);
       }, [loading, error, filters2, dashboard, offset, snapshot.failures]);
-      (0, import_react36.useEffect)(() => {
-        if (page && page.total > 0 && page.offset >= page.total) setOffset(Math.floor((page.total - 1) / page.limit) * page.limit);
+      (0, import_react37.useEffect)(() => {
+        if (page && page.offset > 0 && page.offset >= page.total) setOffset(page.total ? Math.floor((page.total - 1) / APP_FEEDBACK_PAGE_SIZE) * APP_FEEDBACK_PAGE_SIZE : 0);
       }, [page?.total, page?.offset, page?.limit]);
-      (0, import_react36.useEffect)(() => {
+      (0, import_react37.useEffect)(() => {
         if (handoff && !dashboard) {
           setId(handoff.id);
           clearFeedbackIssueHandoff(handoff);
@@ -20409,18 +20516,19 @@ window.__ModuleLoader__.load({
         openFeedbackIssues(appFeedbackStateDrill(shared, value2));
       }
       function selectWorkView(view) {
-        setContentLanguage("");
         setFoldDuplicates(false);
         setExpandedGroups(/* @__PURE__ */ new Set());
         openFeedbackIssues({ ...shared, ...appFeedbackWorkViewPatch(view) });
       }
-      const visibleItems = sortFeedbackPage(filterFeedbackPage(page?.items || [], contentLanguage), pageSort), duplicateGroups = duplicatePageGroups(visibleItems);
-      (0, import_react36.useEffect)(() => {
+      const visibleItems = page?.items || [], duplicateGroups = duplicatePageGroups(visibleItems);
+      (0, import_react37.useEffect)(() => {
         setExpandedGroups(/* @__PURE__ */ new Set());
+        setExportMessage("");
+        setExportError("");
       }, [snapshotKey, page?.viewer_scope]);
       const identityScope = page?.viewer_scope || overview?.viewer_scope;
-      const previousScope = (0, import_react36.useRef)(identityScope);
-      (0, import_react36.useEffect)(() => {
+      const previousScope = (0, import_react37.useRef)(identityScope);
+      (0, import_react37.useEffect)(() => {
         if (previousScope.current && previousScope.current !== identityScope) {
           setId(void 0);
           setHandlingNotice("");
@@ -20428,15 +20536,28 @@ window.__ModuleLoader__.load({
         if (identityScope) previousScope.current = identityScope;
       }, [identityScope]);
       const currentScope = overview?.scope || page?.scope, toolbarFilters = { ...shared, source_group: "mobile_app", status: "", category: "", q: shared.q || "", week: "" };
-      return /* @__PURE__ */ React.createElement("main", { className: "somnus-feedback fb-workspace fb-server-workspace" }, /* @__PURE__ */ React.createElement("header", { className: "fb-page-head" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h1", null, dashboard ? "\u53CD\u9988\u603B\u89C8" : "\u53CD\u9988\u660E\u7EC6"), /* @__PURE__ */ React.createElement("span", { className: "fb-data-source" }, "\u624B\u673A App \u81EA\u52A8\u53CD\u9988")), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: loading, onClick: () => setRefresh((value2) => value2 + 1) }, loading ? "\u5237\u65B0\u4E2D\u2026" : "\u5237\u65B0")), /* @__PURE__ */ React.createElement(FeedbackSourceTabs, { value: "mobile_app", filters: toolbarFilters, onChange: (source_group) => updateFeedbackFilters({ source_group }), onPatch: patch }), /* @__PURE__ */ React.createElement("p", { className: "fb-muted fb-app-scope-note" }, "\u5C55\u793A ", currentScope?.from || scopeStart, " \u8D77\u6536\u5230\u7684 App \u53CD\u9988\uFF0C\u5206\u7C7B\u81EA\u52A8\u66F4\u65B0\u3002"), /* @__PURE__ */ React.createElement(AppFeedbackWorkViews, { filters: filters2, workflowEnabled: Boolean(overview && workflowAvailable(overview)), onSelect: selectWorkView }), overview && /* @__PURE__ */ React.createElement(ServerAppServiceStatus, { service: overview.service, counts: overview.counts, onFilter: drill }), /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-server-filters" }, /* @__PURE__ */ React.createElement("label", null, "\u5904\u7406\u72B6\u6001 ", /* @__PURE__ */ React.createElement("small", { title: "\u7531\u56E2\u961F\u624B\u52A8\u7EF4\u62A4\uFF0C\u4E0E AI \u5206\u7C7B\u72B6\u6001\u65E0\u5173" }, "\u4EBA\u5DE5\u7EF4\u62A4"), /* @__PURE__ */ React.createElement("select", { value: filters2.handling_status || "", onChange: (event) => patch({ handling_status: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u5904\u7406\u72B6\u6001"), /* @__PURE__ */ React.createElement("option", { value: "open" }, "\u672A\u7ED3\u5F85\u529E"), Object.entries(handlingLabels).map(([value2, label]) => /* @__PURE__ */ React.createElement("option", { value: value2, key: value2 }, label)))), /* @__PURE__ */ React.createElement("label", null, "\u4F18\u5148\u7EA7", /* @__PURE__ */ React.createElement("select", { value: filters2.priority || "", onChange: (event) => patch({ priority: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u4F18\u5148\u7EA7"), Object.entries(priorityLabels).map(([value2, label]) => /* @__PURE__ */ React.createElement("option", { value: value2, key: value2 }, value2, " ", label)))), /* @__PURE__ */ React.createElement("label", null, "\u8D1F\u8D23\u4EBA", /* @__PURE__ */ React.createElement("select", { value: filters2.assignee_id || "", onChange: (event) => patch({ assignee_id: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u8D1F\u8D23\u4EBA"), /* @__PURE__ */ React.createElement("option", { value: "me" }, "\u6211\u8D1F\u8D23"), /* @__PURE__ */ React.createElement("option", { value: "unassigned" }, "\u672A\u5206\u914D"), filters2.assignee_id && !["me", "unassigned"].includes(filters2.assignee_id) && /* @__PURE__ */ React.createElement("option", { value: filters2.assignee_id }, "\u6307\u5B9A\u8D1F\u8D23\u4EBA"))), /* @__PURE__ */ React.createElement("label", null, "\u6D89\u53CA\u529F\u80FD", /* @__PURE__ */ React.createElement("select", { value: filters2.analysis_module || "", onChange: (event) => patch({ analysis_module: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u6A21\u5757"), Object.entries(moduleLabels).map(([value2, label]) => /* @__PURE__ */ React.createElement("option", { value: value2, key: value2 }, label)))), /* @__PURE__ */ React.createElement("label", null, "\u95EE\u9898\u6027\u8D28", /* @__PURE__ */ React.createElement("select", { value: filters2.analysis_type || "", onChange: (event) => patch({ analysis_type: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u7C7B\u578B"), Object.entries(problemTypeLabels).map(([value2, label]) => /* @__PURE__ */ React.createElement("option", { value: value2, key: value2 }, label)))), /* @__PURE__ */ React.createElement("label", null, "AI \u5206\u7C7B\u72B6\u6001 ", /* @__PURE__ */ React.createElement("small", { title: "\u7531\u670D\u52A1\u5668\u81EA\u52A8\u5206\u6790\u5F97\u51FA\uFF0C\u4E0E\u5904\u7406\u72B6\u6001\u65E0\u5173" }, "\u81EA\u52A8\u5206\u6790"), /* @__PURE__ */ React.createElement("select", { value: filters2.state || "", onChange: (event) => patch({ state: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u72B6\u6001"), Object.entries(analysisStateLabels).map(([value2, label]) => /* @__PURE__ */ React.createElement("option", { value: value2, key: value2 }, label)))), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", onClick: () => patch({ analysis_module: "", analysis_type: "", state: "", q: "", range: "all", date_from: "", date_to: "", handling_status: "", assignee_id: "", priority: "", followed: "", backlog: "" }) }, "\u6E05\u9664\u7B5B\u9009")), error && snapshot.data && /* @__PURE__ */ React.createElement("div", { className: "fb-notice fb-server-stale", role: "status", "aria-live": "polite" }, "\u6682\u672A\u66F4\u65B0\uFF0C\u663E\u793A\u4E0A\u6B21\u8BFB\u53D6\u7ED3\u679C", snapshot.lastSuccessAt ? "\uFF08" + serverAppTime(snapshot.lastSuccessAt / 1e3) + "\uFF09" : "", "\u3002", error, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", disabled: loading, onClick: () => setRefresh((value2) => value2 + 1) }, "\u91CD\u65B0\u8BFB\u53D6")), snapshot.refreshing && /* @__PURE__ */ React.createElement("span", { className: "fb-server-refreshing", "aria-label": "\u6B63\u5728\u540E\u53F0\u8BFB\u53D6\u6700\u65B0\u7ED3\u679C" }, "\u66F4\u65B0\u4E2D\u2026"), (filters2.handling_status || filters2.assignee_id || filters2.backlog || filters2.priority || filters2.followed) && /* @__PURE__ */ React.createElement("div", { className: "fb-handling-filter-chips", "aria-label": "\u5F53\u524D\u5904\u7406\u7B5B\u9009" }, filters2.handling_status && /* @__PURE__ */ React.createElement("span", null, "\u5904\u7406\uFF1A", handlingLabels[filters2.handling_status] || "\u672A\u7ED3\u5F85\u529E"), filters2.assignee_id && /* @__PURE__ */ React.createElement("span", null, "\u8D1F\u8D23\u4EBA\uFF1A", feedbackAssigneeFilterLabel(filters2.assignee_id, [...directPeople || [], ...page?.items.map((item) => item.handling?.assignee) || [], ...overview?.handling?.top_pending?.map((item) => item.handling?.assignee) || []])), filters2.backlog && /* @__PURE__ */ React.createElement("span", null, "\u79EF\u538B\uFF1A\u8D85\u8FC7", filters2.backlog === "older7" ? "7" : "30", "\u5929"), filters2.priority && /* @__PURE__ */ React.createElement("span", null, "\u4F18\u5148\u7EA7\uFF1A", filters2.priority), filters2.followed && /* @__PURE__ */ React.createElement("span", null, filters2.followed === "yes" ? "\u6709\u8DDF\u8FDB\u8BB0\u5F55" : "\u65E0\u8DDF\u8FDB\u8BB0\u5F55"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", onClick: () => patch({ handling_status: "", assignee_id: "", backlog: "", priority: "", followed: "" }) }, "\u6E05\u9664\u5904\u7406\u7B5B\u9009")), handlingNotice && /* @__PURE__ */ React.createElement("p", { className: "fb-notice", role: "status", "aria-live": "polite" }, handlingNotice, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", onClick: () => setHandlingNotice("") }, "\u5173\u95ED\u63D0\u793A")), filters2.q && /* @__PURE__ */ React.createElement("p", { className: "fb-filter-note" }, "\u539F\u6587\u641C\u7D22\uFF1A", filters2.q, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", onClick: () => patch({ q: "" }) }, "\u6E05\u9664\u641C\u7D22")), error && !snapshot.data && /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-server-unavailable", role: "alert" }, /* @__PURE__ */ React.createElement("h2", null, "\u6682\u672A\u53D6\u5F97\u670D\u52A1\u5668 App \u53CD\u9988"), /* @__PURE__ */ React.createElement("p", null, error), /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u6B64\u9875\u9762\u663E\u793A\u670D\u52A1\u5668\u53CD\u9988\u7ED3\u679C\uFF1B\u4EBA\u5DE5\u53CD\u9988\u53EF\u5728\u5BF9\u5E94\u6765\u6E90\u4E2D\u67E5\u770B\u3002"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: loading, onClick: () => setRefresh((value2) => value2 + 1) }, "\u91CD\u65B0\u8BFB\u53D6\u53CD\u9988")), snapshot.initialLoading && /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-empty", role: "status" }, "\u6B63\u5728\u8BFB\u53D6\u670D\u52A1\u5668\u7ED3\u679C\u2026"), dashboard && overview && /* @__PURE__ */ React.createElement(ServerAppDashboard, { overview, handlingStatus: filters2.handling_status, backlog: filters2.backlog, dateFrom: filters2.date_from, dateTo: filters2.date_to, onFilter: drill }), !dashboard && page && /* @__PURE__ */ React.createElement(AppUserContextReadNotice, { state: contexts, onRetry: () => setContextRefresh((value2) => value2 + 1) }), !dashboard && typeof __SOMNUS_LOCAL_FEEDBACK_TEST__ !== "undefined" && __SOMNUS_LOCAL_FEEDBACK_TEST__ && /* @__PURE__ */ React.createElement(AppUserContextExample, null), !dashboard && page && /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-issues-card" }, /* @__PURE__ */ React.createElement("header", { className: "fb-list-header" }, /* @__PURE__ */ React.createElement("strong", null, page.total, " \u6761\u539F\u59CB\u53CD\u9988"), /* @__PURE__ */ React.createElement("div", { className: "fb-list-header-tools" }, /* @__PURE__ */ React.createElement("form", { className: "fb-inline", onSubmit: (event) => {
+      return /* @__PURE__ */ React.createElement("main", { className: "somnus-feedback fb-workspace fb-server-workspace" }, /* @__PURE__ */ React.createElement("header", { className: "fb-page-head" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h1", null, dashboard ? "\u53CD\u9988\u603B\u89C8" : "\u53CD\u9988\u660E\u7EC6"), /* @__PURE__ */ React.createElement("span", { className: "fb-data-source" }, "\u624B\u673A App \u81EA\u52A8\u53CD\u9988")), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: loading, onClick: () => setRefresh((value2) => value2 + 1) }, loading ? "\u5237\u65B0\u4E2D\u2026" : "\u5237\u65B0")), /* @__PURE__ */ React.createElement(FeedbackSourceTabs, { value: "mobile_app", filters: toolbarFilters, onChange: (source_group) => updateFeedbackFilters({ source_group }), onPatch: patch }), /* @__PURE__ */ React.createElement("p", { className: "fb-muted fb-app-scope-note" }, "\u5C55\u793A ", currentScope?.from || scopeStart, " \u8D77\u6536\u5230\u7684 App \u53CD\u9988\uFF0C\u5206\u7C7B\u81EA\u52A8\u66F4\u65B0\u3002"), /* @__PURE__ */ React.createElement(AppFeedbackWorkViews, { filters: filters2, workflowEnabled: Boolean(overview && workflowAvailable(overview)), onSelect: selectWorkView }), overview && /* @__PURE__ */ React.createElement(ServerAppServiceStatus, { service: overview.service, counts: overview.counts, onFilter: drill }), /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-server-filters" }, /* @__PURE__ */ React.createElement("label", null, "\u5904\u7406\u72B6\u6001 ", /* @__PURE__ */ React.createElement("small", { title: "\u7531\u56E2\u961F\u624B\u52A8\u7EF4\u62A4\uFF0C\u4E0E AI \u5206\u7C7B\u72B6\u6001\u65E0\u5173" }, "\u4EBA\u5DE5\u7EF4\u62A4"), /* @__PURE__ */ React.createElement("select", { value: filters2.handling_status || "", onChange: (event) => patch({ handling_status: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u5904\u7406\u72B6\u6001"), /* @__PURE__ */ React.createElement("option", { value: "open" }, "\u672A\u7ED3\u5F85\u529E"), Object.entries(handlingLabels).map(([value2, label]) => /* @__PURE__ */ React.createElement("option", { value: value2, key: value2 }, label)))), /* @__PURE__ */ React.createElement("label", null, "\u4F18\u5148\u7EA7", /* @__PURE__ */ React.createElement("select", { value: filters2.priority || "", onChange: (event) => patch({ priority: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u4F18\u5148\u7EA7"), Object.entries(priorityLabels).map(([value2, label]) => /* @__PURE__ */ React.createElement("option", { value: value2, key: value2 }, value2, " ", label)))), /* @__PURE__ */ React.createElement("label", null, "\u8D1F\u8D23\u4EBA", /* @__PURE__ */ React.createElement("select", { value: filters2.assignee_id || "", onChange: (event) => patch({ assignee_id: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u8D1F\u8D23\u4EBA"), /* @__PURE__ */ React.createElement("option", { value: "me" }, "\u6211\u8D1F\u8D23"), /* @__PURE__ */ React.createElement("option", { value: "unassigned" }, "\u672A\u5206\u914D"), filters2.assignee_id && !["me", "unassigned"].includes(filters2.assignee_id) && /* @__PURE__ */ React.createElement("option", { value: filters2.assignee_id }, "\u6307\u5B9A\u8D1F\u8D23\u4EBA"))), /* @__PURE__ */ React.createElement("label", null, "\u6D89\u53CA\u529F\u80FD", /* @__PURE__ */ React.createElement("select", { value: filters2.analysis_module || "", onChange: (event) => patch({ analysis_module: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u6A21\u5757"), Object.entries(moduleLabels).map(([value2, label]) => /* @__PURE__ */ React.createElement("option", { value: value2, key: value2 }, label)))), /* @__PURE__ */ React.createElement("label", null, "\u95EE\u9898\u6027\u8D28", /* @__PURE__ */ React.createElement("select", { value: filters2.analysis_type || "", onChange: (event) => patch({ analysis_type: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u7C7B\u578B"), Object.entries(problemTypeLabels).map(([value2, label]) => /* @__PURE__ */ React.createElement("option", { value: value2, key: value2 }, label)))), /* @__PURE__ */ React.createElement("label", null, "\u5206\u7C7B\u7ED3\u679C ", /* @__PURE__ */ React.createElement("small", { title: "AI \u5206\u6790\u6216\u4EBA\u5DE5\u590D\u6838\u7ED3\u679C\uFF0C\u4E0D\u4EE3\u8868\u56E2\u961F\u5DF2\u7ECF\u5904\u7406" }, "AI / \u590D\u6838"), /* @__PURE__ */ React.createElement("select", { value: filters2.state || "", onChange: (event) => patch({ state: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u72B6\u6001"), Object.entries(analysisStateLabels).map(([value2, label]) => /* @__PURE__ */ React.createElement("option", { value: value2, key: value2 }, label)))), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", onClick: () => patch({ analysis_module: "", analysis_type: "", state: "", q: "", range: "all", date_from: "", date_to: "", handling_status: "", assignee_id: "", priority: "", followed: "", backlog: "" }) }, "\u6E05\u9664\u7B5B\u9009")), error && snapshot.data && /* @__PURE__ */ React.createElement("div", { className: "fb-notice fb-server-stale", role: "status", "aria-live": "polite" }, "\u6682\u672A\u66F4\u65B0\uFF0C\u663E\u793A\u4E0A\u6B21\u8BFB\u53D6\u7ED3\u679C", snapshot.lastSuccessAt ? "\uFF08" + serverAppTime(snapshot.lastSuccessAt / 1e3) + "\uFF09" : "", "\u3002", error, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", disabled: loading, onClick: () => setRefresh((value2) => value2 + 1) }, "\u91CD\u65B0\u8BFB\u53D6")), snapshot.refreshing && /* @__PURE__ */ React.createElement("span", { className: "fb-server-refreshing", "aria-label": "\u6B63\u5728\u540E\u53F0\u8BFB\u53D6\u6700\u65B0\u7ED3\u679C" }, "\u66F4\u65B0\u4E2D\u2026"), (filters2.handling_status || filters2.assignee_id || filters2.backlog || filters2.priority || filters2.followed) && /* @__PURE__ */ React.createElement("div", { className: "fb-handling-filter-chips", "aria-label": "\u5F53\u524D\u5904\u7406\u7B5B\u9009" }, filters2.handling_status && /* @__PURE__ */ React.createElement("span", null, "\u5904\u7406\uFF1A", handlingLabels[filters2.handling_status] || "\u672A\u7ED3\u5F85\u529E"), filters2.assignee_id && /* @__PURE__ */ React.createElement("span", null, "\u8D1F\u8D23\u4EBA\uFF1A", feedbackAssigneeFilterLabel(filters2.assignee_id, [...directPeople || [], ...page?.items.map((item) => item.handling?.assignee) || [], ...overview?.handling?.top_pending?.map((item) => item.handling?.assignee) || []])), filters2.backlog && /* @__PURE__ */ React.createElement("span", null, "\u79EF\u538B\uFF1A\u8D85\u8FC7", filters2.backlog === "older7" ? "7" : "30", "\u5929"), filters2.priority && /* @__PURE__ */ React.createElement("span", null, "\u4F18\u5148\u7EA7\uFF1A", filters2.priority), filters2.followed && /* @__PURE__ */ React.createElement("span", null, filters2.followed === "yes" ? "\u6709\u8DDF\u8FDB\u8BB0\u5F55" : "\u65E0\u8DDF\u8FDB\u8BB0\u5F55"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", onClick: () => patch({ handling_status: "", assignee_id: "", backlog: "", priority: "", followed: "" }) }, "\u6E05\u9664\u5904\u7406\u7B5B\u9009")), handlingNotice && /* @__PURE__ */ React.createElement("p", { className: "fb-notice", role: "status", "aria-live": "polite" }, handlingNotice, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", onClick: () => setHandlingNotice("") }, "\u5173\u95ED\u63D0\u793A")), filters2.q && /* @__PURE__ */ React.createElement("p", { className: "fb-filter-note" }, "\u539F\u6587\u641C\u7D22\uFF1A", filters2.q, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", onClick: () => patch({ q: "" }) }, "\u6E05\u9664\u641C\u7D22")), error && !snapshot.data && /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-server-unavailable", role: "alert" }, /* @__PURE__ */ React.createElement("h2", null, "\u6682\u672A\u53D6\u5F97\u670D\u52A1\u5668 App \u53CD\u9988"), /* @__PURE__ */ React.createElement("p", null, error), /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u6B64\u9875\u9762\u663E\u793A\u670D\u52A1\u5668\u53CD\u9988\u7ED3\u679C\uFF1B\u4EBA\u5DE5\u53CD\u9988\u53EF\u5728\u5BF9\u5E94\u6765\u6E90\u4E2D\u67E5\u770B\u3002"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: loading, onClick: () => setRefresh((value2) => value2 + 1) }, "\u91CD\u65B0\u8BFB\u53D6\u53CD\u9988")), snapshot.initialLoading && /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-empty", role: "status" }, "\u6B63\u5728\u8BFB\u53D6\u670D\u52A1\u5668\u7ED3\u679C\u2026"), dashboard && overview && /* @__PURE__ */ React.createElement(ServerAppDashboard, { overview, handlingStatus: filters2.handling_status, backlog: filters2.backlog, dateFrom: filters2.date_from, dateTo: filters2.date_to, onFilter: drill }), !dashboard && page && /* @__PURE__ */ React.createElement(AppUserContextReadNotice, { state: contexts, onRetry: () => setContextRefresh((value2) => value2 + 1) }), !dashboard && typeof __SOMNUS_LOCAL_FEEDBACK_TEST__ !== "undefined" && __SOMNUS_LOCAL_FEEDBACK_TEST__ && /* @__PURE__ */ React.createElement(AppUserContextExample, null), !dashboard && page && /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-issues-card" }, /* @__PURE__ */ React.createElement("header", { className: "fb-list-header" }, /* @__PURE__ */ React.createElement("strong", null, page.total, " \u6761\u539F\u59CB\u53CD\u9988"), /* @__PURE__ */ React.createElement("div", { className: "fb-list-header-tools" }, /* @__PURE__ */ React.createElement("form", { className: "fb-inline", onSubmit: (event) => {
         event.preventDefault();
         patch({ q: query3 });
-      } }, /* @__PURE__ */ React.createElement("input", { className: "fb-search", "aria-label": "\u641C\u7D22\u539F\u59CB\u95EE\u9898\u63CF\u8FF0", value: query3, maxLength: 64, name: "feedback-original-query", autoComplete: "off", placeholder: "\u641C\u7D22\u539F\u59CB\u95EE\u9898\u63CF\u8FF0\u2026", onChange: (event) => setQuery(event.target.value) }), /* @__PURE__ */ React.createElement("button", { type: "submit", className: "fb-button" }, "\u641C\u7D22")), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: !visibleItems.length, onClick: () => downloadFeedbackCsv(visibleItems), title: "\u5BFC\u51FA\u672C\u9875\u6309\u5F53\u524D\u8BED\u8A00\u6761\u4EF6\u663E\u793A\u7684\u5168\u90E8\u53CD\u9988\u4E3A CSV\uFF08\u542B\u88AB\u6298\u53E0\u7684\u91CD\u590D\u7EC4\uFF09" }, "\u5BFC\u51FA\u672C\u9875 CSV"))), /* @__PURE__ */ React.createElement("div", { className: "fb-page-presentation", role: "group", "aria-label": "\u672C\u9875\u663E\u793A\u65B9\u5F0F" }, /* @__PURE__ */ React.createElement("span", { className: "fb-page-presentation-title" }, "\u672C\u9875\u663E\u793A"), /* @__PURE__ */ React.createElement("label", null, "\u8BED\u8A00", /* @__PURE__ */ React.createElement("select", { "aria-label": "\u6309\u8BED\u8A00\u663E\u793A\u672C\u9875", value: contentLanguage, onChange: (event) => setContentLanguage(event.target.value) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u8BED\u8A00"), Object.entries(feedbackLanguageLabels).map(([value2, label]) => /* @__PURE__ */ React.createElement("option", { key: value2, value: value2 }, label)))), /* @__PURE__ */ React.createElement("label", null, "\u6392\u5E8F", /* @__PURE__ */ React.createElement("select", { "aria-label": "\u672C\u9875\u6392\u5E8F", value: pageSort, onChange: (event) => setPageSort(event.target.value) }, APP_FEEDBACK_SORTS.map(([value2, label]) => /* @__PURE__ */ React.createElement("option", { key: value2, value: value2 }, label)))), /* @__PURE__ */ React.createElement("label", null, /* @__PURE__ */ React.createElement("input", { type: "checkbox", checked: foldDuplicates, onChange: (event) => setFoldDuplicates(event.target.checked) }), "\u6298\u53E0\u672C\u9875\u7591\u4F3C\u91CD\u590D"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", disabled: !contentLanguage && !foldDuplicates && pageSort === "default", onClick: () => {
-        setContentLanguage("");
-        setFoldDuplicates(false);
-        setPageSort("default");
+      } }, /* @__PURE__ */ React.createElement("input", { className: "fb-search", "aria-label": "\u641C\u7D22\u539F\u59CB\u95EE\u9898\u63CF\u8FF0", value: query3, maxLength: 64, name: "feedback-original-query", autoComplete: "off", placeholder: "\u641C\u7D22\u539F\u59CB\u95EE\u9898\u63CF\u8FF0\u2026", onChange: (event) => setQuery(event.target.value) }), /* @__PURE__ */ React.createElement("button", { type: "submit", className: "fb-button" }, "\u641C\u7D22")))), /* @__PURE__ */ React.createElement("details", { className: "fb-page-more" }, /* @__PURE__ */ React.createElement("summary", null, "\u66F4\u591A"), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("label", null, /* @__PURE__ */ React.createElement("input", { type: "checkbox", checked: foldDuplicates, disabled: loading, onChange: (event) => {
+        setFoldDuplicates(event.target.checked);
         setExpandedGroups(/* @__PURE__ */ new Set());
-      } }, "\u6062\u590D\u672C\u9875\u9ED8\u8BA4\u663E\u793A"), /* @__PURE__ */ React.createElement("p", null, "\u4EE5\u4E0A\u4EC5\u8C03\u6574\u5F53\u524D\u9875\u7684\u663E\u793A\u65B9\u5F0F\uFF0C\u4E0D\u4F1A\u6539\u53D8\u670D\u52A1\u5668\u7B5B\u9009\u3001\u603B\u6570\u3001\u603B\u89C8\u4E0E\u5468\u62A5\u7EDF\u8BA1\u3002\u5F53\u524D\u9875 ", page.items.length, " \u6761\uFF0C\u6309\u5F53\u524D\u663E\u793A\u6761\u4EF6\u4E3A ", visibleItems.length, " \u6761\u3002\u7591\u4F3C\u91CD\u590D\u6309\u540C\u4E00\u8D26\u53F7\u7684\u76F8\u540C\u539F\u6587\u5206\u7EC4\uFF0C\u5C55\u5F00\u540E\u53EF\u9010\u6761\u5904\u7406\u3002")), /* @__PURE__ */ React.createElement(FeedbackTableViewport, { busy: loading }, /* @__PURE__ */ React.createElement("table", { className: "fb-table fb-feedback-data-table fb-app-list-table" }, /* @__PURE__ */ React.createElement("caption", { className: "fb-visually-hidden" }, "\u5F53\u524D\u7B5B\u9009\u8303\u56F4\u5185\u7684 App \u539F\u59CB\u53CD\u9988\u53CA\u5904\u7406\u72B6\u6001"), /* @__PURE__ */ React.createElement("colgroup", null, /* @__PURE__ */ React.createElement("col", { className: "fb-col-record" }), /* @__PURE__ */ React.createElement("col", { className: "fb-col-uid" }), /* @__PURE__ */ React.createElement("col", { className: "fb-col-app-device" }), /* @__PURE__ */ React.createElement("col", { className: "fb-col-description" }), /* @__PURE__ */ React.createElement("col", { className: "fb-col-processing" })), /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", null, /* @__PURE__ */ React.createElement("th", null, "\u53CD\u9988\u65E5\u671F / \u7F16\u53F7"), /* @__PURE__ */ React.createElement("th", null, "\u7528\u6237\u4FE1\u606F"), /* @__PURE__ */ React.createElement("th", { title: "\u6765\u81EA\u8D26\u53F7\u5173\u8054\u8BB0\u5F55\uFF0C\u4E0D\u4EE3\u8868\u53CD\u9988\u65F6\u4F7F\u7528\u7684\u8BBE\u5907" }, "\u8BBE\u5907\u4FE1\u606F\uFF08\u5173\u8054\uFF09"), /* @__PURE__ */ React.createElement("th", null, "\u539F\u95EE\u9898 / \u622A\u56FE"), /* @__PURE__ */ React.createElement("th", null, "\u5904\u7406\u72B6\u6001 / \u8D1F\u8D23\u4EBA"))), /* @__PURE__ */ React.createElement("tbody", null, visibleItems.map((sourceItem) => {
+      } }), "\u6298\u53E0\u672C\u9875\u7591\u4F3C\u91CD\u590D"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: loading || contexts.status === "loading" || Boolean(error) || !visibleItems.length, onClick: () => {
+        setExportMessage("");
+        setExportError("");
+        if (loading || error || contexts.status === "loading") return;
+        const gate = window.__somnusGateState;
+        if (gate && (gate.phase !== "ready" || gate.accountScope !== exportOwnerScope) || window.__somnusAccountMutations) {
+          setExportError("\u8D26\u53F7\u72B6\u6001\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u8BFB\u53D6\u53CD\u9988\u540E\u5BFC\u51FA\u3002");
+          return;
+        }
+        try {
+          downloadFeedbackCsv(visibleItems.map((item) => contextualFeedbackItem(item, contexts)));
+          setExportMessage("\u5DF2\u53D1\u8D77\u672C\u9875 CSV \u4E0B\u8F7D\u3002");
+        } catch {
+          setExportError("CSV \u4E0B\u8F7D\u672A\u80FD\u53D1\u8D77\uFF0C\u8BF7\u91CD\u8BD5\u3002");
+        }
+      } }, "\u5BFC\u51FA\u672C\u9875 CSV\uFF08", visibleItems.length, " \u6761\uFF09"), /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u4EC5\u4F5C\u7528\u5F53\u524D\u9875\u3002CSV \u5305\u542B\u5168\u90E8 ", visibleItems.length, " \u6761\uFF08\u542B\u6298\u53E0\u7EC4\uFF09\uFF0C\u4FDD\u6301\u670D\u52A1\u5668\u987A\u5E8F\uFF1B\u7591\u4F3C\u91CD\u590D\u7684\u5904\u7406\u8BB0\u5F55\u5404\u81EA\u4FDD\u7559\u3002"))), exportError && /* @__PURE__ */ React.createElement("p", { className: "fb-inline-error", role: "alert" }, exportError), exportMessage && /* @__PURE__ */ React.createElement("p", { className: "fb-muted", role: "status" }, exportMessage), /* @__PURE__ */ React.createElement(FeedbackTableViewport, { busy: loading }, /* @__PURE__ */ React.createElement("table", { className: "fb-table fb-feedback-data-table fb-app-list-table" }, /* @__PURE__ */ React.createElement("caption", { className: "fb-visually-hidden" }, "\u5F53\u524D\u7B5B\u9009\u8303\u56F4\u5185\u7684 App \u539F\u59CB\u53CD\u9988\u53CA\u5904\u7406\u72B6\u6001"), /* @__PURE__ */ React.createElement("colgroup", null, /* @__PURE__ */ React.createElement("col", { className: "fb-col-record" }), /* @__PURE__ */ React.createElement("col", { className: "fb-col-uid" }), /* @__PURE__ */ React.createElement("col", { className: "fb-col-app-device" }), /* @__PURE__ */ React.createElement("col", { className: "fb-col-description" }), /* @__PURE__ */ React.createElement("col", { className: "fb-col-processing" })), /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", null, /* @__PURE__ */ React.createElement("th", null, "\u53CD\u9988\u65E5\u671F / \u7F16\u53F7"), /* @__PURE__ */ React.createElement("th", null, "\u7528\u6237\u4FE1\u606F"), /* @__PURE__ */ React.createElement("th", { title: "\u6765\u81EA\u8D26\u53F7\u5173\u8054\u8BB0\u5F55\uFF0C\u4E0D\u4EE3\u8868\u53CD\u9988\u65F6\u4F7F\u7528\u7684\u8BBE\u5907" }, "\u8BBE\u5907\u4FE1\u606F\uFF08\u5173\u8054\uFF09"), /* @__PURE__ */ React.createElement("th", null, "\u539F\u95EE\u9898 / \u622A\u56FE"), /* @__PURE__ */ React.createElement("th", null, "\u5904\u7406\u72B6\u6001 / \u8D1F\u8D23\u4EBA"))), /* @__PURE__ */ React.createElement("tbody", null, visibleItems.map((sourceItem) => {
         const groupKey = feedbackPresentation(sourceItem).duplicate?.key, group = groupKey ? duplicateGroups.get(groupKey) : void 0, isGroup = !!group && group.length > 1, isLeader = isGroup && group[0].id === sourceItem.id, groupOpen = !!groupKey && expandedGroups.has(groupKey);
         const item = contextualFeedbackItem(sourceItem, contexts), readMessage = userContextReadMessage(sourceItem, contexts);
         return /* @__PURE__ */ React.createElement("tr", { key: item.id, hidden: foldDuplicates && isGroup && !isLeader && !groupOpen }, /* @__PURE__ */ React.createElement("td", { className: "fb-cell-record" }, /* @__PURE__ */ React.createElement("strong", { className: "fb-record-date", title: serverAppTime(item.source.create_time) }, serverAppTime(item.source.create_time)), /* @__PURE__ */ React.createElement("small", { className: "fb-record-reference", title: "#" + item.source_id }, "#", item.source_id)), /* @__PURE__ */ React.createElement("td", null, /* @__PURE__ */ React.createElement(AppFeedbackUserCell, { item, readMessage })), /* @__PURE__ */ React.createElement("td", null, /* @__PURE__ */ React.createElement(AppFeedbackDeviceCell, { item, readMessage })), /* @__PURE__ */ React.createElement("td", null, foldDuplicates && isLeader && groupKey && /* @__PURE__ */ React.createElement("div", { className: "fb-duplicate-group" }, /* @__PURE__ */ React.createElement("strong", null, "\u7591\u4F3C\u91CD\u590D \xB7 \u672C\u9875 ", group.length, " \u6761"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", "aria-expanded": groupOpen, onClick: () => setExpandedGroups((current2) => {
@@ -20445,12 +20566,10 @@ window.__ModuleLoader__.load({
           else next.add(groupKey);
           return next;
         }) }, groupOpen ? "\u6536\u8D77\u540C\u7EC4\u53CD\u9988" : "\u5C55\u5F00\u9010\u6761\u5904\u7406"), /* @__PURE__ */ React.createElement("span", null, "\u72B6\u6001\u3001\u8D1F\u8D23\u4EBA\u548C\u5904\u7406\u8BB0\u5F55\u72EC\u7ACB\u4FDD\u7559")), /* @__PURE__ */ React.createElement(AppFeedbackContent, { item, onOpen: () => setId(item.id) }), /* @__PURE__ */ React.createElement(FeedbackDirectHandling, { mode: "result", key: (page.viewer_scope || "unavailable") + ":" + item.id, item, context: page, scopeKey: page.viewer_scope || "", people: directPeople, peopleError: directPeopleError, onLatest: (latest, baseHash) => snapshot.updateData((value2) => "items" in value2 ? { ...value2, ...mergeAppHandlingRow(value2, latest, page.viewer_scope || "", baseHash), overview: value2.overview } : value2), onRefresh: () => setRefresh((value2) => value2 + 1), onMessage: setHandlingNotice, onIdentityLost: (failure) => snapshot.reject(failure) }), /* @__PURE__ */ React.createElement(AppFeedbackClassificationTags, { analysis: item.analysis, sourceHash: item.source.source_hash }), item.source.attachment_count > 0 && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link fb-direct-attachment", onClick: () => setId(item.id) }, "\u622A\u56FE ", item.source.attachment_count)), /* @__PURE__ */ React.createElement("td", null, /* @__PURE__ */ React.createElement(FeedbackDirectHandling, { showProgressSummary: false, key: (page.viewer_scope || "unavailable") + ":" + item.id, item, context: page, scopeKey: page.viewer_scope || "", people: directPeople, peopleError: directPeopleError, onLatest: (latest, baseHash) => snapshot.updateData((value2) => "items" in value2 ? { ...value2, ...mergeAppHandlingRow(value2, latest, page.viewer_scope || "", baseHash), overview: value2.overview } : value2), onRefresh: () => setRefresh((value2) => value2 + 1), onMessage: setHandlingNotice, onIdentityLost: (failure) => snapshot.reject(failure) }), /* @__PURE__ */ React.createElement(FeedbackListFollowup, { handling: item.handling })));
-      }))), /* @__PURE__ */ React.createElement("p", { className: "fb-muted fb-list-footnote" }, "\u8BBE\u5907\u4FE1\u606F\u6765\u81EA\u8D26\u53F7\u5173\u8054\u8BB0\u5F55\uFF0C\u4E0D\u4EE3\u8868\u5F53\u524D\u7ED1\u5B9A\u6216\u53CD\u9988\u65F6\u4F7F\u7528\u7684\u8BBE\u5907\u3002"), !visibleItems.length && /* @__PURE__ */ React.createElement("div", { className: "fb-empty fb-work-empty", role: "status" }, /* @__PURE__ */ React.createElement("strong", null, page.items.length ? "\u5F53\u524D\u9875\u6CA1\u6709\u7B26\u5408\u672C\u9875\u663E\u793A\u6761\u4EF6\u7684\u53CD\u9988" : appFeedbackHasContentFilters(filters2) ? "\u5F53\u524D\u7B5B\u9009\u6CA1\u6709\u5339\u914D\u53CD\u9988" : filters2.date_from || filters2.date_to ? "\u5F53\u524D\u65F6\u95F4\u8303\u56F4\u6CA1\u6709\u53CD\u9988" : "\u5C1A\u65E0\u5DF2\u540C\u6B65\u7684 App \u53CD\u9988"), /* @__PURE__ */ React.createElement("p", null, page.items.length ? "\u672C\u9875\u8BED\u8A00\u3001\u6392\u5E8F\u548C\u6298\u53E0\u53EA\u5F71\u54CD\u5F53\u524D\u9875\u663E\u793A\uFF0C\u5176\u4ED6\u9875\u53EF\u80FD\u6709\u5339\u914D\u8BB0\u5F55\uFF1B\u7FFB\u9875\u6216\u8C03\u6574\u7B5B\u9009\u53EF\u67E5\u770B\u5168\u90E8\u3002" : appFeedbackHasContentFilters(filters2) ? "\u53EF\u4EE5\u6E05\u9664\u5DE5\u4F5C\u3001\u5206\u7C7B\u548C\u641C\u7D22\u6761\u4EF6\uFF0C\u4FDD\u7559\u5F53\u524D\u65F6\u95F4\u8303\u56F4\u3002" : filters2.date_from || filters2.date_to ? "\u53EF\u5207\u6362\u4E3A\u5168\u90E8\u540C\u6B65\u65F6\u95F4\uFF0C\u67E5\u770B\u8F83\u65E9\u7684\u53CD\u9988\u3002" : "\u540C\u6B65\u7ED3\u679C\u4F1A\u81EA\u52A8\u66F4\u65B0\uFF0C\u4E5F\u53EF\u4EE5\u624B\u52A8\u5237\u65B0\u67E5\u770B\u6700\u65B0\u72B6\u6001\u3002"), page.items.length ? /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: () => setContentLanguage("") }, "\u663E\u793A\u672C\u9875\u5168\u90E8\u8BED\u8A00") : appFeedbackHasContentFilters(filters2) ? /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: () => selectWorkView("all") }, "\u6E05\u9664\u6761\u4EF6\u5E76\u67E5\u770B\u5168\u90E8\u53CD\u9988") : filters2.date_from || filters2.date_to ? /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: () => patch({ range: "all", date_from: "", date_to: "" }) }, "\u67E5\u770B\u5168\u90E8\u540C\u6B65\u65F6\u95F4") : /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: loading, onClick: () => setRefresh((value2) => value2 + 1) }, "\u5237\u65B0\u53CD\u9988"))), /* @__PURE__ */ React.createElement("footer", { className: "fb-pagination" }, /* @__PURE__ */ React.createElement("span", null, page.total ? page.offset + 1 : 0, "\u2013", Math.min(page.offset + page.items.length, page.total), " / ", page.total), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("label", null, "\u6BCF\u9875", /* @__PURE__ */ React.createElement("select", { "aria-label": "\u6BCF\u9875\u6761\u6570", value: pageSize, onChange: (event) => {
-        setPageSize(Number(event.target.value));
-        setOffset(0);
-      } }, APP_FEEDBACK_PAGE_SIZES.map((size) => /* @__PURE__ */ React.createElement("option", { key: size, value: size }, size)))), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: loading || offset === 0, onClick: () => setOffset(Math.max(0, offset - page.limit)) }, "\u4E0A\u4E00\u9875"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: loading || page.offset + page.items.length >= page.total, onClick: () => setOffset(page.offset + page.limit) }, "\u4E0B\u4E00\u9875")))), id && /* @__PURE__ */ React.createElement(ServerAppFeedbackDetail, { key: (page?.viewer_scope || overview?.viewer_scope || "unavailable") + ":" + id, id, onClose: () => setId(void 0), viewerScope: page?.viewer_scope || overview?.viewer_scope || "unavailable", onChanged: () => setRefresh((value2) => value2 + 1) }));
+      }))), /* @__PURE__ */ React.createElement("p", { className: "fb-muted fb-list-footnote" }, "\u8BBE\u5907\u4E3A\u8D26\u53F7\u5173\u8054\u8BB0\u5F55\uFF0C\u975E\u5F53\u524D\u7ED1\u5B9A\u6216\u53CD\u9988\u65F6\u5FEB\u7167\uFF1B\u5904\u7406\u8FDB\u5EA6\u4E0E\u5206\u7C7B\u7ED3\u679C\u72EC\u7ACB\u3002"), !visibleItems.length && /* @__PURE__ */ React.createElement("div", { className: "fb-empty fb-work-empty", role: "status" }, /* @__PURE__ */ React.createElement("strong", null, appFeedbackHasContentFilters(filters2) ? "\u5F53\u524D\u7B5B\u9009\u6CA1\u6709\u5339\u914D\u53CD\u9988" : filters2.date_from || filters2.date_to ? "\u5F53\u524D\u65F6\u95F4\u8303\u56F4\u6CA1\u6709\u53CD\u9988" : "\u5C1A\u65E0\u5DF2\u540C\u6B65\u7684 App \u53CD\u9988"), /* @__PURE__ */ React.createElement("p", null, appFeedbackHasContentFilters(filters2) ? "\u53EF\u4EE5\u6E05\u9664\u5DE5\u4F5C\u3001\u5206\u7C7B\u548C\u641C\u7D22\u6761\u4EF6\uFF0C\u4FDD\u7559\u5F53\u524D\u65F6\u95F4\u8303\u56F4\u3002" : filters2.date_from || filters2.date_to ? "\u53EF\u5207\u6362\u4E3A\u5168\u90E8\u540C\u6B65\u65F6\u95F4\uFF0C\u67E5\u770B\u8F83\u65E9\u7684\u53CD\u9988\u3002" : "\u540C\u6B65\u7ED3\u679C\u4F1A\u81EA\u52A8\u66F4\u65B0\uFF0C\u4E5F\u53EF\u4EE5\u624B\u52A8\u5237\u65B0\u67E5\u770B\u6700\u65B0\u72B6\u6001\u3002"), appFeedbackHasContentFilters(filters2) ? /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: () => selectWorkView("all") }, "\u6E05\u9664\u6761\u4EF6\u5E76\u67E5\u770B\u5168\u90E8\u53CD\u9988") : filters2.date_from || filters2.date_to ? /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: () => patch({ range: "all", date_from: "", date_to: "" }) }, "\u67E5\u770B\u5168\u90E8\u540C\u6B65\u65F6\u95F4") : /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: loading, onClick: () => setRefresh((value2) => value2 + 1) }, "\u5237\u65B0\u53CD\u9988"))), /* @__PURE__ */ React.createElement(FeedbackPagination, { total: page.total, offset: page.offset, count: page.items.length, loading, onPage: (value2) => setOffset((value2 - 1) * APP_FEEDBACK_PAGE_SIZE) })), !dashboard && !page && loading && lastPageTotal.current.key === paginationKey && lastPageTotal.current.total > 0 && /* @__PURE__ */ React.createElement(FeedbackPagination, { total: lastPageTotal.current.total, offset, count: 0, loading: true, onPage: () => {
+      } }), id && /* @__PURE__ */ React.createElement(ServerAppFeedbackDetail, { key: (page?.viewer_scope || overview?.viewer_scope || "unavailable") + ":" + id, id, onClose: () => setId(void 0), viewerScope: page?.viewer_scope || overview?.viewer_scope || "unavailable", onChanged: () => setRefresh((value2) => value2 + 1) }));
     }
-    var import_react36, scopeStart, unhealthyServiceStates, classificationSteps;
+    var import_react37, scopeStart, unhealthyServiceStates, classificationSteps;
     var init_ServerAppFeedback = __esm({
       "../../page_design/frontend/src/feedback/ServerAppFeedback.tsx"() {
         init_useServiceRecovery();
@@ -20471,13 +20590,15 @@ window.__ModuleLoader__.load({
         init_appHandlingTypes();
         init_useServerAppSnapshot();
         init_ServerAppClassificationRing();
-        import_react36 = require("react");
+        import_react37 = require("react");
         init_FeedbackSourceTabs();
         init_FeedbackAppTrend();
         init_feedbackNavigation();
         init_serverAppFeedbackApi();
         init_ServerAppFeedbackDetail();
         init_appFeedbackList();
+        init_feedbackPagination();
+        init_FeedbackPagination();
         init_serverAppFeedbackApi();
         scopeStart = "2026-11-01";
         unhealthyServiceStates = /* @__PURE__ */ new Set(["failed", "error", "degraded", "needs_review", "stale", "offline", "unavailable", "unconfigured", "not_configured", "not_enabled", "stopped", "disabled"]);
@@ -20559,7 +20680,7 @@ window.__ModuleLoader__.load({
 
     // src/entry.tsx
     init_feedbackNavigation();
-    var import_react37 = require("react");
+    var import_react38 = require("react");
 
     // src/FeedbackChatDraftCard.tsx
     var import_react3 = require("react");
@@ -20616,7 +20737,7 @@ window.__ModuleLoader__.load({
       legacy: "somnus-team-feedback"
     };
     var loadFeedbackPage = () => Promise.resolve().then(() => (init_TeamFeedback(), TeamFeedback_exports)).then((module2) => ({ default: module2.TeamFeedback }));
-    var Feedback = (0, import_react37.lazy)(loadFeedbackPage);
+    var Feedback = (0, import_react38.lazy)(loadFeedbackPage);
     function retainFeedbackStyles() {
       if (typeof document === "undefined" || !document.head) return () => {
       };
@@ -20638,8 +20759,8 @@ window.__ModuleLoader__.load({
       };
     }
     function FeedbackPanel({ page }) {
-      (0, import_react37.useEffect)(retainFeedbackStyles, []);
-      return /* @__PURE__ */ React.createElement("div", { className: "somnus-feedback-plugin", style: localDesktopTest ? { flexDirection: "column" } : void 0 }, localDesktopTest && /* @__PURE__ */ React.createElement("div", { role: "note", "aria-label": "\u53CD\u9988\u6A21\u5757\u6D4B\u8BD5\u7248", style: { padding: "11px 22px", background: "#edf4df", borderBottom: "1px solid #d7e5c6", color: "#547342", fontSize: 14, lineHeight: 1.7, flexShrink: 0 } }, /* @__PURE__ */ React.createElement("strong", null, "\u53CD\u9988\u6A21\u5757 \xB7 \u6D4B\u8BD5\u7248")), /* @__PURE__ */ React.createElement(import_react37.Suspense, { fallback: /* @__PURE__ */ React.createElement("p", { role: "status" }, "\u6B63\u5728\u52A0\u8F7D\u56E2\u961F\u53CD\u9988\u2026") }, /* @__PURE__ */ React.createElement(Feedback, { initialPage: page })));
+      (0, import_react38.useEffect)(retainFeedbackStyles, []);
+      return /* @__PURE__ */ React.createElement("div", { className: "somnus-feedback-plugin", style: localDesktopTest ? { flexDirection: "column" } : void 0 }, localDesktopTest && /* @__PURE__ */ React.createElement("div", { role: "note", "aria-label": "\u53CD\u9988\u6A21\u5757\u6D4B\u8BD5\u7248", style: { padding: "11px 22px", background: "#edf4df", borderBottom: "1px solid #d7e5c6", color: "#547342", fontSize: 14, lineHeight: 1.7, flexShrink: 0 } }, /* @__PURE__ */ React.createElement("strong", null, "\u53CD\u9988\u6A21\u5757 \xB7 \u6D4B\u8BD5\u7248")), /* @__PURE__ */ React.createElement(import_react38.Suspense, { fallback: /* @__PURE__ */ React.createElement("p", { role: "status" }, "\u6B63\u5728\u52A0\u8F7D\u56E2\u961F\u53CD\u9988\u2026") }, /* @__PURE__ */ React.createElement(Feedback, { initialPage: page })));
     }
     function FeedbackOverview() {
       return /* @__PURE__ */ React.createElement(AccountReadyBoundary, null, /* @__PURE__ */ React.createElement(FeedbackPanel, { page: "dashboard" }));

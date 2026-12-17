@@ -1687,7 +1687,7 @@
     "dev:next": "yarn market:prepare && yarn aa:prepare-release && yarn organize:prepare-release && yarn tokens-anywhere:prepare-release && node scripts/run-parallel.mjs \"node scripts/build-workspace-if-changed.mjs dsh-community-market\" \"yarn workspace dsh-desktop-next build:dev\" \"yarn workspace dsh-desktop-next prepare:runtime\" && node dsh-desktop-next/scripts/start.mjs",
     "brand:patch": "node scripts/brand-patches.mjs",
     "brand:check": "node scripts/brand-patches.mjs --check",
-    "fast:dev:next": "node scripts/brand-patches.mjs && node scripts/build-plugins.mjs && node scripts/run-parallel.mjs \"node scripts/build-workspace-if-changed.mjs dsh-community-market\" \"yarn workspace dsh-desktop-next build:dev\" \"yarn workspace dsh-desktop-next prepare:runtime\" && node dsh-desktop-next/scripts/start.mjs",
+    "fast:dev:next": "yarn fast:prepare:next && node dsh-desktop-next/scripts/start.mjs",
     "start:next": "yarn market:prepare && yarn workspace dsh-desktop-next start",
     "check:next": "yarn test:somnus && yarn workspace dsh-community-market build && yarn workspace dsh-desktop-next check",
     "icons:export": "node scripts/export-app-icons.mjs",
@@ -1704,6 +1704,7 @@
     "test:storage-json-compat": "node --test scripts/storage-json-compat.test.mjs",
     "test:session-reference-compat": "node --test scripts/session-reference-compat.test.mjs",
     "test:listed-bundles-compat": "node --test scripts/listed-bundles-compat.test.mjs",
-    "test:somnus": "node scripts/test-somnus.mjs"
+    "test:somnus": "node scripts/test-somnus.mjs",
+    "fast:prepare:next": "node scripts/build-plugins.mjs && node scripts/brand-patches.mjs && node scripts/run-parallel.mjs \"node scripts/build-workspace-if-changed.mjs dsh-community-market\" \"yarn workspace dsh-desktop-next build:dev\" \"yarn workspace dsh-desktop-next prepare:runtime\""
   }
 }

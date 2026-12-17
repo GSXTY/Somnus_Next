@@ -24,6 +24,8 @@ import { NextDesktopRuntime } from './desktop-runtime.ts'
 import type { DesktopHotReloadResult } from './host-process.ts'
 import { probeSystemProxy, type DesktopSystemProxyProbe } from './system-proxy.ts'
 import { readSystemProxyConfiguration } from './system-proxy-configuration.ts'
+import { configureApplicationProxy } from './application-proxy.ts'
+import { backgroundNetworkFailure } from './background-network-diagnostic.ts'
 import { resolveDesktopShellEnvironment, type DesktopShellEnvironmentResolution } from './shell-environment.ts'
 import { ensureUtf8Locale } from './shell-locale.ts'
 import type { DesktopAppIcon } from './app-icon.ts'
@@ -516,7 +518,7 @@ const cloudExperiments = new CloudExperimentService({
   onChange: snapshot => {
     if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send(IPC.cloudChanged, snapshot)
   },
-  log: error => runtime.diagnostics.append(String(error), 'warn'),
+  log: error => runtime.diagnostics.append(backgroundNetworkFailure('cloud-experiments', error), 'warn'),
 })
 const cloudTelemetry = new CloudTelemetryClient({
   version,
@@ -547,7 +549,7 @@ const updates = new NextUpdates({ version, platform: process.platform, packaged:
       })
     }
   },
-  log: error => runtime.diagnostics.append(String(error), 'warn'),
+  log: error => runtime.diagnostics.append(backgroundNetworkFailure('updates', error), 'warn'),
   prepare: (path, nextVersion, directory, signal) => updateInstaller.prepare(path, nextVersion, directory, signal),
   install: async () => {
     runtime.busy = true; native.refresh()
@@ -1081,11 +1083,33 @@ function openMain(): void {
 function resetRendererRecovery(owner: BrowserWindow): void {
   rendererRecovery?.stop()
   rendererDocumentId = randomUUID()
+  let activationSurfaceToken: string | undefined
   rendererRecovery = new NextRendererRecovery({
     available: () => !quitting && !runtime.recoveryMode && mainWindow === owner && !owner.isDestroyed() && runtime.backend.state.phase !== 'error',
     reload: () => loadMainDocument(owner, 'recovery'),
     exhausted: detail => runtime.report(new Error(`Renderer recovery exhausted: ${detail}`), rendererHealthy ? 'renderer-runtime' : 'renderer-startup'),
     healthy: () => { rendererHealthy = true },
+    probeStartup: async () => {
+      const document = rendererDocumentId
+      const token = randomUUID()
+      const result = await owner.webContents.executeJavaScript(`(()=>{const s=globalThis.__SOMNUS_STARTUP_SURFACE__;if(s?.version!==1||!s.root?.isConnected)return null;s.nativeStartupProbeToken=${JSON.stringify(token)};return {alive:true,phase:s.root.dataset.phase,...s.snapshot?.()}})()`)
+      if (mainWindow !== owner || document !== rendererDocumentId || quitting) return false
+      const phase = result?.phase
+      if (result?.alive !== true || !['waiting-host','activating-client','checking','login','ready','error'].includes(phase)) return false
+      if (result.bootPhase === 'error') {
+        rendererRecovery?.holdStartupFailure('Client startup error is already visible', result.activationTimeout === true ? 'activation-timeout' : undefined)
+        return false
+      }
+      activationSurfaceToken = token
+      runtime.diagnostics.record({ source: 'renderer', event: 'renderer.startup.liveness', fields: { phase } })
+      return true
+    },
+    presentStartupTimeout: async () => {
+      const document = rendererDocumentId
+      if (!activationSurfaceToken) return false
+      const result = await owner.webContents.executeJavaScript(`(()=>{const s=globalThis.__SOMNUS_STARTUP_SURFACE__;if(s?.version!==1||!s.root?.isConnected||s.nativeStartupProbeToken!==${JSON.stringify(activationSurfaceToken)})return false;const status=s.snapshot?.();if(status?.bootPhase==="error"&&!status.activationTimeout)return false;s.setBoot({phase:'error',activationTimeout:true,message:'启动组件仍未准备完成，可以重试启动。',retry:()=>globalThis.location.reload()});return true})()`)
+      return result === true && mainWindow === owner && document === rendererDocumentId && !quitting
+    },
     record: (event, fields) => {
       // A scheduled or exhausted recovery means the page failed; the report it leads to records the failure itself.
       const level = event === 'renderer.recovery.scheduled' || event === 'renderer.recovery.exhausted' || event === 'renderer.startup.failure-presented' ? 'warn' : 'info'
@@ -2041,11 +2065,9 @@ function prepareHostEnvironment(): Promise<void> {
         shellMs: 0, systemProxyMs: 0, systemProxyConfiguration: 'none' } })
       return
     }
-    // Somnus talks only to local services, a directly reachable business server, and model APIs
-    // that are reachable directly. A proxy client's "system proxy" switch (e.g. FlClash on
-    // 127.0.0.1:7890) can block startup for over a minute while the Host waits on the proxy, so
-    // ignore the system proxy by default. An environment that really needs it can opt back in
-    // with SOMNUS_USE_SYSTEM_PROXY=1; this never changes the machine's own proxy settings.
+    // Do not inherit an unreliable machine-wide proxy by default. This agrees with the
+    // owned Chromium session policy; explicit Host .env proxies remain authoritative.
+    // SOMNUS_USE_SYSTEM_PROXY=1 opts back in without changing machine-wide settings.
     const ignoreSystemProxy = process.env.SOMNUS_USE_SYSTEM_PROXY !== '1'
     const configuration = ignoreSystemProxy
       ? Promise.resolve<'none'>('none')
@@ -2081,6 +2103,8 @@ function timed<T>(operation: Promise<T>): Promise<Timed<T>> {
 async function main(): Promise<void> {
   await app.whenReady()
   if (quitting) return
+  const applicationProxyMode = await configureApplicationProxy(session.defaultSession, process.env.SOMNUS_USE_SYSTEM_PROXY === '1')
+  runtime.diagnostics.record({ source: 'desktop', event: 'application-proxy.configured', fields: { mode: applicationProxyMode } })
   // The macOS and Linux power-off notification arrives before the terminate request.
   if (process.platform !== 'win32') powerMonitor.on('shutdown', () => { sessionEnding = true })
   rendererEvidence.start()
@@ -2133,9 +2157,14 @@ async function main(): Promise<void> {
       if (accepted) runtime.diagnostics.record({ source: 'renderer', event: 'renderer.startup.phase', fields: { phase: stage.phase } })
       return { accepted }
     }
+    const bootStarted = performance.now()
+    runtime.diagnostics.record({ source: 'renderer', event: 'renderer.boot.request', fields: { hostReady: runtime.backend.state.phase === 'ready' } })
     await runtime.startup
+    runtime.diagnostics.record({ source: 'renderer', event: 'renderer.boot.host-ready', fields: { elapsedMs: Math.round(performance.now() - bootStarted) } })
     if (!runtime.backend.host || !runtime.auth) throw new Error('Next Host is unavailable')
+    const injectionStarted = performance.now()
     const injections = await runtime.injections()
+    runtime.diagnostics.record({ source: 'renderer', event: 'renderer.boot.injections-ready', fields: { elapsedMs: Math.round(performance.now() - injectionStarted), count: injections.length } })
     assertSender(event, mainWindow, APP_URL)
     if (documentId !== rendererDocumentId || quitting || runtime.recoveryMode) throw new Error('Next document was superseded')
     rendererRecovery?.booted()
@@ -2175,12 +2204,12 @@ async function main(): Promise<void> {
     const record = clientDiagnosticRecord(report)
     if (record !== undefined) runtime.diagnostics.record(record)
   })
-  ipcMain.handle(IPC.failed, (event, message: unknown, documentId: unknown, handled: unknown) => {
+  ipcMain.handle(IPC.failed, (event, message: unknown, documentId: unknown, handled: unknown, reason: unknown) => {
     assertSender(event, mainWindow, APP_URL)
     if (typeof message !== 'string') throw new Error('Invalid boot error')
     if (documentId !== undefined && documentId !== rendererDocumentId) return
     const detail = message.slice(0, 4096)
-    if (handled === true && documentId === rendererDocumentId && rendererRecovery?.holdStartupFailure(detail)) return
+    if (handled === true && documentId === rendererDocumentId && rendererRecovery?.holdStartupFailure(detail, reason === 'activation-timeout' ? reason : undefined)) return
     failRenderer(mainWindow!, new Error(detail))
   })
   ipcMain.handle(IPC.state, event => { assertDesktopSender(event); return state(event.sender !== mainWindow?.webContents) })

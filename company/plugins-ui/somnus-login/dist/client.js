@@ -14175,8 +14175,11 @@ window.__ModuleLoader__.load({
         panel,
         root,
         spinner,
+        snapshot() {
+          return { bootPhase: boot.phase, activationTimeout: boot.activationTimeout === true };
+        },
         setBoot(state) {
-          if (disposed || boot.phase === "error" && state.phase !== "error") return;
+          if (disposed || boot.phase === "error" && state.phase !== "error" && !(boot.activationTimeout === true && state.phase === "ready")) return;
           if (state.phase === "waiting-host" && ["activating-client", "ready"].includes(boot.phase)) return;
           if (["waiting-host", "activating-client"].includes(state.phase) && announcedPhase !== state.phase) {
             announcedPhase = state.phase;
@@ -14196,14 +14199,14 @@ window.__ModuleLoader__.load({
               render();
             }
           }, 6e4);
-          boot = { ...boot, ...state };
+          boot = { ...boot, ...state, activationTimeout: state.phase === "error" && state.activationTimeout === true };
           if (boot.phase !== "activating-client") {
             win.clearTimeout(bootTimer);
             bootTimer = void 0;
           } else if (bootTimer === void 0) bootTimer = win.setTimeout(() => {
-            const detail = "\u542F\u52A8\u7EC4\u4EF6\u7B49\u5F85\u8D85\u65F6\uFF0C\u8BF7\u91CD\u8BD5\u542F\u52A8\u3002";
-            api.setBoot({ phase: "error", message: detail, retry: () => win.location.reload() });
-            Promise.resolve(win.dshDesktopBoot?.failed(detail, { handled: true })).catch((error) => win.console.error(error));
+            const detail = "\u542F\u52A8\u7EC4\u4EF6\u51C6\u5907\u8F83\u4E45\uFF0C\u4ECD\u5728\u7B49\u5F85\u5B8C\u6210\uFF1B\u4E5F\u53EF\u4EE5\u91CD\u8BD5\u542F\u52A8\u3002";
+            api.setBoot({ phase: "error", activationTimeout: true, message: detail, retry: () => win.location.reload() });
+            Promise.resolve(win.dshDesktopBoot?.failed(detail, { handled: true, reason: "activation-timeout" })).catch((error) => win.console.error(error));
           }, 25e3);
           render();
         },
