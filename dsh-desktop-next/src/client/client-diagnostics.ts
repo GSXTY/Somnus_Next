@@ -145,6 +145,39 @@ function observeLongFrames(report: (diagnostic: ClientDiagnostic) => void, now: 
   return () => { observer.disconnect(); clearInterval(timer) }
 }
 
+/** Exact swallowed React-depth diagnostics: script frames only, at most three per document. */
+export function observeSessionSubscriberFailures(target: Pick<Console, 'error'>, send: (report: ClientDiagnostic) => void): () => void {
+  const original = target.error, seen = new Set<string>(); let active = true
+  const wrapper: Console['error'] = (...args: unknown[]): void => {
+    try {
+      const value = args[1] as { message?: unknown; stack?: unknown } | undefined
+      if (active && args[0] === '[session-controller] subscriber failed:' && seen.size < 3 && typeof value?.message === 'string'
+        && /Minified React error #185|Maximum update depth exceeded/.test(value.message) && typeof value.stack === 'string') {
+        const frames = value.stack.split('\n').flatMap(line => {
+          if (!/^\s*at\s/.test(line)) return []
+          const match = line.match(/((?:dsh-app|somnus-test):\/\/app\/[^\s)]+)/)
+          const frameUrl = match?.[1]
+          if (!match || typeof frameUrl !== 'string') return []
+          try {
+            const url = new URL(frameUrl), suffix = frameUrl.match(/:\d+:\d+$/)?.[0] || '', path = url.pathname.replace(/:\d+:\d+$/, '')
+            if (!/\.(?:m?js|tsx?)$/.test(path)) return []
+            const fn = line.slice(0, match.index).replace(/^\s*at\s+/, '').replace(/[^A-Za-z0-9_$.[\]<> ]/g, '').trim().slice(0, 100)
+            return [`at ${fn ? fn + ' ' : ''}(${url.protocol}//app${path}${suffix})`]
+          } catch { return [] }
+        }).slice(0, 30).join('\n').slice(0, MAX_CLIENT_TEXT_CHARS - 100)
+        if (frames && !seen.has(frames)) {
+          seen.add(frames)
+          try { send({ kind: 'log', level: 'error', logger: 'session-controller.subscriber-stack', entry: null,
+            message: 'React maximum update depth in a session subscriber.\n' + frames, sn: seen.size }) } catch { /* Reporting cannot affect dispatch. */ }
+        }
+      }
+    } catch { /* Malformed errors are not application failures. */ }
+    original.apply(target, args)
+  }
+  target.error = wrapper
+  return () => { active = false; if (target.error === wrapper) target.error = original }
+}
+
 /**
  * Report this page's client failures until the returned function is called, and its developer-level evidence while
  * the Desktop records that level.
@@ -190,11 +223,13 @@ export function installClientDiagnostics(ctx: Context, send: (report: ClientDiag
   const removeExporter = ctx.logger.exporter(exporter)
   const onError = (event: ErrorEvent): void => { report({ kind: 'uncaught', rejection: false, error: clientError(event.error ?? event.message) }) }
   const onRejection = (event: PromiseRejectionEvent): void => { report({ kind: 'uncaught', rejection: true, error: clientError(event.reason) }) }
+  const stopSubscriberErrors = observeSessionSubscriberFailures(console, report)
   window.addEventListener('error', onError)
   window.addEventListener('unhandledrejection', onRejection)
   let unfollow: (() => void) | undefined
   try { unfollow = level?.subscribe(setLevel) } catch { /* The page keeps the level it read. */ }
   return () => {
+    stopSubscriberErrors()
     window.removeEventListener('error', onError)
     window.removeEventListener('unhandledrejection', onRejection)
     try { unfollow?.() } catch { /* As above. */ }

@@ -132,11 +132,33 @@ window.__ModuleLoader__.load({
       for (const key of Object.keys(sourceFilters)) delete sourceFilters[key];
       pendingIssue = void 0;
       pendingChatDraft = void 0;
+      pendingExcelBatch = void 0;
       for (const notify of listeners) notify();
       for (const notify of issueListeners) notify();
       for (const notify of chatListeners) notify();
+      for (const notify of batchListeners) notify();
     }
-    var import_react2, navigate, sourcePreference, filters, sourceFilters, listeners, pendingIssue, issueNonce, issueListeners, pendingChatDraft, chatListeners;
+    function openExcelFeedbackBatch(ref) {
+      if (!/^fbx_[a-f0-9]{64}$/.test(ref)) throw Error("\u8868\u683C\u53CD\u9988\u6279\u6B21\u5F15\u7528\u65E0\u6548");
+      updateFeedbackFilters({ source_group: "manual" });
+      pendingExcelBatch = { ref, nonce: ++batchNonce };
+      for (const notify of batchListeners) notify();
+      navigate?.("issues");
+    }
+    function clearExcelFeedbackHandoff(expected) {
+      if (pendingExcelBatch !== expected) return;
+      pendingExcelBatch = void 0;
+      for (const notify of batchListeners) notify();
+    }
+    function useExcelFeedbackHandoff() {
+      return (0, import_react2.useSyncExternalStore)((notify) => {
+        batchListeners.add(notify);
+        return () => {
+          batchListeners.delete(notify);
+        };
+      }, () => pendingExcelBatch, () => void 0);
+    }
+    var import_react2, navigate, sourcePreference, filters, sourceFilters, listeners, pendingIssue, issueNonce, issueListeners, pendingChatDraft, chatListeners, pendingExcelBatch, batchNonce, batchListeners;
     var init_feedbackNavigation = __esm({
       "../../page_design/frontend/src/feedback/feedbackNavigation.ts"() {
         import_react2 = require("react");
@@ -147,6 +169,8 @@ window.__ModuleLoader__.load({
         issueNonce = 0;
         issueListeners = /* @__PURE__ */ new Set();
         chatListeners = /* @__PURE__ */ new Set();
+        batchNonce = 0;
+        batchListeners = /* @__PURE__ */ new Set();
       }
     });
 
@@ -893,6 +917,81 @@ window.__ModuleLoader__.load({
     \r
     .fb-options-notice{padding:12px 14px;border:1px solid var(--fb-border,#d9e4dd);border-radius:8px;background:var(--fb-surface,#f5f9f6)}\r
     .fb-options-notice p{margin:0 0 8px;line-height:1.6}.fb-options-notice>div:last-child{display:flex;gap:12px;align-items:center;flex-wrap:wrap}\r
+    \r
+    .fb-excel-batch{width:min(1180px,96vw)}.fb-batch-layout{display:grid;grid-template-columns:minmax(180px,260px) minmax(0,1fr);gap:20px}.fb-batch-layout>nav{overflow:auto;max-height:55vh}.fb-batch-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}.fb-batch-row button{flex:1;text-align:left;white-space:normal}.fb-batch-row small{display:block}.fb-chat-excel-card{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border:1px solid #d5e5d9;border-radius:12px;margin:8px 0;background:linear-gradient(180deg,#fbfdfa,#f4f9f3);box-shadow:0 2px 10px #2c4a3810;}\r
+    .fb-chat-excel-icon{flex:none;width:34px;height:34px;border-radius:9px;background:#e3f1e6;color:#3c7a5c;display:flex;align-items:center;justify-content:center;}\r
+    .fb-chat-excel-body{flex:1;min-width:0;}\r
+    .fb-chat-excel-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}\r
+    .fb-chat-excel-head strong{font-size:14.5px;color:#2b4a3a;line-height:1.4;}\r
+    .fb-chat-excel-badge{display:inline-flex;align-items:center;height:21px;padding:0 8px;border-radius:999px;font-size:11.5px;font-weight:500;background:#eef3ea;color:#758a6f;}\r
+    .fb-chat-excel-badge.is-ready{background:#e8f4eb;color:#2f7350;}\r
+    .fb-chat-excel-body p{margin:4px 0 0;font-size:12.5px;color:#738a76;line-height:1.55;}\r
+    .fb-chat-excel-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;}\r
+    .fb-chat-excel-card .fb-button{height:32px;min-height:32px;padding:5px 12px;border-radius:7px;border:1px solid #cfe2d4;background:#fff;color:#2f6248;font-size:13px;font-weight:600;cursor:pointer;}\r
+    .fb-chat-excel-card .fb-button:hover{background:#eef6ee;border-color:#b9d5bf;}@media(max-width:760px){.fb-batch-layout{grid-template-columns:1fr}.fb-batch-layout>nav{max-height:180px}}\r
+    \r
+    \r
+    /* Draft manager refresh */\r
+    .fb-workspace .fb-view-switch{display:inline-flex;gap:4px;padding:4px;margin:0 0 16px;background:#eef4ea;border:1px solid #dce7d4;border-radius:10px;}\r
+    .fb-workspace .fb-view-switch .fb-button{border-color:transparent;background:transparent;box-shadow:none;color:#58715a;font-size:13px;height:32px;min-height:32px;padding:4px 16px;}\r
+    .fb-workspace .fb-view-switch .fb-button[aria-pressed=true]{background:#fff;border-color:#d6e3d2;color:#2c6148;box-shadow:0 1px 3px #2f4a3812;}\r
+    .fb-workspace .fb-draft-manager{background:#fff;border:1px solid #e2ebd9;border-radius:14px;padding:22px 24px;box-shadow:0 4px 18px #31472d07;}\r
+    .fb-workspace .fb-draft-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:16px;}\r
+    .fb-workspace .fb-draft-head h2{font-size:18px;color:#2f4a36;margin:0;}\r
+    .fb-workspace .fb-draft-head p{margin:6px 0 0;max-width:760px;}\r
+    .fb-workspace .fb-draft-tabs{display:flex;align-items:center;gap:8px;padding-bottom:14px;border-bottom:1px solid #eef3e8;}\r
+    .fb-workspace .fb-draft-tabs button{height:32px;min-height:32px;padding:4px 14px;border-radius:999px;border:1px solid transparent;background:transparent;color:#6d8167;font-size:13px;}\r
+    .fb-workspace .fb-draft-tabs button:hover{background:#f2f7ee;}\r
+    .fb-workspace .fb-draft-tabs button[aria-pressed=true]{background:#eaf4e3;border-color:#cfe2c4;color:#2f6148;font-weight:600;}\r
+    .fb-workspace .fb-draft-count{margin-left:auto;font-size:12px;color:#8a9c83;}\r
+    .fb-workspace .fb-draft-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;}\r
+    .fb-workspace .fb-draft-item{display:grid;grid-template-columns:minmax(0,1.6fr) auto auto;gap:20px;align-items:center;padding:16px 2px;border-bottom:1px solid #eef3e8;}\r
+    .fb-workspace .fb-draft-item:last-child{border-bottom:0;}\r
+    .fb-workspace .fb-draft-main{display:flex;align-items:flex-start;gap:12px;min-width:0;}\r
+    .fb-workspace .fb-draft-kind{flex:none;display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 8px;border-radius:6px;font-size:11px;font-weight:600;letter-spacing:.4px;background:#eef6ea;color:#3f6c52;border:1px solid #d6e6cf;margin-top:1px;}\r
+    .fb-workspace .fb-draft-kind[data-kind=chat]{background:#eef4fb;color:#3f5f85;border-color:#d3e0f1;}\r
+    .fb-workspace .fb-draft-title{min-width:0;}\r
+    .fb-workspace .fb-draft-title strong{display:block;color:#2f4a36;font-size:15px;line-height:1.45;overflow-wrap:anywhere;}\r
+    .fb-workspace .fb-draft-title p{margin:3px 0 0;font-size:12.5px;color:#8a9c82;overflow-wrap:anywhere;}\r
+    .fb-workspace .fb-draft-status{display:flex;align-items:center;flex-wrap:wrap;gap:6px;justify-content:flex-end;}\r
+    .fb-workspace .fb-chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:11.5px;font-weight:500;white-space:nowrap;}\r
+    .fb-workspace .fb-chip-ok{background:#e9f5ec;color:#2f7350;}\r
+    .fb-workspace .fb-chip-wait{background:#fdf3e2;color:#96661f;}\r
+    .fb-workspace .fb-chip-info{background:#eaf2fb;color:#34618f;}\r
+    .fb-workspace .fb-chip-warn{background:#fdecea;color:#a3443b;}\r
+    .fb-workspace .fb-draft-total{font-size:12px;color:#7f9478;white-space:nowrap;}.fb-workspace .fb-draft-time{font-size:12px;color:#91a189;white-space:nowrap;margin-left:4px;}\r
+    .fb-workspace .fb-draft-actions{display:flex;align-items:center;gap:6px;justify-content:flex-end;}\r
+    .fb-workspace .fb-draft-actions .fb-button{height:32px;min-height:32px;font-size:13px;padding:4px 12px;}\r
+    .fb-workspace .fb-draft-empty{padding:48px 20px;text-align:center;border:1px dashed #dce7d4;border-radius:12px;background:#fbfdf9;margin-top:16px;}\r
+    .fb-workspace .fb-draft-empty strong{display:block;color:#4a6650;font-size:15px;}\r
+    .fb-workspace .fb-draft-empty p{margin:6px 0 0;font-size:13px;color:#8b9d83;}\r
+    .fb-workspace .fb-draft-state{padding:36px;text-align:center;color:#7a9271;}\r
+    .fb-workspace .fb-draft-error{padding:16px;border-radius:10px;}\r
+    @media(max-width:900px){.fb-workspace .fb-draft-item{grid-template-columns:1fr;gap:10px}.fb-workspace .fb-draft-status{justify-content:flex-start}.fb-workspace .fb-draft-actions{justify-content:flex-start}}\r
+    \r
+    /* Manual feedback list: compact readable previews, less horizontal scrolling. */\r
+    .fb-workspace table.fb-manual-list-table{min-width:1080px}\r
+    .fb-workspace table.fb-manual-list-table col.fb-col-record{width:108px}\r
+    .fb-workspace table.fb-manual-list-table col.fb-col-author{width:104px}\r
+    .fb-workspace table.fb-manual-list-table col.fb-col-customer{width:122px}\r
+    .fb-workspace table.fb-manual-list-table col.fb-col-device{width:138px}\r
+    .fb-workspace table.fb-manual-list-table col.fb-col-priority{width:108px}\r
+    .fb-workspace table.fb-manual-list-table col.fb-col-processing{width:216px}\r
+    .fb-workspace table.fb-manual-list-table col.fb-col-actions{width:84px}\r
+    .fb-workspace table.fb-manual-list-table :is(th,td){padding:12px 10px}\r
+    .fb-workspace table.fb-manual-list-table :is(th,td):nth-child(5){padding-left:6px;padding-right:6px}\r
+    .fb-workspace table.fb-manual-list-table tbody tr:hover>td{background:#fafcf8}\r
+    .fb-workspace table.fb-manual-list-table .fb-list-summary.fb-description-preview{-webkit-line-clamp:2}\r
+    .fb-workspace table.fb-manual-list-table .fb-result-region .fb-preserved-result{padding:6px 8px;line-height:1.5}\r
+    .fb-workspace table.fb-manual-list-table .fb-result-region .fb-preserved-result p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.55;margin:3px 0 0}\r
+    .fb-workspace table.fb-manual-list-table .fb-result-region .fb-link{font-size:12px;margin-top:4px}\r
+    .fb-workspace table.fb-manual-list-table .fb-list-followup p{-webkit-line-clamp:2}\r
+    .fb-workspace table.fb-manual-list-table th:last-child,.fb-workspace table.fb-manual-list-table td:last-child{position:sticky;right:0;background:#fff;z-index:2;box-shadow:-8px 0 14px -14px #243d2e80}\r
+    .fb-workspace table.fb-manual-list-table th:last-child{background:#f5f7f3}\r
+    .fb-workspace table.fb-manual-list-table tbody tr:hover>td:last-child{background:#fafcf8}\r
+    @media(max-width:1250px){.fb-workspace table.fb-manual-list-table{min-width:1020px}.fb-workspace table.fb-manual-list-table col.fb-col-record{width:100px}.fb-workspace table.fb-manual-list-table col.fb-col-author{width:98px}.fb-workspace table.fb-manual-list-table col.fb-col-customer{width:116px}.fb-workspace table.fb-manual-list-table col.fb-col-device{width:130px}.fb-workspace table.fb-manual-list-table col.fb-col-priority{width:104px}.fb-workspace table.fb-manual-list-table col.fb-col-processing{width:200px}}\r
+    \r
+    .fb-workspace table.fb-manual-list-table th{white-space:normal;line-height:1.35}\r
     `;
         if (typeof document !== "undefined") {
           const key = "D:\\dshdev\\myapp\\company\\page_design\\frontend\\src\\feedback\\feedback.css";
@@ -905,6 +1004,27 @@ window.__ModuleLoader__.load({
           }
         }
         feedback_default = css;
+      }
+    });
+
+    // ../../page_design/frontend/src/feedback/FeedbackReporterCell.tsx
+    function FeedbackReporterCell({ issue, privatePageCurrent = true }) {
+      const reporter = issue.legacy_source?.reporter_label || "\u672A\u8BB0\u5F55";
+      const author = issue.author.display_name || issue.author.username || "\u672A\u8BB0\u5F55";
+      return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("strong", null, reporter), /* @__PURE__ */ React.createElement("small", null, "\u63D0\u4EA4\u8D26\u53F7\uFF1A", author), issue.legacy_source && /* @__PURE__ */ React.createElement("small", null, "\u5386\u53F2\u5BFC\u5165"));
+    }
+    var init_FeedbackReporterCell = __esm({
+      "../../page_design/frontend/src/feedback/FeedbackReporterCell.tsx"() {
+      }
+    });
+
+    // ../../page_design/frontend/src/feedback/feedbackDraftList.mjs
+    function validateFeedbackDraftList(value2, scope2) {
+      if (!value2 || value2.draft_scope !== scope2 || !Number.isSafeInteger(value2.total) || value2.total < 0 || !Number.isSafeInteger(value2.offset) || value2.offset < 0 || !Number.isSafeInteger(value2.limit) || value2.limit < 1 || !Array.isArray(value2.items) || value2.items.length > value2.limit || new Set(value2.items.map((row) => row?.id)).size !== value2.items.length || value2.items.some((row) => !row || typeof row.id !== "string" || !["chat", "excel"].includes(row.kind) || !(row.kind === "chat" ? /^fd_[a-f0-9]{64}$/ : /^fbx_[a-f0-9]{64}$/).test(row.id) || !row.source || row.source.filename !== void 0 && typeof row.source.filename !== "string" || !Number.isSafeInteger(row.total) || row.total < 0 || !row.counts || Object.values(row.counts).some((count3) => !Number.isSafeInteger(count3) || count3 < 0) || row.updated_at !== null && (!Number.isSafeInteger(row.updated_at) || row.updated_at < 0))) throw Error("\u8349\u7A3F\u5217\u8868\u4E0E\u5F53\u524D\u8D26\u53F7\u4E0D\u4E00\u81F4\u6216\u683C\u5F0F\u65E0\u6548\uFF0C\u8BF7\u91CD\u65B0\u8BFB\u53D6");
+      return value2;
+    }
+    var init_feedbackDraftList = __esm({
+      "../../page_design/frontend/src/feedback/feedbackDraftList.mjs"() {
       }
     });
 
@@ -1022,9 +1142,8 @@ window.__ModuleLoader__.load({
         reader.releaseLock();
       }
     }
-    async function readFeedbackPacket(response, signal) {
+    async function readFeedbackPacket(response, signal, maxResponseBytes = 2 * 1024 * 1024) {
       const fallback = response.status === 401 ? "not_authenticated" : response.status === 413 ? "request_too_large" : response.status === 429 ? "rate_limited" : "feedback_unavailable";
-      const maxResponseBytes = 2 * 1024 * 1024;
       let packet;
       try {
         if (Number(response.headers?.get("content-length")) > maxResponseBytes) throw new FeedbackError("invalid_response", "\u670D\u52A1\u8FD4\u56DE\u5185\u5BB9\u8FC7\u5927\uFF0C\u8BF7\u7F29\u5C0F\u67E5\u8BE2\u8303\u56F4\u540E\u91CD\u8BD5\u3002");
@@ -1093,7 +1212,7 @@ window.__ModuleLoader__.load({
       if (serialized && new TextEncoder().encode(serialized).byteLength > maxBytes) throw new FeedbackError("request_too_large", maxBytes === 512 * 1024 ? "\u63D0\u4EA4\u5185\u5BB9\u7F16\u7801\u540E\u8D85\u8FC7512KB\uFF0C\u8BF7\u7F29\u77ED\u539F\u6587\uFF1B\u4E0D\u4F1A\u81EA\u52A8\u622A\u65AD\u3002" : "AI\u8BF7\u6C42\u8D85\u8FC712MiB\uFF0C\u8BF7\u51CF\u5C11\u6587\u672C\u6216\u56FE\u7247\uFF1B\u4E0D\u4F1A\u81EA\u52A8\u622A\u65AD\u3002");
       return feedbackTransport(async (current2) => {
         const response = await nativeFetch(root + path, { signal: current2, somnusErrorHandled: errorHandled, cache: "no-store", ...serialized === void 0 ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: serialized } });
-        return normalizeManualIssuePacket(await readFeedbackPacket(response, current2));
+        return normalizeManualIssuePacket(await readFeedbackPacket(response, current2, path.startsWith("/ai/excel-batches/") ? 8 * 1024 * 1024 : 2 * 1024 * 1024));
       }, signal, path === "/ai/draft" || path === "/app-analysis" ? 18e4 : 45e3);
     }
     function query(filters2) {
@@ -1150,6 +1269,14 @@ window.__ModuleLoader__.load({
           }
         };
         feedbackApi = {
+          feedbackDrafts: (filters2, signal) => request("/ai/feedback-drafts?" + new URLSearchParams({ offset: String(filters2.offset), limit: String(filters2.limit), status: filters2.view === "history" ? "committed" : "pending" }), void 0, signal, 512 * 1024, true),
+          excelBatch: (ref, signal) => request("/ai/excel-batches/" + encodeURIComponent(ref), void 0, signal, 8 * 1024 * 1024, true),
+          discardExcelBatch: (ref, scope2, signal) => feedbackTransport(async (current2) => {
+            const response = await nativeFetch(root + "/ai/excel-batches/" + encodeURIComponent(ref), { signal: current2, somnusErrorHandled: true, cache: "no-store", method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ expected_batch_scope: scope2 }) });
+            return readFeedbackPacket(response, current2, 64 * 1024);
+          }, signal, 45e3),
+          reviewExcelBatch: (ref, body, signal) => request("/ai/excel-batches/" + encodeURIComponent(ref) + "/review", body, signal, 8 * 1024 * 1024, true),
+          submitExcelBatch: (ref, body, signal) => request("/ai/excel-batches/" + encodeURIComponent(ref) + "/submit", body, signal, 8 * 1024 * 1024, true),
           handlingState: (id, signal) => request("/issues/" + encodeURIComponent(id) + "/handling", void 0, signal),
           handling: (id, body) => request("/issues/" + encodeURIComponent(id) + "/handling", body),
           handlingEvents: (id, offset = 0, signal) => request("/issues/" + encodeURIComponent(id) + "/handling/events?offset=" + offset + "&limit=10", void 0, signal),
@@ -1223,52 +1350,6 @@ window.__ModuleLoader__.load({
         statusOptions = (extended = false) => Object.entries(statusLabels).filter(([value2]) => extended || !["deferred", "closed"].includes(value2));
         appAiStateLabels = { ready: "\u5DF2\u6574\u7406", failed: "\u5931\u8D25", pending: "\u8FDB\u884C\u4E2D", stale: "\u5F85\u66F4\u65B0", unprocessed: "\u672A\u5F00\u59CB" };
         appReviewStateLabels = { organized: "\u5DF2\u6574\u7406", pending: "\u5F85\u6574\u7406" };
-      }
-    });
-
-    // ../../page_design/frontend/src/feedback/useFeedbackOptions.ts
-    function useFeedbackOptions(enabled, actor2, revision) {
-      const [state, setState] = (0, import_react4.useState)({ actor: "", status: "idle", canManage: false, error: "" }), currentActor = (0, import_react4.useRef)(actor2), epoch = (0, import_react4.useRef)(0), control = (0, import_react4.useRef)();
-      currentActor.current = actor2;
-      const refresh = (0, import_react4.useCallback)(async () => {
-        if (!enabled) return;
-        const token = ++epoch.current, abort = new AbortController();
-        control.current?.abort();
-        control.current = abort;
-        setState({ actor: actor2, status: "loading", canManage: false, error: "" });
-        try {
-          const packet = await feedbackApi.options(abort.signal);
-          if (!abort.signal.aborted && token === epoch.current && currentActor.current === actor2) setState({ actor: actor2, status: "ready", options: packet.options, canManage: packet.can_manage, error: "" });
-        } catch (failure) {
-          if (!abort.signal.aborted && token === epoch.current && currentActor.current === actor2) setState({ actor: actor2, status: "error", canManage: false, error: feedbackErrorMessage(failure) });
-        } finally {
-          if (control.current === abort) control.current = void 0;
-        }
-      }, [enabled, actor2]);
-      (0, import_react4.useEffect)(() => {
-        if (enabled) void refresh();
-        else setState({ actor: actor2, status: "idle", canManage: false, error: "" });
-        return () => {
-          epoch.current++;
-          control.current?.abort();
-        };
-      }, [refresh, enabled, actor2, revision]);
-      const adopt = (0, import_react4.useCallback)((options, canManage) => {
-        if (actor2 === currentActor.current) {
-          epoch.current++;
-          control.current?.abort();
-          control.current = void 0;
-          setState((previous) => previous.actor === actor2 ? { ...previous, options, status: "ready", error: "", canManage: typeof canManage === "boolean" ? canManage : previous.canManage } : previous);
-        }
-      }, [actor2]);
-      const visible = state.actor === actor2 ? state : { actor: actor2, status: enabled ? "loading" : "idle", canManage: false, error: "" };
-      return { options: visible.options, loading: visible.status === "loading", error: visible.error, canManage: visible.canManage, refresh, adopt };
-    }
-    var import_react4;
-    var init_useFeedbackOptions = __esm({
-      "../../page_design/frontend/src/feedback/useFeedbackOptions.ts"() {
-        import_react4 = require("react");
-        init_feedbackApi();
       }
     });
 
@@ -15480,8 +15561,8 @@ window.__ModuleLoader__.load({
       } };
     }
     function useActionConfirmation(scope2 = "") {
-      const ref = (0, import_react5.useRef)();
-      (0, import_react5.useEffect)(() => () => {
+      const ref = (0, import_react4.useRef)();
+      (0, import_react4.useEffect)(() => () => {
         ref.current?.dispose();
         ref.current = void 0;
       }, [scope2]);
@@ -15490,70 +15571,154 @@ window.__ModuleLoader__.load({
         return ref.current.confirm(options);
       };
     }
-    var import_react5, import_client, import_dsh_client_ui_primitives;
+    var import_react4, import_client, import_dsh_client_ui_primitives;
     var init_ActionConfirmation = __esm({
       "../../page_design/frontend/src/shared/ActionConfirmation.tsx"() {
-        import_react5 = require("react");
+        import_react4 = require("react");
         import_client = __toESM(require_client());
         import_dsh_client_ui_primitives = require("@deepseek-ai/dsh-client-ui-primitives");
         init_actionConfirmation();
       }
     });
 
-    // ../../page_design/frontend/src/shared/useServiceRecovery.ts
-    function useServiceRecovery(refresh) {
-      const callback = (0, import_react6.useRef)(refresh);
-      callback.current = refresh;
-      (0, import_react6.useEffect)(() => {
-        const scope2 = window.__somnusGateState?.accountScope;
-        let active = true, pending = false;
-        const recover = () => {
-          const state = window.__somnusGateState;
-          if (!active || pending || state?.phase !== "ready" || state.accountScope !== scope2) return;
-          pending = true;
-          void Promise.resolve().then(() => {
-            if (active) return callback.current();
-          }).catch(() => {
-          }).finally(() => {
-            pending = false;
-          });
+    // ../../page_design/frontend/src/feedback/FeedbackDraftManager.tsx
+    function FeedbackDraftManager({ scope: scope2, revision = 0 }) {
+      const [view, setView] = (0, import_react5.useState)("active"), [offset, setOffset] = (0, import_react5.useState)(0), [retry, setRetry] = (0, import_react5.useState)(0), [packet, setPacket] = (0, import_react5.useState)(), [loading, setLoading] = (0, import_react5.useState)(false), [error, setError] = (0, import_react5.useState)("");
+      const epoch = (0, import_react5.useRef)(0), control = (0, import_react5.useRef)();
+      const [busy, setBusy] = (0, import_react5.useState)("");
+      const confirm = useActionConfirmation(scope2);
+      (0, import_react5.useEffect)(() => {
+        let ready = window.__somnusGateState?.phase === "ready";
+        const changed = () => {
+          const next = window.__somnusGateState?.phase === "ready";
+          if (!next) {
+            epoch.current++;
+            control.current?.abort();
+            setPacket(void 0);
+            setLoading(false);
+          } else if (!ready) setRetry((n) => n + 1);
+          ready = next;
         };
-        window.addEventListener("somnus:service-recovered", recover);
-        return () => {
-          active = false;
-          window.removeEventListener("somnus:service-recovered", recover);
-        };
+        window.addEventListener("somnus:gate-state", changed);
+        return () => window.removeEventListener("somnus:gate-state", changed);
       }, []);
+      (0, import_react5.useEffect)(() => {
+        const token = ++epoch.current, abort = new AbortController();
+        control.current = abort;
+        setPacket(void 0);
+        setError("");
+        if (!scope2) {
+          setLoading(false);
+          return;
+        }
+        setLoading(true);
+        void feedbackApi.feedbackDrafts({ offset, limit: 20, view }, abort.signal).then((value2) => {
+          if (abort.signal.aborted || token !== epoch.current) return;
+          validateFeedbackDraftList(value2, scope2);
+          if (offset > 0 && offset >= value2.total) {
+            setOffset(Math.max(0, Math.ceil(value2.total / 20) - 1) * 20);
+            return;
+          }
+          setPacket(value2);
+        }).catch((failure) => {
+          if (!abort.signal.aborted && token === epoch.current) setError(feedbackErrorMessage(failure));
+        }).finally(() => {
+          if (!abort.signal.aborted && token === epoch.current) setLoading(false);
+        });
+        return () => {
+          epoch.current++;
+          abort.abort();
+        };
+      }, [scope2, view, offset, retry, revision]);
+      const current2 = Math.floor(offset / 20) + 1, pages = Math.max(1, Math.ceil((packet?.total || 0) / 20));
+      function discardable(row) {
+        return row.kind === "excel" && view === "active" && !(row.counts?.unknown > 0) && !(row.counts?.submitting > 0) && (row.counts?.prepared || 0) + (row.counts?.rejected || 0) > 0;
+      }
+      async function discard(row) {
+        if (busy) return;
+        const pending = (row.counts?.prepared || 0) + (row.counts?.rejected || 0);
+        await confirm({ title: "\u4E22\u5F03\u672A\u63D0\u4EA4\u8349\u7A3F", description: `\u5C06\u5220\u9664\u300C${row.title || row.source.filename || "\u8868\u683C\u53CD\u9988\u6279\u6B21"}\u300D\u4E2D ${pending} \u6761\u5C1A\u672A\u63D0\u4EA4\u7684\u8349\u7A3F\uFF1B\u5DF2\u63D0\u4EA4\u7684 ${row.counts?.committed || 0} \u6761\u53CD\u9988\u4FDD\u6301\u4E0D\u53D8\u3002\u539F Excel \u6587\u4EF6\u4E0D\u53D7\u5F71\u54CD\u3002\u6B64\u64CD\u4F5C\u4E0D\u53EF\u64A4\u9500\u3002`, confirmLabel: "\u4E22\u5F03\u8349\u7A3F", danger: true, action: async ({ signal, isCurrent }) => {
+          if (!isCurrent()) return;
+          setBusy(row.id);
+          try {
+            const result = await feedbackApi.discardExcelBatch(row.id, scope2, signal);
+            if (result.discarded !== true || result.batch_ref !== row.id) throw Error("\u8349\u7A3F\u4E22\u5F03\u7ED3\u679C\u672A\u786E\u8BA4\uFF0C\u8BF7\u5237\u65B0\u540E\u6838\u5BF9\u3002");
+          } finally {
+            if (isCurrent()) {
+              setBusy("");
+              setRetry((n) => n + 1);
+            }
+          }
+        } }).catch((failure) => {
+          if (failure && failure.name !== "AbortError") setError(feedbackErrorMessage(failure));
+        });
+      }
+      return /* @__PURE__ */ React.createElement("section", { className: "fb-draft-manager", "aria-label": "\u672C\u673A\u8D26\u53F7\u8349\u7A3F\u7BA1\u7406" }, /* @__PURE__ */ React.createElement("header", { className: "fb-draft-head" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", null, "\u8349\u7A3F\u7BA1\u7406"), /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u4FDD\u5B58\u5728\u672C\u673A\u3001\u4EC5\u5F53\u524D\u8D26\u53F7\u53EF\u67E5\u770B\u7684\u4F1A\u8BDD\u5355\u6761\u8349\u7A3F\u4E0E\u8868\u683C\u6279\u6B21\u3002\u4EBA\u5DE5\u5BA1\u6838\u5E76\u660E\u786E\u786E\u8BA4\u540E\u624D\u6210\u4E3A\u6B63\u5F0F\u53CD\u9988\u3002")), /* @__PURE__ */ React.createElement("button", { className: "fb-button", disabled: loading || !scope2, onClick: () => setRetry((n) => n + 1) }, "\u5237\u65B0\u8349\u7A3F")), /* @__PURE__ */ React.createElement("div", { className: "fb-draft-tabs", role: "tablist", "aria-label": "\u8349\u7A3F\u72B6\u6001" }, /* @__PURE__ */ React.createElement("button", { role: "tab", "aria-selected": view === "active", "aria-pressed": view === "active", onClick: () => {
+        setView("active");
+        setOffset(0);
+      } }, "\u5F85\u5BA1\u6838 / \u5F85\u6838\u5BF9"), /* @__PURE__ */ React.createElement("button", { role: "tab", "aria-selected": view === "history", "aria-pressed": view === "history", onClick: () => {
+        setView("history");
+        setOffset(0);
+      } }, "\u5DF2\u63D0\u4EA4\u5386\u53F2"), packet && /* @__PURE__ */ React.createElement("span", { className: "fb-draft-count" }, "\u5171 ", packet.total, " \u4EFD")), !scope2 ? /* @__PURE__ */ React.createElement("p", { className: "fb-notice" }, "\u6B63\u5728\u786E\u8BA4\u5F53\u524D\u8D26\u53F7\uFF0C\u8BF7\u7A0D\u540E\u67E5\u770B\u8349\u7A3F\u3002") : loading ? /* @__PURE__ */ React.createElement("p", { className: "fb-draft-state", role: "status" }, "\u6B63\u5728\u8BFB\u53D6\u672C\u673A\u8349\u7A3F\u2026") : error ? /* @__PURE__ */ React.createElement("div", { role: "alert", className: "fb-error fb-draft-error" }, /* @__PURE__ */ React.createElement("p", null, error), /* @__PURE__ */ React.createElement("button", { className: "fb-button", onClick: () => setRetry((n) => n + 1) }, "\u91CD\u65B0\u8BFB\u53D6\u8349\u7A3F")) : packet && !packet.items.length ? /* @__PURE__ */ React.createElement("div", { className: "fb-draft-empty" }, /* @__PURE__ */ React.createElement("strong", null, view === "history" ? "\u6682\u65E0\u5DF2\u63D0\u4EA4\u8349\u7A3F\u8BB0\u5F55" : "\u6682\u65E0\u5F85\u5BA1\u6838\u8349\u7A3F"), /* @__PURE__ */ React.createElement("p", null, view === "history" ? "\u6210\u529F\u63D0\u4EA4\u7684\u53CD\u9988\u8BB0\u5F55\u4F1A\u663E\u793A\u5728\u8FD9\u91CC\u3002" : "Agent \u4FDD\u5B58\u5355\u6761\u6216\u8868\u683C\u53CD\u9988\u8349\u7A3F\u540E\u4F1A\u663E\u793A\u5728\u8FD9\u91CC\u3002")) : /* @__PURE__ */ React.createElement("ul", { className: "fb-draft-list" }, packet?.items.map((row) => {
+        const pending = (row.counts?.prepared || 0) + (row.counts?.rejected || 0);
+        return /* @__PURE__ */ React.createElement("li", { className: "fb-draft-item", key: row.kind + ":" + row.id }, /* @__PURE__ */ React.createElement("div", { className: "fb-draft-main" }, /* @__PURE__ */ React.createElement("span", { className: "fb-draft-kind", "data-kind": row.kind }, row.kind === "chat" ? "\u5355\u6761" : "\u8868\u683C"), /* @__PURE__ */ React.createElement("div", { className: "fb-draft-title" }, /* @__PURE__ */ React.createElement("strong", null, row.title || (row.kind === "chat" ? "\u672A\u547D\u540D\u5355\u6761\u53CD\u9988" : "\u672A\u547D\u540D\u8868\u683C\u6279\u6B21")), /* @__PURE__ */ React.createElement("p", null, row.kind === "chat" ? row.status === "committed" ? "\u4F1A\u8BDD\u5355\u6761\u53CD\u9988" : "\u4F1A\u8BDD\u5355\u6761\u8349\u7A3F" : row.source.filename || "\u8868\u683C\u53CD\u9988\u6279\u6B21"))), /* @__PURE__ */ React.createElement("div", { className: "fb-draft-status" }, (row.counts?.committed || 0) > 0 && /* @__PURE__ */ React.createElement("span", { className: "fb-chip fb-chip-ok" }, "\u5DF2\u63D0\u4EA4 ", row.counts.committed), pending > 0 && /* @__PURE__ */ React.createElement("span", { className: "fb-chip fb-chip-wait" }, "\u5F85\u5BA1\u6838 ", pending), (row.counts?.submitting || 0) > 0 && /* @__PURE__ */ React.createElement("span", { className: "fb-chip fb-chip-info" }, "\u6B63\u5728\u63D0\u4EA4 ", row.counts.submitting), (row.counts?.unknown || 0) > 0 && /* @__PURE__ */ React.createElement("span", { className: "fb-chip fb-chip-warn" }, "\u5F85\u6838\u5BF9 ", row.counts.unknown), /* @__PURE__ */ React.createElement("span", { className: "fb-draft-total" }, row.total, " \u6761"), /* @__PURE__ */ React.createElement("span", { className: "fb-draft-time" }, stamp(row.updated_at) || "\u65F6\u95F4\u672A\u8BB0\u5F55")), /* @__PURE__ */ React.createElement("div", { className: "fb-draft-actions" }, /* @__PURE__ */ React.createElement("button", { className: "fb-button", "aria-label": "\u6253\u5F00\u8349\u7A3F " + (row.kind === "chat" ? "\u4F1A\u8BDD\u53CD\u9988" : row.source.filename || "\u8868\u683C\u53CD\u9988"), onClick: () => row.kind === "chat" ? openChatFeedbackDraft(row.id) : openExcelFeedbackBatch(row.id) }, view === "history" ? "\u67E5\u770B\u8BB0\u5F55" : "\u6253\u5F00\u5BA1\u6838"), discardable(row) && /* @__PURE__ */ React.createElement("button", { className: "fb-button fb-caution", disabled: busy === row.id, "aria-label": "\u4E22\u5F03\u8349\u7A3F " + (row.title || row.source.filename || "\u8868\u683C\u53CD\u9988\u6279\u6B21"), onClick: () => void discard(row) }, busy === row.id ? "\u4E22\u5F03\u4E2D\u2026" : "\u4E22\u5F03")));
+      })), packet && packet.total > 20 && /* @__PURE__ */ React.createElement("footer", { className: "fb-pagination" }, /* @__PURE__ */ React.createElement("span", null, "\u7B2C ", current2, " / ", pages, " \u9875"), /* @__PURE__ */ React.createElement("button", { className: "fb-button", disabled: loading || offset === 0, onClick: () => setOffset((n) => Math.max(0, n - 20)) }, "\u4E0A\u4E00\u9875"), /* @__PURE__ */ React.createElement("button", { className: "fb-button", disabled: loading || current2 >= pages, onClick: () => setOffset((n) => n + 20) }, "\u4E0B\u4E00\u9875")));
     }
-    var import_react6;
-    var init_useServiceRecovery = __esm({
-      "../../page_design/frontend/src/shared/useServiceRecovery.ts"() {
-        import_react6 = require("react");
+    var import_react5, stamp;
+    var init_FeedbackDraftManager = __esm({
+      "../../page_design/frontend/src/feedback/FeedbackDraftManager.tsx"() {
+        init_feedbackDraftList();
+        import_react5 = require("react");
+        init_feedbackApi();
+        init_feedbackNavigation();
+        init_ActionConfirmation();
+        stamp = (value2) => {
+          if (typeof value2 !== "number" || value2 <= 0) return "";
+          return new Date(value2 < 1e12 ? value2 * 1e3 : value2).toLocaleString("zh-CN", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+        };
       }
     });
 
-    // ../../page_design/frontend/src/feedback/FeedbackListFollowup.tsx
-    function FeedbackListFollowup({ handling }) {
-      const preview = handling?.last_followup_preview || "", stamp2 = handling?.last_followup_at;
-      if (!preview && !stamp2) return null;
-      const date = stamp2 ? new Date(stamp2 * 1e3) : void 0;
-      const valid = date && Number.isFinite(date.getTime());
-      return /* @__PURE__ */ React.createElement("div", { className: "fb-list-followup" }, /* @__PURE__ */ React.createElement("small", null, /* @__PURE__ */ React.createElement("strong", null, "\u6700\u8FD1\u8DDF\u8FDB"), valid && /* @__PURE__ */ React.createElement("time", { dateTime: date.toISOString() }, new Intl.DateTimeFormat("zh-CN", { timeZone: "Asia/Shanghai", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).format(date))), preview ? /* @__PURE__ */ React.createElement("p", { title: preview }, preview) : /* @__PURE__ */ React.createElement("span", null, "\u6709\u8DDF\u8FDB\u8BB0\u5F55"));
+    // ../../page_design/frontend/src/feedback/FeedbackOptionsNotice.tsx
+    function FeedbackOptionsNotice({ options, loading, error, canManage, disabled, onRetry, onManage }) {
+      const empty3 = options ? Object.keys(feedbackOptionLabels).filter((key) => !options[key].length) : [];
+      return /* @__PURE__ */ React.createElement("section", { className: "fb-options-notice", "aria-label": "\u5E38\u7528\u9009\u9879\u72B6\u6001" }, /* @__PURE__ */ React.createElement("div", { role: error ? "alert" : "status" }, loading ? /* @__PURE__ */ React.createElement("p", null, "\u6B63\u5728\u8BFB\u53D6\u5E38\u7528\u9009\u9879\uFF0C\u6B63\u6587\u4E0E\u622A\u56FE\u4F1A\u4FDD\u7559\u3002") : error ? /* @__PURE__ */ React.createElement("p", null, "\u5E38\u7528\u9009\u9879\u672A\u80FD\u8BFB\u53D6\uFF1A", error) : !options ? /* @__PURE__ */ React.createElement("p", null, "\u5E38\u7528\u9009\u9879\u5C1A\u672A\u5C31\u7EEA\uFF0C\u8BF7\u91CD\u65B0\u8BFB\u53D6\uFF1B\u670D\u52A1\u672A\u542F\u7528\u65F6\u8BF7\u8054\u7CFB\u7BA1\u7406\u5458\u3002") : empty3.length ? /* @__PURE__ */ React.createElement("p", null, "\u5C1A\u672A\u914D\u7F6E\uFF1A", empty3.map((key) => feedbackOptionLabels[key]).join("\u3001"), "\u3002", empty3.includes("issue_types") ? "\u95EE\u9898\u7C7B\u578B\u4E3A\u5FC5\u586B\uFF0C\u914D\u7F6E\u540E\u624D\u80FD\u63D0\u4EA4\u3002" : "\u8FD9\u4E9B\u9009\u586B\u9879\u53EF\u4EE5\u7559\u7A7A\u3002", !canManage ? "\u8BF7\u8054\u7CFB\u7BA1\u7406\u5458\u914D\u7F6E\u9700\u8981\u7684\u9009\u9879\u3002" : "") : /* @__PURE__ */ React.createElement("p", null, "\u9009\u9879\u6765\u81EA\u56E2\u961F\u914D\u7F6E\uFF1B\u95EE\u9898\u7C7B\u578B\u5FC5\u586B\uFF0C\u5176\u4F59\u53EF\u7559\u7A7A\u3002")), /* @__PURE__ */ React.createElement("div", null, onRetry && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", disabled: loading || disabled, onClick: () => void onRetry() }, "\u91CD\u65B0\u8BFB\u53D6\u9009\u9879"), canManage && onManage && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: disabled || loading, onClick: onManage }, "\u914D\u7F6E\u5E38\u7528\u9009\u9879")));
     }
-    var init_FeedbackListFollowup = __esm({
-      "../../page_design/frontend/src/feedback/FeedbackListFollowup.tsx"() {
+    var init_FeedbackOptionsNotice = __esm({
+      "../../page_design/frontend/src/feedback/FeedbackOptionsNotice.tsx"() {
+        init_feedbackOptionsState();
       }
     });
 
-    // ../../page_design/frontend/src/feedback/feedbackFilterLabels.ts
-    function feedbackAssigneeFilterLabel(value2, people = []) {
-      if (value2 === "unassigned") return "\u672A\u5206\u914D";
-      if (value2 === "me") return "\u6211";
-      const person = people.find((person2) => person2?.id === value2), name = person?.display_name?.trim() || person?.username?.trim();
-      return name || "\u5DF2\u9009\u8D1F\u8D23\u4EBA";
+    // ../../page_design/frontend/src/feedback/feedbackExcelState.mjs
+    function validateExcelBatch(value2, ref, scope2) {
+      const invalid2 = () => {
+        throw Error("\u6279\u6B21\u4E0E\u5F53\u524D\u8D26\u53F7\u4E0D\u4E00\u81F4\u6216\u683C\u5F0F\u65E0\u6548\uFF0C\u8BF7\u91CD\u65B0\u8BFB\u53D6");
+      };
+      if (!value2 || !/^fbx_[a-f0-9]{64}$/.test(ref) || !/^([a-f0-9]{64})$/.test(scope2) || value2.batch_ref !== ref || value2.batch_scope !== scope2 || !Number.isSafeInteger(value2.version) || value2.version < 1 || value2.requires_confirmation !== true || !value2.source || typeof value2.source.filename !== "string" || !Array.isArray(value2.items) || value2.items.length > 100) return invalid2();
+      const ids2 = /* @__PURE__ */ new Set();
+      for (const row of value2.items) {
+        if (!row || !/^fi_[a-f0-9]{32}$/.test(row.item_id) || ids2.has(row.item_id) || typeof row.client_id !== "string" || !statuses.has(row.status) || !row.source || typeof row.source.sheet !== "string" || !Number.isSafeInteger(row.source.row) || row.source.row < 1 || !row.draft || typeof row.draft !== "object" || Array.isArray(row.draft) || Object.values(row.draft).some((value3) => typeof value3 !== "string") || !Array.isArray(row.issues) || row.issues.some((issue) => !issue || typeof issue.field !== "string" || typeof issue.code !== "string")) return invalid2();
+        ids2.add(row.item_id);
+      }
+      return value2;
     }
-    var init_feedbackFilterLabels = __esm({
-      "../../page_design/frontend/src/feedback/feedbackFilterLabels.ts"() {
+    function excelDraftRequiredError(draft) {
+      if (!draft.title?.trim()) return "\u8BF7\u586B\u5199\u56E2\u961F\u53EF\u89C1\u6807\u9898\u3002";
+      if (!draft.summary?.trim()) return "\u8BF7\u586B\u5199\u56E2\u961F\u53EF\u89C1\u6458\u8981\u3002";
+      if (!draft.description?.trim()) return "\u8BF7\u586B\u5199\u95EE\u9898\u63CF\u8FF0\u3002";
+      const date = draft.feedback_date;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "") || date < "2020-01-01" || date > "2100-12-31" || Number.isNaN(Date.parse(date + "T00:00:00Z")) || (/* @__PURE__ */ new Date(date + "T00:00:00Z")).toISOString().slice(0, 10) !== date) return "\u8BF7\u586B\u5199\u6709\u6548\u53CD\u9988\u65E5\u671F\u3002";
+      return "";
+    }
+    function excelSourceIssueText(issue) {
+      const labels3 = { numeric_uid_requires_confirmation: "UID \u539F\u5355\u5143\u683C\u4E3A\u6570\u503C\uFF0C\u53EF\u80FD\u4E22\u5931\u524D\u5BFC\u96F6\u6216\u7CBE\u5EA6\u3002\u8BF7\u6838\u5BF9\u6765\u6E90\uFF0C\u8F93\u5165\u5B8C\u6574 UID \u540E\u4FDD\u5B58\u5BA1\u6838\u3002", formula_requires_confirmation: "\u539F\u5355\u5143\u683C\u5305\u542B\u516C\u5F0F\uFF0C\u7CFB\u7EDF\u4E0D\u4F1A\u6267\u884C\u3002\u8BF7\u6838\u5BF9\u6765\u6E90\u5E76\u586B\u5199\u5DF2\u786E\u8BA4\u7684\u5B9E\u9645\u5185\u5BB9\u540E\u4FDD\u5B58\u5BA1\u6838\u3002", excel_cell_error: "\u539F\u5355\u5143\u683C\u5305\u542B\u9519\u8BEF\uFF0C\u8BF7\u6838\u5BF9\u5E76\u586B\u5199\u6B63\u786E\u5185\u5BB9\u540E\u4FDD\u5B58\u5BA1\u6838\u3002" };
+      return labels3[issue.code] || "\u6765\u6E90\u5B57\u6BB5\u9700\u8981\u4EBA\u5DE5\u6838\u5BF9\uFF1A" + issue.code;
+    }
+    var statuses;
+    var init_feedbackExcelState = __esm({
+      "../../page_design/frontend/src/feedback/feedbackExcelState.mjs"() {
+        statuses = /* @__PURE__ */ new Set(["prepared", "submitting", "unknown", "committed", "rejected"]);
       }
     });
 
@@ -15616,26 +15781,725 @@ window.__ModuleLoader__.load({
       };
     }
     function FeedbackDialogFocus({ onClose }) {
-      const marker = (0, import_react7.useRef)(null), close = (0, import_react7.useRef)(onClose);
+      const marker = (0, import_react6.useRef)(null), close = (0, import_react6.useRef)(onClose);
       close.current = onClose;
-      (0, import_react7.useEffect)(() => {
+      (0, import_react6.useEffect)(() => {
         if (typeof document === "undefined") return;
         const dialog = marker.current?.closest('[role="dialog"]');
         if (dialog) return installFeedbackDialogFocus(dialog, () => close.current(), document);
       }, []);
       return /* @__PURE__ */ React.createElement("span", { ref: marker, hidden: true, "aria-hidden": "true" });
     }
-    var import_react7, focusable;
+    var import_react6, focusable;
     var init_FeedbackDialogFocus = __esm({
       "../../page_design/frontend/src/feedback/FeedbackDialogFocus.tsx"() {
-        import_react7 = require("react");
+        import_react6 = require("react");
         focusable = 'button:not([disabled]),a[href],input:not([disabled]):not([type="hidden"]):not([readonly]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+      }
+    });
+
+    // ../../page_design/frontend/src/feedback/FeedbackTrackerFields.tsx
+    function emptyStructuredFeedback() {
+      const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(/* @__PURE__ */ new Date());
+      const part = (key) => parts.find((item) => item.type === key)?.value;
+      return { feedback_date: part("year") + "-" + part("month") + "-" + part("day"), firmware_version: "", issue_type: "", user_uid: "", customer_name: "", customer_tier: "", channel: "", description: "" };
+    }
+    function sharedPreviewFromDescription(description, product) {
+      const text = description.trim();
+      return { title: (text.split(/[。！？\n]/)[0] || product + "\u53CD\u9988").slice(0, 100), summary: text.slice(0, 1200) };
+    }
+    function prepareFeedbackSubmission(fields, detail, options) {
+      if (options.complete && !options.supported) throw Error("\u5F53\u524D\u670D\u52A1\u5C1A\u672A\u652F\u6301\u9009\u9879\u6821\u9A8C\uFF0C\u8BF7\u5347\u7EA7\u540E\u4FDD\u5B58\uFF1B\u672C\u6B21\u8F93\u5165\u5DF2\u4FDD\u7559\u3002");
+      if (options.complete && !detail.description.trim()) throw Error("\u8BF7\u586B\u5199\u95EE\u9898\u63CF\u8FF0\u3002");
+      if (!options.complete && (!fields.title.trim() || !fields.summary.trim())) throw Error("\u8BF7\u586B\u5199\u6807\u9898\u548C\u6458\u8981\u3002");
+      if (!options.complete && !options.reviewed) throw Error("\u8BF7\u786E\u8BA4\u53CD\u9988\u5185\u5BB9\u3002");
+      if (options.complete && ["deferred", "closed"].includes(fields.status || "") && !fields.reason?.trim()) throw Error("\u6682\u7F13\u6216\u5173\u95ED\u5FC5\u987B\u586B\u5199\u539F\u56E0");
+      if (options.complete && (!detail.issue_type.trim() || detail.issue_type.length > 80)) throw Error("\u8BF7\u9009\u62E9\u95EE\u9898\u7C7B\u578B");
+      if (options.complete && (!/^\d{4}-\d{2}-\d{2}$/.test(detail.feedback_date) || detail.feedback_date < "2020-01-01" || detail.feedback_date > "2100-12-31")) throw Error("\u8BF7\u586B\u5199\u6709\u6548\u53CD\u9988\u65E5\u671F");
+      if (options.complete && new TextEncoder().encode(detail.description).length > 256 * 1024) throw Error("\u95EE\u9898\u63CF\u8FF0\u8D85\u8FC7256KiB");
+      const { structured: oldDetail, share_description: oldShare, notes: oldNotes, resolution: oldResolution, status: initialStatus, reason: initialReason, resolved_at: initialResolved, closed_at: initialClosed, ...base } = fields;
+      if (!options.complete) return { ...base, title: fields.title.trim(), summary: fields.summary.trim() };
+      const { source_name: oldName, ...manual } = base;
+      return { ...manual, ...sharedPreviewFromDescription(detail.description, fields.product), source: "manual", raw_text: "", structured: { ...detail }, ...initialStatus ? { status: initialStatus } : {}, ...["deferred", "closed"].includes(initialStatus || "") && initialReason ? { reason: initialReason } : {}, ...initialStatus === "resolved" && initialResolved !== void 0 ? { resolved_at: initialResolved } : {}, ...initialStatus === "closed" && initialClosed !== void 0 ? { closed_at: initialClosed } : {}, share_description: true, notes: options.notes, resolution: options.resolution };
+    }
+    function FeedbackChoice({ label: label2, value: value2, choices, legacyValue, disabled, onChange, required = false }) {
+      const historical = legacyValue && !choices?.includes(legacyValue) ? legacyValue : void 0;
+      return /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, label2, /* @__PURE__ */ React.createElement("select", { "aria-label": label2, value: value2, required, disabled: disabled || !choices || !choices.length && !value2 && !historical, onChange: (e) => onChange(e.target.value) }, /* @__PURE__ */ React.createElement("option", { value: "", disabled: required }, !choices ? "\u6B63\u5728\u8BFB\u53D6\u9009\u9879" : !choices.length ? required ? "\u7BA1\u7406\u5458\u5C1A\u672A\u914D\u7F6E" : "\u672A\u914D\u7F6E\uFF08\u53EF\u7559\u7A7A\uFF09" : required ? "\u8BF7\u9009\u62E9\uFF08\u5FC5\u586B\uFF09" : "\u672A\u9009\u62E9\uFF08\u53EF\u7559\u7A7A\uFF09"), value2 && choices && !choices.includes(value2) && value2 !== historical && /* @__PURE__ */ React.createElement("option", { value: value2, disabled: true }, value2, "\uFF08\u5DF2\u505C\u7528\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9\uFF09"), historical && /* @__PURE__ */ React.createElement("option", { value: historical }, historical, "\uFF08\u5386\u53F2\u503C\uFF09"), choices?.map((item) => /* @__PURE__ */ React.createElement("option", { key: item, value: item }, item))), !choices && /* @__PURE__ */ React.createElement("small", null, "\u8BF7\u5728\u4E0A\u65B9\u8BFB\u53D6\u5E38\u7528\u9009\u9879"), choices?.length === 0 && /* @__PURE__ */ React.createElement("small", null, required ? "\u8BF7\u8054\u7CFB\u7BA1\u7406\u5458\u914D\u7F6E\u95EE\u9898\u7C7B\u578B" : "\u9009\u586B\uFF0C\u53EF\u7559\u7A7A\uFF1B\u7531\u7BA1\u7406\u5458\u914D\u7F6E"));
+    }
+    function FeedbackTrackerFields({ value: value2, reporter, product, notes, resolution, disabled, onChange, onProduct, onNotes, onResolution, options }) {
+      const set = (key, next) => onChange({ ...value2, [key]: next });
+      return /* @__PURE__ */ React.createElement("section", { className: "fb-tracker-fields" }, /* @__PURE__ */ React.createElement("section", { className: "fb-form-section" }, /* @__PURE__ */ React.createElement("h3", null, "\u57FA\u672C\u4FE1\u606F"), /* @__PURE__ */ React.createElement("div", { className: "fb-form-row" }, /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u53CD\u9988\u65E5\u671F", /* @__PURE__ */ React.createElement("input", { type: "date", value: value2.feedback_date, disabled, onChange: (e) => set("feedback_date", e.target.value) })), /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u63D0\u4EA4\u8D26\u53F7", /* @__PURE__ */ React.createElement("input", { value: reporter, readOnly: true }))), /* @__PURE__ */ React.createElement("div", { className: "fb-form-row" }, /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u53CD\u9988\u4EBA", /* @__PURE__ */ React.createElement("input", { maxLength: 120, value: value2.customer_name, disabled, onChange: (e) => set("customer_name", e.target.value), placeholder: "\u9009\u586B\uFF0C\u9ED8\u8BA4\u4E3A\u63D0\u4EA4\u8D26\u53F7" })), /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u53CD\u9988\u6E20\u9053", /* @__PURE__ */ React.createElement("input", { maxLength: 80, value: value2.channel, disabled, onChange: (e) => set("channel", e.target.value) }))), /* @__PURE__ */ React.createElement("div", { className: "fb-form-row" }, /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u7528\u6237 UID", /* @__PURE__ */ React.createElement("input", { maxLength: 80, value: value2.user_uid, disabled, onChange: (e) => set("user_uid", e.target.value), placeholder: "\u9009\u586B\uFF0C\u4FDD\u7559\u5B8C\u6574\u5B57\u7B26\u4E32" })), /* @__PURE__ */ React.createElement(FeedbackChoice, { label: "\u5BA2\u6237\u7B49\u7EA7", value: value2.customer_tier, choices: options?.customer_tiers, disabled, onChange: (next) => set("customer_tier", next) })), /* @__PURE__ */ React.createElement("div", { className: "fb-form-row" }, /* @__PURE__ */ React.createElement(FeedbackChoice, { label: "\u4EA7\u54C1\u578B\u53F7", value: product, choices: options?.product_models, disabled, onChange: onProduct }), /* @__PURE__ */ React.createElement(FeedbackChoice, { label: "\u56FA\u4EF6\u7248\u672C", value: value2.firmware_version, choices: options?.firmware_versions, disabled, onChange: (next) => set("firmware_version", next) })), /* @__PURE__ */ React.createElement("div", { className: "fb-quickchips" }, options?.product_models.slice(0, 8).map((item) => /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-chip", key: item, disabled, "aria-pressed": product === item, onClick: () => onProduct(item) }, item))), /* @__PURE__ */ React.createElement("div", { className: "fb-form-row" }, /* @__PURE__ */ React.createElement(FeedbackChoice, { label: "\u95EE\u9898\u7C7B\u578B", required: true, value: value2.issue_type, choices: options?.issue_types, disabled, onChange: (next) => set("issue_type", next) }), /* @__PURE__ */ React.createElement(FeedbackChoice, { label: "\u95EE\u9898\u6A21\u5757", value: value2.module || "", choices: options?.modules, disabled, onChange: (next) => set("module", next) }))), /* @__PURE__ */ React.createElement("section", { className: "fb-form-section" }, /* @__PURE__ */ React.createElement("h3", null, "\u95EE\u9898\u63CF\u8FF0"), /* @__PURE__ */ React.createElement("label", { className: "fb-field fb-description-field" }, /* @__PURE__ */ React.createElement("span", { className: "fb-sr-only" }, "\u95EE\u9898\u63CF\u8FF0"), /* @__PURE__ */ React.createElement("textarea", { rows: 6, maxLength: 1e5, value: value2.description, disabled, onChange: (e) => set("description", e.target.value), placeholder: "\u63CF\u8FF0\u53D1\u751F\u7684\u95EE\u9898\u3001\u4F7F\u7528\u60C5\u51B5\u53CA\u5E0C\u671B\u600E\u6837\u5904\u7406" }))));
+    }
+    var init_FeedbackTrackerFields = __esm({
+      "../../page_design/frontend/src/feedback/FeedbackTrackerFields.tsx"() {
+      }
+    });
+
+    // ../../page_design/frontend/src/feedback/feedbackDraftStorage.ts
+    function validDraftScope(scope2) {
+      return /^[a-f0-9]{64}$/.test(scope2);
+    }
+    function draftBytes(data) {
+      let bytes = 0;
+      const json = JSON.stringify(data, (_key, value2) => {
+        if (typeof Blob !== "undefined" && value2 instanceof Blob) {
+          bytes += value2.size;
+          return { blobBytes: value2.size, type: value2.type };
+        }
+        return value2;
+      });
+      return bytes + new TextEncoder().encode(json).length;
+    }
+    function validateDraftRecord(value2, scope2, key) {
+      const row = value2;
+      if (!row || row.schema !== 1 || row.scope !== scope2 || row.key !== key || !Number.isSafeInteger(row.updatedAt) || !Number.isSafeInteger(row.bytes) || row.bytes < 0 || row.bytes > FEEDBACK_DRAFT_LIMIT || !("data" in row)) throw Error("\u8349\u7A3F\u683C\u5F0F\u4E0D\u517C\u5BB9\u6216\u5DF2\u635F\u574F\uFF0C\u8BF7\u4E22\u5F03\u540E\u91CD\u65B0\u586B\u5199\u3002");
+      return row;
+    }
+    function route(scope2, key, imageId) {
+      if (!validDraftScope(scope2) || !/^[-A-Za-z0-9:_]{1,120}$/.test(key)) throw Error("\u8349\u7A3F\u8EAB\u4EFD\u6216\u7F16\u53F7\u65E0\u6548\u3002");
+      return root2 + encodeURIComponent(key) + (imageId ? "/images/" + encodeURIComponent(imageId) : "");
+    }
+    async function call(scope2, key, method = "GET", body, mime, imageId, options) {
+      const response = await nativeFetch(route(scope2, key, imageId), { method, signal: options?.signal, somnusErrorHandled: options?.errorHandled === true, cache: "no-store", headers: { "X-Somnus-Feedback-Draft-Scope": scope2, ...mime ? { "Content-Type": mime } : {} }, ...body === void 0 ? {} : { body } });
+      if (!response.ok) {
+        let message = "\u672C\u673A\u8349\u7A3F\u64CD\u4F5C\u5931\u8D25\uFF0C\u6700\u65B0\u8F93\u5165\u5C1A\u672A\u4FDD\u5B58\u3002";
+        try {
+          const packet = await response.json();
+          if (packet.error?.code === "draft_scope_changed") message = "\u8D26\u53F7\u6216\u670D\u52A1\u5668\u5DF2\u5207\u6362\uFF0C\u65E7\u8349\u7A3F\u64CD\u4F5C\u5DF2\u505C\u6B62\u3002";
+          else {
+            const labels3 = { draft_storage_failed: method === "DELETE" ? "\u8349\u7A3F\u672A\u80FD\u4E22\u5F03\uFF0C\u5F53\u524D\u8F93\u5165\u5DF2\u4FDD\u7559\uFF0C\u8BF7\u6838\u5BF9\u540E\u91CD\u8BD5\u3002" : "\u672C\u673A\u8349\u7A3F\u4FDD\u5B58\u5931\u8D25\uFF0C\u8F93\u5165\u5DF2\u4FDD\u7559\uFF0C\u8BF7\u91CD\u8BD5\u3002", draft_capacity_reached: "\u8349\u7A3F\u7A7A\u95F4\u5DF2\u6EE1\uFF0C\u8BF7\u79FB\u9664\u622A\u56FE\u6216\u4E22\u5F03\u65E7\u8349\u7A3F\u540E\u91CD\u8BD5\u3002", draft_image_missing: "\u8349\u7A3F\u622A\u56FE\u7F3A\u5931\uFF0C\u53EF\u91CD\u8BD5\u8BFB\u53D6\u6216\u660E\u786E\u4E22\u5F03\u8349\u7A3F\u3002", draft_image_corrupt: "\u8349\u7A3F\u622A\u56FE\u5DF2\u635F\u574F\uFF0C\u53EF\u91CD\u8BD5\u8BFB\u53D6\u6216\u660E\u786E\u4E22\u5F03\u8349\u7A3F\u3002", draft_corrupt: "\u8349\u7A3F\u5DF2\u635F\u574F\uFF0C\u53EF\u91CD\u8BD5\u8BFB\u53D6\u6216\u660E\u786E\u4E22\u5F03\uFF0C\u4E0D\u4F1A\u81EA\u52A8\u8986\u76D6\u3002", draft_image_conflict: "\u622A\u56FE\u4FDD\u5B58\u72B6\u6001\u51B2\u7A81\uFF0C\u539F\u8349\u7A3F\u5DF2\u4FDD\u7559\uFF0C\u8BF7\u91CD\u8BD5\u3002", invalid_draft_image: "\u8349\u7A3F\u622A\u56FE\u65E0\u6548\uFF0C\u8BF7\u79FB\u9664\u8BE5\u622A\u56FE\u540E\u91CD\u8BD5\u3002" };
+            message = labels3[packet.error?.code] || "\u672C\u673A\u8349\u7A3F\u64CD\u4F5C\u5931\u8D25\uFF0C\u5F53\u524D\u8F93\u5165\u5DF2\u4FDD\u7559\u3002";
+          }
+        } catch {
+        }
+        throw Error(message);
+      }
+      return response;
+    }
+    async function encode(scope2, key, value2, files, hint = "") {
+      if (value2 instanceof Blob) {
+        if (!hint || !/^[-A-Za-z0-9_]{16,80}$/.test(hint)) throw Error("\u8349\u7A3F\u622A\u56FE\u7F16\u53F7\u65E0\u6548\u3002");
+        files.set(hint, value2);
+        return { __feedback_blob__: { id: hint, name: value2.name || hint, mime: value2.type, size: value2.size } };
+      }
+      if (Array.isArray(value2)) return Promise.all(value2.map((item) => encode(scope2, key, item, files)));
+      if (value2 && typeof value2 === "object") {
+        const result = {};
+        const id = typeof value2.id === "string" ? value2.id : hint;
+        for (const [name, item] of Object.entries(value2)) result[name] = await encode(scope2, key, item, files, id);
+        return result;
+      }
+      return value2;
+    }
+    async function decode(scope2, key, value2) {
+      if (Array.isArray(value2)) return Promise.all(value2.map((item) => decode(scope2, key, item)));
+      if (value2 && typeof value2 === "object") {
+        const record2 = value2;
+        if ("__feedback_blob__" in record2) {
+          const meta = record2.__feedback_blob__;
+          if (!meta || !/^[-A-Za-z0-9_]{16,80}$/.test(meta.id) || !["image/png", "image/jpeg", "image/webp"].includes(meta.mime) || !Number.isSafeInteger(meta.size) || meta.size < 1 || meta.size > 5 * 1024 * 1024) throw Error("\u8349\u7A3F\u622A\u56FE\u4FE1\u606F\u635F\u574F\u3002");
+          const response = await call(scope2, key, "GET", void 0, void 0, meta.id), blob = await response.blob();
+          if (blob.size !== meta.size || blob.type !== meta.mime) throw Error("\u8349\u7A3F\u622A\u56FE\u7F3A\u5931\u6216\u4E0D\u5B8C\u6574\u3002");
+          const file = new File([blob], meta.name, { type: meta.mime });
+          uploaded.set(scope2 + ":" + key + ":" + meta.id, file);
+          return file;
+        }
+        const result = {};
+        for (const [name, item] of Object.entries(record2)) result[name] = await decode(scope2, key, item);
+        return result;
+      }
+      return value2;
+    }
+    async function readLocalFeedbackDraft(scope2, key) {
+      if (!validDraftScope(scope2)) return void 0;
+      const packet = await (await call(scope2, key)).json();
+      if (packet.record === null) return void 0;
+      const row = packet.record;
+      if (!row || row.schema !== 1 || row.key !== key || !Number.isSafeInteger(row.updated_at) || !row.data) throw Error("\u8349\u7A3F\u683C\u5F0F\u4E0D\u517C\u5BB9\u6216\u5DF2\u635F\u574F\uFF0C\u8BF7\u4E22\u5F03\u540E\u91CD\u65B0\u586B\u5199\u3002");
+      const data = await decode(scope2, key, row.data);
+      return validateDraftRecord({ schema: 1, scope: scope2, key, updatedAt: row.updated_at, bytes: draftBytes(data), data }, scope2, key);
+    }
+    async function deleteLocalFeedbackDraft(scope2, key, options) {
+      if (!validDraftScope(scope2)) return;
+      await call(scope2, key, "DELETE", void 0, void 0, void 0, options);
+      for (const item of uploaded.keys()) if (item.startsWith(scope2 + ":" + key + ":")) uploaded.delete(item);
+    }
+    async function saveLocalFeedbackDraft(scope2, key, data) {
+      if (!validDraftScope(scope2)) throw Error("\u5F53\u524D\u8FDE\u63A5\u5C1A\u672A\u63D0\u4F9B\u5DF2\u9A8C\u8BC1\u7684\u8349\u7A3F\u8EAB\u4EFD\uFF0C\u4E0D\u80FD\u4FDD\u5B58\u91CD\u542F\u8349\u7A3F\u3002");
+      if (draftBytes(data) > FEEDBACK_DRAFT_LIMIT) throw Error("\u8349\u7A3F\u8D85\u8FC730MiB\uFF0C\u6700\u65B0\u53D8\u66F4\u5C1A\u672A\u4FDD\u5B58\u3002\u8BF7\u79FB\u9664\u90E8\u5206\u622A\u56FE\u540E\u91CD\u8BD5\u3002");
+      const files = /* @__PURE__ */ new Map(), encoded = await encode(scope2, key, data, files);
+      const body = JSON.stringify({ data: encoded, image_ids: [...files.keys()] });
+      if (new TextEncoder().encode(body).length > 512 * 1024) throw Error("\u8349\u7A3F\u6587\u672C\u8D85\u8FC7\u672C\u673A\u5B58\u50A8\u4E0A\u9650\uFF0C\u8BF7\u7CBE\u7B80\u95EE\u9898\u63CF\u8FF0\u3002");
+      try {
+        for (const [id, file] of files) {
+          const cache = scope2 + ":" + key + ":" + id;
+          if (uploaded.get(cache) !== file) {
+            await call(scope2, key, "PUT", await file.arrayBuffer(), file.type, id);
+            uploaded.set(cache, file);
+          }
+        }
+        await call(scope2, key, "PUT", body, "application/json");
+      } catch (error) {
+        for (const id of files.keys()) uploaded.delete(scope2 + ":" + key + ":" + id);
+        throw error;
+      }
+    }
+    var FEEDBACK_DRAFT_LIMIT, root2, uploaded;
+    var init_feedbackDraftStorage = __esm({
+      "../../page_design/frontend/src/feedback/feedbackDraftStorage.ts"() {
+        init_nativeFetch();
+        FEEDBACK_DRAFT_LIMIT = 30 * 1024 * 1024;
+        root2 = "/api/assistant/team-feedback/drafts/";
+        uploaded = /* @__PURE__ */ new Map();
+      }
+    });
+
+    // ../../page_design/frontend/src/feedback/useFeedbackDraft.tsx
+    function useFeedbackDraft({ scope: scope2, key, value: value2, empty: empty3, onRestore, onDiscard, beforeDiscard, discardDescription, redundant }) {
+      const [candidate, setCandidate] = (0, import_react7.useState)(), [ready, setReady] = (0, import_react7.useState)(false), [error, setError] = (0, import_react7.useState)(""), [saved, setSaved] = (0, import_react7.useState)(false), [busy, setBusy] = (0, import_react7.useState)(false), [bad, setBad] = (0, import_react7.useState)(false);
+      const live = (0, import_react7.useRef)(true), identity = (0, import_react7.useRef)(""), generation = (0, import_react7.useRef)(0), serial = (0, import_react7.useRef)(Promise.resolve()), current2 = (0, import_react7.useRef)(value2), accepted = (0, import_react7.useRef)(false), emptyRef = (0, import_react7.useRef)(empty3), clearedFingerprint = (0, import_react7.useRef)();
+      current2.current = value2;
+      emptyRef.current = empty3;
+      const confirm = useActionConfirmation(scope2 + ":" + key);
+      const discardLock = (0, import_react7.useRef)(false);
+      const name = scope2 + ":" + key;
+      if (identity.current !== name) {
+        identity.current = name;
+        generation.current++;
+        accepted.current = false;
+        clearedFingerprint.current = void 0;
+      }
+      const fingerprint = JSON.stringify(value2, (_key, item) => typeof Blob !== "undefined" && item instanceof Blob ? { bytes: item.size, type: item.type, name: item.name } : item);
+      const guard = () => {
+        const epoch = generation.current;
+        return () => live.current && identity.current === name && generation.current === epoch;
+      };
+      function enqueue(operation) {
+        const task = serial.current.catch(() => {
+        }).then(operation);
+        serial.current = task;
+        return task;
+      }
+      (0, import_react7.useEffect)(() => {
+        live.current = true;
+        const isCurrent = guard();
+        setReady(false);
+        accepted.current = false;
+        setCandidate(void 0);
+        setBad(false);
+        setError("");
+        if (!validDraftScope(scope2)) {
+          setError("\u5F53\u524D\u670D\u52A1\u672A\u652F\u6301\u91CD\u542F\u8349\u7A3F\u6062\u590D\u3002");
+          setReady(true);
+          return () => {
+            live.current = false;
+            generation.current++;
+          };
+        }
+        void readLocalFeedbackDraft(scope2, key).then((row) => {
+          if (!isCurrent()) return;
+          if (row && redundant?.(row.data, current2.current)) {
+            void enqueue(() => deleteLocalFeedbackDraft(scope2, key)).catch(() => {
+            });
+            accepted.current = true;
+            setReady(true);
+          } else if (row) setCandidate(row);
+          else {
+            accepted.current = true;
+            setReady(true);
+          }
+        }).catch((failure) => {
+          if (isCurrent()) {
+            setError(String(failure.message || failure));
+            setBad(true);
+          }
+        });
+        return () => {
+          live.current = false;
+          generation.current++;
+        };
+      }, [scope2, key]);
+      async function flush(override) {
+        const isCurrent = guard();
+        if (!isCurrent()) throw Error("\u8349\u7A3F\u4F1A\u8BDD\u5DF2\u7ED3\u675F\u3002");
+        if (!validDraftScope(scope2)) throw Error("\u5F53\u524D\u670D\u52A1\u672A\u652F\u6301\u91CD\u542F\u8349\u7A3F\u6062\u590D\uFF0C\u8BF7\u5347\u7EA7\u540E\u4FDD\u5B58\u3002");
+        if (!accepted.current) throw Error("\u8BF7\u5148\u6062\u590D\u6216\u4E22\u5F03\u5DF2\u6709\u8349\u7A3F\u3002");
+        const snapshot = override === void 0 ? current2.current : override;
+        clearedFingerprint.current = void 0;
+        await enqueue(() => saveLocalFeedbackDraft(scope2, key, snapshot));
+        if (!isCurrent()) throw Error("\u8D26\u53F7\u6216\u670D\u52A1\u5668\u5DF2\u5207\u6362\uFF0C\u65E7\u8349\u7A3F\u64CD\u4F5C\u5DF2\u505C\u6B62\u3002");
+        setSaved(true);
+        setError("");
+      }
+      (0, import_react7.useEffect)(() => {
+        if (!ready || !accepted.current) return;
+        setSaved(false);
+        const isCurrent = guard(), snapshot = value2;
+        const timer = setTimeout(() => {
+          if (clearedFingerprint.current === fingerprint) return;
+          void (empty3 ? enqueue(() => deleteLocalFeedbackDraft(scope2, key)) : flush(snapshot)).catch((failure) => {
+            if (isCurrent()) setError(String(failure.message || failure));
+          });
+        }, 350);
+        return () => clearTimeout(timer);
+      }, [fingerprint, empty3, ready, scope2, key]);
+      (0, import_react7.useEffect)(() => () => {
+        if (accepted.current && validDraftScope(scope2) && JSON.stringify(current2.current, (_key, item) => typeof Blob !== "undefined" && item instanceof Blob ? { bytes: item.size, type: item.type, name: item.name } : item) !== clearedFingerprint.current) {
+          const snapshot = current2.current, wasEmpty = emptyRef.current;
+          void enqueue(() => wasEmpty ? deleteLocalFeedbackDraft(scope2, key) : saveLocalFeedbackDraft(scope2, key, snapshot)).catch(() => {
+          });
+        }
+      }, [scope2, key]);
+      async function restore() {
+        if (!candidate || busy) return;
+        const isCurrent = guard();
+        setBusy(true);
+        try {
+          if (!isCurrent()) return;
+          await onRestore(candidate.data, isCurrent);
+          if (!isCurrent()) return;
+          accepted.current = true;
+          setCandidate(void 0);
+          setReady(true);
+          setBad(false);
+          setError("");
+        } catch (failure) {
+          if (isCurrent()) {
+            setError(String(failure.message || failure));
+            setBad(true);
+          }
+        } finally {
+          if (isCurrent()) setBusy(false);
+        }
+      }
+      async function discard() {
+        if (busy || discardLock.current) return false;
+        const isCurrent = guard();
+        let committed = false;
+        return confirm({ title: "\u4E22\u5F03\u8349\u7A3F", description: discardDescription || "\u4E22\u5F03\u672C\u673A\u672A\u63D0\u4EA4\u8349\u7A3F\uFF1F\u8349\u7A3F\u6B63\u6587\u548C\u672A\u63D0\u4EA4\u622A\u56FE\u5C06\u79FB\u9664\uFF0C\u4E0D\u5F71\u54CD\u670D\u52A1\u5668\u5DF2\u4FDD\u5B58\u7684\u53CD\u9988\u3002", confirmLabel: "\u4E22\u5F03\u8349\u7A3F", danger: true, action: async ({ signal, isCurrent: confirmationCurrent }) => {
+          if (!isCurrent() || !confirmationCurrent()) throw new DOMException("\u64CD\u4F5C\u5DF2\u505C\u6B62", "AbortError");
+          if (discardLock.current) throw Error("\u4E0A\u6B21\u8349\u7A3F\u64CD\u4F5C\u4ECD\u5728\u7ED3\u675F\uFF0C\u8BF7\u7A0D\u540E\u6838\u5BF9\u5E76\u91CD\u8BD5\u3002");
+          discardLock.current = true;
+          setBusy(true);
+          const previousAccepted = accepted.current, previousCleared = clearedFingerprint.current;
+          accepted.current = false;
+          try {
+            if (!committed) {
+              if (beforeDiscard) {
+                await beforeDiscard(signal);
+                if (!isCurrent() || !confirmationCurrent()) {
+                  if (isCurrent()) {
+                    accepted.current = previousAccepted;
+                    clearedFingerprint.current = previousCleared;
+                  }
+                  return;
+                }
+              }
+              await enqueue(() => deleteLocalFeedbackDraft(scope2, key, { signal, errorHandled: true }));
+              committed = true;
+              clearedFingerprint.current = JSON.stringify(current2.current, (_key, item) => typeof Blob !== "undefined" && item instanceof Blob ? { bytes: item.size, type: item.type, name: item.name } : item);
+            }
+            accepted.current = true;
+            if (!isCurrent()) return;
+            setCandidate(void 0);
+            setReady(true);
+            setBad(false);
+            setError("");
+            if (confirmationCurrent()) onDiscard?.();
+          } catch (failure) {
+            if (isCurrent()) {
+              if (!committed) {
+                accepted.current = previousAccepted;
+                clearedFingerprint.current = previousCleared;
+              }
+              setError(String(failure.message || failure));
+            }
+            throw failure;
+          } finally {
+            discardLock.current = false;
+            if (isCurrent()) setBusy(false);
+          }
+        } });
+      }
+      async function clear(options) {
+        const isCurrent = guard(), wasAccepted = accepted.current, wasCleared = clearedFingerprint.current;
+        accepted.current = false;
+        const previous = JSON.stringify(current2.current, (_key, item) => typeof Blob !== "undefined" && item instanceof Blob ? { bytes: item.size, type: item.type, name: item.name } : item);
+        clearedFingerprint.current = previous;
+        try {
+          await enqueue(() => deleteLocalFeedbackDraft(scope2, key, options));
+          if (isCurrent()) {
+            accepted.current = options?.continueEditing === true;
+            setSaved(false);
+            setError("");
+          }
+        } catch (failure) {
+          if (isCurrent()) {
+            accepted.current = wasAccepted;
+            clearedFingerprint.current = wasCleared;
+          }
+          throw failure;
+        }
+      }
+      const notice = candidate || bad ? /* @__PURE__ */ React.createElement("section", { className: "fb-notice", role: "status" }, /* @__PURE__ */ React.createElement("strong", null, candidate ? "\u53D1\u73B0\u4E0A\u6B21\u672A\u5B8C\u6210\u8349\u7A3F" : "\u8349\u7A3F\u65E0\u6CD5\u6062\u590D"), /* @__PURE__ */ React.createElement("p", null, error || "\u8BF7\u9009\u62E9\u6062\u590D\u6216\u4E22\u5F03\uFF0C\u5C1A\u672A\u6267\u884C\u63D0\u4EA4\u3002"), candidate && /* @__PURE__ */ React.createElement("button", { className: "fb-button", disabled: busy, onClick: () => void restore() }, "\u6062\u590D\u8349\u7A3F"), /* @__PURE__ */ React.createElement("button", { className: "fb-button", disabled: busy, onClick: () => void discard() }, "\u4E22\u5F03\u8349\u7A3F")) : error ? /* @__PURE__ */ React.createElement("p", { className: "fb-error", role: "alert" }, error) : saved ? /* @__PURE__ */ React.createElement("small", { className: "fb-draft-saved", role: "status" }, "\u8349\u7A3F\u5DF2\u4FDD\u5B58\u5230\u672C\u673A") : null;
+      return { notice, blocked: busy || !ready || Boolean(candidate) || bad, flush, clear, discard };
+    }
+    var import_react7;
+    var init_useFeedbackDraft = __esm({
+      "../../page_design/frontend/src/feedback/useFeedbackDraft.tsx"() {
+        init_ActionConfirmation();
+        import_react7 = require("react");
+        init_feedbackDraftStorage();
+      }
+    });
+
+    // ../../page_design/frontend/src/feedback/FeedbackExcelBatch.tsx
+    function FeedbackExcelBatch({ reference, scope: scope2, options, onClose, onChanged, ...optionAccess }) {
+      const [packet, setPacket] = (0, import_react8.useState)(), [error, setError] = (0, import_react8.useState)(""), [revision, setRevision] = (0, import_react8.useState)(0);
+      const epoch = (0, import_react8.useRef)(0);
+      (0, import_react8.useEffect)(() => {
+        const controller = new AbortController(), token = ++epoch.current;
+        setPacket(void 0);
+        setError("");
+        void feedbackApi.excelBatch(reference, controller.signal).then((value2) => {
+          if (!controller.signal.aborted && token === epoch.current) setPacket(validateExcelBatch(value2, reference, scope2));
+        }).catch((failure) => {
+          if (!controller.signal.aborted && token === epoch.current) setError(feedbackErrorMessage(failure));
+        });
+        return () => {
+          epoch.current++;
+          controller.abort();
+        };
+      }, [reference, scope2, revision]);
+      return packet ? /* @__PURE__ */ React.createElement(BatchReview, { key: scope2 + ":" + reference, initial: packet, options, ...optionAccess, onClose, onChanged }) : /* @__PURE__ */ React.createElement("div", { className: "fb-overlay" }, /* @__PURE__ */ React.createElement("section", { className: "fb-drawer", role: "dialog", "aria-modal": "true", "aria-label": "\u8868\u683C\u53CD\u9988\u6279\u6B21", tabIndex: -1 }, /* @__PURE__ */ React.createElement(FeedbackDialogFocus, { onClose }), /* @__PURE__ */ React.createElement("header", { className: "fb-drawer-head" }, /* @__PURE__ */ React.createElement("h2", null, "\u5BA1\u6838\u8868\u683C\u53CD\u9988"), /* @__PURE__ */ React.createElement("button", { className: "fb-close", "aria-label": "\u5173\u95ED\u6279\u6B21", onClick: onClose }, "\xD7")), /* @__PURE__ */ React.createElement("div", { className: "fb-drawer-body" }, error ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("p", { role: "alert", className: "fb-error" }, error), /* @__PURE__ */ React.createElement("button", { className: "fb-button", onClick: () => setRevision((n) => n + 1) }, "\u91CD\u65B0\u8BFB\u53D6")) : /* @__PURE__ */ React.createElement("p", { role: "status" }, "\u6B63\u5728\u8BFB\u53D6\u6279\u6B21\u2026"))));
+    }
+    function BatchReview({ initial: initial2, options, optionsLoading = false, optionsError = "", canManageOptions = false, onRefreshOptions, onManageOptions, onClose, onChanged }) {
+      const [packet, setPacket] = (0, import_react8.useState)(initial2), [drafts2, setDrafts] = (0, import_react8.useState)(() => Object.fromEntries(initial2.items.map((row2) => [row2.item_id, row2.draft]))), [confirmedFields, setConfirmedFields] = (0, import_react8.useState)({}), [active, setActive] = (0, import_react8.useState)(initial2.items.find((row2) => submittable(row2))?.item_id ?? initial2.items[0]?.item_id), [busy, setBusy] = (0, import_react8.useState)(false), [error, setError] = (0, import_react8.useState)("");
+      const alive = (0, import_react8.useRef)(true), lock = (0, import_react8.useRef)(false), epoch = (0, import_react8.useRef)(0), control = (0, import_react8.useRef)(), revision = (0, import_react8.useRef)(0);
+      const confirm = useActionConfirmation(initial2.batch_scope + ":" + initial2.batch_ref);
+      const persistence = useFeedbackDraft({ scope: initial2.batch_scope, key: "excel-" + initial2.batch_ref, value: { drafts: drafts2, confirmedFields }, empty: false, redundant: (saved, current2) => JSON.stringify(saved) === JSON.stringify(current2), onRestore: async (value2) => {
+        if (!value2 || typeof value2.drafts !== "object") throw Error("\u4FDD\u5B58\u7684\u5BA1\u6838\u5185\u5BB9\u683C\u5F0F\u4E0D\u6B63\u786E");
+        setDrafts((current2) => ({ ...current2, ...Object.fromEntries(packet.items.filter(editable).filter((row2) => value2.drafts[row2.item_id] && typeof value2.drafts[row2.item_id].description === "string").map((row2) => [row2.item_id, value2.drafts[row2.item_id]])) }));
+        setConfirmedFields(Object.fromEntries(packet.items.filter(editable).map((row2) => [row2.item_id, (Array.isArray(value2.confirmedFields?.[row2.item_id]) ? value2.confirmedFields[row2.item_id] : []).filter((field) => row2.issues.some((issue) => issue.field === field))])));
+        revision.current++;
+      }, onDiscard: () => {
+        setConfirmedFields({});
+        setDrafts(Object.fromEntries(packet.items.map((row2) => [row2.item_id, row2.draft])));
+        revision.current++;
+      } });
+      (0, import_react8.useEffect)(() => {
+        alive.current = true;
+        const cancel = () => {
+          epoch.current++;
+          control.current?.abort();
+          onClose();
+        };
+        const gate = () => {
+          if (window.__somnusGateState?.phase !== "ready") cancel();
+        };
+        window.addEventListener("somnus:account-changing", cancel);
+        window.addEventListener("somnus:gate-state", gate);
+        return () => {
+          alive.current = false;
+          epoch.current++;
+          control.current?.abort();
+          window.removeEventListener("somnus:account-changing", cancel);
+          window.removeEventListener("somnus:gate-state", gate);
+        };
+      }, []);
+      function editDraft(row2, patch) {
+        setDrafts((current2) => ({ ...current2, [row2.item_id]: { ...current2[row2.item_id], ...patch } }));
+        setConfirmedFields((current2) => ({ ...current2, [row2.item_id]: (current2[row2.item_id] || []).filter((field) => {
+          const key = field;
+          return !(key in patch) || patch[key] === drafts2[row2.item_id]?.[key];
+        }) }));
+        revision.current++;
+      }
+      const discardable = packet.items.some((item) => editable(item) && !item.issue_id) && packet.items.every((item) => item.status === "committed" || editable(item) && !item.issue_id);
+      async function discard() {
+        if (lock.current || persistence.blocked || !discardable) return;
+        await confirm({ title: "\u4E22\u5F03\u8FD9\u4EFD\u8868\u683C\u8349\u7A3F", description: `\u5C06\u5220\u9664\u8BE5\u6279\u6B21\u4E2D ${packet.items.filter((item) => editable(item)).length} \u6761\u5C1A\u672A\u63D0\u4EA4\u7684\u8349\u7A3F\uFF1B\u5DF2\u63D0\u4EA4\u7684 ${packet.items.filter((item) => item.status === "committed").length} \u6761\u53CD\u9988\u4FDD\u6301\u4E0D\u53D8\u3002\u539F Excel \u6587\u4EF6\u4E0D\u53D7\u5F71\u54CD\u3002\u6B64\u64CD\u4F5C\u4E0D\u53EF\u64A4\u9500\u3002`, confirmLabel: "\u4E22\u5F03\u8349\u7A3F", danger: true, action: async ({ signal, isCurrent }) => {
+          if (!isCurrent()) return;
+          setBusy(true);
+          try {
+            const result = await feedbackApi.discardExcelBatch(packet.batch_ref, packet.batch_scope, signal);
+            if (result.discarded !== true || result.batch_ref !== packet.batch_ref) throw Error("\u8349\u7A3F\u4E22\u5F03\u7ED3\u679C\u672A\u786E\u8BA4\uFF0C\u8BF7\u5237\u65B0\u540E\u6838\u5BF9\u3002");
+            if (isCurrent()) {
+              onChanged();
+              onClose();
+            }
+          } finally {
+            if (alive.current) setBusy(false);
+          }
+        } }).catch((failure) => {
+          if (alive.current && failure && failure.name !== "AbortError") setError(feedbackErrorMessage(failure));
+        });
+      }
+      const row = packet.items.find((row2) => row2.item_id === active), draft = row ? drafts2[row.item_id] : void 0;
+      const changed = packet.items.filter((item) => editable(item) && (JSON.stringify(drafts2[item.item_id]) !== JSON.stringify(item.draft) || Boolean(confirmedFields[item.item_id]?.length)));
+      const dirty = changed.length > 0;
+      const adopt = (value2) => {
+        validateExcelBatch(value2, initial2.batch_ref, initial2.batch_scope);
+        setPacket(value2);
+        setConfirmedFields({});
+        setDrafts(Object.fromEntries(value2.items.map((row2) => [row2.item_id, row2.draft])));
+        setActive((id) => value2.items.some((row2) => row2.item_id === id) ? id : value2.items.find((row2) => submittable(row2))?.item_id ?? value2.items[0]?.item_id);
+        revision.current++;
+      };
+      async function reread() {
+        if (lock.current) return;
+        lock.current = true;
+        setBusy(true);
+        const token = epoch.current, abort = new AbortController();
+        control.current = abort;
+        try {
+          const value2 = validateExcelBatch(await feedbackApi.excelBatch(packet.batch_ref, abort.signal), initial2.batch_ref, initial2.batch_scope);
+          if (!alive.current || token !== epoch.current || abort.signal.aborted) return;
+          setPacket(value2);
+          setConfirmedFields((current2) => Object.fromEntries(value2.items.map((row2) => [row2.item_id, (current2[row2.item_id] || []).filter((field) => row2.issues.some((issue) => issue.field === field))])));
+          setDrafts((current2) => Object.fromEntries(value2.items.map((row2) => [row2.item_id, editable(row2) ? current2[row2.item_id] || row2.draft : row2.draft])));
+          revision.current++;
+          setError("");
+        } catch (failure) {
+          if (alive.current && token === epoch.current) setError(feedbackErrorMessage(failure));
+        } finally {
+          lock.current = false;
+          if (alive.current && token === epoch.current) setBusy(false);
+        }
+      }
+      async function save() {
+        if (lock.current || persistence.blocked || !changed.length) return;
+        lock.current = true;
+        setBusy(true);
+        setError("");
+        const token = epoch.current, abort = new AbortController();
+        control.current = abort;
+        try {
+          const value2 = validateExcelBatch(await feedbackApi.reviewExcelBatch(packet.batch_ref, { expected_batch_scope: packet.batch_scope, expected_version: packet.version, items: changed.map((item) => ({ item_id: item.item_id, draft: drafts2[item.item_id], confirmed_fields: confirmedFields[item.item_id] || [] })) }, abort.signal), initial2.batch_ref, initial2.batch_scope);
+          if (alive.current && token === epoch.current && !abort.signal.aborted) adopt(value2);
+        } catch (failure) {
+          if (alive.current && token === epoch.current) setError(feedbackErrorMessage(failure));
+        } finally {
+          lock.current = false;
+          if (alive.current && token === epoch.current) setBusy(false);
+        }
+      }
+      async function submit() {
+        if (lock.current || persistence.blocked || !row || !submittable(row)) return;
+        lock.current = true;
+        setBusy(true);
+        setError("");
+        const token = epoch.current;
+        try {
+          let current2 = packet, currentRow = row, currentDraft = draft;
+          if (dirty) {
+            const value2 = validateExcelBatch(await feedbackApi.reviewExcelBatch(packet.batch_ref, { expected_batch_scope: packet.batch_scope, expected_version: packet.version, items: changed.map((item) => ({ item_id: item.item_id, draft: drafts2[item.item_id], confirmed_fields: confirmedFields[item.item_id] || [] })) }), initial2.batch_ref, initial2.batch_scope);
+            if (!alive.current || token !== epoch.current) return;
+            adopt(value2);
+            current2 = value2;
+            currentRow = value2.items.find((item) => item.item_id === row.item_id);
+            currentDraft = currentRow.draft;
+          }
+          const required = excelDraftRequiredError(currentDraft);
+          if (required) {
+            setError(required);
+            return;
+          }
+          if (currentRow.issues?.length) {
+            setError("\u6240\u9009\u6761\u76EE\u4ECD\u6709\u5F85\u5904\u7406\u5B57\u6BB5\uFF0C\u8BF7\u68C0\u67E5\u6765\u6E90\u8B66\u544A\uFF0C\u4FDD\u5B58\u540E\u518D\u63D0\u4EA4\u3002");
+            return;
+          }
+          const invalid2 = feedbackChoiceValidation(options, currentDraft.product || "", { ...emptyStructuredFeedback(), ...currentDraft });
+          if (invalid2) {
+            setError(invalid2);
+            return;
+          }
+          const stamp3 = revision.current, version2 = current2.version, itemId = currentRow.item_id, retry = currentRow.status === "unknown";
+          let needsRead = retry, postStarted = false;
+          await confirm({ title: retry ? "\u6838\u5BF9\u5E76\u91CD\u8BD5\u8FD9\u6761\u53CD\u9988" : "\u63D0\u4EA4\u8FD9\u6761\u53CD\u9988", description: retry ? "\u8FD9\u6761\u7ED3\u679C\u5F85\u6838\u5BF9\u3002\u786E\u8BA4\u540E\u4F1A\u6CBF\u7528\u539F\u63D0\u4EA4\u6807\u8BC6\u91CD\u8BD5\uFF0C\u4E0D\u4F1A\u91CD\u590D\u521B\u5EFA\u3002" : "\u786E\u8BA4\u5C06\u8FD9\u6761\u5DF2\u5BA1\u6838\u7684\u53CD\u9988\u63D0\u4EA4\u5230\u56E2\u961F\uFF1F\u6210\u529F\u6761\u76EE\u4E0D\u4F1A\u518D\u6B21\u521B\u5EFA\u3002", confirmLabel: "\u786E\u8BA4\u63D0\u4EA4", validate: () => alive.current && epoch.current === token && revision.current === stamp3, action: async ({ signal, isCurrent }) => {
+            let value2;
+            if (needsRead || postStarted) {
+              value2 = await feedbackApi.excelBatch(current2.batch_ref, signal);
+            } else {
+              postStarted = true;
+              try {
+                value2 = await feedbackApi.submitExcelBatch(current2.batch_ref, { expected_batch_scope: current2.batch_scope, expected_version: version2, item_ids: [itemId], confirmed: true }, signal);
+              } catch (failure) {
+                needsRead = true;
+                throw Error("\u63D0\u4EA4\u7ED3\u679C\u5F85\u6838\u5BF9\uFF0C\u5F53\u524D\u8349\u7A3F\u5DF2\u4FDD\u7559\u3002\u70B9\u51FB\u201C\u6838\u5BF9\u540E\u91CD\u8BD5\u201D\u4EC5\u91CD\u65B0\u8BFB\u53D6\u72B6\u6001\uFF0C\u4E0D\u4F1A\u518D\u6B21\u63D0\u4EA4\uFF1B\u8BFB\u53D6\u540E\u8BF7\u91CD\u65B0\u786E\u8BA4\u3002" + feedbackErrorMessage(failure));
+              }
+            }
+            if (!isCurrent() || !alive.current || epoch.current !== token) return;
+            adopt(value2);
+            const updated = value2.items.find((item) => item.item_id === itemId);
+            setError(updated && updated.status !== "committed" ? "\u8FD9\u6761\u672A\u5B8C\u6210\uFF0C\u8349\u7A3F\u4E0E\u7ED3\u679C\u5DF2\u4FDD\u7559\uFF0C\u8BF7\u6838\u5BF9\u540E\u91CD\u8BD5\u3002" : "");
+            try {
+              onChanged();
+            } catch {
+              setError("\u63D0\u4EA4\u7ED3\u679C\u5DF2\u4FDD\u5B58\uFF0C\u5217\u8868\u5237\u65B0\u5931\u8D25\u3002\u8BF7\u91CD\u65B0\u6253\u5F00\u5217\u8868\u6838\u5BF9\uFF0C\u4E0D\u8981\u91CD\u590D\u63D0\u4EA4\u3002");
+            }
+          } });
+        } catch (failure) {
+          if (alive.current && token === epoch.current) setError(feedbackErrorMessage(failure));
+        } finally {
+          lock.current = false;
+          if (alive.current && token === epoch.current) setBusy(false);
+        }
+      }
+      return /* @__PURE__ */ React.createElement("div", { className: "fb-overlay" }, /* @__PURE__ */ React.createElement("section", { className: "fb-drawer fb-excel-batch", role: "dialog", "aria-modal": "true", "aria-label": "\u5BA1\u6838\u8868\u683C\u53CD\u9988", tabIndex: -1 }, /* @__PURE__ */ React.createElement(FeedbackDialogFocus, { onClose }), /* @__PURE__ */ React.createElement("header", { className: "fb-drawer-head" }, /* @__PURE__ */ React.createElement("h2", null, "\u5BA1\u6838\u8868\u683C\u53CD\u9988"), /* @__PURE__ */ React.createElement("button", { className: "fb-close", "aria-label": "\u5173\u95ED\u6279\u6B21\uFF0C\u4FDD\u7559\u8349\u7A3F", onClick: onClose }, "\xD7")), /* @__PURE__ */ React.createElement("div", { className: "fb-drawer-body" }, /* @__PURE__ */ React.createElement("p", null, packet.source.filename, " \xB7 \u5171 ", packet.items.length, " \u6761 \xB7 \u5DF2\u63D0\u4EA4 ", packet.items.filter((item) => item.status === "committed").length, " \u6761"), /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u6A21\u578B\u6574\u7406\u4EC5\u4E3A\u8349\u7A3F\u3002\u6807\u9898\u4E0E\u6458\u8981\u5C06\u7528\u4E8E\u56E2\u961F\u5217\u8868\uFF0C\u8BF7\u5148\u6838\u5BF9\uFF1B\u6BCF\u6761\u5355\u72EC\u786E\u8BA4\u63D0\u4EA4\uFF1B\u539F\u59CB\u6587\u4EF6\u4E0E\u6765\u6E90\u884C\u4FDD\u6301\u4E0D\u53D8\u3002"), persistence.notice, /* @__PURE__ */ React.createElement(FeedbackOptionsNotice, { options, loading: optionsLoading, error: optionsError, canManage: canManageOptions, disabled: busy, onRetry: onRefreshOptions, onManage: onManageOptions }), !packet.items.length && /* @__PURE__ */ React.createElement("p", { className: "fb-notice" }, "\u8FD9\u6279\u8868\u683C\u6CA1\u6709\u53EF\u5BA1\u6838\u6761\u76EE\u3002\u8BF7\u8FD4\u56DE\u4F1A\u8BDD\u6838\u5BF9\u5DE5\u4F5C\u8868\u548C\u8BFB\u53D6\u8303\u56F4\u3002"), error && /* @__PURE__ */ React.createElement("p", { className: "fb-error", role: "alert" }, error), dirty && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u6709\u672A\u4FDD\u5B58\u7684\u4FEE\u6539\uFF1A\u76F4\u63A5\u70B9\u300C\u786E\u8BA4\u63D0\u4EA4\u8FD9\u6761\u300D\u4F1A\u5148\u81EA\u52A8\u4FDD\u5B58\u3002"), /* @__PURE__ */ React.createElement("div", { className: "fb-batch-layout" }, /* @__PURE__ */ React.createElement("nav", { "aria-label": "\u8868\u683C\u53CD\u9988\u6761\u76EE" }, packet.items.map((item) => /* @__PURE__ */ React.createElement("div", { className: "fb-batch-row", key: item.item_id }, /* @__PURE__ */ React.createElement("button", { className: "fb-button", "aria-current": active === item.item_id ? "true" : void 0, onClick: () => setActive(item.item_id) }, /* @__PURE__ */ React.createElement("strong", null, item.draft.title || "\u672A\u547D\u540D\u8349\u7A3F"), /* @__PURE__ */ React.createElement("br", null), /* @__PURE__ */ React.createElement("small", null, item.source.sheet, " \xB7 \u7B2C ", item.source.row, " \u884C \xB7 ", label[item.status] || item.status))))), row && draft && /* @__PURE__ */ React.createElement("section", { "aria-label": "\u6761\u76EE\u5BA1\u6838" }, /* @__PURE__ */ React.createElement("p", null, /* @__PURE__ */ React.createElement("strong", null, label[row.status]), row.issue_id && /* @__PURE__ */ React.createElement("span", null, " \xB7 \u53CD\u9988 ", row.issue_id)), row.error && /* @__PURE__ */ React.createElement("p", { className: "fb-error", role: "alert" }, typeof row.error === "string" ? row.error : row.error.message || row.error.code), row.issues?.map((issue, index) => /* @__PURE__ */ React.createElement("p", { className: "fb-notice", key: index }, issue.field, "\uFF1A", excelSourceIssueText(issue), issue.cell !== void 0 ? " \xB7 " + String(issue.cell) : "")), editable(row) && [...new Set(row.issues.map((issue) => issue.field))].map((field) => /* @__PURE__ */ React.createElement("label", { className: "fb-batch-field-confirm", key: field }, /* @__PURE__ */ React.createElement("input", { type: "checkbox", "aria-label": "\u5DF2\u6838\u5BF9\u6765\u6E90\u5B57\u6BB5 " + field, checked: Boolean(confirmedFields[row.item_id]?.includes(field)), disabled: busy || persistence.blocked, onChange: (e) => {
+        setConfirmedFields((current2) => ({ ...current2, [row.item_id]: e.target.checked ? [...current2[row.item_id] || [], field] : (current2[row.item_id] || []).filter((value2) => value2 !== field) }));
+        revision.current++;
+      } }), "\u6211\u5DF2\u5BF9\u7167\u539F\u59CB\u5355\u5143\u683C\u6838\u5BF9 ", field, "\uFF0C\u786E\u8BA4\u5F53\u524D\u586B\u5199\u5185\u5BB9\uFF08\u9009\u586B\u5B57\u6BB5\u53EF\u7559\u7A7A\uFF09\u3002\u4FDD\u5B58\u5BA1\u6838\u540E\u6309\u5B57\u6BB5\u6821\u9A8C\u7ED3\u679C\u66F4\u65B0\u8B66\u544A\uFF1B\u516C\u5F0F\u987B\u6539\u4E3A\u5DF2\u6838\u5B9E\u7684\u5B9E\u9645\u5185\u5BB9\u3002")), /* @__PURE__ */ React.createElement("details", null, /* @__PURE__ */ React.createElement("summary", null, "\u67E5\u770B\u6765\u6E90\uFF1A", row.source.sheet, " \u7B2C ", row.source.row, " \u884C"), /* @__PURE__ */ React.createElement("pre", { className: "fb-source-text" }, JSON.stringify({ filename: packet.source.filename, sha256: packet.source.sha256, sheet: row.source.sheet, row: row.source.row, field_cells: row.source.cells, original_cells: row.original_cells ?? row.draft.raw_text }, null, 2))), /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u53CD\u9988\u5206\u7C7B", /* @__PURE__ */ React.createElement("select", { "aria-label": "\u53CD\u9988\u5206\u7C7B", value: draft.category || "auto", disabled: busy || persistence.blocked || !editable(row), onChange: (e) => {
+        editDraft(row, { category: e.target.value });
+      } }, Object.entries(categoryLabels).map(([key, text]) => /* @__PURE__ */ React.createElement("option", { key, value: key }, text)))), /* @__PURE__ */ React.createElement("div", { className: "fb-form-row" }, /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u56E2\u961F\u53EF\u89C1\u6807\u9898\uFF08\u5FC5\u586B\uFF09", /* @__PURE__ */ React.createElement("input", { "aria-label": "\u56E2\u961F\u53EF\u89C1\u6807\u9898", maxLength: 100, disabled: busy || persistence.blocked || !editable(row), value: draft.title || "", onChange: (e) => {
+        editDraft(row, { title: e.target.value });
+      } })), /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u56E2\u961F\u53EF\u89C1\u6458\u8981\uFF08\u5FC5\u586B\uFF09", /* @__PURE__ */ React.createElement("textarea", { "aria-label": "\u56E2\u961F\u53EF\u89C1\u6458\u8981", maxLength: 1200, disabled: busy || persistence.blocked || !editable(row), value: draft.summary || "", onChange: (e) => {
+        editDraft(row, { summary: e.target.value });
+      } }))), /* @__PURE__ */ React.createElement(FeedbackTrackerFields, { options, value: { ...emptyStructuredFeedback(), feedback_date: "", ...draft }, product: draft.product || "", reporter: "\u5F53\u524D\u8D26\u53F7", notes: "", resolution: "", disabled: busy || persistence.blocked || !editable(row), onProduct: (product) => {
+        editDraft(row, { product });
+      }, onChange: (value2) => {
+        const { channel, ...fields } = value2;
+        editDraft(row, fields);
+      }, onNotes: () => {
+      }, onResolution: () => {
+      } })))), /* @__PURE__ */ React.createElement("footer", { className: "fb-drawer-foot" }, discardable && /* @__PURE__ */ React.createElement("button", { className: "fb-button", disabled: busy || persistence.blocked, onClick: () => void discard() }, "\u4E22\u5F03\u8349\u7A3F"), /* @__PURE__ */ React.createElement("button", { className: "fb-button", onClick: onClose }, "\u6536\u8D77\uFF0C\u4FDD\u7559\u8349\u7A3F"), /* @__PURE__ */ React.createElement("button", { className: "fb-button", disabled: busy, onClick: () => void reread() }, "\u91CD\u65B0\u8BFB\u53D6\u63D0\u4EA4\u72B6\u6001"), /* @__PURE__ */ React.createElement("button", { className: "fb-button", disabled: busy || !dirty || persistence.blocked, onClick: () => void save() }, busy ? "\u4FDD\u5B58\u4E2D\u2026" : "\u4FDD\u5B58\u5BA1\u6838\u4FEE\u6539"), /* @__PURE__ */ React.createElement("button", { className: "fb-button primary", disabled: busy || !row || !submittable(row) || persistence.blocked, onClick: () => void submit() }, row?.status === "unknown" ? "\u6838\u5BF9\u5E76\u91CD\u8BD5\u8FD9\u6761" : "\u786E\u8BA4\u63D0\u4EA4\u8FD9\u6761"))));
+    }
+    var import_react8, editable, submittable, label;
+    var init_FeedbackExcelBatch = __esm({
+      "../../page_design/frontend/src/feedback/FeedbackExcelBatch.tsx"() {
+        init_FeedbackOptionsNotice();
+        init_feedbackExcelState();
+        import_react8 = require("react");
+        init_feedbackApi();
+        init_FeedbackDialogFocus();
+        init_FeedbackTrackerFields();
+        init_ActionConfirmation();
+        init_useFeedbackDraft();
+        init_feedbackOptionsState();
+        editable = (row) => ["prepared", "rejected"].includes(row.status);
+        submittable = (row) => ["prepared", "rejected", "unknown"].includes(row.status);
+        label = { prepared: "\u5F85\u5BA1\u6838", submitting: "\u6B63\u5728\u6838\u5BF9\u63D0\u4EA4", unknown: "\u7ED3\u679C\u5F85\u6838\u5BF9", committed: "\u5DF2\u63D0\u4EA4", rejected: "\u672A\u63D0\u4EA4" };
+      }
+    });
+
+    // ../../page_design/frontend/src/feedback/useFeedbackOptions.ts
+    function useFeedbackOptions(enabled, actor2, revision) {
+      const [state, setState] = (0, import_react9.useState)({ actor: "", status: "idle", canManage: false, error: "" }), currentActor = (0, import_react9.useRef)(actor2), epoch = (0, import_react9.useRef)(0), control = (0, import_react9.useRef)();
+      currentActor.current = actor2;
+      const refresh = (0, import_react9.useCallback)(async () => {
+        if (!enabled) return;
+        const token = ++epoch.current, abort = new AbortController();
+        control.current?.abort();
+        control.current = abort;
+        setState({ actor: actor2, status: "loading", canManage: false, error: "" });
+        try {
+          const packet = await feedbackApi.options(abort.signal);
+          if (!abort.signal.aborted && token === epoch.current && currentActor.current === actor2) setState({ actor: actor2, status: "ready", options: packet.options, canManage: packet.can_manage, error: "" });
+        } catch (failure) {
+          if (!abort.signal.aborted && token === epoch.current && currentActor.current === actor2) setState({ actor: actor2, status: "error", canManage: false, error: feedbackErrorMessage(failure) });
+        } finally {
+          if (control.current === abort) control.current = void 0;
+        }
+      }, [enabled, actor2]);
+      (0, import_react9.useEffect)(() => {
+        if (enabled) void refresh();
+        else setState({ actor: actor2, status: "idle", canManage: false, error: "" });
+        return () => {
+          epoch.current++;
+          control.current?.abort();
+        };
+      }, [refresh, enabled, actor2, revision]);
+      const adopt = (0, import_react9.useCallback)((options, canManage) => {
+        if (actor2 === currentActor.current) {
+          epoch.current++;
+          control.current?.abort();
+          control.current = void 0;
+          setState((previous) => previous.actor === actor2 ? { ...previous, options, status: "ready", error: "", canManage: typeof canManage === "boolean" ? canManage : previous.canManage } : previous);
+        }
+      }, [actor2]);
+      const visible = state.actor === actor2 ? state : { actor: actor2, status: enabled ? "loading" : "idle", canManage: false, error: "" };
+      return { options: visible.options, loading: visible.status === "loading", error: visible.error, canManage: visible.canManage, refresh, adopt };
+    }
+    var import_react9;
+    var init_useFeedbackOptions = __esm({
+      "../../page_design/frontend/src/feedback/useFeedbackOptions.ts"() {
+        import_react9 = require("react");
+        init_feedbackApi();
+      }
+    });
+
+    // ../../page_design/frontend/src/shared/useServiceRecovery.ts
+    function useServiceRecovery(refresh) {
+      const callback = (0, import_react10.useRef)(refresh);
+      callback.current = refresh;
+      (0, import_react10.useEffect)(() => {
+        const scope2 = window.__somnusGateState?.accountScope;
+        let active = true, pending = false;
+        const recover = () => {
+          const state = window.__somnusGateState;
+          if (!active || pending || state?.phase !== "ready" || state.accountScope !== scope2) return;
+          pending = true;
+          void Promise.resolve().then(() => {
+            if (active) return callback.current();
+          }).catch(() => {
+          }).finally(() => {
+            pending = false;
+          });
+        };
+        window.addEventListener("somnus:service-recovered", recover);
+        return () => {
+          active = false;
+          window.removeEventListener("somnus:service-recovered", recover);
+        };
+      }, []);
+    }
+    var import_react10;
+    var init_useServiceRecovery = __esm({
+      "../../page_design/frontend/src/shared/useServiceRecovery.ts"() {
+        import_react10 = require("react");
+      }
+    });
+
+    // ../../page_design/frontend/src/feedback/feedbackPresentation.mjs
+    function sameFeedbackPreview(a, b) {
+      const normalize = (value2) => typeof value2 === "string" ? value2.trim().replace(/\s+/g, " ") : "";
+      const left = normalize(a);
+      return Boolean(left) && left === normalize(b);
+    }
+    var init_feedbackPresentation = __esm({
+      "../../page_design/frontend/src/feedback/feedbackPresentation.mjs"() {
+      }
+    });
+
+    // ../../page_design/frontend/src/feedback/FeedbackListFollowup.tsx
+    function FeedbackListFollowup({ handling, resultPreview }) {
+      const preview = handling?.last_followup_preview || "", stamp3 = handling?.last_followup_at;
+      if (!preview && !stamp3) return null;
+      const date = stamp3 ? new Date(stamp3 * 1e3) : void 0;
+      const valid = date && Number.isFinite(date.getTime());
+      return /* @__PURE__ */ React.createElement("div", { className: "fb-list-followup" }, /* @__PURE__ */ React.createElement("small", null, /* @__PURE__ */ React.createElement("strong", null, "\u6700\u8FD1\u8DDF\u8FDB", sameFeedbackPreview(preview, resultPreview) ? "\uFF08\u540C\u5904\u7406\u7ED3\u679C\uFF09" : ""), valid && /* @__PURE__ */ React.createElement("time", { dateTime: date.toISOString() }, new Intl.DateTimeFormat("zh-CN", { timeZone: "Asia/Shanghai", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).format(date))), preview ? sameFeedbackPreview(preview, resultPreview) ? /* @__PURE__ */ React.createElement("details", null, /* @__PURE__ */ React.createElement("summary", null, "\u67E5\u770B\u8DDF\u8FDB\u8BB0\u5F55"), /* @__PURE__ */ React.createElement("p", null, preview)) : /* @__PURE__ */ React.createElement("p", { title: preview }, preview) : /* @__PURE__ */ React.createElement("span", null, "\u6709\u8DDF\u8FDB\u8BB0\u5F55"));
+    }
+    var init_FeedbackListFollowup = __esm({
+      "../../page_design/frontend/src/feedback/FeedbackListFollowup.tsx"() {
+        init_feedbackPresentation();
+      }
+    });
+
+    // ../../page_design/frontend/src/feedback/feedbackFilterLabels.ts
+    function feedbackAssigneeFilterLabel(value2, people = []) {
+      if (value2 === "unassigned") return "\u672A\u5206\u914D";
+      if (value2 === "me") return "\u6211";
+      const person = people.find((person2) => person2?.id === value2), name = person?.display_name?.trim() || person?.username?.trim();
+      return name || "\u5DF2\u9009\u8D1F\u8D23\u4EBA";
+    }
+    var init_feedbackFilterLabels = __esm({
+      "../../page_design/frontend/src/feedback/feedbackFilterLabels.ts"() {
       }
     });
 
     // ../../page_design/frontend/src/feedback/FeedbackWorkflowDialog.tsx
     function FeedbackWorkflowDialog({ title, reference, children, footer, busy = false, dirty = false, preservesDraft = false, onClose }) {
-      const id = (0, import_react8.useId)(), [confirm, setConfirm] = (0, import_react8.useState)(false), body = (0, import_react8.useRef)(null), previousField = (0, import_react8.useRef)(null);
+      const id = (0, import_react11.useId)(), [confirm, setConfirm] = (0, import_react11.useState)(false), body = (0, import_react11.useRef)(null), previousField = (0, import_react11.useRef)(null);
       const continueEditing = () => {
         setConfirm(false);
         setTimeout(() => previousField.current?.focus(), 0);
@@ -15647,7 +16511,7 @@ window.__ModuleLoader__.load({
           setConfirm(true);
         } else onClose();
       };
-      (0, import_react8.useEffect)(() => {
+      (0, import_react11.useEffect)(() => {
         if (confirm) body.current?.querySelector("[data-close-confirm]")?.focus();
       }, [confirm]);
       return /* @__PURE__ */ React.createElement("div", { className: "fb-overlay fb-workflow-dialog-overlay" }, /* @__PURE__ */ React.createElement("button", { type: "button", tabIndex: -1, className: "fb-backdrop", "aria-label": "\u5173\u95ED\u64CD\u4F5C\u7A97\u53E3", onClick: close }), /* @__PURE__ */ React.createElement("section", { className: "fb-drawer fb-workflow-dialog", role: "dialog", "aria-modal": "true", "aria-labelledby": id }, /* @__PURE__ */ React.createElement(FeedbackDialogFocus, { onClose: () => confirm ? continueEditing() : close() }), /* @__PURE__ */ React.createElement("header", { className: "fb-drawer-head" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", { id }, title), reference && /* @__PURE__ */ React.createElement("span", { className: "fb-dialog-subtitle" }, "\u53CD\u9988 #", reference)), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-close", "aria-label": "\u5173\u95ED\u64CD\u4F5C\u7A97\u53E3", disabled: busy, onClick: close }, "\xD7")), /* @__PURE__ */ React.createElement("div", { ref: body, className: "fb-drawer-body", onFocusCapture: (event) => {
@@ -15655,10 +16519,10 @@ window.__ModuleLoader__.load({
         if (!confirm && ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) previousField.current = target;
       } }, confirm && /* @__PURE__ */ React.createElement("div", { className: "fb-notice", role: "status" }, /* @__PURE__ */ React.createElement("p", null, preservesDraft ? "\u5C1A\u6709\u672A\u4FDD\u5B58\u7684\u5185\u5BB9\u3002\u5173\u95ED\u540E\u4FDD\u7559\u8349\u7A3F\uFF0C\u53EF\u91CD\u65B0\u6253\u5F00\u7EE7\u7EED\u7F16\u8F91\u3002" : "\u5C1A\u6709\u672A\u4FDD\u5B58\u7684\u4FEE\u6539\uFF0C\u5173\u95ED\u5C06\u653E\u5F03\u672C\u6B21\u4FEE\u6539\u3002"), /* @__PURE__ */ React.createElement("button", { type: "button", "data-close-confirm": true, className: "fb-button", onClick: continueEditing }, "\u7EE7\u7EED\u7F16\u8F91"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: onClose }, preservesDraft ? "\u4FDD\u7559\u8349\u7A3F\u5E76\u5173\u95ED" : "\u653E\u5F03\u4FEE\u6539\u5E76\u5173\u95ED")), /* @__PURE__ */ React.createElement("div", { className: "fb-workflow-dialog-fields", hidden: confirm }, children)), /* @__PURE__ */ React.createElement("footer", { className: "fb-drawer-foot" }, !confirm && (typeof footer === "function" ? footer(close) : footer))));
     }
-    var import_react8;
+    var import_react11;
     var init_FeedbackWorkflowDialog = __esm({
       "../../page_design/frontend/src/feedback/FeedbackWorkflowDialog.tsx"() {
-        import_react8 = require("react");
+        import_react11 = require("react");
         init_FeedbackDialogFocus();
       }
     });
@@ -15733,10 +16597,10 @@ window.__ModuleLoader__.load({
     });
 
     // ../../page_design/frontend/src/feedback/serverAppFeedbackApi.ts
-    function serverServiceReason(part, label) {
+    function serverServiceReason(part, label2) {
       const reasons2 = { ai_output_truncated: "\u5206\u7C7B\u7ED3\u679C\u672A\u5B8C\u6574\u8FD4\u56DE\uFF0C\u6682\u672A\u5B8C\u6210\u5206\u7C7B\u3002", ai_unexpected_finish: "\u5206\u7C7B\u670D\u52A1\u672A\u6B63\u5E38\u5B8C\u6210\u672C\u6B21\u8BF7\u6C42\u3002", ai_empty_content: "\u5206\u7C7B\u670D\u52A1\u6CA1\u6709\u8FD4\u56DE\u53EF\u7528\u7ED3\u679C\u3002", ai_invalid_json: "\u5206\u7C7B\u670D\u52A1\u8FD4\u56DE\u7684\u683C\u5F0F\u4E0D\u7B26\u5408\u8981\u6C42\u3002", ai_response_shape: "\u5206\u7C7B\u7ED3\u679C\u7ED3\u6784\u672A\u901A\u8FC7\u6821\u9A8C\u3002", ai_item_validation_failed: "\u90E8\u5206\u5206\u7C7B\u7ED3\u679C\u672A\u901A\u8FC7\u5185\u5BB9\u6838\u9A8C\uFF0C\u539F\u6587\u5DF2\u4FDD\u7559\u3002", ai_auth_failed: "\u6A21\u578B\u670D\u52A1\u9274\u6743\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u670D\u52A1\u5668\u6A21\u578B\u914D\u7F6E\u3002", ai_request_rejected: "\u6A21\u578B\u670D\u52A1\u62D2\u7EDD\u8BF7\u6C42\uFF0C\u8BF7\u68C0\u67E5\u670D\u52A1\u5668\u6A21\u578B\u914D\u7F6E\u4E0E\u989D\u5EA6\u3002", rate_limited: "\u6A21\u578B\u670D\u52A1\u9650\u6D41\uFF0C\u670D\u52A1\u5668\u5C06\u6309\u6062\u590D\u65F6\u95F4\u7EE7\u7EED\u5904\u7406\u3002", ai_provider_failed: "\u6A21\u578B\u670D\u52A1\u8FD4\u56DE\u5F02\u5E38\uFF0C\u9700\u8981\u786E\u8BA4\u672C\u6B21\u4EFB\u52A1\u7ED3\u679C\u3002", provider_transport_error: "\u6A21\u578B\u8C03\u7528\u8FDE\u63A5\u4E2D\u65AD\uFF0C\u9700\u8981\u786E\u8BA4\u672C\u6B21\u4EFB\u52A1\u7ED3\u679C\u3002", ai_output_budget_too_small: "\u6A21\u578B\u8F93\u51FA\u9884\u7B97\u4E0D\u8DB3\uFF0C\u8BF7\u8C03\u6574\u670D\u52A1\u5668\u53CD\u9988\u6A21\u578B\u914D\u7F6E\u3002", source_not_configured: "\u670D\u52A1\u5668\u5C1A\u672A\u914D\u7F6E\u53CD\u9988\u6570\u636E\u5E93\u8FDE\u63A5\u3002", source_read_failed: "\u53CD\u9988\u6570\u636E\u5E93\u8BFB\u53D6\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u670D\u52A1\u5668\u8BFB\u53D6\u6743\u9650\u4E0E\u8FDE\u63A5\u3002", ai_not_configured: "\u670D\u52A1\u5668\u5C1A\u672A\u914D\u7F6E\u53CD\u9988\u5206\u6790\u6A21\u578B\u3002", ai_not_enabled: "\u670D\u52A1\u5668\u5C1A\u672A\u542F\u7528\u53CD\u9988\u5206\u6790\u6A21\u578B\u3002", ai_rate_limited: "\u6A21\u578B\u670D\u52A1\u9650\u6D41\uFF0C\u670D\u52A1\u5668\u5C06\u6309\u6062\u590D\u65F6\u95F4\u7EE7\u7EED\u5904\u7406\u3002", ai_timeout: "\u6A21\u578B\u54CD\u5E94\u8D85\u65F6\uFF0C\u539F\u59CB\u53CD\u9988\u5DF2\u4FDD\u7559\u3002", invalid_ai_response: "\u6A21\u578B\u7ED3\u679C\u672A\u901A\u8FC7\u6821\u9A8C\uFF0C\u9700\u8981\u670D\u52A1\u5668\u5904\u7406\u6216\u590D\u6838\u3002", ai_response_invalid: "\u6A21\u578B\u7ED3\u679C\u672A\u901A\u8FC7\u6821\u9A8C\uFF0C\u9700\u8981\u670D\u52A1\u5668\u5904\u7406\u6216\u590D\u6838\u3002", source_unavailable: "\u6570\u636E\u5E93\u6E90\u6682\u4E0D\u53EF\u7528\uFF0C\u8BF7\u68C0\u67E5\u670D\u52A1\u5668\u8FDE\u63A5\u3002", source_forbidden: "\u670D\u52A1\u5668\u8BFB\u53D6\u8D26\u53F7\u6CA1\u6709\u8BBF\u95EE\u53CD\u9988\u6E90\u7684\u6743\u9650\u3002" };
       if (part.error_code) return reasons2[part.error_code] || "\u670D\u52A1\u72B6\u6001\u5F02\u5E38\uFF0C\u9700\u8981\u7BA1\u7406\u5458\u68C0\u67E5\u670D\u52A1\u5668\u4EFB\u52A1\u8BB0\u5F55\u3002";
-      if (label === "AI \u670D\u52A1" && part.enabled === false) return "\u5C1A\u65E0\u5DF2\u542F\u7528\u7684\u6A21\u578B\u72B6\u6001\uFF0C\u8BF7\u68C0\u67E5\u670D\u52A1\u5668\u53CD\u9988\u6A21\u578B\u914D\u7F6E\u548C\u540E\u53F0\u4EFB\u52A1\u3002";
+      if (label2 === "AI \u670D\u52A1" && part.enabled === false) return "\u5C1A\u65E0\u5DF2\u542F\u7528\u7684\u6A21\u578B\u72B6\u6001\uFF0C\u8BF7\u68C0\u67E5\u670D\u52A1\u5668\u53CD\u9988\u6A21\u578B\u914D\u7F6E\u548C\u540E\u53F0\u4EFB\u52A1\u3002";
       if (part.state === "stale") return "\u6700\u8FD1\u72B6\u6001\u5DF2\u8FC7\u671F\uFF0C\u8BF7\u68C0\u67E5\u670D\u52A1\u5668\u540E\u53F0\u4EFB\u52A1\u662F\u5426\u4ECD\u5728\u8FD0\u884C\u3002";
       return "";
     }
@@ -15765,7 +16629,7 @@ window.__ModuleLoader__.load({
       return q;
     }
     async function get(path, signal) {
-      const response = await nativeFetch(root2 + path, { method: "GET", cache: "no-store", signal });
+      const response = await nativeFetch(root3 + path, { method: "GET", cache: "no-store", signal });
       let packet;
       try {
         packet = await response.json();
@@ -15824,7 +16688,7 @@ window.__ModuleLoader__.load({
     }
     async function classificationWrite(id, scope2, action, body, signal) {
       if (!/^[a-f0-9]{64}$/.test(scope2)) throw new AppServerError("settings_changed", "Missing viewer scope", 409);
-      const response = await nativeFetch(root2 + "/items/" + encodeURIComponent(id) + "/" + action, {
+      const response = await nativeFetch(root3 + "/items/" + encodeURIComponent(id) + "/" + action, {
         method: "POST",
         cache: "no-store",
         signal,
@@ -15853,7 +16717,7 @@ window.__ModuleLoader__.load({
       }
       return "\u8D44\u6599\u8BFB\u53D6\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5";
     }
-    var AppServerError, root2, moduleLabels, problemTypeLabels, analysisStateLabels, count, invalid, contextErrorCodes, serverAppFeedbackApi;
+    var AppServerError, root3, moduleLabels, problemTypeLabels, analysisStateLabels, count, invalid, contextErrorCodes, serverAppFeedbackApi;
     var init_serverAppFeedbackApi = __esm({
       "../../page_design/frontend/src/feedback/serverAppFeedbackApi.ts"() {
         init_appUserContext();
@@ -15866,7 +16730,7 @@ window.__ModuleLoader__.load({
             this.status = status;
           }
         };
-        root2 = "/api/assistant/app-feedback/v1";
+        root3 = "/api/assistant/app-feedback/v1";
         moduleLabels = { app: "App", device: "\u8BBE\u5907", connectivity: "\u8FDE\u63A5", data: "\u6570\u636E\u4E0E\u62A5\u544A", other: "\u5176\u4ED6\u6A21\u5757", unknown: "\u6A21\u5757\u5F85\u786E\u8BA4", unclassified: "\u672A\u5206\u7C7B" };
         problemTypeLabels = { bug: "Bug", usage: "\u4F7F\u7528\u95EE\u9898", feature: "\u529F\u80FD\u9700\u6C42", other: "\u5176\u4ED6\u7C7B\u578B", unknown: "\u7C7B\u578B\u5F85\u786E\u8BA4", unclassified: "\u672A\u5206\u7C7B" };
         analysisStateLabels = { queued: "\u5F85\u5206\u7C7B", processing: "\u5206\u7C7B\u4E2D", ready: "\u5DF2\u5206\u7C7B", failed: "\u6682\u672A\u5B8C\u6210", needs_review: "\u5F85\u786E\u8BA4", stale: "\u539F\u53CD\u9988\u5DF2\u66F4\u65B0" };
@@ -15878,7 +16742,7 @@ window.__ModuleLoader__.load({
         serverAppFeedbackApi = {
           async userContexts(uids, scope2, signal) {
             if (!/^[a-f0-9]{64}$/.test(scope2) || !uids.length || uids.length > 25 || new Set(uids).size !== uids.length || uids.some((uid) => typeof uid !== "string" || !/^(?:0|[1-9][0-9]{0,19})$/.test(uid))) throw new AppServerError("invalid_request", "Invalid profile batch");
-            const response = await nativeFetch(root2 + "/user-context", { method: "POST", cache: "no-store", signal, headers: { "Content-Type": "application/json", "X-Somnus-Viewer-Scope": scope2 }, body: JSON.stringify({ uids }) });
+            const response = await nativeFetch(root3 + "/user-context", { method: "POST", cache: "no-store", signal, headers: { "Content-Type": "application/json", "X-Somnus-Viewer-Scope": scope2 }, body: JSON.stringify({ uids }) });
             const value2 = await response.json().catch(() => {
               throw new AppServerError("invalid_response", "Invalid profile response");
             });
@@ -15922,7 +16786,7 @@ window.__ModuleLoader__.load({
           raw: (id, signal) => get("/items/" + encodeURIComponent(id) + "/raw", signal),
           attachments: (id, signal) => get("/items/" + encodeURIComponent(id) + "/attachments", signal),
           async handling(id, body) {
-            const response = await nativeFetch(root2 + "/items/" + encodeURIComponent(id) + "/handling", { method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+            const response = await nativeFetch(root3 + "/items/" + encodeURIComponent(id) + "/handling", { method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
             let packet;
             try {
               packet = await response.json();
@@ -15942,7 +16806,7 @@ window.__ModuleLoader__.load({
           assignees: (signal) => get("/assignees", signal),
           serviceStatus: (signal) => get("/service-status", signal),
           async image(id, aid, signal) {
-            const response = await nativeFetch(root2 + "/items/" + encodeURIComponent(id) + "/attachments/" + encodeURIComponent(aid), { method: "GET", cache: "no-store", signal });
+            const response = await nativeFetch(root3 + "/items/" + encodeURIComponent(id) + "/attachments/" + encodeURIComponent(aid), { method: "GET", cache: "no-store", signal });
             if (!response.ok) throw new AppServerError(response.status === 403 ? "forbidden" : "image_unavailable", "Image unavailable");
             const blob = await response.blob();
             signal?.throwIfAborted();
@@ -15966,11 +16830,11 @@ window.__ModuleLoader__.load({
       return value2;
     }
     function FeedbackDirectHandling({ item, context, scopeKey, sourceNamespace = "app", mode = "processing", event, eventShortcut = false, summaryActions, summaryStatus, showProgressSummary = true, deletionInfo, onDeletionConfirmed, transport = serverAppFeedbackApi, people, peopleError, onBusy, onDirty, onLatest, onRefresh, onMessage, onIdentityLost }) {
-      const [session] = (0, import_react9.useState)(() => obtain(sourceNamespace + ":direct:" + scopeKey + ":" + item.id)), [, render] = (0, import_react9.useState)(0), alive = (0, import_react9.useRef)(true), current2 = (0, import_react9.useRef)(item), noteInput = (0, import_react9.useRef)(null), noteTrigger = (0, import_react9.useRef)(null), instance = (0, import_react9.useRef)(crypto.randomUUID()), deletionCurrent = (0, import_react9.useRef)(deletionInfo), contextCurrent = (0, import_react9.useRef)(context);
+      const [session] = (0, import_react12.useState)(() => obtain(sourceNamespace + ":direct:" + scopeKey + ":" + item.id)), [, render] = (0, import_react12.useState)(0), alive = (0, import_react12.useRef)(true), current2 = (0, import_react12.useRef)(item), noteInput = (0, import_react12.useRef)(null), noteTrigger = (0, import_react12.useRef)(null), instance = (0, import_react12.useRef)(crypto.randomUUID()), deletionCurrent = (0, import_react12.useRef)(deletionInfo), contextCurrent = (0, import_react12.useRef)(context);
       deletionCurrent.current = deletionInfo;
       contextCurrent.current = context;
       current2.current = item;
-      (0, import_react9.useEffect)(() => {
+      (0, import_react12.useEffect)(() => {
         alive.current = true;
         const notify = () => render((n) => n + 1);
         session.listeners.add(notify);
@@ -15979,10 +16843,10 @@ window.__ModuleLoader__.load({
           session.listeners.delete(notify);
         };
       }, []);
-      (0, import_react9.useEffect)(() => {
+      (0, import_react12.useEffect)(() => {
         if (session.composerOpen) noteInput.current?.focus();
       }, [session.composerOpen]);
-      (0, import_react9.useEffect)(() => {
+      (0, import_react12.useEffect)(() => {
         if (mode !== "result") return;
         const hosts = session.resultHosts || (session.resultHosts = /* @__PURE__ */ new Set());
         hosts.add(instance.current);
@@ -16163,11 +17027,11 @@ window.__ModuleLoader__.load({
           change({ busy: false });
         }
       }
-      (0, import_react9.useEffect)(() => {
+      (0, import_react12.useEffect)(() => {
         onBusy?.(session.busy);
         return () => onBusy?.(false);
       }, [session.busy, onBusy]);
-      (0, import_react9.useEffect)(() => {
+      (0, import_react12.useEffect)(() => {
         onDirty?.(Boolean(session.note.trim() || session.transitionReason?.trim() || session.resultDraft !== void 0 && session.resultDraft.trim() !== (h?.resolution || "").trim() || session.eventOpen && Boolean(session.eventText !== void 0 && (session.eventAction === "retract_progress" ? Boolean(session.eventText.trim()) : session.eventText !== session.eventOriginal))));
         return () => onDirty?.(false);
       }, [session.note, session.transitionReason, session.resultDraft, session.eventText, session.eventOriginal, session.eventAction, session.eventOpen, h?.resolution, onDirty]);
@@ -16192,19 +17056,19 @@ window.__ModuleLoader__.load({
         return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button " + (deletionInfo.deleted ? "" : "fb-caution"), disabled: session.busy || Boolean(deletionInfo.blocked) || !ownPending && (!allowed || locked), title: deletionInfo.blocked ? "\u8BF7\u5148\u4FDD\u5B58\u6216\u653E\u5F03\u672A\u4FDD\u5B58\u7684\u4FEE\u6539" : void 0, onClick: () => change({ deleteOpen: true, deleteIntent: ownPending ? session.pending.action : deletionInfo.deleted ? "restore_feedback" : "soft_delete", deleteBase: ownPending ? session.deleteBase : { version: h.version, hash: value2.source.source_hash, deleted: deletionInfo.deleted, summary: deletionInfo.summary, reference: deletionInfo.reference, scope: context.viewer_scope }, message: ownPending ? session.message : "" }) }, ownPending ? "\u6838\u5BF9\u5220\u9664\u7ED3\u679C" : deletionInfo.deleted ? "\u6062\u590D\u53CD\u9988" : "\u5220\u9664\u53CD\u9988"), session.deleteOpen && /* @__PURE__ */ React.createElement(FeedbackDeletionDialog, { reference: session.deleteBase?.reference || deletionInfo.reference, summary: session.deleteBase?.summary || deletionInfo.summary, restoring, busy: session.busy, pending: Boolean(ownPending), canConfirm: !changed && allowed && !deletionInfo.blocked, message: !ownPending && changed ? "\u8BB0\u5F55\u5DF2\u66F4\u65B0\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u3002" : session.message, onCancel: () => change({ deleteOpen: false }), onConfirm: () => save(session.deleteIntent || "soft_delete", ""), onCheck: () => void readAgain() }));
       }
       if (mode === "event") return event && !event.retracted && !event.effective_retracted && (lifecycle && event.is_progress || h?.effective_retraction_version === 1 && event.can_retract_effective === true) ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "fb-event-actions" }, event.can_retract_effective && h?.effective_retraction_version === 1 && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link fb-caution", disabled: locked, onClick: () => openEvent("retract_effective") }, "\u64A4\u9500\u8DDF\u8FDB\u8BB0\u5F55"), event.can_edit && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", disabled: locked, onClick: () => openEvent("correct_progress") }, eventShortcut ? "\u7F16\u8F91" : "\u7F16\u8F91\u8FDB\u5C55"), event.can_retract && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link fb-caution", disabled: locked, onClick: () => openEvent("retract_progress") }, eventShortcut ? "\u64A4\u56DE" : "\u64A4\u56DE\u8BB0\u5F55")), session.eventOpen && session.eventTarget === event.id && session.eventHost === instance.current && /* @__PURE__ */ React.createElement(FeedbackWorkflowDialog, { preservesDraft: true, title: session.eventAction === "correct_progress" ? "\u7F16\u8F91\u8FDB\u5C55" : session.eventAction === "retract_effective" ? "\u64A4\u9500\u8DDF\u8FDB\u8BB0\u5F55" : "\u64A4\u56DE\u8BB0\u5F55", reference: item.id, busy: session.busy, dirty: Boolean(session.eventText !== void 0 && (session.eventAction !== "correct_progress" ? session.eventText.trim() : session.eventText !== session.eventOriginal)), onClose: () => change({ eventOpen: false }), footer: /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: session.busy, onClick: () => change({ eventOpen: false }) }, "\u6536\u8D77\u8349\u7A3F"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button primary", disabled: locked || session.eventAction !== "retract_progress" && !session.eventText?.trim() || Boolean(session.eventBase && (session.eventBase.version !== h?.version || session.eventBase.hash !== value2.source.source_hash)), onClick: () => save(session.eventAction, "") }, session.eventAction === "correct_progress" ? "\u4FDD\u5B58" : "\u786E\u8BA4\u64A4\u56DE")) }, /* @__PURE__ */ React.createElement("div", { className: "fb-previous-value" }, /* @__PURE__ */ React.createElement("strong", null, session.eventAction === "retract_effective" ? "\u539F\u5904\u7406\u8BB0\u5F55" : "\u539F\u8DDF\u8FDB\u5185\u5BB9"), /* @__PURE__ */ React.createElement("p", { className: "fb-text" }, event.note || (event.action === "claim" ? "\u9886\u53D6\u5E76\u5F00\u59CB\u8DDF\u8FDB" : event.action === "start" ? "\u5F00\u59CB\u8DDF\u8FDB" : "\u5904\u7406\u8BB0\u5F55")), session.eventAction === "retract_effective" && /* @__PURE__ */ React.createElement("small", null, new Intl.DateTimeFormat("zh-CN", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(event.created_at * 1e3)))), /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, session.eventAction === "correct_progress" ? "\u4FEE\u6539\u540E\u4FDD\u7559\u7F16\u8F91\u8BB0\u5F55\u3002" : session.eventAction === "retract_effective" ? "\u64A4\u9500\u8FD9\u6B21\u8DDF\u8FDB\u8BB0\u5F55\uFF1F\u8BE5\u6B21\u8BB0\u5F55\u5C06\u4E0D\u518D\u8BA1\u5165\u6709\u6548\u8DDF\u8FDB\uFF0C\u64CD\u4F5C\u5386\u53F2\u4FDD\u7559\u3002" : "\u64A4\u56DE\u540E\u4FDD\u7559\u64CD\u4F5C\u8BB0\u5F55\u3002"), /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, session.eventAction === "correct_progress" ? "\u8FDB\u5C55\u5185\u5BB9\uFF08\u5FC5\u586B\uFF09" : session.eventAction === "retract_effective" ? "\u64A4\u9500\u539F\u56E0\uFF08\u5FC5\u586B\uFF09" : "\u64A4\u56DE\u539F\u56E0\uFF08\u53EF\u9009\uFF09", /* @__PURE__ */ React.createElement("textarea", { "data-dialog-initial-focus": true, rows: 4, maxLength: session.eventAction !== "correct_progress" ? sourceNamespace === "manual" ? 1e3 : 2e3 : sourceNamespace === "manual" ? 2e3 : 4e3, value: session.eventText || "", disabled: session.busy, onChange: (event2) => changeEventText(event2.target.value) })), session.eventBase && (session.eventBase.version !== h?.version || session.eventBase.hash !== value2.source.source_hash) && /* @__PURE__ */ React.createElement("div", { className: "fb-notice" }, "\u8BB0\u5F55\u5DF2\u66F4\u65B0\uFF0C\u8BF7\u91CD\u65B0\u8BFB\u53D6\u5E76\u6838\u5BF9\u3002", /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: session.busy || session.stale, onClick: () => change({ eventBase: { version: h.version, hash: value2.source.source_hash } }) }, "\u6838\u5BF9\u540E\u7EE7\u7EED")), session.message && /* @__PURE__ */ React.createElement("p", { role: "status", className: "fb-notice" }, session.message), (session.uncertain || session.stale) && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: session.busy, onClick: () => void readAgain() }, "\u6838\u5BF9\u4FDD\u5B58\u7ED3\u679C"))) : null;
-      if (mode === "result") return /* @__PURE__ */ React.createElement("div", { className: "fb-result-region" }, h?.resolution ? /* @__PURE__ */ React.createElement("div", { className: "fb-preserved-result" }, /* @__PURE__ */ React.createElement("b", null, "\u5904\u7406\u7ED3\u679C"), /* @__PURE__ */ React.createElement("p", { className: "fb-text" }, h.resolution)) : h?.status === "resolved" ? /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u5C1A\u672A\u586B\u5199\u5904\u7406\u7ED3\u679C\u3002") : null, lifecycle && h?.permissions.can_edit_resolution === true && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", disabled: locked, onClick: () => change({ resultHost: instance.current, resultOpen: true, resultIntent: "edit_result", resultDraft: session.resultDraft ?? h.resolution ?? "", resultBase: session.resultBase || { version: h.version, hash: value2.source.source_hash } }) }, "\u7F16\u8F91\u5904\u7406\u7ED3\u679C"), session.resultOpen && (!session.resultHost || session.resultHost === instance.current) && /* @__PURE__ */ React.createElement(FeedbackWorkflowDialog, { preservesDraft: true, title: session.resultIntent === "resolve" ? "\u586B\u5199\u5904\u7406\u7ED3\u679C" : "\u7F16\u8F91\u5904\u7406\u7ED3\u679C", reference: item.id, busy: session.busy, dirty: Boolean(session.resultDraft !== void 0 && session.resultDraft.trim() !== (h?.resolution || "").trim() || session.transitionReason?.trim()), onClose: () => change({ resultOpen: false }), footer: /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: session.busy, onClick: () => change({ resultOpen: false }) }, "\u6536\u8D77\u8349\u7A3F"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button primary", disabled: locked || !session.resultDraft?.trim() || session.resultIntent === "resolve" && ["resolved", "closed"].includes(h?.status || "") && !session.transitionReason?.trim() || session.resultIntent === "edit_result" && session.resultDraft.trim() === (h?.resolution || "").trim() || Boolean(session.resultBase && (session.resultBase.version !== h?.version || session.resultBase.hash !== value2.source.source_hash)), onClick: () => save(session.resultIntent || "resolve", "") }, session.resultIntent === "resolve" ? "\u4FDD\u5B58\u5E76\u89E3\u51B3" : "\u4FDD\u5B58\u7ED3\u679C")) }, h?.resolution && /* @__PURE__ */ React.createElement("div", { className: "fb-previous-value" }, /* @__PURE__ */ React.createElement("strong", null, "\u5F53\u524D\u5904\u7406\u7ED3\u679C"), /* @__PURE__ */ React.createElement("p", { className: "fb-text" }, h.resolution)), /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u5904\u7406\u7ED3\u679C\uFF08\u5FC5\u586B\uFF09", /* @__PURE__ */ React.createElement("textarea", { "data-dialog-initial-focus": true, rows: 5, maxLength: sourceNamespace === "manual" ? 2e3 : 4e3, value: session.resultDraft || "", disabled: session.busy, onChange: (event2) => change({ resultDraft: event2.target.value }) })), session.resultIntent === "resolve" && ["resolved", "closed"].includes(h?.status || "") && /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u91CD\u5F00\u539F\u56E0\uFF08\u5FC5\u586B\uFF09", /* @__PURE__ */ React.createElement("textarea", { rows: 3, maxLength: sourceNamespace === "manual" ? 1e3 : 2e3, value: session.transitionReason || "", disabled: session.busy, onChange: (event2) => change({ transitionReason: event2.target.value }) })), session.resultBase && (session.resultBase.version !== h?.version || session.resultBase.hash !== value2.source.source_hash) && /* @__PURE__ */ React.createElement("div", { className: "fb-notice" }, /* @__PURE__ */ React.createElement("p", null, "\u8BB0\u5F55\u5DF2\u66F4\u65B0\uFF0C\u8349\u7A3F\u4ECD\u4FDD\u7559\u3002\u8BF7\u6838\u5BF9\u6700\u65B0\u72B6\u6001\u548C\u7ED3\u679C\u540E\u518D\u7EE7\u7EED\u3002"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: session.busy || session.stale, onClick: () => change({ resultBase: { version: h.version, hash: value2.source.source_hash } }) }, "\u6838\u5BF9\u540E\u5E94\u7528\u5230\u6700\u65B0\u7248\u672C")), session.message && /* @__PURE__ */ React.createElement("p", { role: "status", className: "fb-notice" }, session.message), (session.uncertain || session.stale) && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: session.busy, onClick: () => void readAgain() }, "\u6838\u5BF9\u4FDD\u5B58\u7ED3\u679C")));
+      if (mode === "result") return /* @__PURE__ */ React.createElement("div", { className: "fb-result-region" }, h?.resolution ? /* @__PURE__ */ React.createElement("div", { className: "fb-preserved-result" }, /* @__PURE__ */ React.createElement("b", null, "\u5904\u7406\u7ED3\u679C"), /* @__PURE__ */ React.createElement("p", { className: "fb-text", title: h.resolution }, h.resolution)) : h?.status === "resolved" ? /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u5C1A\u672A\u586B\u5199\u5904\u7406\u7ED3\u679C\u3002") : null, lifecycle && h?.permissions.can_edit_resolution === true && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", disabled: locked, onClick: () => change({ resultHost: instance.current, resultOpen: true, resultIntent: "edit_result", resultDraft: session.resultDraft ?? h.resolution ?? "", resultBase: session.resultBase || { version: h.version, hash: value2.source.source_hash } }) }, "\u7F16\u8F91\u5904\u7406\u7ED3\u679C"), session.resultOpen && (!session.resultHost || session.resultHost === instance.current) && /* @__PURE__ */ React.createElement(FeedbackWorkflowDialog, { preservesDraft: true, title: session.resultIntent === "resolve" ? "\u586B\u5199\u5904\u7406\u7ED3\u679C" : "\u7F16\u8F91\u5904\u7406\u7ED3\u679C", reference: item.id, busy: session.busy, dirty: Boolean(session.resultDraft !== void 0 && session.resultDraft.trim() !== (h?.resolution || "").trim() || session.transitionReason?.trim()), onClose: () => change({ resultOpen: false }), footer: /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: session.busy, onClick: () => change({ resultOpen: false }) }, "\u6536\u8D77\u8349\u7A3F"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button primary", disabled: locked || !session.resultDraft?.trim() || session.resultIntent === "resolve" && ["resolved", "closed"].includes(h?.status || "") && !session.transitionReason?.trim() || session.resultIntent === "edit_result" && session.resultDraft.trim() === (h?.resolution || "").trim() || Boolean(session.resultBase && (session.resultBase.version !== h?.version || session.resultBase.hash !== value2.source.source_hash)), onClick: () => save(session.resultIntent || "resolve", "") }, session.resultIntent === "resolve" ? "\u4FDD\u5B58\u5E76\u89E3\u51B3" : "\u4FDD\u5B58\u7ED3\u679C")) }, h?.resolution && /* @__PURE__ */ React.createElement("div", { className: "fb-previous-value" }, /* @__PURE__ */ React.createElement("strong", null, "\u5F53\u524D\u5904\u7406\u7ED3\u679C"), /* @__PURE__ */ React.createElement("p", { className: "fb-text" }, h.resolution)), /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u5904\u7406\u7ED3\u679C\uFF08\u5FC5\u586B\uFF09", /* @__PURE__ */ React.createElement("textarea", { "data-dialog-initial-focus": true, rows: 5, maxLength: sourceNamespace === "manual" ? 2e3 : 4e3, value: session.resultDraft || "", disabled: session.busy, onChange: (event2) => change({ resultDraft: event2.target.value }) })), session.resultIntent === "resolve" && ["resolved", "closed"].includes(h?.status || "") && /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u91CD\u5F00\u539F\u56E0\uFF08\u5FC5\u586B\uFF09", /* @__PURE__ */ React.createElement("textarea", { rows: 3, maxLength: sourceNamespace === "manual" ? 1e3 : 2e3, value: session.transitionReason || "", disabled: session.busy, onChange: (event2) => change({ transitionReason: event2.target.value }) })), session.resultBase && (session.resultBase.version !== h?.version || session.resultBase.hash !== value2.source.source_hash) && /* @__PURE__ */ React.createElement("div", { className: "fb-notice" }, /* @__PURE__ */ React.createElement("p", null, "\u8BB0\u5F55\u5DF2\u66F4\u65B0\uFF0C\u8349\u7A3F\u4ECD\u4FDD\u7559\u3002\u8BF7\u6838\u5BF9\u6700\u65B0\u72B6\u6001\u548C\u7ED3\u679C\u540E\u518D\u7EE7\u7EED\u3002"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: session.busy || session.stale, onClick: () => change({ resultBase: { version: h.version, hash: value2.source.source_hash } }) }, "\u6838\u5BF9\u540E\u5E94\u7528\u5230\u6700\u65B0\u7248\u672C")), session.message && /* @__PURE__ */ React.createElement("p", { role: "status", className: "fb-notice" }, session.message), (session.uncertain || session.stale) && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: session.busy, onClick: () => void readAgain() }, "\u6838\u5BF9\u4FDD\u5B58\u7ED3\u679C")));
       if (mode === "priority") return /* @__PURE__ */ React.createElement("div", { className: "fb-direct-priority" }, /* @__PURE__ */ React.createElement("select", { title: h?.permissions.can_priority === true ? "\u8C03\u6574\u4F18\u5148\u7EA7" : "\u7531\u8D1F\u8D23\u4EBA\u6216\u7BA1\u7406\u5458\u8C03\u6574", "aria-label": "\u4F18\u5148\u7EA7", value: h?.priority || "", disabled: locked || !cap || h?.permissions.can_priority !== true, onChange: (event2) => save("priority", event2.target.value) }, !h && /* @__PURE__ */ React.createElement("option", { value: "" }, "\u672A\u77E5"), ["P0", "P1", "P2", "P3"].map((priority) => /* @__PURE__ */ React.createElement("option", { key: priority, value: priority }, priority, " ", { P0: "\u7D27\u6025", P1: "\u9AD8", P2: "\u666E\u901A", P3: "\u4F4E" }[priority]))));
       return /* @__PURE__ */ React.createElement("div", { className: "fb-direct-controls", "aria-busy": session.busy }, mode !== "progress" && /* @__PURE__ */ React.createElement("div", { className: "fb-direct-controls-fields" }, /* @__PURE__ */ React.createElement("label", null, /* @__PURE__ */ React.createElement("span", { className: "fb-direct-field-label" }, "\u5904\u7406\u72B6\u6001"), /* @__PURE__ */ React.createElement("select", { className: "fb-direct-status", "data-status": h?.status || "unknown", title: h ? handlingLabels[h.status] : "\u72B6\u6001\u672A\u77E5", "aria-label": "\u5904\u7406\u72B6\u6001", value: h?.status || "", disabled: locked || !statusAllowed, onChange: (event2) => save("direct_status", event2.target.value) }, !h && /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5F85\u5347\u7EA7"), [...new Set([h?.status, ...choices, "resolved"].filter(Boolean))].map((status) => /* @__PURE__ */ React.createElement("option", { key: status, value: status, disabled: status === "resolved" && Boolean(resolvedIntentReason), title: status === "resolved" ? resolvedIntentReason || void 0 : void 0 }, handlingLabels[status], status === "resolved" && resolvedIntentReason ? "\uFF08" + resolvedIntentReason + "\uFF09" : "")))), /* @__PURE__ */ React.createElement("label", null, /* @__PURE__ */ React.createElement("span", { className: "fb-direct-field-label" }, "\u8D1F\u8D23\u4EBA"), /* @__PURE__ */ React.createElement("select", { className: "fb-direct-assignee", title: handlingActorName(owner), "aria-label": "\u8D1F\u8D23\u4EBA", value: owner?.id || "", disabled: locked || !assignAllowed || !people, onChange: (event2) => save("direct_assign", event2.target.value) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u672A\u5206\u914D"), owner && !hasOwner && /* @__PURE__ */ React.createElement("option", { value: owner.id, disabled: true }, handlingActorName(owner), owner.active === false ? "\uFF08\u5DF2\u505C\u7528\uFF09" : ""), (people || []).filter((person) => person.active === true).map((person) => /* @__PURE__ */ React.createElement("option", { key: person.id, value: person.id }, handlingActorName(person)))))), showProgressSummary && /* @__PURE__ */ React.createElement(FeedbackProgressSummary, { handling: h, actions: summaryActions, status: summaryStatus }), mode === "progress" && lifecycle && h?.permissions.can_add_progress === true && /* @__PURE__ */ React.createElement("div", { className: "fb-direct-note" }, /* @__PURE__ */ React.createElement("button", { ref: noteTrigger, type: "button", className: "fb-link fb-add-progress", disabled: locked, "aria-expanded": Boolean(session.composerOpen), onClick: () => change({ composerOpen: !session.composerOpen }) }, session.note ? "\u7EE7\u7EED\u7F16\u8F91\u8DDF\u8FDB\u8349\u7A3F" : "\u6DFB\u52A0\u8DDF\u8FDB"), session.composerOpen && /* @__PURE__ */ React.createElement(FeedbackWorkflowDialog, { preservesDraft: true, title: "\u6DFB\u52A0\u8DDF\u8FDB", reference: item.id, busy: session.busy, dirty: Boolean(session.note.trim()), onClose: () => change({ composerOpen: false }), footer: /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: locked, onClick: () => change({ composerOpen: false }) }, "\u6536\u8D77\u8349\u7A3F"), session.note && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link fb-caution", disabled: locked, onClick: () => change({ discardNote: true }) }, "\u653E\u5F03\u8349\u7A3F"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button primary", disabled: locked || !session.note.trim() || Boolean(session.noteBase && (session.noteBase.version !== h?.version || session.noteBase.hash !== value2.source.source_hash)), onClick: () => save("follow_up", "") }, "\u4FDD\u5B58\u8DDF\u8FDB")) }, /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u8DDF\u8FDB\u8BF4\u660E\uFF08\u5FC5\u586B\uFF09", /* @__PURE__ */ React.createElement("textarea", { ref: noteInput, "data-dialog-initial-focus": true, rows: 5, maxLength: sourceNamespace === "manual" ? 2e3 : 4e3, value: session.note, disabled: locked, onChange: (event2) => change({ note: event2.target.value, noteBase: session.noteBase || { version: h.version, hash: value2.source.source_hash } }) })), session.noteBase && (session.noteBase.version !== h?.version || session.noteBase.hash !== value2.source.source_hash) && /* @__PURE__ */ React.createElement("p", { className: "fb-notice" }, "\u8BB0\u5F55\u5DF2\u66F4\u65B0\uFF0C\u8349\u7A3F\u4ECD\u4FDD\u7559\u3002", /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", disabled: locked, onClick: () => change({ noteBase: { version: h.version, hash: value2.source.source_hash } }) }, "\u6838\u5BF9\u6700\u65B0\u8BB0\u5F55\u540E\u7EE7\u7EED")), session.message && /* @__PURE__ */ React.createElement("p", { role: "status", className: "fb-notice" }, session.message), (session.uncertain || session.stale) && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: session.busy, onClick: () => void readAgain() }, "\u6838\u5BF9\u4FDD\u5B58\u7ED3\u679C"))), mode === "progress" && session.discardNote && /* @__PURE__ */ React.createElement(FeedbackWorkflowDialog, { title: "\u653E\u5F03\u8349\u7A3F", reference: item.id, busy: session.busy, onClose: () => change({ discardNote: false }), footer: /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", "data-dialog-initial-focus": true, onClick: () => change({ discardNote: false }) }, "\u7EE7\u7EED\u7F16\u8F91"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button fb-caution", onClick: () => change({ note: "", noteBase: void 0, attachNote: false, composerOpen: false, discardNote: false }) }, "\u786E\u8BA4\u653E\u5F03")) }, /* @__PURE__ */ React.createElement("p", null, "\u672A\u4FDD\u5B58\u7684\u8DDF\u8FDB\u5185\u5BB9\u5C06\u88AB\u6E05\u7A7A\u3002")), mode === "processing" && cap && h?.permissions.can_return_to_queue === true && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button fb-return-queue", disabled: locked, onClick: () => change({ transitionKind: "return_to_queue", transitionOpen: true, transitionStatus: "new", transitionReason: session.transitionReason || "", transitionBase: session.transitionBase || { version: h.version, hash: value2.source.source_hash } }) }, "\u9000\u51FA\u8DDF\u8FDB"), mode === "processing" && session.transitionOpen && /* @__PURE__ */ React.createElement(FeedbackWorkflowDialog, { preservesDraft: true, title: session.transitionKind === "return_to_queue" ? "\u9000\u51FA\u8DDF\u8FDB" : ["resolved", "closed"].includes(h?.status || "") ? "\u91CD\u5F00\u8BB0\u5F55" : session.transitionStatus === "deferred" ? "\u6682\u7F13\u5904\u7406" : "\u5173\u95ED\u8BB0\u5F55", reference: item.id, busy: session.busy, dirty: Boolean(session.transitionReason?.trim()), onClose: () => change({ transitionOpen: false }), footer: /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: session.busy, onClick: () => change({ transitionOpen: false }) }, "\u6536\u8D77\u8349\u7A3F"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button primary", disabled: locked || !session.transitionReason?.trim() || Boolean(session.transitionBase && (session.transitionBase.version !== h?.version || session.transitionBase.hash !== value2.source.source_hash)), onClick: () => save(session.transitionKind === "return_to_queue" ? "return_to_queue" : "transition", "") }, session.transitionKind === "return_to_queue" ? "\u4EA4\u56DE\u5F85\u529E" : "\u4FDD\u5B58\u72B6\u6001")) }, /* @__PURE__ */ React.createElement("p", null, session.transitionKind === "return_to_queue" ? "\u9000\u56DE\u5F85\u5904\u7406\u5E76\u6E05\u7A7A\u8D1F\u8D23\u4EBA\u3002" : /* @__PURE__ */ React.createElement(React.Fragment, null, "\u72B6\u6001\uFF1A", handlingLabels[h.status], " \u2192 ", handlingLabels[session.transitionStatus])), /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u539F\u56E0\uFF08\u5FC5\u586B\uFF09", /* @__PURE__ */ React.createElement("textarea", { "data-dialog-initial-focus": true, rows: 4, maxLength: sourceNamespace === "manual" ? 1e3 : 2e3, value: session.transitionReason || "", disabled: session.busy, onChange: (event2) => change({ transitionReason: event2.target.value }) })), session.transitionBase && (session.transitionBase.version !== h?.version || session.transitionBase.hash !== value2.source.source_hash) && /* @__PURE__ */ React.createElement("div", { className: "fb-notice" }, "\u8BB0\u5F55\u5DF2\u66F4\u65B0\uFF0C\u8BF7\u6838\u5BF9\u540E\u7EE7\u7EED\u3002", /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: session.busy || session.stale, onClick: () => change({ transitionBase: { version: h.version, hash: value2.source.source_hash } }) }, "\u6838\u5BF9\u540E\u7EE7\u7EED")), session.message && /* @__PURE__ */ React.createElement("p", { role: "status", className: "fb-notice" }, session.message), (session.uncertain || session.stale) && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: session.busy, onClick: () => void readAgain() }, "\u6838\u5BF9\u4FDD\u5B58\u7ED3\u679C")), !cap && /* @__PURE__ */ React.createElement("small", { className: "fb-muted" }, "\u76F4\u63A5\u7F16\u8F91\u5F85\u670D\u52A1\u5347\u7EA7"), peopleError && assignAllowed && /* @__PURE__ */ React.createElement("small", { className: "fb-error" }, "\u8D1F\u8D23\u4EBA\u540D\u5355\u6682\u672A\u8BFB\u53D6\uFF0C\u72B6\u6001\u4ECD\u53EF\u4FEE\u6539\u3002"), session.busy && /* @__PURE__ */ React.createElement("small", { role: "status" }, "\u4FDD\u5B58\u4E2D\u2026"), session.message && /* @__PURE__ */ React.createElement("small", { className: "fb-direct-message" + (session.message === "\u5DF2\u4FDD\u5B58\u3002" ? " fb-sr-only" : ""), role: "status", "aria-live": "polite" }, session.message), (session.uncertain || session.stale) && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", disabled: session.busy, onClick: () => void readAgain() }, session.pending ? "\u6838\u5BF9\u672C\u6B21\u4FDD\u5B58" : "\u91CD\u65B0\u8BFB\u53D6"), session.pending && session.uncertain && session.absent && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", disabled: session.busy || !cap, onClick: () => {
         if (session.pending) void perform(session.pending);
       } }, "\u6309\u539F\u7F16\u53F7\u91CD\u8BD5"));
     }
-    var import_react9, sessions, identityFailure;
+    var import_react12, sessions, identityFailure;
     var init_FeedbackDirectHandling = __esm({
       "../../page_design/frontend/src/feedback/FeedbackDirectHandling.tsx"() {
         init_FeedbackDeletionDialog();
         init_FeedbackWorkflowDialog();
         init_FeedbackProgressSummary();
-        import_react9 = require("react");
+        import_react12 = require("react");
         init_serverAppFeedbackApi();
         init_appHandlingTypes();
         sessions = /* @__PURE__ */ new Map();
@@ -16214,13 +17078,13 @@ window.__ModuleLoader__.load({
 
     // ../../page_design/frontend/src/feedback/FeedbackProcessingForm.tsx
     function FeedbackProcessingField({ kind, value: value2, limit, disabled, onChange, autoFocus = false }) {
-      const id = (0, import_react10.useId)(), label = kind === "resolve" ? "\u89E3\u51B3\u8BF4\u660E" : "\u8DDF\u8FDB\u8BF4\u660E";
-      return /* @__PURE__ */ React.createElement("label", { className: "fb-processing-field", htmlFor: id }, /* @__PURE__ */ React.createElement("span", null, label, /* @__PURE__ */ React.createElement("b", null, "\u5FC5\u586B")), /* @__PURE__ */ React.createElement("textarea", { id, rows: 3, required: true, maxLength: limit, disabled, value: value2, "data-dialog-initial-focus": autoFocus ? true : void 0, placeholder: kind === "resolve" ? "\u8BF4\u660E\u5982\u4F55\u89E3\u51B3\u3001\u9A8C\u8BC1\u7ED3\u679C\u548C\u7528\u6237\u786E\u8BA4\u60C5\u51B5" : "\u8BB0\u5F55\u672C\u6B21\u6C9F\u901A\u3001\u6392\u67E5\u8FDB\u5C55\u6216\u4E0B\u4E00\u6B65\u5B89\u6392", onChange: (event) => onChange(event.target.value) }), /* @__PURE__ */ React.createElement("small", null, value2.length, "/", limit));
+      const id = (0, import_react13.useId)(), label2 = kind === "resolve" ? "\u89E3\u51B3\u8BF4\u660E" : "\u8DDF\u8FDB\u8BF4\u660E";
+      return /* @__PURE__ */ React.createElement("label", { className: "fb-processing-field", htmlFor: id }, /* @__PURE__ */ React.createElement("span", null, label2, /* @__PURE__ */ React.createElement("b", null, "\u5FC5\u586B")), /* @__PURE__ */ React.createElement("textarea", { id, rows: 3, required: true, maxLength: limit, disabled, value: value2, "data-dialog-initial-focus": autoFocus ? true : void 0, placeholder: kind === "resolve" ? "\u8BF4\u660E\u5982\u4F55\u89E3\u51B3\u3001\u9A8C\u8BC1\u7ED3\u679C\u548C\u7528\u6237\u786E\u8BA4\u60C5\u51B5" : "\u8BB0\u5F55\u672C\u6B21\u6C9F\u901A\u3001\u6392\u67E5\u8FDB\u5C55\u6216\u4E0B\u4E00\u6B65\u5B89\u6392", onChange: (event) => onChange(event.target.value) }), /* @__PURE__ */ React.createElement("small", null, value2.length, "/", limit));
     }
-    var import_react10, import_react_dom;
+    var import_react13, import_react_dom;
     var init_FeedbackProcessingForm = __esm({
       "../../page_design/frontend/src/feedback/FeedbackProcessingForm.tsx"() {
-        import_react10 = require("react");
+        import_react13 = require("react");
         import_react_dom = __toESM(require_react_dom());
         init_FeedbackDialogFocus();
       }
@@ -16236,11 +17100,11 @@ window.__ModuleLoader__.load({
         return item;
       }) };
     }
-    var import_react11;
+    var import_react14;
     var init_AppInlineHandling = __esm({
       "../../page_design/frontend/src/feedback/AppInlineHandling.tsx"() {
         init_FeedbackProcessingForm();
-        import_react11 = require("react");
+        import_react14 = require("react");
         init_appHandlingTypes();
         init_serverAppFeedbackApi();
       }
@@ -16293,7 +17157,7 @@ window.__ModuleLoader__.load({
     var init_FeedbackHistoryDiff = __esm({
       "../../page_design/frontend/src/feedback/FeedbackHistoryDiff.tsx"() {
         init_appHandlingTypes();
-        labels = { status: "\u5904\u7406\u72B6\u6001", assignee: "\u8D1F\u8D23\u4EBA", assignee_id: "\u8D1F\u8D23\u4EBA\u7F16\u53F7", assignee_username: "\u8D1F\u8D23\u4EBA\u8D26\u53F7", assignee_display_name: "\u8D1F\u8D23\u4EBA", priority: "\u4F18\u5148\u7EA7", resolution: "\u5904\u7406\u7ED3\u679C", reason: "\u539F\u56E0", status_reason: "\u72B6\u6001\u539F\u56E0", note: "\u8FDB\u5C55\u8BF4\u660E", notes: "\u5904\u7406\u5907\u6CE8", closed_reason: "\u5173\u95ED\u539F\u56E0", resolved_at: "\u89E3\u51B3\u65F6\u95F4", closed_at: "\u5173\u95ED\u65F6\u95F4", title: "\u6807\u9898", summary: "\u63CF\u8FF0\u6458\u8981", description: "\u95EE\u9898\u63CF\u8FF0", raw_text: "\u539F\u59CB\u6587\u672C", product: "\u4EA7\u54C1\u578B\u53F7", firmware_version: "\u56FA\u4EF6\u7248\u672C", issue_type: "\u95EE\u9898\u7C7B\u578B", module: "\u6D89\u53CA\u529F\u80FD", structured: "\u53CD\u9988\u5185\u5BB9", user_uid: "\u7528\u6237 UID", customer_name: "\u5BA2\u6237\u540D\u79F0", customer_tier: "\u5BA2\u6237\u7B49\u7EA7", channel: "\u53CD\u9988\u6E20\u9053", feedback_date: "\u53CD\u9988\u65E5\u671F", archived: "\u5F52\u6863", withdrawn: "\u64A4\u56DE" };
+        labels = { status: "\u5904\u7406\u72B6\u6001", assignee: "\u8D1F\u8D23\u4EBA", assignee_id: "\u8D1F\u8D23\u4EBA\u7F16\u53F7", assignee_username: "\u8D1F\u8D23\u4EBA\u8D26\u53F7", assignee_display_name: "\u8D1F\u8D23\u4EBA", priority: "\u4F18\u5148\u7EA7", resolution: "\u5904\u7406\u7ED3\u679C", reason: "\u539F\u56E0", status_reason: "\u72B6\u6001\u539F\u56E0", note: "\u8FDB\u5C55\u8BF4\u660E", notes: "\u5904\u7406\u5907\u6CE8", closed_reason: "\u5173\u95ED\u539F\u56E0", resolved_at: "\u89E3\u51B3\u65F6\u95F4", closed_at: "\u5173\u95ED\u65F6\u95F4", title: "\u6807\u9898", summary: "\u63CF\u8FF0\u6458\u8981", description: "\u95EE\u9898\u63CF\u8FF0", raw_text: "\u539F\u59CB\u6587\u672C", product: "\u4EA7\u54C1\u578B\u53F7", firmware_version: "\u56FA\u4EF6\u7248\u672C", issue_type: "\u95EE\u9898\u7C7B\u578B", module: "\u6D89\u53CA\u529F\u80FD", structured: "\u53CD\u9988\u5185\u5BB9", user_uid: "\u7528\u6237 UID", customer_name: "\u53CD\u9988\u4EBA", customer_tier: "\u5BA2\u6237\u7B49\u7EA7", channel: "\u53CD\u9988\u6E20\u9053", feedback_date: "\u53CD\u9988\u65E5\u671F", archived: "\u5F52\u6863", withdrawn: "\u64A4\u56DE" };
         internal = /* @__PURE__ */ new Set(["source_hash", "last_source_hash", "payload_hash", "updated_at", "version", "meaningful", "last_followup_preview", "last_followup_at", "first_followed_at", "last_followup_actor", "_lifecycle", "target_event_id"]);
       }
     });
@@ -16401,11 +17265,11 @@ window.__ModuleLoader__.load({
 
     // ../../page_design/frontend/src/feedback/useAppUserContexts.ts
     function useAppUserContexts(items, scope2, cohort, refresh, onIdentityLost) {
-      const uids = [...new Set((items || []).map((item) => item.source.userid).filter(contextUID))], eligible = Boolean(items && scope2 && /^[a-f0-9]{64}$/.test(scope2) && uids.length && uids.length <= 25), key = JSON.stringify([scope2, cohort, uids, eligible, refresh]), current2 = (0, import_react12.useRef)(key), identity = (0, import_react12.useRef)(onIdentityLost);
+      const uids = [...new Set((items || []).map((item) => item.source.userid).filter(contextUID))], eligible = Boolean(items && scope2 && /^[a-f0-9]{64}$/.test(scope2) && uids.length && uids.length <= 25), key = JSON.stringify([scope2, cohort, uids, eligible, refresh]), current2 = (0, import_react15.useRef)(key), identity = (0, import_react15.useRef)(onIdentityLost);
       current2.current = key;
       identity.current = onIdentityLost;
-      const [state, setState] = (0, import_react12.useState)(() => empty(""));
-      (0, import_react12.useEffect)(() => {
+      const [state, setState] = (0, import_react15.useState)(() => empty(""));
+      (0, import_react15.useEffect)(() => {
         if (!eligible) {
           setState(uids.length > 25 ? { ...empty(key, "failed"), message: "\u5F53\u524D\u9875\u9762\u8D44\u6599\u8FC7\u591A\uFF0C\u8BF7\u7F29\u5C0F\u8303\u56F4" } : empty(key));
           return;
@@ -16439,10 +17303,10 @@ window.__ModuleLoader__.load({
       if (state.status === "ready" && !state.byUID[item.source.userid]) return state.complete ? "\u672A\u5339\u914D\u5230\u8D44\u6599" : "\u8D44\u6599\u672A\u5B8C\u6574\u8FD4\u56DE";
       return "";
     }
-    var import_react12, empty, contextUID;
+    var import_react15, empty, contextUID;
     var init_useAppUserContexts = __esm({
       "../../page_design/frontend/src/feedback/useAppUserContexts.ts"() {
-        import_react12 = require("react");
+        import_react15 = require("react");
         init_serverAppFeedbackApi();
         empty = (key, status = "idle") => ({ key, status, byUID: /* @__PURE__ */ Object.create(null), message: "", complete: false, truncated: false });
         contextUID = (value2) => typeof value2 === "string" && /^(?:0|[1-9][0-9]{0,19})$/.test(value2);
@@ -16562,15 +17426,15 @@ window.__ModuleLoader__.load({
     }
     function ServerAppClassificationReview({ item, scope: scope2, onItem, onChanged, onBusy, onDirty, onIdentityLost }) {
       const actions = classificationActions(item, scope2);
-      const [mode, setMode] = (0, import_react13.useState)(null), [draft, setDraft] = (0, import_react13.useState)(() => initialReview(item));
-      const [busy, setBusy] = (0, import_react13.useState)(false), [needsRead, setNeedsRead] = (0, import_react13.useState)(false), [message, setMessage] = (0, import_react13.useState)("");
-      const controller = (0, import_react13.useRef)(null), base = (0, import_react13.useRef)(item), firstField = (0, import_react13.useRef)(null), confirm = (0, import_react13.useRef)(null);
-      (0, import_react13.useEffect)(() => () => {
+      const [mode, setMode] = (0, import_react16.useState)(null), [draft, setDraft] = (0, import_react16.useState)(() => initialReview(item));
+      const [busy, setBusy] = (0, import_react16.useState)(false), [needsRead, setNeedsRead] = (0, import_react16.useState)(false), [message, setMessage] = (0, import_react16.useState)("");
+      const controller = (0, import_react16.useRef)(null), base = (0, import_react16.useRef)(item), firstField = (0, import_react16.useRef)(null), confirm = (0, import_react16.useRef)(null);
+      (0, import_react16.useEffect)(() => () => {
         controller.current?.abort();
         onBusy(false);
         onDirty(false);
       }, [scope2, item.id, onBusy, onDirty]);
-      (0, import_react13.useEffect)(() => {
+      (0, import_react16.useEffect)(() => {
         if (mode === "review") firstField.current?.focus();
         if (mode === "retry") confirm.current?.focus();
       }, [mode]);
@@ -16581,7 +17445,7 @@ window.__ModuleLoader__.load({
         setMode(next);
       }
       const reviewDirty = mode === "review" && JSON.stringify(draft) !== JSON.stringify(initialReview(base.current));
-      (0, import_react13.useEffect)(() => {
+      (0, import_react16.useEffect)(() => {
         onDirty(reviewDirty);
         return () => onDirty(false);
       }, [reviewDirty, onDirty]);
@@ -16672,13 +17536,13 @@ window.__ModuleLoader__.load({
       return /* @__PURE__ */ React.createElement("section", { className: "fb-detail-section fb-classification-review", "aria-label": "\u5206\u7C7B\u7BA1\u7406" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h3", null, "\u5206\u7C7B\u7BA1\u7406")), item.analysis.error_code && /* @__PURE__ */ React.createElement("p", { className: "fb-error" }, serverServiceReason({ error_code: item.analysis.error_code }, "AI \u670D\u52A1")), item.analysis.state === "processing" && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u670D\u52A1\u5668\u6B63\u5728\u5206\u7C7B\uFF0C\u5B8C\u6210\u540E\u53EF\u590D\u6838\u7ED3\u679C\u3002"), !mode && !needsRead && /* @__PURE__ */ React.createElement("div", { className: "fb-inline" }, actions.review && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: () => open("review") }, "\u4EBA\u5DE5\u590D\u6838\u5206\u7C7B"), actions.retry && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: () => open("retry") }, actions.probe ? "\u7528\u8FD9\u6761\u9A8C\u8BC1\u5206\u7C7B" : "\u91CD\u8BD5 AI \u5206\u7C7B"), (item.analysis.state === "queued" || item.analysis.state === "processing") && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: busy, onClick: () => void reload() }, "\u5237\u65B0\u5206\u7C7B\u72B6\u6001")), mode === "review" && /* @__PURE__ */ React.createElement(FeedbackWorkflowDialog, { title: "\u590D\u6838\u5206\u7C7B\u7ED3\u679C", reference: item.source_id, busy, dirty: reviewDirty, onClose: cancel, footer: (close) => /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: busy, onClick: close }, "\u53D6\u6D88"), /* @__PURE__ */ React.createElement("button", { type: "submit", form: "classification-review-" + item.id, className: "fb-button primary", disabled: busy || needsRead || !draft.title.trim() || !draft.summary.trim() }, "\u4FDD\u5B58\u590D\u6838\u7ED3\u679C")) }, /* @__PURE__ */ React.createElement("form", { id: "classification-review-" + item.id, className: "fb-classification-form", onSubmit: (event) => {
         event.preventDefault();
         void submit();
-      } }, /* @__PURE__ */ React.createElement("fieldset", { disabled: busy || needsRead }, /* @__PURE__ */ React.createElement("legend", null, "\u4EBA\u5DE5\u590D\u6838\u5206\u7C7B"), /* @__PURE__ */ React.createElement("div", { className: "fb-inline" }, /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u6D89\u53CA\u529F\u80FD", /* @__PURE__ */ React.createElement("select", { ref: firstField, value: draft.module, onChange: (e) => edit("module", e.target.value) }, Object.entries(moduleLabels).filter(([key]) => key !== "unclassified").map(([key, label]) => /* @__PURE__ */ React.createElement("option", { key, value: key }, label)))), /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u95EE\u9898\u6027\u8D28", /* @__PURE__ */ React.createElement("select", { value: draft.problem_type, onChange: (e) => edit("problem_type", e.target.value) }, Object.entries(problemTypeLabels).filter(([key]) => key !== "unclassified").map(([key, label]) => /* @__PURE__ */ React.createElement("option", { key, value: key }, label))))), /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u5206\u7C7B\u6807\u9898", /* @__PURE__ */ React.createElement("input", { required: true, maxLength: 120, value: draft.title, onChange: (e) => edit("title", e.target.value) })), /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u95EE\u9898\u6458\u8981", /* @__PURE__ */ React.createElement("textarea", { required: true, maxLength: 1200, rows: 3, value: draft.summary, onChange: (e) => edit("summary", e.target.value) }))))), mode === "retry" && !needsRead && /* @__PURE__ */ React.createElement(FeedbackWorkflowDialog, { title: "\u91CD\u8BD5\u5206\u7C7B", reference: item.source_id, busy, onClose: cancel, footer: (close) => /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: busy, onClick: close }, "\u53D6\u6D88"), /* @__PURE__ */ React.createElement("button", { ref: confirm, type: "button", className: "fb-button primary", disabled: busy, onClick: () => void submit() }, "\u786E\u8BA4\u91CD\u8BD5")) }, /* @__PURE__ */ React.createElement("p", null, "\u6B64\u64CD\u4F5C\u5C06\u8BF7\u6C42\u670D\u52A1\u5668\u91CD\u65B0\u5206\u7C7B\uFF0C\u539F\u59CB\u53CD\u9988\u5185\u5BB9\u4FDD\u6301\u4E0D\u53D8\u3002")), (busy || message) && /* @__PURE__ */ React.createElement("p", { role: "status" }, busy ? "\u6B63\u5728\u5904\u7406\u2026" : message), needsRead && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: busy, onClick: () => void reload() }, mode === "review" ? "\u653E\u5F03\u672C\u6B21\u8349\u7A3F\u5E76\u8BFB\u53D6\u6700\u65B0\u5206\u7C7B" : "\u8BFB\u53D6\u6700\u65B0\u5206\u7C7B"));
+      } }, /* @__PURE__ */ React.createElement("fieldset", { disabled: busy || needsRead }, /* @__PURE__ */ React.createElement("legend", null, "\u4EBA\u5DE5\u590D\u6838\u5206\u7C7B"), /* @__PURE__ */ React.createElement("div", { className: "fb-inline" }, /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u6D89\u53CA\u529F\u80FD", /* @__PURE__ */ React.createElement("select", { ref: firstField, value: draft.module, onChange: (e) => edit("module", e.target.value) }, Object.entries(moduleLabels).filter(([key]) => key !== "unclassified").map(([key, label2]) => /* @__PURE__ */ React.createElement("option", { key, value: key }, label2)))), /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u95EE\u9898\u6027\u8D28", /* @__PURE__ */ React.createElement("select", { value: draft.problem_type, onChange: (e) => edit("problem_type", e.target.value) }, Object.entries(problemTypeLabels).filter(([key]) => key !== "unclassified").map(([key, label2]) => /* @__PURE__ */ React.createElement("option", { key, value: key }, label2))))), /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u5206\u7C7B\u6807\u9898", /* @__PURE__ */ React.createElement("input", { required: true, maxLength: 120, value: draft.title, onChange: (e) => edit("title", e.target.value) })), /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u95EE\u9898\u6458\u8981", /* @__PURE__ */ React.createElement("textarea", { required: true, maxLength: 1200, rows: 3, value: draft.summary, onChange: (e) => edit("summary", e.target.value) }))))), mode === "retry" && !needsRead && /* @__PURE__ */ React.createElement(FeedbackWorkflowDialog, { title: "\u91CD\u8BD5\u5206\u7C7B", reference: item.source_id, busy, onClose: cancel, footer: (close) => /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: busy, onClick: close }, "\u53D6\u6D88"), /* @__PURE__ */ React.createElement("button", { ref: confirm, type: "button", className: "fb-button primary", disabled: busy, onClick: () => void submit() }, "\u786E\u8BA4\u91CD\u8BD5")) }, /* @__PURE__ */ React.createElement("p", null, "\u6B64\u64CD\u4F5C\u5C06\u8BF7\u6C42\u670D\u52A1\u5668\u91CD\u65B0\u5206\u7C7B\uFF0C\u539F\u59CB\u53CD\u9988\u5185\u5BB9\u4FDD\u6301\u4E0D\u53D8\u3002")), (busy || message) && /* @__PURE__ */ React.createElement("p", { role: "status" }, busy ? "\u6B63\u5728\u5904\u7406\u2026" : message), needsRead && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: busy, onClick: () => void reload() }, mode === "review" ? "\u653E\u5F03\u672C\u6B21\u8349\u7A3F\u5E76\u8BFB\u53D6\u6700\u65B0\u5206\u7C7B" : "\u8BFB\u53D6\u6700\u65B0\u5206\u7C7B"));
     }
-    var import_react13, scopeError;
+    var import_react16, scopeError;
     var init_ServerAppClassificationReview = __esm({
       "../../page_design/frontend/src/feedback/ServerAppClassificationReview.tsx"() {
         init_FeedbackWorkflowDialog();
-        import_react13 = require("react");
+        import_react16 = require("react");
         init_AppFeedbackClassificationTags();
         init_serverAppFeedbackApi();
         scopeError = (error) => error instanceof AppServerError && (["settings_changed", "not_authenticated", "session_expired", "desktop_login_required", "unauthorized", "forbidden"].includes(error.code) || [401, 403].includes(error.status || 0));
@@ -16708,9 +17572,9 @@ window.__ModuleLoader__.load({
       return /* @__PURE__ */ React.createElement("details", { className: "fb-detail-section fb-server-analysis" }, /* @__PURE__ */ React.createElement("summary", { "aria-label": human ? "\u4EBA\u5DE5\u590D\u6838\u7ED3\u679C\uFF0C\u53EF\u5C55\u5F00\u6216\u6536\u8D77" : "\u5206\u7C7B\u8BF4\u660E\u4E0E AI \u6458\u8981\uFF0C\u53EF\u5C55\u5F00\u6216\u6536\u8D77" }, /* @__PURE__ */ React.createElement("strong", null, human ? "\u4EBA\u5DE5\u590D\u6838\u7ED3\u679C" : "\u5206\u7C7B\u8BF4\u660E\u4E0E AI \u6458\u8981"), /* @__PURE__ */ React.createElement("span", { className: "fb-pill " + state }, state === "unverified" ? "\u5F85\u6838\u9A8C" : analysisStateLabels[state]), /* @__PURE__ */ React.createElement("span", { className: "fb-server-analysis-toggle", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", { className: "fb-when-closed" }, "\u5C55\u5F00"), /* @__PURE__ */ React.createElement("span", { className: "fb-when-open" }, "\u6536\u8D77"), /* @__PURE__ */ React.createElement("i", null))), /* @__PURE__ */ React.createElement("div", { className: "fb-server-analysis-body" }, hasCurrentChineseSummary(item, sourceRevision) && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u670D\u52A1\u5668\u5DF2\u5C06\u6458\u8981\u8BD1\u4E3A\u4E2D\u6587\uFF0C\u539F\u59CB\u5206\u6790\u4FDD\u7559\u3002"), /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u4EE5\u4E0B\u4E3A\u670D\u52A1\u5668\u5206\u6790\u7ED3\u679C\uFF0C\u4E0E\u7528\u6237\u539F\u6587\u5206\u5F00\u4FDD\u5B58\u3002"), verified && a.method === "reused" && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u6CBF\u7528\u540C\u6587\u5206\u6790\uFF0C\u672C\u6B21\u672A\u91CD\u65B0\u8C03\u7528\u6A21\u578B\u3002"), revisionMismatch && /* @__PURE__ */ React.createElement("p", { className: "fb-error" }, "\u539F\u53CD\u9988\u7248\u672C\u5DF2\u53D8\u5316\uFF0C\u9700\u8981\u91CD\u65B0\u5206\u6790\u6216\u590D\u6838\u3002"), verified && a.title && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("h4", null, a.method === "human_review" ? "\u590D\u6838\u6807\u9898" : hasCurrentChineseSummary(item, sourceRevision) ? "AI \u4E2D\u6587\u6807\u9898" : "AI \u6807\u9898"), /* @__PURE__ */ React.createElement("p", { className: "fb-text" }, a.title)), verified && a.summary && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("h4", null, a.method === "human_review" ? "\u590D\u6838\u6458\u8981" : hasCurrentChineseSummary(item, sourceRevision) ? "AI \u4E2D\u6587\u6458\u8981" : "AI \u6458\u8981"), /* @__PURE__ */ React.createElement("p", { className: "fb-text" }, a.summary)), verified && (a.module || a.problem_type) && /* @__PURE__ */ React.createElement("dl", { className: "fb-detail-meta" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "\u6D89\u53CA\u529F\u80FD"), /* @__PURE__ */ React.createElement("dd", null, moduleLabels[a.module || "unknown"])), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "\u95EE\u9898\u6027\u8D28"), /* @__PURE__ */ React.createElement("dd", null, problemTypeLabels[a.problem_type || "unknown"]))), state === "unverified" && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u670D\u52A1\u5668\u5C1A\u672A\u6838\u9A8C\u539F\u6587\u4E0E\u5206\u7C7B\u7ED3\u679C\u7684\u7248\u672C\u3002"), (!verified || !a.title && !a.summary) && state !== "unverified" && !revisionMismatch && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, a.state === "failed" ? "\u672C\u6761\u5206\u6790\u672A\u6210\u529F\uFF0C\u539F\u59CB\u53CD\u9988\u4ECD\u53EF\u6B63\u5E38\u67E5\u770B\u3002" : a.state === "queued" ? "\u7B49\u5F85\u670D\u52A1\u5668\u5206\u6790\u3002" : a.state === "processing" ? "\u670D\u52A1\u5668\u6B63\u5728\u5206\u6790\u3002" : "\u6682\u65E0\u53EF\u5C55\u793A\u7684\u6709\u6548\u5206\u6790\u5185\u5BB9\u3002"), /* @__PURE__ */ React.createElement("h4", null, "\u539F\u6587\u4F9D\u636E"), verified && evidence.length ? /* @__PURE__ */ React.createElement("div", { className: "fb-server-evidence" }, evidence.map((part, index) => /* @__PURE__ */ React.createElement("blockquote", { key: index }, part.text))) : /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, revisionMismatch ? "\u539F\u6587\u7248\u672C\u4E0D\u4E00\u81F4\uFF0C\u6682\u4E0D\u5C55\u793A\u65E7\u7248\u672C\u8BC1\u636E\u3002" : "\u670D\u52A1\u5668\u5C1A\u672A\u63D0\u4F9B\u53EF\u5B9A\u4F4D\u5230\u5F53\u524D\u539F\u6587\u7684\u8BC1\u636E\u7247\u6BB5\u3002"), /* @__PURE__ */ React.createElement("dl", { className: "fb-detail-meta" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "\u5206\u6790\u65F6\u95F4"), /* @__PURE__ */ React.createElement("dd", null, serverAppTime(a.generated_at))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "\u590D\u6838\u72B6\u6001"), /* @__PURE__ */ React.createElement("dd", null, ["approved", "reviewed"].includes(a.review_state || "") ? "\u5DF2\u590D\u6838" : a.review_state === "rejected" ? "\u5DF2\u9000\u56DE" : "\u672A\u590D\u6838"))), /* @__PURE__ */ React.createElement("details", null, /* @__PURE__ */ React.createElement("summary", null, "\u5206\u6790\u8BB0\u5F55"), /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u7ED3\u679C\u7F16\u53F7\uFF1A", a.result_id || "\u5C1A\u672A\u751F\u6210"), /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u6765\u6E90\u7248\u672C\uFF1A", a.source_hash || "\u672A\u63D0\u4F9B"), a.method && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u5206\u6790\u65B9\u6CD5\uFF1A", { server_ai: "\u670D\u52A1\u5668 AI \u5206\u6790", human_review: "\u4EBA\u5DE5\u590D\u6838", reused: "\u6CBF\u7528\u540C\u6587\u5206\u6790" }[a.method] || "\u670D\u52A1\u5668\u5904\u7406"), a.origin_result_id && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u539F\u5206\u6790\u8BB0\u5F55\uFF1A", a.origin_result_id))));
     }
     function ServerAppFeedbackDetail({ id, onClose, viewerScope = "unavailable", onChanged }) {
-      const closePrompt = (0, import_react14.useRef)(null);
-      const [footerTarget, setFooterTarget] = (0, import_react14.useState)(null), [handlingBusy, setHandlingBusy] = (0, import_react14.useState)(false), [handlingDirty, setDirty] = (0, import_react14.useState)(false), [reviewDirty, setReviewDirty] = (0, import_react14.useState)(false), [reviewBusy, setReviewBusy] = (0, import_react14.useState)(false), [revisionReload, setRevisionReload] = (0, import_react14.useState)(0), [contextRefresh, setContextRefresh] = (0, import_react14.useState)(0), [closing, setClosing] = (0, import_react14.useState)(false);
-      (0, import_react14.useEffect)(() => {
+      const closePrompt = (0, import_react17.useRef)(null);
+      const [footerTarget, setFooterTarget] = (0, import_react17.useState)(null), [handlingBusy, setHandlingBusy] = (0, import_react17.useState)(false), [handlingDirty, setDirty] = (0, import_react17.useState)(false), [reviewDirty, setReviewDirty] = (0, import_react17.useState)(false), [reviewBusy, setReviewBusy] = (0, import_react17.useState)(false), [revisionReload, setRevisionReload] = (0, import_react17.useState)(0), [contextRefresh, setContextRefresh] = (0, import_react17.useState)(0), [closing, setClosing] = (0, import_react17.useState)(false);
+      (0, import_react17.useEffect)(() => {
         if (closing) {
           closePrompt.current?.focus();
           closePrompt.current?.scrollIntoView({ block: "nearest" });
@@ -16722,7 +17586,7 @@ window.__ModuleLoader__.load({
         if (dirty) setClosing(true);
         else onClose();
       };
-      (0, import_react14.useEffect)(() => {
+      (0, import_react17.useEffect)(() => {
         const guard = (event) => {
           if (dirty) {
             event.preventDefault();
@@ -16732,10 +17596,10 @@ window.__ModuleLoader__.load({
         window.addEventListener("beforeunload", guard);
         return () => window.removeEventListener("beforeunload", guard);
       }, [dirty]);
-      const [people, setPeople] = (0, import_react14.useState)(), [peopleError, setPeopleError] = (0, import_react14.useState)("");
-      const [item, setItem] = (0, import_react14.useState)(), [error, setError] = (0, import_react14.useState)(""), [images, setImages] = (0, import_react14.useState)([]), [loading, setLoading] = (0, import_react14.useState)(true), [imageLoading, setImageLoading] = (0, import_react14.useState)(false), [imageError, setImageError] = (0, import_react14.useState)(""), [revision, setRevision] = (0, import_react14.useState)(), [zoom, setZoom] = (0, import_react14.useState)();
+      const [people, setPeople] = (0, import_react17.useState)(), [peopleError, setPeopleError] = (0, import_react17.useState)("");
+      const [item, setItem] = (0, import_react17.useState)(), [error, setError] = (0, import_react17.useState)(""), [images, setImages] = (0, import_react17.useState)([]), [loading, setLoading] = (0, import_react17.useState)(true), [imageLoading, setImageLoading] = (0, import_react17.useState)(false), [imageError, setImageError] = (0, import_react17.useState)(""), [revision, setRevision] = (0, import_react17.useState)(), [zoom, setZoom] = (0, import_react17.useState)();
       const contexts = useAppUserContexts(item ? [item] : void 0, item?.viewer_scope && item.viewer_scope === viewerScope ? viewerScope : "", JSON.stringify(["detail", id, viewerScope, revisionReload, contextRefresh]), revisionReload, () => onClose());
-      (0, import_react14.useEffect)(() => {
+      (0, import_react17.useEffect)(() => {
         setPeople(void 0);
         setPeopleError("");
         if (item?.direct_workflow_version !== 1) return;
@@ -16749,10 +17613,10 @@ window.__ModuleLoader__.load({
         });
         return () => control.abort();
       }, [item?.id, item?.viewer_scope, item?.direct_workflow_version]);
-      (0, import_react14.useEffect)(() => {
+      (0, import_react17.useEffect)(() => {
         if (item?.viewer_scope && viewerScope !== "unavailable" && item.viewer_scope !== viewerScope) onClose();
       }, [item?.viewer_scope, viewerScope]);
-      (0, import_react14.useEffect)(() => {
+      (0, import_react17.useEffect)(() => {
         const control = new AbortController(), urls = [];
         setItem(void 0);
         setImages([]);
@@ -16816,7 +17680,7 @@ window.__ModuleLoader__.load({
         onChanged?.();
       }, onRefresh: () => onChanged?.(), onIdentityLost: onClose }))), " "), /* @__PURE__ */ React.createElement("footer", { className: "fb-drawer-foot fb-unified-detail-footer" }, /* @__PURE__ */ React.createElement("div", { ref: setFooterTarget, className: "fb-footer-command-slot" }), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: busy, onClick: close }, "\u5173\u95ED"))), zoom?.url && /* @__PURE__ */ React.createElement("div", { className: "fb-lightbox", role: "dialog", "aria-modal": "true", "aria-label": "\u539F\u59CB\u622A\u56FE\u9884\u89C8" }, /* @__PURE__ */ React.createElement(FeedbackDialogFocus, { onClose: () => setZoom(void 0) }), /* @__PURE__ */ React.createElement("button", { type: "button", "data-dialog-initial-focus": true, onClick: () => setZoom(void 0) }, "\u5173\u95ED\u539F\u56FE"), /* @__PURE__ */ React.createElement("img", { src: zoom.url, alt: zoom.name || "\u7528\u6237\u53CD\u9988\u539F\u56FE" })));
     }
-    var import_react14;
+    var import_react17;
     var init_ServerAppFeedbackDetail = __esm({
       "../../page_design/frontend/src/feedback/ServerAppFeedbackDetail.tsx"() {
         init_appFeedbackPresentation();
@@ -16828,7 +17692,7 @@ window.__ModuleLoader__.load({
         init_ServerAppClassificationReview();
         init_AppFeedbackClassificationTags();
         init_AppHandlingPanel();
-        import_react14 = require("react");
+        import_react17 = require("react");
         init_FeedbackDialogFocus();
         init_serverAppFeedbackApi();
       }
@@ -16841,9 +17705,9 @@ window.__ModuleLoader__.load({
         const change = event.changes?.[key];
         if (typeof change?.to === "string") values.push(change.to);
       }
-      for (const [key, label] of [["resolution", "\u6B64\u524D\u89E3\u51B3\u8BF4\u660E\uFF08\u5386\u53F2\u8D44\u6599\uFF09"], ["status_reason", "\u6B64\u524D\u72B6\u6001\u8BF4\u660E\uFF08\u5386\u53F2\u8D44\u6599\uFF09"], ["resolved_at", "\u6B64\u524D\u5B8C\u6210\u65F6\u95F4\uFF08\u5386\u53F2\u8D44\u6599\uFF09"], ["closed_at", "\u6B64\u524D\u5173\u95ED\u65F6\u95F4\uFF08\u5386\u53F2\u8D44\u6599\uFF09"]]) {
+      for (const [key, label2] of [["resolution", "\u6B64\u524D\u89E3\u51B3\u8BF4\u660E\uFF08\u5386\u53F2\u8D44\u6599\uFF09"], ["status_reason", "\u6B64\u524D\u72B6\u6001\u8BF4\u660E\uFF08\u5386\u53F2\u8D44\u6599\uFF09"], ["resolved_at", "\u6B64\u524D\u5B8C\u6210\u65F6\u95F4\uFF08\u5386\u53F2\u8D44\u6599\uFF09"], ["closed_at", "\u6B64\u524D\u5173\u95ED\u65F6\u95F4\uFF08\u5386\u53F2\u8D44\u6599\uFF09"]]) {
         const change = event.changes?.[key];
-        if (change?.from && change.from !== change.to) values.push(label + "\uFF1A" + (key.endsWith("_at") && typeof change.from === "number" ? serverAppTime(change.from) : String(change.from)));
+        if (change?.from && change.from !== change.to) values.push(label2 + "\uFF1A" + (key.endsWith("_at") && typeof change.from === "number" ? serverAppTime(change.from) : String(change.from)));
       }
       if (event.changes?.assignee) {
         const change = event.changes.assignee;
@@ -16855,9 +17719,9 @@ window.__ModuleLoader__.load({
       }
       if (event.legacy_baseline) {
         const old = event.legacy_baseline;
-        for (const [key, label] of [["resolution", "\u6B64\u524D\u89E3\u51B3\u8BF4\u660E\uFF08\u5386\u53F2\u8D44\u6599\uFF09"], ["status_reason", "\u6B64\u524D\u72B6\u6001\u8BF4\u660E\uFF08\u5386\u53F2\u8D44\u6599\uFF09"], ["resolved_at", "\u6B64\u524D\u5B8C\u6210\u65F6\u95F4\uFF08\u5386\u53F2\u8D44\u6599\uFF09"], ["closed_at", "\u6B64\u524D\u5173\u95ED\u65F6\u95F4\uFF08\u5386\u53F2\u8D44\u6599\uFF09"], ["notes", "\u6B64\u524D\u5907\u6CE8\uFF08\u5386\u53F2\u8D44\u6599\uFF09"]]) {
+        for (const [key, label2] of [["resolution", "\u6B64\u524D\u89E3\u51B3\u8BF4\u660E\uFF08\u5386\u53F2\u8D44\u6599\uFF09"], ["status_reason", "\u6B64\u524D\u72B6\u6001\u8BF4\u660E\uFF08\u5386\u53F2\u8D44\u6599\uFF09"], ["resolved_at", "\u6B64\u524D\u5B8C\u6210\u65F6\u95F4\uFF08\u5386\u53F2\u8D44\u6599\uFF09"], ["closed_at", "\u6B64\u524D\u5173\u95ED\u65F6\u95F4\uFF08\u5386\u53F2\u8D44\u6599\uFF09"], ["notes", "\u6B64\u524D\u5907\u6CE8\uFF08\u5386\u53F2\u8D44\u6599\uFF09"]]) {
           const value2 = old[key];
-          if (value2) values.push(label + "\uFF1A" + (typeof value2 === "number" ? serverAppTime(value2) : value2));
+          if (value2) values.push(label2 + "\uFF1A" + (typeof value2 === "number" ? serverAppTime(value2) : value2));
         }
       }
       return [...new Set(values.filter((value2) => typeof value2 === "string" && Boolean(value2.trim())))];
@@ -16877,32 +17741,32 @@ window.__ModuleLoader__.load({
     }
     function AppHandlingPanel({ item, scopeKey, onItem, onDirty, onIdentityLost, readOnlyPresentation = false, actionsDisabled = false, footerTarget, onBusy, sourceNamespace = "app", limits = { note: 4e3, resolution: 4e3, reason: 2e3 }, transport = serverAppFeedbackApi }) {
       const cacheKey = sourceNamespace + ":" + scopeKey + ":" + item.id, h = item.handling, permission = h?.permissions;
-      const [draft, setDraft] = (0, import_react15.useState)(() => drafts.get(cacheKey) || { ...empty2, action: permission?.can_claim ? "claim" : empty2.action }), [events, setEvents] = (0, import_react15.useState)([]), [eventTotal, setEventTotal] = (0, import_react15.useState)(0), [eventError, setEventError] = (0, import_react15.useState)(""), [roster, setRoster] = (0, import_react15.useState)([]), [rosterState, setRosterState] = (0, import_react15.useState)("loading"), [rosterRefresh, setRosterRefresh] = (0, import_react15.useState)(0), [conflictFresh, setConflictFresh] = (0, import_react15.useState)(false), [busy, setBusy] = (0, import_react15.useState)(false), [message, setMessage] = (0, import_react15.useState)(""), [conflict, setConflict] = (0, import_react15.useState)(false), [uncertain, setUncertain] = (0, import_react15.useState)(Boolean(pendingOperations.get(cacheKey))), [historyRefresh, setHistoryRefresh] = (0, import_react15.useState)(0), [readStale, setReadStale] = (0, import_react15.useState)(false);
-      const [latestProgress, setLatestProgress] = (0, import_react15.useState)(), [latestProgressLoading, setLatestProgressLoading] = (0, import_react15.useState)(false), [latestProgressStatus, setLatestProgressStatus] = (0, import_react15.useState)("");
-      const [formOpen, setFormOpen] = (0, import_react15.useState)(() => footerTarget === void 0 || drafts.has(cacheKey) || pendingOperations.has(cacheKey)), [formMode, setFormMode] = (0, import_react15.useState)(() => draft.action === "update" ? draft.status === "resolved" ? "resolve" : draft.status ? "status" : "priority" : draft.action);
-      const formRef = (0, import_react15.useRef)(null), writeLock = (0, import_react15.useRef)(false), actionTrigger = (0, import_react15.useRef)(null);
-      (0, import_react15.useEffect)(() => {
+      const [draft, setDraft] = (0, import_react18.useState)(() => drafts.get(cacheKey) || { ...empty2, action: permission?.can_claim ? "claim" : empty2.action }), [events, setEvents] = (0, import_react18.useState)([]), [eventTotal, setEventTotal] = (0, import_react18.useState)(0), [eventError, setEventError] = (0, import_react18.useState)(""), [roster, setRoster] = (0, import_react18.useState)([]), [rosterState, setRosterState] = (0, import_react18.useState)("loading"), [rosterRefresh, setRosterRefresh] = (0, import_react18.useState)(0), [conflictFresh, setConflictFresh] = (0, import_react18.useState)(false), [busy, setBusy] = (0, import_react18.useState)(false), [message, setMessage] = (0, import_react18.useState)(""), [conflict, setConflict] = (0, import_react18.useState)(false), [uncertain, setUncertain] = (0, import_react18.useState)(Boolean(pendingOperations.get(cacheKey))), [historyRefresh, setHistoryRefresh] = (0, import_react18.useState)(0), [readStale, setReadStale] = (0, import_react18.useState)(false);
+      const [latestProgress, setLatestProgress] = (0, import_react18.useState)(), [latestProgressLoading, setLatestProgressLoading] = (0, import_react18.useState)(false), [latestProgressStatus, setLatestProgressStatus] = (0, import_react18.useState)("");
+      const [formOpen, setFormOpen] = (0, import_react18.useState)(() => footerTarget === void 0 || drafts.has(cacheKey) || pendingOperations.has(cacheKey)), [formMode, setFormMode] = (0, import_react18.useState)(() => draft.action === "update" ? draft.status === "resolved" ? "resolve" : draft.status ? "status" : "priority" : draft.action);
+      const formRef = (0, import_react18.useRef)(null), writeLock = (0, import_react18.useRef)(false), actionTrigger = (0, import_react18.useRef)(null);
+      (0, import_react18.useEffect)(() => {
         onBusy?.(busy);
         return () => onBusy?.(false);
       }, [busy, onBusy]);
-      (0, import_react15.useEffect)(() => {
+      (0, import_react18.useEffect)(() => {
         if (formOpen) {
           const field = formRef.current?.querySelector("textarea,select,input") || formRef.current?.querySelector("button");
           field?.focus();
           formRef.current?.scrollIntoView({ block: "nearest" });
         }
       }, [formOpen, formMode]);
-      const alive = (0, import_react15.useRef)(true);
-      (0, import_react15.useEffect)(() => {
+      const alive = (0, import_react18.useRef)(true);
+      (0, import_react18.useEffect)(() => {
         alive.current = true;
         return () => {
           alive.current = false;
         };
       }, []);
-      const editingBase = (0, import_react15.useRef)(editingBases.get(cacheKey) || { version: h?.version || 0, hash: item.source.source_hash || "" });
-      const latestItem = (0, import_react15.useRef)(item);
-      const pending = (0, import_react15.useRef)(pendingOperations.get(cacheKey)), dirty = Boolean(draft.note || draft.reason || draft.resolution || draft.priority || draft.assignee !== empty2.assignee || draft.closedReason !== empty2.closedReason);
-      (0, import_react15.useEffect)(() => {
+      const editingBase = (0, import_react18.useRef)(editingBases.get(cacheKey) || { version: h?.version || 0, hash: item.source.source_hash || "" });
+      const latestItem = (0, import_react18.useRef)(item);
+      const pending = (0, import_react18.useRef)(pendingOperations.get(cacheKey)), dirty = Boolean(draft.note || draft.reason || draft.resolution || draft.priority || draft.assignee !== empty2.assignee || draft.closedReason !== empty2.closedReason);
+      (0, import_react18.useEffect)(() => {
         onDirty(actionsDisabled ? false : dirty);
         if (dirty) {
           drafts.set(cacheKey, draft);
@@ -16913,7 +17777,7 @@ window.__ModuleLoader__.load({
         }
         return () => onDirty(false);
       }, [draft, cacheKey, dirty, onDirty, actionsDisabled]);
-      (0, import_react15.useEffect)(() => {
+      (0, import_react18.useEffect)(() => {
         setLatestProgress(void 0);
         setLatestProgressStatus("");
         if (!workflowAvailable(item) && !(actionsDisabled && item.workflow_version === 1) || !h) return;
@@ -16947,7 +17811,7 @@ window.__ModuleLoader__.load({
         });
         return () => control.abort();
       }, [item.id, item.viewer_scope, item.source.source_hash, h?.version, historyRefresh, actionsDisabled]);
-      (0, import_react15.useEffect)(() => {
+      (0, import_react18.useEffect)(() => {
         if (readOnlyPresentation || permission?.can_assign !== true) return;
         const control = new AbortController();
         setRosterState("loading");
@@ -17120,7 +17984,7 @@ window.__ModuleLoader__.load({
         setFormOpen(false);
         editingBase.current = { version: h.version, hash: item.source.source_hash || "" };
         setMessage("\u672A\u4FDD\u5B58\u8349\u7A3F\u5DF2\u653E\u5F03\uFF0C\u5DF2\u4FDD\u5B58\u8BB0\u5F55\u672A\u6539\u53D8\u3002");
-      } }, "\u653E\u5F03\u8349\u7A3F")), effectiveAction === "update" && /* @__PURE__ */ React.createElement("div", { className: "fb-handling-form-row" }, draft.status && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u5C06\u6807\u8BB0\u4E3A\uFF1A", handlingLabels[draft.status], "\u3002", draft.status === "resolved" ? "\u8BF7\u586B\u5199\u89E3\u51B3\u8BF4\u660E\u540E\u786E\u8BA4\u3002" : ""), formMode === "priority" && permission?.can_priority && /* @__PURE__ */ React.createElement("label", null, "\u4F18\u5148\u7EA7", /* @__PURE__ */ React.createElement("select", { value: draft.priority, disabled: busy || uncertain || readStale, onChange: (event) => patch({ action: effectiveAction, priority: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u4FDD\u6301\u5F53\u524D\u4F18\u5148\u7EA7"), Object.entries(priorityLabels).map(([value2, label]) => /* @__PURE__ */ React.createElement("option", { value: value2, key: value2 }, label))))), effectiveAction === "assign" && /* @__PURE__ */ React.createElement("label", null, "\u8D1F\u8D23\u4EBA", /* @__PURE__ */ React.createElement("select", { value: draft.assignee, disabled: busy || uncertain || readStale, onChange: (event) => patch({ action: effectiveAction, assignee: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "__unchanged" }, "\u4FDD\u6301\u5F53\u524D\u8D1F\u8D23\u4EBA"), /* @__PURE__ */ React.createElement("option", { value: "" }, "\u89E3\u9664\u5206\u6D3E\uFF08\u672A\u5206\u914D\uFF09"), roster.map((actor2) => /* @__PURE__ */ React.createElement("option", { value: actor2.id, key: actor2.id }, handlingActorName(actor2)))), rosterState === "loading" && /* @__PURE__ */ React.createElement("small", null, "\u6B63\u5728\u8BFB\u53D6\u53EF\u6307\u6D3E\u6210\u5458\u2026"), rosterState === "error" && /* @__PURE__ */ React.createElement("small", null, "\u6682\u672A\u8BFB\u53D6\u53EF\u6307\u6D3E\u6210\u5458\u3002", /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", onClick: () => setRosterRefresh((value2) => value2 + 1) }, "\u91CD\u65B0\u8BFB\u53D6"))), requiresResolution && /* @__PURE__ */ React.createElement(FeedbackProcessingField, { kind: "resolve", value: draft.resolution, limit: limits.resolution, disabled: busy || uncertain || readStale, onChange: (value2) => patch({ action: effectiveAction, resolution: value2 }) }), requiresReason && /* @__PURE__ */ React.createElement("label", null, effectiveAction === "reopen" ? "\u91CD\u65B0\u8DDF\u8FDB\u539F\u56E0" : draft.status === "closed" ? "\u5173\u95ED\u8BF4\u660E" : "\u53D8\u66F4\u539F\u56E0", "\uFF08\u5FC5\u586B\uFF09", /* @__PURE__ */ React.createElement("textarea", { required: true, maxLength: limits.reason, disabled: busy || uncertain || readStale, value: draft.reason, onChange: (event) => patch({ action: effectiveAction, reason: event.target.value }) }), /* @__PURE__ */ React.createElement("small", null, draft.reason.length, "/", limits.reason)), effectiveAction === "update" && draft.status === "closed" && /* @__PURE__ */ React.createElement("label", null, "\u5173\u95ED\u7C7B\u578B", /* @__PURE__ */ React.createElement("select", { value: draft.closedReason, disabled: busy || uncertain || readStale, onChange: (event) => patch({ closedReason: event.target.value }) }, Object.entries(closedReasonLabels).map(([value2, label]) => /* @__PURE__ */ React.createElement("option", { value: value2, key: value2 }, label)))), /* @__PURE__ */ React.createElement("label", null, effectiveAction === "follow_up" ? "\u8DDF\u8FDB\u8BF4\u660E\uFF08\u5FC5\u586B\uFF09" : "\u8865\u5145\u8BF4\u660E\uFF08\u53EF\u9009\uFF09", /* @__PURE__ */ React.createElement("textarea", { maxLength: limits.note, required: effectiveAction === "follow_up", value: draft.note, disabled: busy || uncertain || readStale, onChange: (event) => patch({ action: effectiveAction, note: event.target.value }) }), /* @__PURE__ */ React.createElement("small", null, draft.note.length, "/", limits.note)), /* @__PURE__ */ React.createElement("div", { className: "fb-inline" }, conflict ? /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: busy || !conflictFresh, onClick: () => {
+      } }, "\u653E\u5F03\u8349\u7A3F")), effectiveAction === "update" && /* @__PURE__ */ React.createElement("div", { className: "fb-handling-form-row" }, draft.status && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u5C06\u6807\u8BB0\u4E3A\uFF1A", handlingLabels[draft.status], "\u3002", draft.status === "resolved" ? "\u8BF7\u586B\u5199\u89E3\u51B3\u8BF4\u660E\u540E\u786E\u8BA4\u3002" : ""), formMode === "priority" && permission?.can_priority && /* @__PURE__ */ React.createElement("label", null, "\u4F18\u5148\u7EA7", /* @__PURE__ */ React.createElement("select", { value: draft.priority, disabled: busy || uncertain || readStale, onChange: (event) => patch({ action: effectiveAction, priority: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u4FDD\u6301\u5F53\u524D\u4F18\u5148\u7EA7"), Object.entries(priorityLabels).map(([value2, label2]) => /* @__PURE__ */ React.createElement("option", { value: value2, key: value2 }, label2))))), effectiveAction === "assign" && /* @__PURE__ */ React.createElement("label", null, "\u8D1F\u8D23\u4EBA", /* @__PURE__ */ React.createElement("select", { value: draft.assignee, disabled: busy || uncertain || readStale, onChange: (event) => patch({ action: effectiveAction, assignee: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "__unchanged" }, "\u4FDD\u6301\u5F53\u524D\u8D1F\u8D23\u4EBA"), /* @__PURE__ */ React.createElement("option", { value: "" }, "\u89E3\u9664\u5206\u6D3E\uFF08\u672A\u5206\u914D\uFF09"), roster.map((actor2) => /* @__PURE__ */ React.createElement("option", { value: actor2.id, key: actor2.id }, handlingActorName(actor2)))), rosterState === "loading" && /* @__PURE__ */ React.createElement("small", null, "\u6B63\u5728\u8BFB\u53D6\u53EF\u6307\u6D3E\u6210\u5458\u2026"), rosterState === "error" && /* @__PURE__ */ React.createElement("small", null, "\u6682\u672A\u8BFB\u53D6\u53EF\u6307\u6D3E\u6210\u5458\u3002", /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", onClick: () => setRosterRefresh((value2) => value2 + 1) }, "\u91CD\u65B0\u8BFB\u53D6"))), requiresResolution && /* @__PURE__ */ React.createElement(FeedbackProcessingField, { kind: "resolve", value: draft.resolution, limit: limits.resolution, disabled: busy || uncertain || readStale, onChange: (value2) => patch({ action: effectiveAction, resolution: value2 }) }), requiresReason && /* @__PURE__ */ React.createElement("label", null, effectiveAction === "reopen" ? "\u91CD\u65B0\u8DDF\u8FDB\u539F\u56E0" : draft.status === "closed" ? "\u5173\u95ED\u8BF4\u660E" : "\u53D8\u66F4\u539F\u56E0", "\uFF08\u5FC5\u586B\uFF09", /* @__PURE__ */ React.createElement("textarea", { required: true, maxLength: limits.reason, disabled: busy || uncertain || readStale, value: draft.reason, onChange: (event) => patch({ action: effectiveAction, reason: event.target.value }) }), /* @__PURE__ */ React.createElement("small", null, draft.reason.length, "/", limits.reason)), effectiveAction === "update" && draft.status === "closed" && /* @__PURE__ */ React.createElement("label", null, "\u5173\u95ED\u7C7B\u578B", /* @__PURE__ */ React.createElement("select", { value: draft.closedReason, disabled: busy || uncertain || readStale, onChange: (event) => patch({ closedReason: event.target.value }) }, Object.entries(closedReasonLabels).map(([value2, label2]) => /* @__PURE__ */ React.createElement("option", { value: value2, key: value2 }, label2)))), /* @__PURE__ */ React.createElement("label", null, effectiveAction === "follow_up" ? "\u8DDF\u8FDB\u8BF4\u660E\uFF08\u5FC5\u586B\uFF09" : "\u8865\u5145\u8BF4\u660E\uFF08\u53EF\u9009\uFF09", /* @__PURE__ */ React.createElement("textarea", { maxLength: limits.note, required: effectiveAction === "follow_up", value: draft.note, disabled: busy || uncertain || readStale, onChange: (event) => patch({ action: effectiveAction, note: event.target.value }) }), /* @__PURE__ */ React.createElement("small", null, draft.note.length, "/", limits.note)), /* @__PURE__ */ React.createElement("div", { className: "fb-inline" }, conflict ? /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: busy || !conflictFresh, onClick: () => {
         editingBase.current = { version: latestItem.current.handling.version, hash: latestItem.current.source.source_hash || "" };
         editingBases.set(cacheKey, editingBase.current);
         setConflict(false);
@@ -17151,7 +18015,7 @@ window.__ModuleLoader__.load({
         else setEventError("\u6682\u672A\u8BFB\u53D6\u5230\u66F4\u591A\u8BB0\u5F55\u3002");
       }) }, "\u67E5\u770B\u66F4\u591A\u8BB0\u5F55\uFF08\u5269\u4F59 ", eventTotal - events.length, " \u6761\uFF09"));
     }
-    var import_react_dom2, import_react15, empty2, drafts, editingBases, pendingOperations;
+    var import_react_dom2, import_react18, empty2, drafts, editingBases, pendingOperations;
     var init_AppHandlingPanel = __esm({
       "../../page_design/frontend/src/feedback/AppHandlingPanel.tsx"() {
         init_FeedbackHistoryDiff();
@@ -17160,7 +18024,7 @@ window.__ModuleLoader__.load({
         init_FeedbackProgressSummary();
         import_react_dom2 = __toESM(require_react_dom());
         init_FeedbackProcessingForm();
-        import_react15 = require("react");
+        import_react18 = require("react");
         init_serverAppFeedbackApi();
         init_appHandlingTypes();
         init_ServerAppFeedbackDetail();
@@ -17188,7 +18052,7 @@ window.__ModuleLoader__.load({
       return { lifecycle_version: issue.lifecycle_version, direct_workflow_version: issue.direct_workflow_version, id: issue.id, workflow_version: issue.workflow_version, handling_supported: issue.handling_supported, current_actor: issue.current_actor, viewer_scope: issue.viewer_scope, source: { source_hash: issue.source_hash }, handling: issue.handling };
     }
     function ManualFeedbackHandling({ issue, draftScope, onReload, onDirty, onIdentityLost, footerTarget, onBusy }) {
-      const [subject, setSubject] = (0, import_react16.useState)(() => manualHandlingSubject(issue)), [refreshError, setRefreshError] = (0, import_react16.useState)("");
+      const [subject, setSubject] = (0, import_react19.useState)(() => manualHandlingSubject(issue)), [refreshError, setRefreshError] = (0, import_react19.useState)("");
       async function refreshParent() {
         try {
           await onReload?.();
@@ -17201,7 +18065,7 @@ window.__ModuleLoader__.load({
           setRefreshError("\u5904\u7406\u5DF2\u4FDD\u5B58\uFF0C\u539F\u6587\u4E0E\u5217\u8868\u6682\u672A\u5237\u65B0\uFF0C\u8BF7\u91CD\u65B0\u8BFB\u53D6\u3002");
         }
       }
-      (0, import_react16.useEffect)(() => {
+      (0, import_react19.useEffect)(() => {
         setSubject(manualHandlingSubject(issue));
       }, [issue.id, issue.version, issue.handling, issue.source_hash]);
       return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(AppHandlingPanel, { readOnlyPresentation: true, actionsDisabled: issue.deleted === true, item: subject, scopeKey: draftScope, sourceNamespace: "manual", limits: { note: 2e3, resolution: 2e3, reason: 1e3 }, transport: manualHandlingTransport, footerTarget, onBusy, onDirty, onIdentityLost, onItem: (value2) => {
@@ -17226,13 +18090,13 @@ window.__ModuleLoader__.load({
         onLatest({ ...issue, source_hash: next.source.source_hash, handling: h, status: h.status, priority: h.priority, assignee: h.assignee, version: h.version, resolution: h.resolution, resolved_at: h.resolved_at, closed_at: h.closed_at }, baseHash, scopeKey);
       }, onRefresh, onMessage, onIdentityLost });
     }
-    var import_react16, manualHandlingTransport;
+    var import_react19, manualHandlingTransport;
     var init_ManualFeedbackHandling = __esm({
       "../../page_design/frontend/src/feedback/ManualFeedbackHandling.tsx"() {
         init_FeedbackDirectHandling();
         init_AppInlineHandling();
         init_appHandlingTypes();
-        import_react16 = require("react");
+        import_react19 = require("react");
         init_AppHandlingPanel();
         init_feedbackApi();
         init_serverAppFeedbackApi();
@@ -17264,9 +18128,9 @@ window.__ModuleLoader__.load({
       return issue.source === "mobile_app" && !issue.withdrawn && issue.app_review?.state !== "organized" && issue.app_ai?.state === "failed" && issue.app_ai.can_retry === true && Number.isSafeInteger(issue.version) && Number(issue.version) > 0;
     }
     function FeedbackAppRetry({ selected = [], enabled = false, nextRetryAt, onUpdated, onFilter }) {
-      const [busy, setBusy] = (0, import_react17.useState)(false), [uncertain, setUncertain] = (0, import_react17.useState)(false), [message, setMessage] = (0, import_react17.useState)(""), [now, setNow] = (0, import_react17.useState)(() => Date.now() / 1e3);
-      const lock = (0, import_react17.useRef)(false), alive = (0, import_react17.useRef)(true), submitted = (0, import_react17.useRef)([]);
-      (0, import_react17.useEffect)(() => {
+      const [busy, setBusy] = (0, import_react20.useState)(false), [uncertain, setUncertain] = (0, import_react20.useState)(false), [message, setMessage] = (0, import_react20.useState)(""), [now, setNow] = (0, import_react20.useState)(() => Date.now() / 1e3);
+      const lock = (0, import_react20.useRef)(false), alive = (0, import_react20.useRef)(true), submitted = (0, import_react20.useRef)([]);
+      (0, import_react20.useEffect)(() => {
         alive.current = true;
         const timer = setInterval(() => setNow(Date.now() / 1e3), 3e4);
         return () => {
@@ -17311,10 +18175,10 @@ window.__ModuleLoader__.load({
       }
       return /* @__PURE__ */ React.createElement("section", { className: "fb-app-retry", "aria-label": "\u91CD\u8BD5\u5931\u8D25\u53CD\u9988" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("strong", null, "\u5931\u8D25\u53CD\u9988\u91CD\u8BD5"), /* @__PURE__ */ React.createElement("small", null, cooldown ? `\u670D\u52A1\u6682\u7F13\u91CD\u8BD5\uFF0C${new Date(nextRetryAt * 1e3).toLocaleTimeString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false })} \u540E\u53EF\u91CD\u8BD5` : "\u4EC5\u5904\u7406\u52FE\u9009\u7684\u5931\u8D25\u53CD\u9988\uFF0C\u6BCF\u6B21\u6700\u591A 5 \u6761\uFF1B\u4E0D\u4F1A\u81EA\u52A8\u91CD\u8BD5\u3002")), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", onClick: () => onFilter({ app_ai_state: "failed", app_review_state: "", sort: "feedback_date_desc" }) }, "\u67E5\u770B\u5931\u8D25\u53CD\u9988"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: busy || !uncertain && (!valid || cooldown), onClick: () => void run() }, busy ? "\u5904\u7406\u4E2D\u2026" : uncertain ? "\u5237\u65B0\u7ED3\u679C" : `\u91CD\u8BD5\u5DF2\u9009${eligible.length ? " " + eligible.length + " \u6761" : ""}`), selected.length > 5 && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u6BCF\u6B21\u6700\u591A\u52FE\u9009 5 \u6761\u3002"), message && /* @__PURE__ */ React.createElement("p", { className: "fb-muted", role: "status" }, message));
     }
-    var import_react17;
+    var import_react20;
     var init_FeedbackAppRetry = __esm({
       "../../page_design/frontend/src/feedback/FeedbackAppRetry.tsx"() {
-        import_react17 = require("react");
+        import_react20 = require("react");
         init_feedbackApi();
       }
     });
@@ -17340,9 +18204,9 @@ window.__ModuleLoader__.load({
       return issue.source === "mobile_app" && !issue.withdrawn && issue.app_review?.state !== "organized" && Number.isSafeInteger(issue.version) && Number(issue.version) > 0 && (retry ? issue.app_ai?.state === "failed" && issue.app_ai.can_retry === true : !issue.app_ai || issue.app_ai.state === "not_attempted" || issue.app_ai.state === "stale" && issue.app_ai.can_retry === true);
     }
     function FeedbackAppAiActions({ filters: filters2, selected = [], canManage, supported = false, canRun = false, onUpdated }) {
-      const [phase, setPhase] = (0, import_react18.useState)("idle"), [results, setResults] = (0, import_react18.useState)([]), [error, setError] = (0, import_react18.useState)(""), [retried, setRetried] = (0, import_react18.useState)(false);
-      const alive = (0, import_react18.useRef)(true), lock = (0, import_react18.useRef)(false), control = (0, import_react18.useRef)(), batch = (0, import_react18.useRef)([]);
-      (0, import_react18.useEffect)(() => {
+      const [phase, setPhase] = (0, import_react21.useState)("idle"), [results, setResults] = (0, import_react21.useState)([]), [error, setError] = (0, import_react21.useState)(""), [retried, setRetried] = (0, import_react21.useState)(false);
+      const alive = (0, import_react21.useRef)(true), lock = (0, import_react21.useRef)(false), control = (0, import_react21.useRef)(), batch = (0, import_react21.useRef)([]);
+      (0, import_react21.useEffect)(() => {
         alive.current = true;
         return () => {
           alive.current = false;
@@ -17431,10 +18295,10 @@ window.__ModuleLoader__.load({
       const retryable = !retried && results.some((item) => eligibleAppAi(item, true));
       return /* @__PURE__ */ React.createElement("section", { className: "fb-app-ai-actions", "aria-label": "App AI \u6574\u7406" }, /* @__PURE__ */ React.createElement("div", { className: "fb-app-ai-main" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("strong", null, "AI \u5206\u7C7B\u4E0E\u5F52\u7EB3"), /* @__PURE__ */ React.createElement("small", null, selected.length ? `\u5DF2\u9009 ${selected.length} \u6761\uFF0C\u672C\u6279\u6700\u591A 5 \u6761` : "\u6309\u5F53\u524D\u8303\u56F4\u8BFB\u53D6\uFF0C\u5355\u6279\u6700\u591A 5 \u6761")), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button primary", disabled: busy || !supported || !canRun, onClick: () => void run() }, phase === "preparing" ? "\u8BFB\u53D6\u8BB0\u5F55\u4E2D\u2026" : phase === "running" ? `\u6B63\u5728\u6574\u7406 ${batch.current.length} \u6761\u2026` : phase === "uncertain" ? "\u8BFB\u53D6\u6574\u7406\u72B6\u6001" : "AI \u6574\u7406")), !supported || !canRun ? /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u5F53\u524D\u670D\u52A1\u5C1A\u672A\u542F\u7528 App AI \u6574\u7406") : null, results.length > 0 && phase !== "running" && /* @__PURE__ */ React.createElement("div", { className: "fb-app-ai-result", role: "status" }, /* @__PURE__ */ React.createElement("span", null, phase === "uncertain" ? "\u5DF2\u6709\u6574\u7406\u8BF7\u6C42\uFF0C\u7B49\u5F85\u7ED3\u679C" : `AI \u6574\u7406\u5B8C\u6210 ${done} \u6761 \xB7 \u5931\u8D25 ${failed} \u6761${confirm ? " \xB7 \u7C7B\u578B\u5F85\u786E\u8BA4 " + confirm + " \u6761" : ""}`), retryable && phase === "done" && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: () => void run(true) }, "\u91CD\u8BD5\u5931\u8D25\u9879")), error && /* @__PURE__ */ React.createElement("p", { className: "fb-error", role: "alert" }, error));
     }
-    var import_react18;
+    var import_react21;
     var init_FeedbackAppAiActions = __esm({
       "../../page_design/frontend/src/feedback/FeedbackAppAiActions.tsx"() {
-        import_react18 = require("react");
+        import_react21 = require("react");
         init_feedbackApi();
       }
     });
@@ -17458,7 +18322,7 @@ window.__ModuleLoader__.load({
       return value2 === "today" ? { range: "custom", date_from: day3, date_to: day3, week: "" } : value2 === "month" ? { range: "custom", date_from: day3.slice(0, 7) + "-01", date_to: day3, week: "" } : value2 === "custom" ? { range: "custom", week: "" } : { range: value2, date_from: "", date_to: "", week: "" };
     }
     function FeedbackFilterBar({ filters: filters2, query: query3, overview, options, people, structuredSupported, workflowSupported, v2, v3, manualOnly, onQuery, onApply, onClear }) {
-      const [expanded, setExpanded] = (0, import_react19.useState)(false), panelId = (0, import_react19.useId)(), toggle = (0, import_react19.useRef)(null), count3 = feedbackAdvancedCount(filters2), preset = feedbackDatePreset(filters2);
+      const [expanded, setExpanded] = (0, import_react22.useState)(false), panelId = (0, import_react22.useId)(), toggle = (0, import_react22.useRef)(null), count3 = feedbackAdvancedCount(filters2), preset = feedbackDatePreset(filters2);
       return /* @__PURE__ */ React.createElement("form", { className: "fb-filterbar", onSubmit: (event) => {
         event.preventDefault();
         onApply({ q: query3 });
@@ -17468,12 +18332,12 @@ window.__ModuleLoader__.load({
           setExpanded(false);
           toggle.current?.focus();
         }
-      } }, /* @__PURE__ */ React.createElement("div", { className: "fb-filter-main" }, /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control fb-filter-search" }, /* @__PURE__ */ React.createElement("span", null, "\u641C\u7D22"), /* @__PURE__ */ React.createElement("input", { "aria-label": "\u641C\u7D22\u53CD\u9988", maxLength: 64, placeholder: "\u641C\u7D22\u53CD\u9988", value: query3, onChange: (e) => onQuery(e.target.value) })), /* @__PURE__ */ React.createElement("button", { className: "fb-button fb-search-submit", type: "submit" }, "\u641C\u7D22"), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u72B6\u6001"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u53CD\u9988\u72B6\u6001", value: filters2.status, onChange: (e) => onApply({ status: e.target.value, status_group: "" }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u72B6\u6001"), statusOptions(structuredSupported).map(([value2, label]) => /* @__PURE__ */ React.createElement("option", { key: value2, value: value2 }, label)))), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u578B\u53F7"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u4EA7\u54C1\u578B\u53F7\u7B5B\u9009", value: filters2.product || "", onChange: (e) => onApply({ product: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u578B\u53F7"), filters2.product && !overview.products.some((row) => row.product === filters2.product) && /* @__PURE__ */ React.createElement("option", null, filters2.product), overview.products.filter((row) => row.product).map((row) => /* @__PURE__ */ React.createElement("option", { key: row.product }, row.product)))), /* @__PURE__ */ React.createElement("button", { ref: toggle, className: "fb-button fb-more-toggle", type: "button", "aria-controls": panelId, "aria-expanded": expanded, onClick: () => setExpanded((value2) => !value2) }, "\u66F4\u591A\u7B5B\u9009", count3 ? "\uFF08" + count3 + "\uFF09" : ""), /* @__PURE__ */ React.createElement("button", { className: "fb-link fb-clear-filters", type: "button", onClick: onClear }, "\u6E05\u9664\u7B5B\u9009")), /* @__PURE__ */ React.createElement("fieldset", { id: panelId, className: "fb-more-filters", hidden: !expanded }, /* @__PURE__ */ React.createElement("legend", null, "\u66F4\u591A\u7B5B\u9009"), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u95EE\u9898\u7C7B\u578B"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u95EE\u9898\u7C7B\u578B\u7B5B\u9009", value: filters2.issue_type || "", disabled: !structuredSupported, onChange: (e) => onApply({ issue_type: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u7C7B\u578B"), filters2.issue_type && !(options?.issue_types || businessIssueTypes).includes(filters2.issue_type) && /* @__PURE__ */ React.createElement("option", null, filters2.issue_type), (options?.issue_types || businessIssueTypes).map((value2) => /* @__PURE__ */ React.createElement("option", { key: value2 }, value2)))), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u56FA\u4EF6\u7248\u672C"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u56FA\u4EF6\u7248\u672C\u7B5B\u9009", value: filters2.firmware_version || "", disabled: !structuredSupported, onChange: (e) => onApply({ firmware_version: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u56FA\u4EF6"), filters2.firmware_version && !overview.firmwares?.some((row) => row.firmware_version === filters2.firmware_version) && /* @__PURE__ */ React.createElement("option", null, filters2.firmware_version), overview.firmwares?.filter((row) => row.firmware_version).map((row) => /* @__PURE__ */ React.createElement("option", { key: row.firmware_version }, row.firmware_version)))), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u95EE\u9898\u6A21\u5757"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u95EE\u9898\u6A21\u5757\u7B5B\u9009", value: filters2.module || "", disabled: !workflowSupported, onChange: (e) => onApply({ module: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u6A21\u5757"), filters2.module && !overview.modules?.some((row) => row.module === filters2.module) && /* @__PURE__ */ React.createElement("option", null, filters2.module), overview.modules?.filter((row) => row.module).map((row) => /* @__PURE__ */ React.createElement("option", { key: row.module }, row.module)))), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u53CD\u9988\u4EBA"), overview.legacy_reporters ? /* @__PURE__ */ React.createElement("select", { "aria-label": "\u9500\u552E\u53CD\u9988\u4EBA\u7B5B\u9009", value: filters2.reporter_label || "", onChange: (e) => onApply({ reporter_label: e.target.value, reporter_id: "" }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u53CD\u9988\u4EBA"), filters2.reporter_label && !overview.legacy_reporters.some((row) => row.reporter_label === filters2.reporter_label) && /* @__PURE__ */ React.createElement("option", null, filters2.reporter_label), overview.legacy_reporters.map((row) => /* @__PURE__ */ React.createElement("option", { key: row.reporter_label }, row.reporter_label))) : /* @__PURE__ */ React.createElement("select", { "aria-label": "\u53CD\u9988\u4EBA\u7B5B\u9009", value: filters2.reporter_id || "", disabled: !structuredSupported, onChange: (e) => onApply({ reporter_id: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u53CD\u9988\u4EBA"), overview.reporters?.map((row) => /* @__PURE__ */ React.createElement("option", { key: row.reporter.id, value: row.reporter.id }, row.reporter.display_name || row.reporter.username)))), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, filters2.source_group === "mobile_app" ? "App \u7528\u6237 UID" : "UID"), /* @__PURE__ */ React.createElement("input", { "aria-label": "UID", maxLength: 80, value: (filters2.source_group === "mobile_app" ? filters2.app_userid : filters2.user_uid) || "", disabled: !structuredSupported, onChange: (e) => onApply(filters2.source_group === "mobile_app" ? { app_userid: e.target.value } : { user_uid: e.target.value }), placeholder: "\u5B8C\u6574 UID" })), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u5BA2\u6237\u7B49\u7EA7"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u5BA2\u6237\u7B49\u7EA7\u7B5B\u9009", value: filters2.customer_tier || "", disabled: !structuredSupported, onChange: (e) => onApply({ customer_tier: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u5BA2\u6237\u7B49\u7EA7"), filters2.customer_tier && !options?.customer_tiers.includes(filters2.customer_tier) && /* @__PURE__ */ React.createElement("option", null, filters2.customer_tier), options?.customer_tiers.map((value2) => /* @__PURE__ */ React.createElement("option", { key: value2 }, value2)))), v2 && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u4F18\u5148\u7EA7"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u4F18\u5148\u7EA7\u7B5B\u9009", value: filters2.priority || "", onChange: (e) => onApply({ priority: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u4F18\u5148\u7EA7"), /* @__PURE__ */ React.createElement("option", { value: "high" }, "P0 / P1"), ["P0", "P1", "P2", "P3"].map((value2) => /* @__PURE__ */ React.createElement("option", { key: value2 }, value2)))), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u8D1F\u8D23\u4EBA"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u8D1F\u8D23\u4EBA\u7B5B\u9009", value: filters2.assignee_id || "", onChange: (e) => onApply({ assignee_id: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u8D1F\u8D23\u4EBA"), /* @__PURE__ */ React.createElement("option", { value: "unassigned" }, "\u672A\u5206\u914D"), people.map((person) => /* @__PURE__ */ React.createElement("option", { key: person.id, value: person.id }, person.display_name || person.username)))), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u8BB0\u5F55\u8303\u56F4"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u8BB0\u5F55\u8303\u56F4", value: filters2.view || "all", onChange: (e) => onApply({ view: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "all" }, "\u672A\u5F52\u6863\u8BB0\u5F55"), /* @__PURE__ */ React.createElement("option", { value: "mine" }, "\u6211\u63D0\u4EA4\u7684"), /* @__PURE__ */ React.createElement("option", { value: "assigned" }, "\u5206\u914D\u7ED9\u6211"), /* @__PURE__ */ React.createElement("option", { value: "archived" }, "\u5DF2\u5F52\u6863"), manualOnly && overview.deletion_version === 1 && overview.deletion_supported === true && overview.can_view_deleted === true ? /* @__PURE__ */ React.createElement("option", { value: "deleted" }, "\u5DF2\u5220\u9664") : filters2.view === "deleted" ? /* @__PURE__ */ React.createElement("option", { value: "deleted", disabled: true }, "\u5DF2\u5220\u9664\uFF08\u4E0D\u53EF\u7528\uFF09") : null, v3 && /* @__PURE__ */ React.createElement("option", { value: "withdrawn" }, "\u5DF2\u64A4\u56DE")))), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u65F6\u95F4\u53E3\u5F84"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u65F6\u95F4\u53E3\u5F84", value: filters2.date_basis || "feedback", disabled: !structuredSupported || filters2.source_group === "mobile_app", onChange: (e) => onApply({ date_basis: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "feedback" }, "\u539F\u53CD\u9988\u65E5\u671F"), /* @__PURE__ */ React.createElement("option", { value: "created" }, "\u7EB3\u5165\u65E5\u671F"))), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u6392\u5E8F"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u5217\u8868\u6392\u5E8F", value: filters2.sort || "feedback_date_desc", disabled: !workflowSupported, onChange: (e) => onApply({ sort: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "feedback_date_desc" }, "\u53CD\u9988\u65E5\u671F\uFF1A\u6700\u65B0\u5728\u524D"), /* @__PURE__ */ React.createElement("option", { value: "feedback_date_asc" }, "\u53CD\u9988\u65E5\u671F\uFF1A\u6700\u65E9\u5728\u524D"), /* @__PURE__ */ React.createElement("option", { value: "priority_asc" }, "\u4F18\u5148\u7EA7\uFF1AP0\u5728\u524D"), /* @__PURE__ */ React.createElement("option", { value: "updated_at_desc" }, "\u6700\u8FD1\u66F4\u65B0"))), (!manualOnly || filters2.category) && /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u53CD\u9988\u5206\u7C7B"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u53CD\u9988\u5206\u7C7B", value: filters2.category || "", onChange: (e) => onApply({ category: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u5206\u7C7B"), Object.entries(categoryLabels).filter(([key]) => key !== "auto").map(([key, label]) => /* @__PURE__ */ React.createElement("option", { value: key, key }, label))))));
+      } }, /* @__PURE__ */ React.createElement("div", { className: "fb-filter-main" }, /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control fb-filter-search" }, /* @__PURE__ */ React.createElement("span", null, "\u641C\u7D22"), /* @__PURE__ */ React.createElement("input", { "aria-label": "\u641C\u7D22\u53CD\u9988", maxLength: 64, placeholder: "\u641C\u7D22\u53CD\u9988", value: query3, onChange: (e) => onQuery(e.target.value) })), /* @__PURE__ */ React.createElement("button", { className: "fb-button fb-search-submit", type: "submit" }, "\u641C\u7D22"), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u72B6\u6001"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u53CD\u9988\u72B6\u6001", value: filters2.status, onChange: (e) => onApply({ status: e.target.value, status_group: "" }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u72B6\u6001"), statusOptions(structuredSupported).map(([value2, label2]) => /* @__PURE__ */ React.createElement("option", { key: value2, value: value2 }, label2)))), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u578B\u53F7"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u4EA7\u54C1\u578B\u53F7\u7B5B\u9009", value: filters2.product || "", onChange: (e) => onApply({ product: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u578B\u53F7"), filters2.product && !overview.products.some((row) => row.product === filters2.product) && /* @__PURE__ */ React.createElement("option", null, filters2.product), overview.products.filter((row) => row.product).map((row) => /* @__PURE__ */ React.createElement("option", { key: row.product }, row.product)))), /* @__PURE__ */ React.createElement("button", { ref: toggle, className: "fb-button fb-more-toggle", type: "button", "aria-controls": panelId, "aria-expanded": expanded, onClick: () => setExpanded((value2) => !value2) }, "\u66F4\u591A\u7B5B\u9009", count3 ? "\uFF08" + count3 + "\uFF09" : ""), /* @__PURE__ */ React.createElement("button", { className: "fb-link fb-clear-filters", type: "button", onClick: onClear }, "\u6E05\u9664\u7B5B\u9009")), /* @__PURE__ */ React.createElement("fieldset", { id: panelId, className: "fb-more-filters", hidden: !expanded }, /* @__PURE__ */ React.createElement("legend", null, "\u66F4\u591A\u7B5B\u9009"), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u95EE\u9898\u7C7B\u578B"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u95EE\u9898\u7C7B\u578B\u7B5B\u9009", value: filters2.issue_type || "", disabled: !structuredSupported, onChange: (e) => onApply({ issue_type: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u7C7B\u578B"), filters2.issue_type && !(options?.issue_types || businessIssueTypes).includes(filters2.issue_type) && /* @__PURE__ */ React.createElement("option", null, filters2.issue_type), (options?.issue_types || businessIssueTypes).map((value2) => /* @__PURE__ */ React.createElement("option", { key: value2 }, value2)))), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u56FA\u4EF6\u7248\u672C"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u56FA\u4EF6\u7248\u672C\u7B5B\u9009", value: filters2.firmware_version || "", disabled: !structuredSupported, onChange: (e) => onApply({ firmware_version: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u56FA\u4EF6"), filters2.firmware_version && !overview.firmwares?.some((row) => row.firmware_version === filters2.firmware_version) && /* @__PURE__ */ React.createElement("option", null, filters2.firmware_version), overview.firmwares?.filter((row) => row.firmware_version).map((row) => /* @__PURE__ */ React.createElement("option", { key: row.firmware_version }, row.firmware_version)))), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u95EE\u9898\u6A21\u5757"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u95EE\u9898\u6A21\u5757\u7B5B\u9009", value: filters2.module || "", disabled: !workflowSupported, onChange: (e) => onApply({ module: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u6A21\u5757"), filters2.module && !overview.modules?.some((row) => row.module === filters2.module) && /* @__PURE__ */ React.createElement("option", null, filters2.module), overview.modules?.filter((row) => row.module).map((row) => /* @__PURE__ */ React.createElement("option", { key: row.module }, row.module)))), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, Array.isArray(overview.legacy_reporters) ? "\u539F\u53CD\u9988\u4EBA" : "\u63D0\u4EA4\u8D26\u53F7"), overview.legacy_reporters ? /* @__PURE__ */ React.createElement("select", { "aria-label": "\u9500\u552E\u53CD\u9988\u4EBA\u7B5B\u9009", value: filters2.reporter_label || "", onChange: (e) => onApply({ reporter_label: e.target.value, reporter_id: "" }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8"), filters2.reporter_label && !overview.legacy_reporters.some((row) => row.reporter_label === filters2.reporter_label) && /* @__PURE__ */ React.createElement("option", null, filters2.reporter_label), overview.legacy_reporters.map((row) => /* @__PURE__ */ React.createElement("option", { key: row.reporter_label }, row.reporter_label))) : /* @__PURE__ */ React.createElement("select", { "aria-label": "\u63D0\u4EA4\u8D26\u53F7\u7B5B\u9009", value: filters2.reporter_id || "", disabled: !structuredSupported, onChange: (e) => onApply({ reporter_id: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8"), overview.reporters?.map((row) => /* @__PURE__ */ React.createElement("option", { key: row.reporter.id, value: row.reporter.id }, row.reporter.display_name || row.reporter.username)))), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, filters2.source_group === "mobile_app" ? "App \u7528\u6237 UID" : "UID"), /* @__PURE__ */ React.createElement("input", { "aria-label": "UID", maxLength: 80, value: (filters2.source_group === "mobile_app" ? filters2.app_userid : filters2.user_uid) || "", disabled: !structuredSupported, onChange: (e) => onApply(filters2.source_group === "mobile_app" ? { app_userid: e.target.value } : { user_uid: e.target.value }), placeholder: "\u5B8C\u6574 UID" })), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u5BA2\u6237\u7B49\u7EA7"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u5BA2\u6237\u7B49\u7EA7\u7B5B\u9009", value: filters2.customer_tier || "", disabled: !structuredSupported, onChange: (e) => onApply({ customer_tier: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u5BA2\u6237\u7B49\u7EA7"), filters2.customer_tier && !options?.customer_tiers.includes(filters2.customer_tier) && /* @__PURE__ */ React.createElement("option", null, filters2.customer_tier), options?.customer_tiers.map((value2) => /* @__PURE__ */ React.createElement("option", { key: value2 }, value2)))), v2 && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u4F18\u5148\u7EA7"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u4F18\u5148\u7EA7\u7B5B\u9009", value: filters2.priority || "", onChange: (e) => onApply({ priority: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u4F18\u5148\u7EA7"), /* @__PURE__ */ React.createElement("option", { value: "high" }, "P0 / P1"), ["P0", "P1", "P2", "P3"].map((value2) => /* @__PURE__ */ React.createElement("option", { key: value2 }, value2)))), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u8D1F\u8D23\u4EBA"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u8D1F\u8D23\u4EBA\u7B5B\u9009", value: filters2.assignee_id || "", onChange: (e) => onApply({ assignee_id: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u8D1F\u8D23\u4EBA"), /* @__PURE__ */ React.createElement("option", { value: "unassigned" }, "\u672A\u5206\u914D"), people.map((person) => /* @__PURE__ */ React.createElement("option", { key: person.id, value: person.id }, person.display_name || person.username)))), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u8BB0\u5F55\u8303\u56F4"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u8BB0\u5F55\u8303\u56F4", value: filters2.view || "all", onChange: (e) => onApply({ view: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "all" }, "\u672A\u5F52\u6863\u8BB0\u5F55"), /* @__PURE__ */ React.createElement("option", { value: "mine" }, "\u6211\u63D0\u4EA4\u7684"), /* @__PURE__ */ React.createElement("option", { value: "assigned" }, "\u5206\u914D\u7ED9\u6211"), /* @__PURE__ */ React.createElement("option", { value: "archived" }, "\u5DF2\u5F52\u6863"), manualOnly && overview.deletion_version === 1 && overview.deletion_supported === true && overview.can_view_deleted === true ? /* @__PURE__ */ React.createElement("option", { value: "deleted" }, "\u5DF2\u5220\u9664") : filters2.view === "deleted" ? /* @__PURE__ */ React.createElement("option", { value: "deleted", disabled: true }, "\u5DF2\u5220\u9664\uFF08\u4E0D\u53EF\u7528\uFF09") : null, v3 && /* @__PURE__ */ React.createElement("option", { value: "withdrawn" }, "\u5DF2\u64A4\u56DE")))), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u65F6\u95F4\u53E3\u5F84"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u65F6\u95F4\u53E3\u5F84", value: filters2.date_basis || "feedback", disabled: !structuredSupported || filters2.source_group === "mobile_app", onChange: (e) => onApply({ date_basis: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "feedback" }, "\u539F\u53CD\u9988\u65E5\u671F"), /* @__PURE__ */ React.createElement("option", { value: "created" }, "\u7EB3\u5165\u65E5\u671F"))), /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u6392\u5E8F"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u5217\u8868\u6392\u5E8F", value: filters2.sort || "feedback_date_desc", disabled: !workflowSupported, onChange: (e) => onApply({ sort: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "feedback_date_desc" }, "\u53CD\u9988\u65E5\u671F\uFF1A\u6700\u65B0\u5728\u524D"), /* @__PURE__ */ React.createElement("option", { value: "feedback_date_asc" }, "\u53CD\u9988\u65E5\u671F\uFF1A\u6700\u65E9\u5728\u524D"), /* @__PURE__ */ React.createElement("option", { value: "priority_asc" }, "\u4F18\u5148\u7EA7\uFF1AP0\u5728\u524D"), /* @__PURE__ */ React.createElement("option", { value: "updated_at_desc" }, "\u6700\u8FD1\u66F4\u65B0"))), (!manualOnly || filters2.category) && /* @__PURE__ */ React.createElement("label", { className: "fb-filter-control" }, /* @__PURE__ */ React.createElement("span", null, "\u53CD\u9988\u5206\u7C7B"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u53CD\u9988\u5206\u7C7B", value: filters2.category || "", onChange: (e) => onApply({ category: e.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u5206\u7C7B"), Object.entries(categoryLabels).filter(([key]) => key !== "auto").map(([key, label2]) => /* @__PURE__ */ React.createElement("option", { value: key, key }, label2))))));
     }
-    var import_react19, advancedFeedbackKeys;
+    var import_react22, advancedFeedbackKeys;
     var init_FeedbackFilterBar = __esm({
       "../../page_design/frontend/src/feedback/FeedbackFilterBar.tsx"() {
-        import_react19 = require("react");
+        import_react22 = require("react");
         init_feedbackApi();
         advancedFeedbackKeys = ["app_userid", "issue_type", "firmware_version", "module", "reporter_label", "reporter_id", "user_uid", "customer_tier", "priority", "assignee_id", "category"];
       }
@@ -17482,9 +18346,9 @@ window.__ModuleLoader__.load({
     // ../../page_design/frontend/src/feedback/FeedbackSourceTabs.tsx
     function FeedbackSourceTabs({ value: value2, filters: filters2, onChange, onPatch }) {
       const preset = feedbackDatePreset(filters2);
-      return /* @__PURE__ */ React.createElement("section", { className: "fb-source-toolbar" }, /* @__PURE__ */ React.createElement("nav", { className: "fb-source-tabs", "aria-label": "\u53CD\u9988\u6765\u6E90\u89C6\u56FE" }, [["manual", "\u4EBA\u5DE5\u53CD\u9988"], ["mobile_app", "App \u53CD\u9988"]].map(([source, label]) => /* @__PURE__ */ React.createElement("button", { type: "button", key: source, "aria-pressed": value2 === source, onClick: () => {
+      return /* @__PURE__ */ React.createElement("section", { className: "fb-source-toolbar" }, /* @__PURE__ */ React.createElement("nav", { className: "fb-source-tabs", "aria-label": "\u53CD\u9988\u6765\u6E90\u89C6\u56FE" }, [["manual", "\u4EBA\u5DE5\u53CD\u9988"], ["mobile_app", "App \u53CD\u9988"]].map(([source, label2]) => /* @__PURE__ */ React.createElement("button", { type: "button", key: source, "aria-pressed": value2 === source, onClick: () => {
         if (value2 !== source) onChange(source);
-      } }, label))), /* @__PURE__ */ React.createElement("div", { className: "fb-source-dates" }, /* @__PURE__ */ React.createElement("label", null, /* @__PURE__ */ React.createElement("span", null, "\u65F6\u95F4"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u53CD\u9988\u65F6\u95F4\u8303\u56F4", value: preset, onChange: (e) => onPatch(feedbackDatePatch(e.target.value)) }, /* @__PURE__ */ React.createElement("option", { value: "all" }, value2 === "mobile_app" ? "\u5168\u90E8\u540C\u6B65\u65F6\u95F4" : "\u5168\u90E8\u65F6\u95F4"), /* @__PURE__ */ React.createElement("option", { value: "today" }, "\u4ECA\u5929"), /* @__PURE__ */ React.createElement("option", { value: "7d" }, "\u8FD17\u5929"), /* @__PURE__ */ React.createElement("option", { value: "14d" }, "\u8FD114\u5929"), /* @__PURE__ */ React.createElement("option", { value: "30d" }, "\u8FD130\u5929"), /* @__PURE__ */ React.createElement("option", { value: "month" }, "\u672C\u6708"), /* @__PURE__ */ React.createElement("option", { value: "90d" }, "\u8FD190\u5929"), /* @__PURE__ */ React.createElement("option", { value: "custom" }, "\u81EA\u5B9A\u4E49"))), filters2.range === "custom" && preset === "custom" && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("input", { "aria-label": "\u5F00\u59CB\u65E5\u671F", type: "date", min: value2 === "mobile_app" ? "2026-11-01" : void 0, value: filters2.date_from || "", onChange: (e) => onPatch({ date_from: e.target.value }) }), /* @__PURE__ */ React.createElement("span", null, "\u81F3"), /* @__PURE__ */ React.createElement("input", { "aria-label": "\u7ED3\u675F\u65E5\u671F", type: "date", min: value2 === "mobile_app" ? "2026-11-01" : void 0, value: filters2.date_to || "", onChange: (e) => onPatch({ date_to: e.target.value }) }))));
+      } }, label2))), /* @__PURE__ */ React.createElement("div", { className: "fb-source-dates" }, /* @__PURE__ */ React.createElement("label", null, /* @__PURE__ */ React.createElement("span", null, "\u65F6\u95F4"), /* @__PURE__ */ React.createElement("select", { "aria-label": "\u53CD\u9988\u65F6\u95F4\u8303\u56F4", value: preset, onChange: (e) => onPatch(feedbackDatePatch(e.target.value)) }, /* @__PURE__ */ React.createElement("option", { value: "all" }, value2 === "mobile_app" ? "\u5168\u90E8\u540C\u6B65\u65F6\u95F4" : "\u5168\u90E8\u65F6\u95F4"), /* @__PURE__ */ React.createElement("option", { value: "today" }, "\u4ECA\u5929"), /* @__PURE__ */ React.createElement("option", { value: "7d" }, "\u8FD17\u5929"), /* @__PURE__ */ React.createElement("option", { value: "14d" }, "\u8FD114\u5929"), /* @__PURE__ */ React.createElement("option", { value: "30d" }, "\u8FD130\u5929"), /* @__PURE__ */ React.createElement("option", { value: "month" }, "\u672C\u6708"), /* @__PURE__ */ React.createElement("option", { value: "90d" }, "\u8FD190\u5929"), /* @__PURE__ */ React.createElement("option", { value: "custom" }, "\u81EA\u5B9A\u4E49"))), filters2.range === "custom" && preset === "custom" && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("input", { "aria-label": "\u5F00\u59CB\u65E5\u671F", type: "date", min: value2 === "mobile_app" ? "2026-11-01" : void 0, value: filters2.date_from || "", onChange: (e) => onPatch({ date_from: e.target.value }) }), /* @__PURE__ */ React.createElement("span", null, "\u81F3"), /* @__PURE__ */ React.createElement("input", { "aria-label": "\u7ED3\u675F\u65E5\u671F", type: "date", min: value2 === "mobile_app" ? "2026-11-01" : void 0, value: filters2.date_to || "", onChange: (e) => onPatch({ date_to: e.target.value }) }))));
     }
     var init_FeedbackSourceTabs = __esm({
       "../../page_design/frontend/src/feedback/FeedbackSourceTabs.tsx"() {
@@ -17521,10 +18385,10 @@ window.__ModuleLoader__.load({
       return results;
     }
     function useManualPendingPreviews(overview, filters2, enabled = true) {
-      const rows = overview.handling?.top_pending || [], base = rows.slice(0, 5).map((row) => manualPendingPreview(row)), scope2 = overview.viewer_scope || "", key = JSON.stringify([enabled, scope2, overview.draft_scope, overview.current_user?.id, filters2, rows.map((row) => [row.id, row.version, row.handling?.version, row.title, row.summary])]), currentKey = (0, import_react20.useRef)(key);
+      const rows = overview.handling?.top_pending || [], base = rows.slice(0, 5).map((row) => manualPendingPreview(row)), scope2 = overview.viewer_scope || "", key = JSON.stringify([enabled, scope2, overview.draft_scope, overview.current_user?.id, filters2, rows.map((row) => [row.id, row.version, row.handling?.version, row.title, row.summary])]), currentKey = (0, import_react23.useRef)(key);
       currentKey.current = key;
-      const [state, setState] = (0, import_react20.useState)({ key: "", rows: [] });
-      (0, import_react20.useEffect)(() => {
+      const [state, setState] = (0, import_react23.useState)({ key: "", rows: [] });
+      (0, import_react23.useEffect)(() => {
         const control = new AbortController();
         let active = true;
         setState({ key, rows: base });
@@ -17544,10 +18408,10 @@ window.__ModuleLoader__.load({
       }, [key]);
       return state.key === key ? state.rows : base;
     }
-    var import_react20;
+    var import_react23;
     var init_manualPendingPreviews = __esm({
       "../../page_design/frontend/src/feedback/manualPendingPreviews.ts"() {
-        import_react20 = require("react");
+        import_react23 = require("react");
         init_feedbackApi();
       }
     });
@@ -17574,7 +18438,7 @@ window.__ModuleLoader__.load({
       return key === "Home" ? 0 : key === "End" ? feedbackDistributionTabs.length - 1 : key === "ArrowRight" ? (index + 1) % feedbackDistributionTabs.length : key === "ArrowLeft" ? (index + feedbackDistributionTabs.length - 1) % feedbackDistributionTabs.length : index;
     }
     function FeedbackDistributionCard({ overview, manualOnly = false, loading = false, activeFilters = {}, onFilter }) {
-      const [tab, setTab] = (0, import_react21.useState)("models"), id = (0, import_react21.useId)(), buttons = (0, import_react21.useRef)([]);
+      const [tab, setTab] = (0, import_react24.useState)("models"), id = (0, import_react24.useId)(), buttons = (0, import_react24.useRef)([]);
       const uidRows = overview.top_uids?.filter((row) => !manualOnly || row.namespace === "manual_uid");
       const groups = { models: overview.products, uids: uidRows, modules: overview.modules, firmwares: overview.firmwares }, rows = groups[tab], groupCount = rows?.length;
       const choose = (index, focus = false) => {
@@ -17583,14 +18447,14 @@ window.__ModuleLoader__.load({
       };
       const filterKey = tab === "models" ? "product" : tab === "modules" ? "module" : "firmware_version";
       const barRows = tab === "models" ? overview.products.map((row) => ({ label: row.product, count: row.count })) : tab === "modules" ? overview.modules?.map((row) => ({ label: row.module, count: row.count })) : overview.firmwares?.map((row) => ({ label: row.firmware_version, count: row.count }));
-      return /* @__PURE__ */ React.createElement("article", { className: "fb-card fb-distribution-card" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h2", null, "\u53CD\u9988\u5206\u5E03"), /* @__PURE__ */ React.createElement("span", { className: "fb-distribution-status", role: "status" }, loading ? "\u66F4\u65B0\u4E2D\u2026" : groupCount === void 0 ? "\u5C1A\u672A\u63A5\u5165" : groupCount + " \u7EC4")), /* @__PURE__ */ React.createElement("div", { className: "fb-distribution-tabs", role: "tablist", "aria-label": "\u53CD\u9988\u5206\u5E03\u7EF4\u5EA6" }, feedbackDistributionTabs.map(([value2, label], index) => /* @__PURE__ */ React.createElement("button", { type: "button", key: value2, ref: (node) => {
+      return /* @__PURE__ */ React.createElement("article", { className: "fb-card fb-distribution-card" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h2", null, "\u53CD\u9988\u5206\u5E03"), /* @__PURE__ */ React.createElement("span", { className: "fb-distribution-status", role: "status" }, loading ? "\u66F4\u65B0\u4E2D\u2026" : groupCount === void 0 ? "\u5C1A\u672A\u63A5\u5165" : groupCount + " \u7EC4")), /* @__PURE__ */ React.createElement("div", { className: "fb-distribution-tabs", role: "tablist", "aria-label": "\u53CD\u9988\u5206\u5E03\u7EF4\u5EA6" }, feedbackDistributionTabs.map(([value2, label2], index) => /* @__PURE__ */ React.createElement("button", { type: "button", key: value2, ref: (node) => {
         buttons.current[index] = node;
-      }, role: "tab", "aria-label": label + (groups[value2] ? "\uFF0C" + groups[value2].length + "\u7EC4" : "\uFF0C\u7EDF\u8BA1\u672A\u63A5\u5165"), id: id + "-tab-" + value2, "aria-selected": tab === value2, "aria-controls": id + "-panel", tabIndex: tab === value2 ? 0 : -1, onClick: () => choose(index), onKeyDown: (event) => {
+      }, role: "tab", "aria-label": label2 + (groups[value2] ? "\uFF0C" + groups[value2].length + "\u7EC4" : "\uFF0C\u7EDF\u8BA1\u672A\u63A5\u5165"), id: id + "-tab-" + value2, "aria-selected": tab === value2, "aria-controls": id + "-panel", tabIndex: tab === value2 ? 0 : -1, onClick: () => choose(index), onKeyDown: (event) => {
         if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
           event.preventDefault();
           choose(distributionTabIndex(event.key, index), true);
         }
-      } }, /* @__PURE__ */ React.createElement("span", null, label), /* @__PURE__ */ React.createElement("b", { "aria-hidden": "true" }, groups[value2]?.length ?? "\u2014")))), /* @__PURE__ */ React.createElement("div", { className: "fb-chart-scroll fb-distribution-panel", id: id + "-panel", role: "tabpanel", "aria-labelledby": id + "-tab-" + tab, "aria-busy": loading, tabIndex: 0 }, rows === void 0 ? /* @__PURE__ */ React.createElement(DistributionEmpty, { loading, text: "\u5F53\u524D\u670D\u52A1\u5C1A\u672A\u63D0\u4F9B\u6B64\u9879\u7EDF\u8BA1" }) : !rows.length ? /* @__PURE__ */ React.createElement(DistributionEmpty, { loading, text: "\u5F53\u524D\u7B5B\u9009\u4E0B\u6682\u65E0\u8BB0\u5F55" }) : tab === "uids" ? /* @__PURE__ */ React.createElement("ol", { className: "fb-uid-ranking", "aria-label": "\u9AD8\u9891 UID \u6392\u884C" }, uidRows?.map((row, index) => /* @__PURE__ */ React.createElement("li", { className: "fb-uid-row", key: row.namespace + ":" + row.uid }, /* @__PURE__ */ React.createElement("span", { className: "fb-uid-rank", "aria-label": "\u7B2C" + (index + 1) + "\u540D" }, index + 1), /* @__PURE__ */ React.createElement("span", { className: "fb-uid-identity" }, /* @__PURE__ */ React.createElement("span", { className: "fb-uid-value", title: row.uid }, row.uid), !manualOnly && /* @__PURE__ */ React.createElement("small", null, row.namespace === "manual_uid" ? "\u624B\u52A8 UID" : "App \u7528\u6237")), /* @__PURE__ */ React.createElement("b", { className: "fb-distribution-count" }, row.count, /* @__PURE__ */ React.createElement("small", null, "\u6761"))))) : /* @__PURE__ */ React.createElement("div", { className: "fb-distribution-bars" }, barRows?.map((row, index) => {
+      } }, /* @__PURE__ */ React.createElement("span", null, label2), /* @__PURE__ */ React.createElement("b", { "aria-hidden": "true" }, groups[value2]?.length ?? "\u2014")))), /* @__PURE__ */ React.createElement("div", { className: "fb-chart-scroll fb-distribution-panel", id: id + "-panel", role: "tabpanel", "aria-labelledby": id + "-tab-" + tab, "aria-busy": loading, tabIndex: 0 }, rows === void 0 ? /* @__PURE__ */ React.createElement(DistributionEmpty, { loading, text: "\u5F53\u524D\u670D\u52A1\u5C1A\u672A\u63D0\u4F9B\u6B64\u9879\u7EDF\u8BA1" }) : !rows.length ? /* @__PURE__ */ React.createElement(DistributionEmpty, { loading, text: "\u5F53\u524D\u7B5B\u9009\u4E0B\u6682\u65E0\u8BB0\u5F55" }) : tab === "uids" ? /* @__PURE__ */ React.createElement("ol", { className: "fb-uid-ranking", "aria-label": "\u9AD8\u9891 UID \u6392\u884C" }, uidRows?.map((row, index) => /* @__PURE__ */ React.createElement("li", { className: "fb-uid-row", key: row.namespace + ":" + row.uid }, /* @__PURE__ */ React.createElement("span", { className: "fb-uid-rank", "aria-label": "\u7B2C" + (index + 1) + "\u540D" }, index + 1), /* @__PURE__ */ React.createElement("span", { className: "fb-uid-identity" }, /* @__PURE__ */ React.createElement("span", { className: "fb-uid-value", title: row.uid }, row.uid), !manualOnly && /* @__PURE__ */ React.createElement("small", null, row.namespace === "manual_uid" ? "\u624B\u52A8 UID" : "App \u7528\u6237")), /* @__PURE__ */ React.createElement("b", { className: "fb-distribution-count" }, row.count, /* @__PURE__ */ React.createElement("small", null, "\u6761"))))) : /* @__PURE__ */ React.createElement("div", { className: "fb-distribution-bars" }, barRows?.map((row, index) => {
         const active = Boolean(row.label) && activeFilters[filterKey] === row.label;
         return /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-distribution-bar", key: row.label + ":" + index, disabled: !row.label, "aria-current": active ? "true" : void 0, "aria-label": (row.label || "\u672A\u586B\u5199") + "\uFF0C" + row.count + "\u6761" + (active ? "\uFF0C\u5F53\u524D\u7B5B\u9009" : ""), title: row.label ? "\u67E5\u770B " + row.label + " \u7684\u53CD\u9988" : "\u672A\u586B\u5199\u503C\u6682\u4E0D\u652F\u6301\u7B5B\u9009", onClick: () => row.label && onFilter({ [filterKey]: row.label }) }, /* @__PURE__ */ React.createElement("span", { className: "fb-distribution-label", title: row.label }, row.label || "\u672A\u586B\u5199"), /* @__PURE__ */ React.createElement("span", { className: "fb-distribution-track", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("i", { style: { width: Math.max(0, Math.min(100, overview.counts.total ? row.count / overview.counts.total * 100 : 0)) + "%" } })), /* @__PURE__ */ React.createElement("b", { className: "fb-distribution-count" }, row.count, /* @__PURE__ */ React.createElement("small", null, "\u6761")));
       }), tab === "modules" && Boolean(overview.module_other_count) && /* @__PURE__ */ React.createElement("p", { className: "fb-distribution-footnote" }, "\u663E\u793A\u524D20\u9879\uFF0C\u5176\u4F59 ", overview.module_other_count, " \u6761"))));
@@ -17598,28 +18462,28 @@ window.__ModuleLoader__.load({
     function DistributionEmpty({ loading, text }) {
       return /* @__PURE__ */ React.createElement("div", { className: "fb-distribution-empty", role: "status" }, /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true" }, "\u2014"), /* @__PURE__ */ React.createElement("p", null, loading ? "\u6B63\u5728\u52A0\u8F7D\u5206\u5E03\u2026" : text));
     }
-    var import_react21, feedbackDistributionTabs;
+    var import_react24, feedbackDistributionTabs;
     var init_FeedbackDistributionCard = __esm({
       "../../page_design/frontend/src/feedback/FeedbackDistributionCard.tsx"() {
-        import_react21 = require("react");
+        import_react24 = require("react");
         feedbackDistributionTabs = [["models", "\u578B\u53F7"], ["uids", "\u9AD8\u9891 UID"], ["modules", "\u6A21\u5757"], ["firmwares", "\u56FA\u4EF6"]];
       }
     });
 
     // ../../page_design/frontend/src/feedback/FeedbackSyncStatus.tsx
-    function stamp(value2) {
+    function stamp2(value2) {
       return typeof value2 === "number" && Number.isFinite(value2) ? new Date(value2 * 1e3).toLocaleString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false }) : "\u6682\u65E0";
     }
     function syncFailureLabel(code) {
       return { source_session_expired: "\u6570\u636E\u5E93\u4F1A\u8BDD\u5DF2\u8FC7\u671F\uFF0C\u8BF7\u91CD\u65B0\u767B\u5F55\u540E\u91CD\u8BD5\u3002", source_forbidden: "\u5F53\u524D\u8D26\u53F7\u6CA1\u6709\u8BFB\u53D6\u6570\u636E\u5E93\u53CD\u9988\u7684\u6743\u9650\u3002", source_query_rejected: "\u6570\u636E\u5E93\u62D2\u7EDD\u4E86\u53CD\u9988\u67E5\u8BE2\uFF0C\u8BF7\u68C0\u67E5\u67E5\u8BE2\u6743\u9650\u3002", source_unavailable: "\u6570\u636E\u5E93\u670D\u52A1\u6682\u4E0D\u53EF\u7528\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002", source_read_failed: "\u6682\u65F6\u65E0\u6CD5\u8FDE\u63A5\u6570\u636E\u5E93\uFF0C\u5DF2\u4FDD\u7559\u4E0A\u6B21\u540C\u6B65\u7684\u6570\u636E\u3002" }[code || ""] || "\u540C\u6B65\u672A\u5B8C\u6210\uFF0C\u5DF2\u4FDD\u7559\u4E0A\u6B21\u6570\u636E\u3002";
     }
     function FeedbackSyncStatus({ sync, loading = false, canManage = false, local = false, onUpdated }) {
-      const [current2, setCurrent] = (0, import_react22.useState)(sync), [busy, setBusy] = (0, import_react22.useState)(false), [error, setError] = (0, import_react22.useState)(""), [uncertain, setUncertain] = (0, import_react22.useState)(false);
-      const control = (0, import_react22.useRef)(), alive = (0, import_react22.useRef)(true), epoch = (0, import_react22.useRef)(0), submitting = (0, import_react22.useRef)(false);
-      (0, import_react22.useEffect)(() => {
+      const [current2, setCurrent] = (0, import_react25.useState)(sync), [busy, setBusy] = (0, import_react25.useState)(false), [error, setError] = (0, import_react25.useState)(""), [uncertain, setUncertain] = (0, import_react25.useState)(false);
+      const control = (0, import_react25.useRef)(), alive = (0, import_react25.useRef)(true), epoch = (0, import_react25.useRef)(0), submitting = (0, import_react25.useRef)(false);
+      (0, import_react25.useEffect)(() => {
         setCurrent(sync);
       }, [sync]);
-      (0, import_react22.useEffect)(() => {
+      (0, import_react25.useEffect)(() => {
         alive.current = true;
         return () => {
           alive.current = false;
@@ -17628,7 +18492,7 @@ window.__ModuleLoader__.load({
         };
       }, []);
       const supported = current2?.supported === true, allowed = supported && sync?.supported === true && sync.can_sync === true && current2?.can_sync === true;
-      (0, import_react22.useEffect)(() => {
+      (0, import_react25.useEffect)(() => {
         if (!allowed || current2?.state !== "running") return;
         const controller = new AbortController();
         let pending = false;
@@ -17688,7 +18552,7 @@ window.__ModuleLoader__.load({
           if (alive.current && intent === epoch.current) setBusy(false);
         }
       }
-      return /* @__PURE__ */ React.createElement("section", { className: "fb-app-sync fb-sync-compact" + (current2?.state === "failed" ? " is-failed" : ""), "aria-label": "App \u540C\u6B65\u7BA1\u7406" }, /* @__PURE__ */ React.createElement("div", { className: "fb-sync-line" }, /* @__PURE__ */ React.createElement("strong", null, local && !supported ? "\u672C\u5730\u6D4B\u8BD5 \xB7 App \u540C\u6B65\u672A\u542F\u7528" : loading ? "\u8BFB\u53D6\u540C\u6B65\u72B6\u6001\u2026" : current2 ? stateLabels[current2.state] || "\u540C\u6B65\u72B6\u6001\u6682\u4E0D\u53EF\u7528" : "App \u540C\u6B65\u72B6\u6001\u6682\u4E0D\u53EF\u7528"), supported && /* @__PURE__ */ React.createElement("span", null, "\u4E0A\u6B21\u6210\u529F ", stamp(current2?.last_success_at), current2?.backfill_pending ? " \xB7 \u5386\u53F2\u6570\u636E\u56DE\u586B\u4E2D" : ""), allowed && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: busy || current2?.state === "running", onClick: () => void run() }, busy || current2?.state === "running" ? "\u540C\u6B65\u4E2D\u2026" : uncertain ? "\u91CD\u65B0\u8BFB\u53D6\u72B6\u6001" : error || current2?.state === "failed" ? "\u91CD\u8BD5\u540C\u6B65" : "\u7ACB\u5373\u540C\u6B65")), local && supported && /* @__PURE__ */ React.createElement("details", null, /* @__PURE__ */ React.createElement("summary", null, "\u540C\u6B65\u8BF4\u660E"), /* @__PURE__ */ React.createElement("p", { className: "fb-sync-message" }, "\u6D4B\u8BD5\u7248\u6253\u5F00\u5E76\u767B\u5F55\u671F\u95F4\u7EA6\u6BCF15\u5206\u949F\u540C\u6B65\u6570\u636E\u5E93\u53CD\u9988\uFF0C\u5E76\u81EA\u52A8\u8C03\u7528\u7EDF\u4E00 AI \u6574\u7406\u65B0\u589E\u53CD\u9988\uFF1B\u5173\u95ED\u540E\u6682\u505C\u3002\u5931\u8D25\u9879\u4FDD\u7559\uFF0C\u652F\u6301\u624B\u52A8\u91CD\u8BD5\u3002")), error && /* @__PURE__ */ React.createElement("p", { className: "fb-error", role: "alert" }, error), current2?.state === "failed" && !error && /* @__PURE__ */ React.createElement("p", { className: "fb-sync-message" }, syncFailureLabel(current2.error_code)));
+      return /* @__PURE__ */ React.createElement("section", { className: "fb-app-sync fb-sync-compact" + (current2?.state === "failed" ? " is-failed" : ""), "aria-label": "App \u540C\u6B65\u7BA1\u7406" }, /* @__PURE__ */ React.createElement("div", { className: "fb-sync-line" }, /* @__PURE__ */ React.createElement("strong", null, local && !supported ? "\u672C\u5730\u6D4B\u8BD5 \xB7 App \u540C\u6B65\u672A\u542F\u7528" : loading ? "\u8BFB\u53D6\u540C\u6B65\u72B6\u6001\u2026" : current2 ? stateLabels[current2.state] || "\u540C\u6B65\u72B6\u6001\u6682\u4E0D\u53EF\u7528" : "App \u540C\u6B65\u72B6\u6001\u6682\u4E0D\u53EF\u7528"), supported && /* @__PURE__ */ React.createElement("span", null, "\u4E0A\u6B21\u6210\u529F ", stamp2(current2?.last_success_at), current2?.backfill_pending ? " \xB7 \u5386\u53F2\u6570\u636E\u56DE\u586B\u4E2D" : ""), allowed && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: busy || current2?.state === "running", onClick: () => void run() }, busy || current2?.state === "running" ? "\u540C\u6B65\u4E2D\u2026" : uncertain ? "\u91CD\u65B0\u8BFB\u53D6\u72B6\u6001" : error || current2?.state === "failed" ? "\u91CD\u8BD5\u540C\u6B65" : "\u7ACB\u5373\u540C\u6B65")), local && supported && /* @__PURE__ */ React.createElement("details", null, /* @__PURE__ */ React.createElement("summary", null, "\u540C\u6B65\u8BF4\u660E"), /* @__PURE__ */ React.createElement("p", { className: "fb-sync-message" }, "\u6D4B\u8BD5\u7248\u6253\u5F00\u5E76\u767B\u5F55\u671F\u95F4\u7EA6\u6BCF15\u5206\u949F\u540C\u6B65\u6570\u636E\u5E93\u53CD\u9988\uFF0C\u5E76\u81EA\u52A8\u8C03\u7528\u7EDF\u4E00 AI \u6574\u7406\u65B0\u589E\u53CD\u9988\uFF1B\u5173\u95ED\u540E\u6682\u505C\u3002\u5931\u8D25\u9879\u4FDD\u7559\uFF0C\u652F\u6301\u624B\u52A8\u91CD\u8BD5\u3002")), error && /* @__PURE__ */ React.createElement("p", { className: "fb-error", role: "alert" }, error), current2?.state === "failed" && !error && /* @__PURE__ */ React.createElement("p", { className: "fb-sync-message" }, syncFailureLabel(current2.error_code)));
     }
     function sourceGroupCounts(sources) {
       if (!Array.isArray(sources)) return [{ source_group: "mobile_app", count: void 0 }, { source_group: "manual", count: void 0 }];
@@ -17700,10 +18564,10 @@ window.__ModuleLoader__.load({
     function FeedbackSourceDistribution({ overview, onFilter }) {
       return /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-source-overview" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h2", null, "\u53CD\u9988\u6765\u6E90"), /* @__PURE__ */ React.createElement("small", null, "\u5F53\u524D\u7B5B\u9009\u8303\u56F4\u7684 Somnus \u8BB0\u5F55")), /* @__PURE__ */ React.createElement("div", { className: "fb-source-cards" }, sourceGroupCounts(overview.sources).map((row) => /* @__PURE__ */ React.createElement("button", { key: row.source_group, disabled: row.count === void 0, onClick: () => onFilter(row.source_group) }, /* @__PURE__ */ React.createElement("span", null, sourceGroupLabels[row.source_group]), /* @__PURE__ */ React.createElement("strong", null, row.count ?? "\u2014")))), /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "App\u53CD\u9988\u6765\u81EA\u670D\u52A1\u5668\u81EA\u52A8\u540C\u6B65\uFF1B\u4EBA\u5DE5\u53CD\u9988\u5305\u62EC\u539F\u6709\u6587\u672C / \u804A\u5929\u5BFC\u5165\u3002\u6570\u91CF\u6309\u5DF2\u8FDB\u5165 Somnus \u7684\u8BB0\u5F55\u8BA1\u6570\uFF0C\u4E0D\u80FD\u4EC5\u51ED 0 \u6761\u5224\u65AD\u540C\u6B65\u6210\u529F\u3002"));
     }
-    var import_react22, stateLabels;
+    var import_react25, stateLabels;
     var init_FeedbackSyncStatus = __esm({
       "../../page_design/frontend/src/feedback/FeedbackSyncStatus.tsx"() {
-        import_react22 = require("react");
+        import_react25 = require("react");
         init_feedbackApi();
         stateLabels = { not_configured: "App \u6765\u6E90\u672A\u914D\u7F6E", never_synced: "\u7B49\u5F85\u9996\u6B21\u540C\u6B65", running: "App \u53CD\u9988\u540C\u6B65\u4E2D", success: "App \u53CD\u9988\u5DF2\u540C\u6B65", failed: "App \u53CD\u9988\u540C\u6B65\u672A\u5B8C\u6210" };
       }
@@ -17712,7 +18576,7 @@ window.__ModuleLoader__.load({
     // ../../page_design/frontend/src/feedback/FeedbackTrackerDashboard.tsx
     function FeedbackTrackerDashboard({ overview, onFilter, onTrend, onIssue, dateBasis = "created", manualOnly = false, dateFrom, dateTo, initialChartsOpen = true, loading = false, activeFilters = {} }) {
       const pendingPreviews = useManualPendingPreviews(overview, activeFilters, !loading);
-      const [chartsOpen, setChartsOpen] = (0, import_react23.useState)(initialChartsOpen);
+      const [chartsOpen, setChartsOpen] = (0, import_react26.useState)(initialChartsOpen);
       const c = overview.counts, w = overview.workflow, types = overview.issue_types;
       const trend = overview.recent14_trend, max = Math.max(1, ...(trend || []).map((row) => row.count));
       const h = overview.workflow_version === 1 && overview.handling_supported ? overview.handling : void 0;
@@ -17731,8 +18595,9 @@ window.__ModuleLoader__.load({
         return colors[i % colors.length] + " " + start + "% " + cursor + "%";
       });
       if (cursor < 100) segments?.push("#edf0f4 " + cursor + "% 100%");
+      const originalReporters = Array.isArray(overview.legacy_reporters), reporterTitle = originalReporters ? "\u539F\u53CD\u9988\u4EBA" : "\u63D0\u4EA4\u8D26\u53F7";
       const reporters = overview.legacy_reporters || overview.reporters?.map((row) => ({ reporter_label: row.reporter.display_name || row.reporter.username, count: row.count, counts: row.counts, id: row.reporter.id }));
-      return /* @__PURE__ */ React.createElement("section", { className: "fb-workbench-overview", "aria-label": "\u53CD\u9988\u770B\u677F" }, /* @__PURE__ */ React.createElement("section", { className: "fb-stat-grid" }, stats.map((stat) => /* @__PURE__ */ React.createElement("button", { className: "fb-stat", key: stat.label, title: stat.hint, disabled: !stat.patch || stat.value === void 0 || stat.value === "\u2014" || stat.value === 0, onClick: () => stat.patch && onFilter(stat.patch) }, /* @__PURE__ */ React.createElement("span", null, stat.label), /* @__PURE__ */ React.createElement("strong", null, stat.value ?? "\u2014"), h && stat.label === "\u8DDF\u8FDB\u4E2D" && /* @__PURE__ */ React.createElement("small", null, "\u5F53\u524D\u5360\u6BD4 ", handlingRate(h.ratios.in_progress)), h && stat.label === "\u5DF2\u89E3\u51B3" && /* @__PURE__ */ React.createElement("small", null, "\u89E3\u51B3\u7387 ", handlingRate(h.ratios.resolved))))), /* @__PURE__ */ React.createElement("div", { className: "fb-chart-toolbar" }, /* @__PURE__ */ React.createElement("span", null, dateBasis === "feedback" ? "\u6309\u539F\u53CD\u9988\u65E5\u671F" : "\u6309\u7EB3\u5165\u65E5\u671F", "\u7EDF\u8BA1"), /* @__PURE__ */ React.createElement("button", { className: "fb-link", "aria-expanded": chartsOpen, onClick: () => setChartsOpen((value2) => !value2) }, chartsOpen ? "\u6536\u8D77\u56FE\u8868" : "\u5C55\u5F00\u56FE\u8868")), !manualOnly && /* @__PURE__ */ React.createElement(FeedbackSourceDistribution, { overview, onFilter: (source_group) => onFilter({ source_group, source: "" }) }), chartsOpen && /* @__PURE__ */ React.createElement("section", { className: "fb-analysis-grid fb-overview-chart-pair" }, /* @__PURE__ */ React.createElement("article", { className: "fb-card fb-type-card" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h2", null, "\u95EE\u9898\u7C7B\u578B\u5206\u5E03"), /* @__PURE__ */ React.createElement("small", { title: "\u6700\u591A\u663E\u793A20\u9879\uFF0C\u5176\u4F59\u4E0E\u672A\u5206\u7C7B\u4E0D\u63A8\u65AD" }, "\u6570\u91CF / \u5360\u6BD4")), /* @__PURE__ */ React.createElement("div", { className: "fb-chart-scroll" }, types ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "fb-donut", style: { background: c.total ? "conic-gradient(" + segments?.join(",") + ")" : "#edf0f4" } }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("strong", null, c.total), /* @__PURE__ */ React.createElement("small", null, "\u603B\u53CD\u9988"))), /* @__PURE__ */ React.createElement("div", { className: "fb-legend" }, types.map((row, i) => /* @__PURE__ */ React.createElement("button", { key: row.issue_type, disabled: !row.issue_type, onClick: () => onFilter({ issue_type: row.issue_type }) }, /* @__PURE__ */ React.createElement("i", { style: { background: colors[i % colors.length] } }), /* @__PURE__ */ React.createElement("span", null, row.issue_type || "\u672A\u5206\u7C7B"), /* @__PURE__ */ React.createElement("b", null, row.count), /* @__PURE__ */ React.createElement("em", null, c.total ? (row.count / c.total * 100).toFixed(1) : "0", "%")))), c.total > (types || []).reduce((sum, row) => sum + row.count, 0) && /* @__PURE__ */ React.createElement("small", { className: "fb-muted" }, "\u672A\u586B\u5199\u6216\u672A\u5C55\u793A\u7C7B\u578B ", c.total - (types || []).reduce((sum, row) => sum + row.count, 0), " \u6761\uFF08", ((c.total - (types || []).reduce((sum, row) => sum + row.count, 0)) / c.total * 100).toFixed(1), "%\uFF09"), !types.length && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u5F53\u524D\u7B5B\u9009\u65E0\u7C7B\u578B\u8BB0\u5F55")) : /* @__PURE__ */ React.createElement(Unavailable, { text: "\u7EDF\u8BA1\u5C1A\u672A\u63A5\u5165" }))), /* @__PURE__ */ React.createElement("article", { className: "fb-card" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h2", null, "\u53CD\u9988\u8D8B\u52BF"), /* @__PURE__ */ React.createElement("small", { title: "\u72EC\u7ACB\u8FD114\u5929\uFF0C\u4FDD\u7559\u5176\u4ED6\u7B5B\u9009\uFF0C\u4E0D\u53D7\u6240\u9009\u65E5\u671F\u8303\u56F4\u9650\u5236" }, "\u8FD114\u5929")), /* @__PURE__ */ React.createElement("div", { className: "fb-chart-scroll" }, trend ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "fb-trend" }, trend.map((row) => /* @__PURE__ */ React.createElement("button", { key: row.date, title: row.date + " \xB7 " + row.count + " \u6761", onClick: () => onTrend(row.date) }, /* @__PURE__ */ React.createElement("b", null, row.count), /* @__PURE__ */ React.createElement("i", { style: { height: Math.max(row.count ? 3 : 0, row.count / max * 115) + "px" } }), /* @__PURE__ */ React.createElement("small", null, row.date.slice(5))))), !trend.length && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u5F53\u524D\u65E5\u671F\u8303\u56F4\u5185\u6682\u65E0\u53CD\u9988")) : /* @__PURE__ */ React.createElement(Unavailable, { text: "14\u5929\u8D8B\u52BF\u5C1A\u672A\u63A5\u5165" })))), /* @__PURE__ */ React.createElement(AppHandlingOverview, { overview, handlingStatus: activeFilters.handling_status, backlog: activeFilters.backlog, onFilter: (patch) => onFilter({ ...patch, ..."handling_status" in patch ? { status: "", status_group: "" } : {} }), onIssue, coverageNote: "\u4EBA\u5DE5\u53CD\u9988\u7684\u5904\u7406\u8BB0\u5F55\u4ECE\u5DE5\u4F5C\u6D41\u5347\u7EA7\u540E\u5F00\u59CB\u7EDF\u8BA1\u3002", pendingRows: pendingPreviews }), chartsOpen && /* @__PURE__ */ React.createElement("section", { className: "fb-analysis-grid fb-overview-chart-pair", "aria-label": "\u53CD\u9988\u6765\u6E90\u5206\u6790" }, /* @__PURE__ */ React.createElement("article", { className: "fb-card" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h2", null, "\u53CD\u9988\u4EBA")), /* @__PURE__ */ React.createElement("div", { className: "fb-chart-scroll" }, /* @__PURE__ */ React.createElement("div", { className: "fb-chart-content fb-horizontal-bars" }, reporters ? /* @__PURE__ */ React.createElement(React.Fragment, null, reporters.slice(0, 8).map((row, i) => /* @__PURE__ */ React.createElement(Bar, { key: row.reporter_label + ":" + i, label: row.reporter_label, count: row.count, total: c.total, color: colors[i % colors.length], onClick: () => onFilter(overview.legacy_reporters ? { reporter_label: row.reporter_label } : { reporter_id: row.id }) })), !reporters.length && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u5F53\u524D\u7B5B\u9009\u6682\u65E0\u53CD\u9988\u4EBA\u8BB0\u5F55")) : /* @__PURE__ */ React.createElement(Unavailable, { text: "\u53CD\u9988\u4EBA\u7EDF\u8BA1\u5C1A\u672A\u63A5\u5165" }))), !h && /* @__PURE__ */ React.createElement("div", { className: "fb-status-chips" }, statusOptions(Boolean(overview.structured_feedback_supported)).map(([status, label]) => /* @__PURE__ */ React.createElement("button", { className: "fb-status-chip " + status, key: status, onClick: () => onFilter({ status, status_group: "" }) }, label, " ", /* @__PURE__ */ React.createElement("b", null, c[status] ?? "\u2014"))))), /* @__PURE__ */ React.createElement(FeedbackDistributionCard, { overview, manualOnly, loading, activeFilters, onFilter })), /* @__PURE__ */ React.createElement("details", { className: "fb-metric-details" }, /* @__PURE__ */ React.createElement("summary", null, "\u7EDF\u8BA1\u53E3\u5F84"), /* @__PURE__ */ React.createElement("p", null, "\u5DF2\u89E3\u51B3 ", c.resolved, " \u6761 \xB7 \u5DF2\u5173\u95ED ", c.closed ?? "\u2014", " \u6761 \xB7 \u6682\u4E0D\u5904\u7406 ", c.deferred ?? "\u2014", " \u6761\uFF1B\u5173\u95ED\u4E0E\u89E3\u51B3\u5206\u5F00\uFF1B\u95F4\u9694\u4ECE\u539F\u53CD\u9988\u65E5\u671F\u96F6\u70B9\u8BA1\u7B97\uFF0C\u4E0D\u4EE3\u8868\u7CBE\u786E\u53D7\u7406\u65F6\u957F\u3002\u53CD\u9988\u65E5\u81F3\u89E3\u51B3\u95F4\u9694 ", w?.average_resolution_days == null ? "\u2014\uFF08\u6682\u65E0\u53EF\u9760\u5DF2\u89E3\u51B3\u6837\u672C\uFF09" : w.average_resolution_days + " \u5929\uFF08" + w.resolution_sample_count + " \u4E2A\u6837\u672C\uFF09", "\u3002"), /* @__PURE__ */ React.createElement("p", null, "\u603B\u91CF\u3001\u5904\u7406\u6BD4\u4F8B\u548C\u8FD17\u5929\u65B0\u589E\u6309\u5F53\u524D\u5171\u540C\u7B5B\u9009\u7EDF\u8BA1\uFF1B\u8FD17\u5929\u53D6\u6240\u9009\u65E5\u671F\u8303\u56F4\u4E0E\u6700\u8FD17\u5929\u7684\u4EA4\u96C6\u3002\u8FD114\u5929\u8D8B\u52BF\u72EC\u7ACB\u4F7F\u7528\u6700\u8FD114\u5929\uFF0C\u4FDD\u7559\u5176\u4ED6\u5171\u540C\u7B5B\u9009\u3002\u95EE\u9898\u7C7B\u578B\u524D20\u9879\uFF1B\u672A\u77E5\u503C\u4E0D\u63A8\u65AD\u3002\u539F\u53CD\u9988\u65E5\u671F\u672A\u77E5\u7684\u8BB0\u5F55\u4E0D\u81EA\u52A8\u8865\u6210\u5F55\u5165\u65E5\u3002")));
+      return /* @__PURE__ */ React.createElement("section", { className: "fb-workbench-overview", "aria-label": "\u53CD\u9988\u770B\u677F" }, /* @__PURE__ */ React.createElement("section", { className: "fb-stat-grid" }, stats.map((stat) => /* @__PURE__ */ React.createElement("button", { className: "fb-stat", key: stat.label, title: stat.hint, disabled: !stat.patch || stat.value === void 0 || stat.value === "\u2014" || stat.value === 0, onClick: () => stat.patch && onFilter(stat.patch) }, /* @__PURE__ */ React.createElement("span", null, stat.label), /* @__PURE__ */ React.createElement("strong", null, stat.value ?? "\u2014"), h && stat.label === "\u8DDF\u8FDB\u4E2D" && /* @__PURE__ */ React.createElement("small", null, "\u5F53\u524D\u5360\u6BD4 ", handlingRate(h.ratios.in_progress)), h && stat.label === "\u5DF2\u89E3\u51B3" && /* @__PURE__ */ React.createElement("small", null, "\u89E3\u51B3\u7387 ", handlingRate(h.ratios.resolved))))), /* @__PURE__ */ React.createElement("div", { className: "fb-chart-toolbar" }, /* @__PURE__ */ React.createElement("span", null, dateBasis === "feedback" ? "\u6309\u539F\u53CD\u9988\u65E5\u671F" : "\u6309\u7EB3\u5165\u65E5\u671F", "\u7EDF\u8BA1"), /* @__PURE__ */ React.createElement("button", { className: "fb-link", "aria-expanded": chartsOpen, onClick: () => setChartsOpen((value2) => !value2) }, chartsOpen ? "\u6536\u8D77\u56FE\u8868" : "\u5C55\u5F00\u56FE\u8868")), !manualOnly && /* @__PURE__ */ React.createElement(FeedbackSourceDistribution, { overview, onFilter: (source_group) => onFilter({ source_group, source: "" }) }), chartsOpen && /* @__PURE__ */ React.createElement("section", { className: "fb-analysis-grid fb-overview-chart-pair" }, /* @__PURE__ */ React.createElement("article", { className: "fb-card fb-type-card" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h2", null, "\u95EE\u9898\u7C7B\u578B\u5206\u5E03"), /* @__PURE__ */ React.createElement("small", { title: "\u6700\u591A\u663E\u793A20\u9879\uFF0C\u5176\u4F59\u4E0E\u672A\u5206\u7C7B\u4E0D\u63A8\u65AD" }, "\u6570\u91CF / \u5360\u6BD4")), /* @__PURE__ */ React.createElement("div", { className: "fb-chart-scroll" }, types ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "fb-donut", style: { background: c.total ? "conic-gradient(" + segments?.join(",") + ")" : "#edf0f4" } }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("strong", null, c.total), /* @__PURE__ */ React.createElement("small", null, "\u603B\u53CD\u9988"))), /* @__PURE__ */ React.createElement("div", { className: "fb-legend" }, types.map((row, i) => /* @__PURE__ */ React.createElement("button", { key: row.issue_type, disabled: !row.issue_type, onClick: () => onFilter({ issue_type: row.issue_type }) }, /* @__PURE__ */ React.createElement("i", { style: { background: colors[i % colors.length] } }), /* @__PURE__ */ React.createElement("span", null, row.issue_type || "\u672A\u5206\u7C7B"), /* @__PURE__ */ React.createElement("b", null, row.count), /* @__PURE__ */ React.createElement("em", null, c.total ? (row.count / c.total * 100).toFixed(1) : "0", "%")))), c.total > (types || []).reduce((sum, row) => sum + row.count, 0) && /* @__PURE__ */ React.createElement("small", { className: "fb-muted" }, "\u672A\u586B\u5199\u6216\u672A\u5C55\u793A\u7C7B\u578B ", c.total - (types || []).reduce((sum, row) => sum + row.count, 0), " \u6761\uFF08", ((c.total - (types || []).reduce((sum, row) => sum + row.count, 0)) / c.total * 100).toFixed(1), "%\uFF09"), !types.length && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u5F53\u524D\u7B5B\u9009\u65E0\u7C7B\u578B\u8BB0\u5F55")) : /* @__PURE__ */ React.createElement(Unavailable, { text: "\u7EDF\u8BA1\u5C1A\u672A\u63A5\u5165" }))), /* @__PURE__ */ React.createElement("article", { className: "fb-card" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h2", null, "\u53CD\u9988\u8D8B\u52BF"), /* @__PURE__ */ React.createElement("small", { title: "\u72EC\u7ACB\u8FD114\u5929\uFF0C\u4FDD\u7559\u5176\u4ED6\u7B5B\u9009\uFF0C\u4E0D\u53D7\u6240\u9009\u65E5\u671F\u8303\u56F4\u9650\u5236" }, "\u8FD114\u5929")), /* @__PURE__ */ React.createElement("div", { className: "fb-chart-scroll" }, trend ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "fb-trend" }, trend.map((row) => /* @__PURE__ */ React.createElement("button", { key: row.date, title: row.date + " \xB7 " + row.count + " \u6761", onClick: () => onTrend(row.date) }, /* @__PURE__ */ React.createElement("b", null, row.count), /* @__PURE__ */ React.createElement("i", { style: { height: Math.max(row.count ? 3 : 0, row.count / max * 115) + "px" } }), /* @__PURE__ */ React.createElement("small", null, row.date.slice(5))))), !trend.length && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u5F53\u524D\u65E5\u671F\u8303\u56F4\u5185\u6682\u65E0\u53CD\u9988")) : /* @__PURE__ */ React.createElement(Unavailable, { text: "14\u5929\u8D8B\u52BF\u5C1A\u672A\u63A5\u5165" })))), /* @__PURE__ */ React.createElement(AppHandlingOverview, { overview, handlingStatus: activeFilters.handling_status, backlog: activeFilters.backlog, onFilter: (patch) => onFilter({ ...patch, ..."handling_status" in patch ? { status: "", status_group: "" } : {} }), onIssue, coverageNote: "\u4EBA\u5DE5\u53CD\u9988\u7684\u5904\u7406\u8BB0\u5F55\u4ECE\u5DE5\u4F5C\u6D41\u5347\u7EA7\u540E\u5F00\u59CB\u7EDF\u8BA1\u3002", pendingRows: pendingPreviews }), chartsOpen && /* @__PURE__ */ React.createElement("section", { className: "fb-analysis-grid fb-overview-chart-pair", "aria-label": "\u53CD\u9988\u6765\u6E90\u5206\u6790" }, /* @__PURE__ */ React.createElement("article", { className: "fb-card" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h2", null, reporterTitle)), /* @__PURE__ */ React.createElement("div", { className: "fb-chart-scroll" }, /* @__PURE__ */ React.createElement("div", { className: "fb-chart-content fb-horizontal-bars" }, reporters ? /* @__PURE__ */ React.createElement(React.Fragment, null, reporters.slice(0, 8).map((row, i) => /* @__PURE__ */ React.createElement(Bar, { key: row.reporter_label + ":" + i, label: row.reporter_label, count: row.count, total: c.total, color: colors[i % colors.length], onClick: () => onFilter(originalReporters ? { reporter_label: row.reporter_label } : { reporter_id: row.id }) })), !reporters.length && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u5F53\u524D\u7B5B\u9009\u6682\u65E0\u5BF9\u5E94\u8BB0\u5F55")) : /* @__PURE__ */ React.createElement(Unavailable, { text: reporterTitle + "\u7EDF\u8BA1\u5C1A\u672A\u63A5\u5165" }))), !h && /* @__PURE__ */ React.createElement("div", { className: "fb-status-chips" }, statusOptions(Boolean(overview.structured_feedback_supported)).map(([status, label2]) => /* @__PURE__ */ React.createElement("button", { className: "fb-status-chip " + status, key: status, onClick: () => onFilter({ status, status_group: "" }) }, label2, " ", /* @__PURE__ */ React.createElement("b", null, c[status] ?? "\u2014"))))), /* @__PURE__ */ React.createElement(FeedbackDistributionCard, { overview, manualOnly, loading, activeFilters, onFilter })), /* @__PURE__ */ React.createElement("details", { className: "fb-metric-details" }, /* @__PURE__ */ React.createElement("summary", null, "\u7EDF\u8BA1\u53E3\u5F84"), /* @__PURE__ */ React.createElement("p", null, "\u5DF2\u89E3\u51B3 ", c.resolved, " \u6761 \xB7 \u5DF2\u5173\u95ED ", c.closed ?? "\u2014", " \u6761 \xB7 \u6682\u4E0D\u5904\u7406 ", c.deferred ?? "\u2014", " \u6761\uFF1B\u5173\u95ED\u4E0E\u89E3\u51B3\u5206\u5F00\uFF1B\u95F4\u9694\u4ECE\u539F\u53CD\u9988\u65E5\u671F\u96F6\u70B9\u8BA1\u7B97\uFF0C\u4E0D\u4EE3\u8868\u7CBE\u786E\u53D7\u7406\u65F6\u957F\u3002\u53CD\u9988\u65E5\u81F3\u89E3\u51B3\u95F4\u9694 ", w?.average_resolution_days == null ? "\u2014\uFF08\u6682\u65E0\u53EF\u9760\u5DF2\u89E3\u51B3\u6837\u672C\uFF09" : w.average_resolution_days + " \u5929\uFF08" + w.resolution_sample_count + " \u4E2A\u6837\u672C\uFF09", "\u3002"), /* @__PURE__ */ React.createElement("p", null, "\u603B\u91CF\u3001\u5904\u7406\u6BD4\u4F8B\u548C\u8FD17\u5929\u65B0\u589E\u6309\u5F53\u524D\u5171\u540C\u7B5B\u9009\u7EDF\u8BA1\uFF1B\u8FD17\u5929\u53D6\u6240\u9009\u65E5\u671F\u8303\u56F4\u4E0E\u6700\u8FD17\u5929\u7684\u4EA4\u96C6\u3002\u8FD114\u5929\u8D8B\u52BF\u72EC\u7ACB\u4F7F\u7528\u6700\u8FD114\u5929\uFF0C\u4FDD\u7559\u5176\u4ED6\u5171\u540C\u7B5B\u9009\u3002\u95EE\u9898\u7C7B\u578B\u524D20\u9879\uFF1B\u672A\u77E5\u503C\u4E0D\u63A8\u65AD\u3002\u539F\u53CD\u9988\u65E5\u671F\u672A\u77E5\u7684\u8BB0\u5F55\u4E0D\u81EA\u52A8\u8865\u6210\u5F55\u5165\u65E5\u3002")));
     }
     function calendarDay(offset = 0) {
       const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date(Date.now() + offset * 864e5));
@@ -17741,20 +18606,20 @@ window.__ModuleLoader__.load({
     function Unavailable({ text }) {
       return /* @__PURE__ */ React.createElement("div", { className: "fb-aggregate-unavailable" }, /* @__PURE__ */ React.createElement("strong", null, "\u2014"), /* @__PURE__ */ React.createElement("p", null, text));
     }
-    function Bar({ label, count: count3, total, color, onClick }) {
-      return /* @__PURE__ */ React.createElement("button", { className: "fb-bar-row", disabled: !onClick, onClick }, /* @__PURE__ */ React.createElement("span", { title: label }, label), /* @__PURE__ */ React.createElement("i", null, /* @__PURE__ */ React.createElement("b", { style: { width: (total ? count3 / total * 100 : 0) + "%", background: color } })), /* @__PURE__ */ React.createElement("strong", null, count3));
+    function Bar({ label: label2, count: count3, total, color, onClick }) {
+      return /* @__PURE__ */ React.createElement("button", { className: "fb-bar-row", disabled: !onClick, onClick }, /* @__PURE__ */ React.createElement("span", { title: label2 }, label2), /* @__PURE__ */ React.createElement("i", null, /* @__PURE__ */ React.createElement("b", { style: { width: (total ? count3 / total * 100 : 0) + "%", background: color } })), /* @__PURE__ */ React.createElement("strong", null, count3));
     }
     function manualRecentWindow(dateFrom, dateTo, today2 = calendarDay()) {
       const from = new Date(Date.parse(today2 + "T00:00:00Z") - 6 * 864e5).toISOString().slice(0, 10), start = dateFrom && dateFrom > from ? dateFrom : from, end = dateTo && dateTo < today2 ? dateTo : today2;
       return { from: start, to: end, empty: start > end };
     }
-    var import_react23, colors;
+    var import_react26, colors;
     var init_FeedbackTrackerDashboard = __esm({
       "../../page_design/frontend/src/feedback/FeedbackTrackerDashboard.tsx"() {
         init_manualPendingPreviews();
         init_AppHandlingOverview();
         init_appHandlingTypes();
-        import_react23 = require("react");
+        import_react26 = require("react");
         init_FeedbackDistributionCard();
         init_feedbackApi();
         init_FeedbackSyncStatus();
@@ -17833,12 +18698,12 @@ window.__ModuleLoader__.load({
     // ../../page_design/frontend/src/feedback/FeedbackAppDashboard.tsx
     function FeedbackAppDashboard({ overview, queue = [], queueLoading = false, queueError = "", dateFrom, dateTo, loading = false, onRetry, onFilter, onIssue }) {
       const a = overview.app_analysis, total = number(overview.counts.total), known = number(a?.known_users), missing = number(a?.missing_userid_count), pending = number(a?.pending_organization), organized = number(a?.organized);
-      const statuses = ["new", "in_progress", "deferred", "resolved", "closed"], counts = a?.status_counts || overview.counts;
+      const statuses2 = ["new", "in_progress", "deferred", "resolved", "closed"], counts = a?.status_counts || overview.counts;
       const active = ["new", "in_progress", "deferred"].every((k) => number(counts[k]) !== null) ? counts.new + counts.in_progress + (counts.deferred || 0) : null;
       const users = known === 0 && missing !== null && missing > 0 ? null : known;
       const trend = overview.trend?.map((r) => ({ date: r.date, count: r.count })) || overview.recent14_trend || [];
       const products = overview.products.filter((r) => r.product && number(r.count) !== null).map((r) => ({ label: r.product, count: r.count }));
-      return /* @__PURE__ */ React.createElement("section", { className: "fb-app-dashboard", "aria-busy": loading, "aria-label": "App \u53CD\u9988\u770B\u677F" }, /* @__PURE__ */ React.createElement("div", { className: "fb-app-kpis" }, [{ label: "\u539F\u53CD\u9988\u6570", value: total, note: "\u5F53\u524D\u7B5B\u9009\u8303\u56F4", patch: {} }, { label: "\u53BB\u91CD UID", value: users, note: missing !== null ? `${missing} \u6761\u672A\u63D0\u4F9B UID` : "", patch: {} }, { label: "\u5F85\u6574\u7406", value: pending, note: organized !== null ? `\u5DF2\u6574\u7406 ${organized} \u6761` : "", patch: { app_review_state: "pending" } }, { label: "\u672A\u7ED3\u4E8B\u9879", value: active, note: "\u5F85\u5904\u7406\u3001\u8DDF\u8FDB\u4E2D\u4E0E\u6682\u7F13", patch: { status_group: "active" } }].map((item) => /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-stat", key: item.label, onClick: () => onFilter(item.patch) }, /* @__PURE__ */ React.createElement("span", null, item.label), /* @__PURE__ */ React.createElement("strong", null, display(item.value)), /* @__PURE__ */ React.createElement("small", null, item.note)))), total === 0 ? /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-app-empty fb-app-empty-range" }, /* @__PURE__ */ React.createElement("strong", null, "\u5F53\u524D\u8303\u56F4\u6682\u65E0 App \u53CD\u9988"), /* @__PURE__ */ React.createElement("p", null, "\u8C03\u6574\u65F6\u95F4\u8303\u56F4\u540E\u91CD\u8BD5\uFF1B\u540C\u6B65\u7BA1\u7406\u4EC5\u5BF9\u7BA1\u7406\u5458\u5F00\u653E\u3002")) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "fb-app-primary-grid" }, /* @__PURE__ */ React.createElement(FeedbackAppTrend, { rows: trend, bucket: overview.trend_bucket || "day", from: dateFrom || a?.sync_from, to: dateTo, onFilter }), /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-app-chart fb-app-status-card" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h2", null, "\u5904\u7406\u5206\u5E03"), /* @__PURE__ */ React.createElement("small", null, display(total), " \u6761\u539F\u53CD\u9988")), /* @__PURE__ */ React.createElement("div", { className: "fb-app-statuses" }, statuses.map((status) => /* @__PURE__ */ React.createElement("button", { type: "button", key: status, className: "fb-app-status " + status, disabled: number(counts[status]) === null, onClick: () => onFilter({ status, status_group: "" }) }, /* @__PURE__ */ React.createElement(StatusPill, { status }), /* @__PURE__ */ React.createElement("span", { className: "fb-app-status-track" }, /* @__PURE__ */ React.createElement("i", { style: { width: total ? `${Number(counts[status] || 0) / total * 100}%` : "0%" } })), /* @__PURE__ */ React.createElement("strong", null, display(number(counts[status])))))))), /* @__PURE__ */ React.createElement("div", { className: "fb-app-secondary-grid" }, /* @__PURE__ */ React.createElement(FeedbackAppTypes, { rows: (a?.organized_categories || []).map((row) => ({ issue_type: categoryLabels[row.category] || row.category, count: row.count, category: row.category })), total: total || 0, organized: organized ?? void 0, failed: a?.ai_counts?.failed, onFilter }), /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-app-chart fb-app-product-card" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h2", null, "\u4EA7\u54C1\u5206\u5E03"), /* @__PURE__ */ React.createElement("small", null, "\u6309\u660E\u786E\u63D0\u4F9B\u7684\u578B\u53F7")), products.length ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "fb-app-rankings" }, products.slice(0, 5).map((row) => /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-app-ranking", key: row.label, onClick: () => onFilter({ product: row.label }) }, /* @__PURE__ */ React.createElement("span", null, row.label), /* @__PURE__ */ React.createElement("div", { className: "fb-weekly-track" }, /* @__PURE__ */ React.createElement("i", { style: { width: total ? `${row.count / total * 100}%` : "0%" } })), /* @__PURE__ */ React.createElement("strong", null, row.count, /* @__PURE__ */ React.createElement("small", null, total ? `${(row.count / total * 100).toFixed(1)}%` : ""))))), /* @__PURE__ */ React.createElement("p", { className: "fb-app-card-footnote" }, "\u672A\u6307\u5B9A\u578B\u53F7 ", a?.unknown_product_count ?? "\u2014", " \u6761 \xB7 \u5C55\u793A\u524D ", Math.min(5, products.length), " \u9879")) : /* @__PURE__ */ React.createElement("div", { className: "fb-app-product-unknown" }, /* @__PURE__ */ React.createElement("span", null, "\u672A\u6307\u5B9A\u578B\u53F7"), /* @__PURE__ */ React.createElement("strong", null, a?.unknown_product_count ?? total ?? "\u2014", /* @__PURE__ */ React.createElement("small", null, " \u6761")), /* @__PURE__ */ React.createElement("div", { className: "fb-app-unknown-track" }), /* @__PURE__ */ React.createElement("p", null, "\u5F53\u524D\u53CD\u9988\u6CA1\u6709\u660E\u786E\u578B\u53F7\uFF0C\u6682\u4E0D\u63A8\u65AD\u4EA7\u54C1\u5F52\u5C5E\u3002")))), /* @__PURE__ */ React.createElement("div", { className: "fb-app-bottom-grid" }, /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-app-queue" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h2", null, "\u5F85\u529E\u4F18\u5148\u961F\u5217"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", onClick: () => onFilter({ status_group: "active", sort: "priority_asc" }) }, "\u67E5\u770B\u5168\u90E8")), queueLoading ? /* @__PURE__ */ React.createElement("div", { className: "fb-app-empty", role: "status" }, /* @__PURE__ */ React.createElement("strong", null, "\u6B63\u5728\u8BFB\u53D6\u5F85\u529E\u2026")) : queueError ? /* @__PURE__ */ React.createElement("div", { className: "fb-error", role: "alert" }, queueError, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: onRetry }, "\u91CD\u8BD5")) : queue.length ? /* @__PURE__ */ React.createElement("ol", null, queue.slice(0, 5).map((issue) => /* @__PURE__ */ React.createElement("li", { key: issue.id }, /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => onIssue(issue.id) }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement(PriorityPill, { priority: issue.priority }), /* @__PURE__ */ React.createElement("strong", null, issue.title)), /* @__PURE__ */ React.createElement("p", null, issue.app_review?.state === "pending" ? "\u5F85\u6574\u7406 \xB7 " : "", "App #", issue.external_ref?.id || issue.id.slice(0, 8), issue.product ? " \xB7 " + issue.product : ""), /* @__PURE__ */ React.createElement(StatusPill, { status: issue.status }))))) : /* @__PURE__ */ React.createElement("div", { className: "fb-app-empty" }, /* @__PURE__ */ React.createElement("strong", null, "\u6682\u65E0\u5F85\u529E")), /* @__PURE__ */ React.createElement("p", { className: "fb-app-card-footnote" }, "\u5C55\u793A\u524D ", Math.min(queue.length, 5), " \u6761 \xB7 \u5171 ", display(active), " \u6761\u672A\u7ED3\u4E8B\u9879")), /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-app-users" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h2", null, "\u53CD\u9988\u7528\u6237 UID"), /* @__PURE__ */ React.createElement("small", null, "Top ", Math.min(5, a?.top_users?.length || 0), " / ", display(known), " \u4F4D")), a?.top_users?.length ? /* @__PURE__ */ React.createElement("ol", null, a.top_users.slice(0, 5).map((row) => /* @__PURE__ */ React.createElement("li", { key: row.userid }, /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => onFilter({ app_userid: row.userid }) }, /* @__PURE__ */ React.createElement("span", { title: row.userid }, row.userid), /* @__PURE__ */ React.createElement("strong", null, row.count, " \u6761"))))) : /* @__PURE__ */ React.createElement("div", { className: "fb-app-empty" }, /* @__PURE__ */ React.createElement("strong", null, "\u6682\u65E0 UID \u6570\u636E"), /* @__PURE__ */ React.createElement("p", null, missing !== null ? `${missing} \u6761\u53CD\u9988\u672A\u63D0\u4F9B UID` : "\u6765\u6E90\u5C1A\u672A\u63D0\u4F9B UID")), /* @__PURE__ */ React.createElement("footer", { className: "fb-app-card-footnote" }, "\u5171 ", display(known), " \u4F4D\u7528\u6237\uFF0C\u5C55\u793A\u53CD\u9988\u6700\u591A\u7684\u524D 5 \u4F4D\u3002", /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", onClick: () => onFilter({ sort: "feedback_date_desc" }) }, "\u67E5\u770B\u5168\u90E8\u53CD\u9988")))), pending !== null && pending > 0 && /* @__PURE__ */ React.createElement("div", { className: "fb-app-organize-callout" }, /* @__PURE__ */ React.createElement("span", null, pending, " \u6761\u53CD\u9988\u5F85\u6574\u7406\uFF0C\u5206\u7C7B\u548C\u578B\u53F7\u5728\u6574\u7406\u540E\u7EB3\u5165\u5206\u5E03\u3002"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: () => onFilter({ app_review_state: "pending", app_ai_state: "", sort: "feedback_date_desc" }) }, "\u67E5\u770B\u5F85\u6574\u7406\u53CD\u9988"))));
+      return /* @__PURE__ */ React.createElement("section", { className: "fb-app-dashboard", "aria-busy": loading, "aria-label": "App \u53CD\u9988\u770B\u677F" }, /* @__PURE__ */ React.createElement("div", { className: "fb-app-kpis" }, [{ label: "\u539F\u53CD\u9988\u6570", value: total, note: "\u5F53\u524D\u7B5B\u9009\u8303\u56F4", patch: {} }, { label: "\u53BB\u91CD UID", value: users, note: missing !== null ? `${missing} \u6761\u672A\u63D0\u4F9B UID` : "", patch: {} }, { label: "\u5F85\u6574\u7406", value: pending, note: organized !== null ? `\u5DF2\u6574\u7406 ${organized} \u6761` : "", patch: { app_review_state: "pending" } }, { label: "\u672A\u7ED3\u4E8B\u9879", value: active, note: "\u5F85\u5904\u7406\u3001\u8DDF\u8FDB\u4E2D\u4E0E\u6682\u7F13", patch: { status_group: "active" } }].map((item) => /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-stat", key: item.label, onClick: () => onFilter(item.patch) }, /* @__PURE__ */ React.createElement("span", null, item.label), /* @__PURE__ */ React.createElement("strong", null, display(item.value)), /* @__PURE__ */ React.createElement("small", null, item.note)))), total === 0 ? /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-app-empty fb-app-empty-range" }, /* @__PURE__ */ React.createElement("strong", null, "\u5F53\u524D\u8303\u56F4\u6682\u65E0 App \u53CD\u9988"), /* @__PURE__ */ React.createElement("p", null, "\u8C03\u6574\u65F6\u95F4\u8303\u56F4\u540E\u91CD\u8BD5\uFF1B\u540C\u6B65\u7BA1\u7406\u4EC5\u5BF9\u7BA1\u7406\u5458\u5F00\u653E\u3002")) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "fb-app-primary-grid" }, /* @__PURE__ */ React.createElement(FeedbackAppTrend, { rows: trend, bucket: overview.trend_bucket || "day", from: dateFrom || a?.sync_from, to: dateTo, onFilter }), /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-app-chart fb-app-status-card" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h2", null, "\u5904\u7406\u5206\u5E03"), /* @__PURE__ */ React.createElement("small", null, display(total), " \u6761\u539F\u53CD\u9988")), /* @__PURE__ */ React.createElement("div", { className: "fb-app-statuses" }, statuses2.map((status) => /* @__PURE__ */ React.createElement("button", { type: "button", key: status, className: "fb-app-status " + status, disabled: number(counts[status]) === null, onClick: () => onFilter({ status, status_group: "" }) }, /* @__PURE__ */ React.createElement(StatusPill, { status }), /* @__PURE__ */ React.createElement("span", { className: "fb-app-status-track" }, /* @__PURE__ */ React.createElement("i", { style: { width: total ? `${Number(counts[status] || 0) / total * 100}%` : "0%" } })), /* @__PURE__ */ React.createElement("strong", null, display(number(counts[status])))))))), /* @__PURE__ */ React.createElement("div", { className: "fb-app-secondary-grid" }, /* @__PURE__ */ React.createElement(FeedbackAppTypes, { rows: (a?.organized_categories || []).map((row) => ({ issue_type: categoryLabels[row.category] || row.category, count: row.count, category: row.category })), total: total || 0, organized: organized ?? void 0, failed: a?.ai_counts?.failed, onFilter }), /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-app-chart fb-app-product-card" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h2", null, "\u4EA7\u54C1\u5206\u5E03"), /* @__PURE__ */ React.createElement("small", null, "\u6309\u660E\u786E\u63D0\u4F9B\u7684\u578B\u53F7")), products.length ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "fb-app-rankings" }, products.slice(0, 5).map((row) => /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-app-ranking", key: row.label, onClick: () => onFilter({ product: row.label }) }, /* @__PURE__ */ React.createElement("span", null, row.label), /* @__PURE__ */ React.createElement("div", { className: "fb-weekly-track" }, /* @__PURE__ */ React.createElement("i", { style: { width: total ? `${row.count / total * 100}%` : "0%" } })), /* @__PURE__ */ React.createElement("strong", null, row.count, /* @__PURE__ */ React.createElement("small", null, total ? `${(row.count / total * 100).toFixed(1)}%` : ""))))), /* @__PURE__ */ React.createElement("p", { className: "fb-app-card-footnote" }, "\u672A\u6307\u5B9A\u578B\u53F7 ", a?.unknown_product_count ?? "\u2014", " \u6761 \xB7 \u5C55\u793A\u524D ", Math.min(5, products.length), " \u9879")) : /* @__PURE__ */ React.createElement("div", { className: "fb-app-product-unknown" }, /* @__PURE__ */ React.createElement("span", null, "\u672A\u6307\u5B9A\u578B\u53F7"), /* @__PURE__ */ React.createElement("strong", null, a?.unknown_product_count ?? total ?? "\u2014", /* @__PURE__ */ React.createElement("small", null, " \u6761")), /* @__PURE__ */ React.createElement("div", { className: "fb-app-unknown-track" }), /* @__PURE__ */ React.createElement("p", null, "\u5F53\u524D\u53CD\u9988\u6CA1\u6709\u660E\u786E\u578B\u53F7\uFF0C\u6682\u4E0D\u63A8\u65AD\u4EA7\u54C1\u5F52\u5C5E\u3002")))), /* @__PURE__ */ React.createElement("div", { className: "fb-app-bottom-grid" }, /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-app-queue" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h2", null, "\u5F85\u529E\u4F18\u5148\u961F\u5217"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", onClick: () => onFilter({ status_group: "active", sort: "priority_asc" }) }, "\u67E5\u770B\u5168\u90E8")), queueLoading ? /* @__PURE__ */ React.createElement("div", { className: "fb-app-empty", role: "status" }, /* @__PURE__ */ React.createElement("strong", null, "\u6B63\u5728\u8BFB\u53D6\u5F85\u529E\u2026")) : queueError ? /* @__PURE__ */ React.createElement("div", { className: "fb-error", role: "alert" }, queueError, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: onRetry }, "\u91CD\u8BD5")) : queue.length ? /* @__PURE__ */ React.createElement("ol", null, queue.slice(0, 5).map((issue) => /* @__PURE__ */ React.createElement("li", { key: issue.id }, /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => onIssue(issue.id) }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement(PriorityPill, { priority: issue.priority }), /* @__PURE__ */ React.createElement("strong", null, issue.title)), /* @__PURE__ */ React.createElement("p", null, issue.app_review?.state === "pending" ? "\u5F85\u6574\u7406 \xB7 " : "", "App #", issue.external_ref?.id || issue.id.slice(0, 8), issue.product ? " \xB7 " + issue.product : ""), /* @__PURE__ */ React.createElement(StatusPill, { status: issue.status }))))) : /* @__PURE__ */ React.createElement("div", { className: "fb-app-empty" }, /* @__PURE__ */ React.createElement("strong", null, "\u6682\u65E0\u5F85\u529E")), /* @__PURE__ */ React.createElement("p", { className: "fb-app-card-footnote" }, "\u5C55\u793A\u524D ", Math.min(queue.length, 5), " \u6761 \xB7 \u5171 ", display(active), " \u6761\u672A\u7ED3\u4E8B\u9879")), /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-app-users" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h2", null, "\u53CD\u9988\u7528\u6237 UID"), /* @__PURE__ */ React.createElement("small", null, "Top ", Math.min(5, a?.top_users?.length || 0), " / ", display(known), " \u4F4D")), a?.top_users?.length ? /* @__PURE__ */ React.createElement("ol", null, a.top_users.slice(0, 5).map((row) => /* @__PURE__ */ React.createElement("li", { key: row.userid }, /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => onFilter({ app_userid: row.userid }) }, /* @__PURE__ */ React.createElement("span", { title: row.userid }, row.userid), /* @__PURE__ */ React.createElement("strong", null, row.count, " \u6761"))))) : /* @__PURE__ */ React.createElement("div", { className: "fb-app-empty" }, /* @__PURE__ */ React.createElement("strong", null, "\u6682\u65E0 UID \u6570\u636E"), /* @__PURE__ */ React.createElement("p", null, missing !== null ? `${missing} \u6761\u53CD\u9988\u672A\u63D0\u4F9B UID` : "\u6765\u6E90\u5C1A\u672A\u63D0\u4F9B UID")), /* @__PURE__ */ React.createElement("footer", { className: "fb-app-card-footnote" }, "\u5171 ", display(known), " \u4F4D\u7528\u6237\uFF0C\u5C55\u793A\u53CD\u9988\u6700\u591A\u7684\u524D 5 \u4F4D\u3002", /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", onClick: () => onFilter({ sort: "feedback_date_desc" }) }, "\u67E5\u770B\u5168\u90E8\u53CD\u9988")))), pending !== null && pending > 0 && /* @__PURE__ */ React.createElement("div", { className: "fb-app-organize-callout" }, /* @__PURE__ */ React.createElement("span", null, pending, " \u6761\u53CD\u9988\u5F85\u6574\u7406\uFF0C\u5206\u7C7B\u548C\u578B\u53F7\u5728\u6574\u7406\u540E\u7EB3\u5165\u5206\u5E03\u3002"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: () => onFilter({ app_review_state: "pending", app_ai_state: "", sort: "feedback_date_desc" }) }, "\u67E5\u770B\u5F85\u6574\u7406\u53CD\u9988"))));
     }
     var number, display;
     var init_FeedbackAppDashboard = __esm({
@@ -17888,54 +18753,6 @@ window.__ModuleLoader__.load({
     var init_weeklyPresentation = __esm({
       "../../page_design/frontend/src/feedback/weeklyPresentation.ts"() {
         weeklyCount = (value2) => typeof value2 === "number" && Number.isSafeInteger(value2) && value2 >= 0 ? value2 : null;
-      }
-    });
-
-    // ../../page_design/frontend/src/feedback/FeedbackOptionsNotice.tsx
-    function FeedbackOptionsNotice({ options, loading, error, canManage, disabled, onRetry, onManage }) {
-      const empty3 = options ? Object.keys(feedbackOptionLabels).filter((key) => !options[key].length) : [];
-      return /* @__PURE__ */ React.createElement("section", { className: "fb-options-notice", "aria-label": "\u5E38\u7528\u9009\u9879\u72B6\u6001" }, /* @__PURE__ */ React.createElement("div", { role: error ? "alert" : "status" }, loading ? /* @__PURE__ */ React.createElement("p", null, "\u6B63\u5728\u8BFB\u53D6\u5E38\u7528\u9009\u9879\uFF0C\u6B63\u6587\u4E0E\u622A\u56FE\u4F1A\u4FDD\u7559\u3002") : error ? /* @__PURE__ */ React.createElement("p", null, "\u5E38\u7528\u9009\u9879\u672A\u80FD\u8BFB\u53D6\uFF1A", error) : !options ? /* @__PURE__ */ React.createElement("p", null, "\u5E38\u7528\u9009\u9879\u5C1A\u672A\u5C31\u7EEA\uFF0C\u8BF7\u91CD\u65B0\u8BFB\u53D6\uFF1B\u670D\u52A1\u672A\u542F\u7528\u65F6\u8BF7\u8054\u7CFB\u7BA1\u7406\u5458\u3002") : empty3.length ? /* @__PURE__ */ React.createElement("p", null, "\u5C1A\u672A\u914D\u7F6E\uFF1A", empty3.map((key) => feedbackOptionLabels[key]).join("\u3001"), "\u3002", empty3.includes("issue_types") ? "\u95EE\u9898\u7C7B\u578B\u4E3A\u5FC5\u586B\uFF0C\u914D\u7F6E\u540E\u624D\u80FD\u63D0\u4EA4\u3002" : "\u8FD9\u4E9B\u9009\u586B\u9879\u53EF\u4EE5\u7559\u7A7A\u3002", !canManage ? "\u8BF7\u8054\u7CFB\u7BA1\u7406\u5458\u914D\u7F6E\u9700\u8981\u7684\u9009\u9879\u3002" : "") : /* @__PURE__ */ React.createElement("p", null, "\u9009\u9879\u6765\u81EA\u56E2\u961F\u914D\u7F6E\uFF1B\u95EE\u9898\u7C7B\u578B\u5FC5\u586B\uFF0C\u5176\u4F59\u53EF\u7559\u7A7A\u3002")), /* @__PURE__ */ React.createElement("div", null, onRetry && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", disabled: loading || disabled, onClick: () => void onRetry() }, "\u91CD\u65B0\u8BFB\u53D6\u9009\u9879"), canManage && onManage && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: disabled || loading, onClick: onManage }, "\u914D\u7F6E\u5E38\u7528\u9009\u9879")));
-    }
-    var init_FeedbackOptionsNotice = __esm({
-      "../../page_design/frontend/src/feedback/FeedbackOptionsNotice.tsx"() {
-        init_feedbackOptionsState();
-      }
-    });
-
-    // ../../page_design/frontend/src/feedback/FeedbackTrackerFields.tsx
-    function emptyStructuredFeedback() {
-      const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(/* @__PURE__ */ new Date());
-      const part = (key) => parts.find((item) => item.type === key)?.value;
-      return { feedback_date: part("year") + "-" + part("month") + "-" + part("day"), firmware_version: "", issue_type: "", user_uid: "", customer_name: "", customer_tier: "", channel: "", description: "" };
-    }
-    function sharedPreviewFromDescription(description, product) {
-      const text = description.trim();
-      return { title: (text.split(/[。！？\n]/)[0] || product + "\u53CD\u9988").slice(0, 100), summary: text.slice(0, 1200) };
-    }
-    function prepareFeedbackSubmission(fields, detail, options) {
-      if (options.complete && !options.supported) throw Error("\u5F53\u524D\u670D\u52A1\u5C1A\u672A\u652F\u6301\u9009\u9879\u6821\u9A8C\uFF0C\u8BF7\u5347\u7EA7\u540E\u4FDD\u5B58\uFF1B\u672C\u6B21\u8F93\u5165\u5DF2\u4FDD\u7559\u3002");
-      if (options.complete && !detail.description.trim()) throw Error("\u8BF7\u586B\u5199\u95EE\u9898\u63CF\u8FF0\u3002");
-      if (!options.complete && (!fields.title.trim() || !fields.summary.trim())) throw Error("\u8BF7\u586B\u5199\u6807\u9898\u548C\u6458\u8981\u3002");
-      if (!options.complete && !options.reviewed) throw Error("\u8BF7\u786E\u8BA4\u53CD\u9988\u5185\u5BB9\u3002");
-      if (options.complete && ["deferred", "closed"].includes(fields.status || "") && !fields.reason?.trim()) throw Error("\u6682\u7F13\u6216\u5173\u95ED\u5FC5\u987B\u586B\u5199\u539F\u56E0");
-      if (options.complete && (!detail.issue_type.trim() || detail.issue_type.length > 80)) throw Error("\u8BF7\u9009\u62E9\u95EE\u9898\u7C7B\u578B");
-      if (options.complete && (!/^\d{4}-\d{2}-\d{2}$/.test(detail.feedback_date) || detail.feedback_date < "2020-01-01" || detail.feedback_date > "2100-12-31")) throw Error("\u8BF7\u586B\u5199\u6709\u6548\u53CD\u9988\u65E5\u671F");
-      if (options.complete && new TextEncoder().encode(detail.description).length > 256 * 1024) throw Error("\u95EE\u9898\u63CF\u8FF0\u8D85\u8FC7256KiB");
-      const { structured: oldDetail, share_description: oldShare, notes: oldNotes, resolution: oldResolution, status: initialStatus, reason: initialReason, resolved_at: initialResolved, closed_at: initialClosed, ...base } = fields;
-      if (!options.complete) return { ...base, title: fields.title.trim(), summary: fields.summary.trim() };
-      const { source_name: oldName, ...manual } = base;
-      return { ...manual, ...sharedPreviewFromDescription(detail.description, fields.product), source: "manual", raw_text: "", structured: { ...detail }, ...initialStatus ? { status: initialStatus } : {}, ...["deferred", "closed"].includes(initialStatus || "") && initialReason ? { reason: initialReason } : {}, ...initialStatus === "resolved" && initialResolved !== void 0 ? { resolved_at: initialResolved } : {}, ...initialStatus === "closed" && initialClosed !== void 0 ? { closed_at: initialClosed } : {}, share_description: true, notes: options.notes, resolution: options.resolution };
-    }
-    function FeedbackChoice({ label, value: value2, choices, legacyValue, disabled, onChange, required = false }) {
-      const historical = legacyValue && !choices?.includes(legacyValue) ? legacyValue : void 0;
-      return /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, label, /* @__PURE__ */ React.createElement("select", { "aria-label": label, value: value2, required, disabled: disabled || !choices || !choices.length && !value2 && !historical, onChange: (e) => onChange(e.target.value) }, /* @__PURE__ */ React.createElement("option", { value: "", disabled: required }, !choices ? "\u6B63\u5728\u8BFB\u53D6\u9009\u9879" : !choices.length ? required ? "\u7BA1\u7406\u5458\u5C1A\u672A\u914D\u7F6E" : "\u672A\u914D\u7F6E\uFF08\u53EF\u7559\u7A7A\uFF09" : required ? "\u8BF7\u9009\u62E9\uFF08\u5FC5\u586B\uFF09" : "\u672A\u9009\u62E9\uFF08\u53EF\u7559\u7A7A\uFF09"), value2 && choices && !choices.includes(value2) && value2 !== historical && /* @__PURE__ */ React.createElement("option", { value: value2, disabled: true }, value2, "\uFF08\u5DF2\u505C\u7528\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9\uFF09"), historical && /* @__PURE__ */ React.createElement("option", { value: historical }, historical, "\uFF08\u5386\u53F2\u503C\uFF09"), choices?.map((item) => /* @__PURE__ */ React.createElement("option", { key: item, value: item }, item))), !choices && /* @__PURE__ */ React.createElement("small", null, "\u8BF7\u5728\u4E0A\u65B9\u8BFB\u53D6\u5E38\u7528\u9009\u9879"), choices?.length === 0 && /* @__PURE__ */ React.createElement("small", null, required ? "\u8BF7\u8054\u7CFB\u7BA1\u7406\u5458\u914D\u7F6E\u95EE\u9898\u7C7B\u578B" : "\u9009\u586B\uFF0C\u53EF\u7559\u7A7A\uFF1B\u7531\u7BA1\u7406\u5458\u914D\u7F6E"));
-    }
-    function FeedbackTrackerFields({ value: value2, reporter, product, notes, resolution, disabled, onChange, onProduct, onNotes, onResolution, options }) {
-      const set = (key, next) => onChange({ ...value2, [key]: next });
-      return /* @__PURE__ */ React.createElement("section", { className: "fb-tracker-fields" }, /* @__PURE__ */ React.createElement("section", { className: "fb-form-section" }, /* @__PURE__ */ React.createElement("h3", null, "\u57FA\u672C\u4FE1\u606F"), /* @__PURE__ */ React.createElement("div", { className: "fb-form-row" }, /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u53CD\u9988\u65E5\u671F", /* @__PURE__ */ React.createElement("input", { type: "date", value: value2.feedback_date, disabled, onChange: (e) => set("feedback_date", e.target.value) })), /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u63D0\u4EA4\u4EBA", /* @__PURE__ */ React.createElement("input", { value: reporter, readOnly: true }))), /* @__PURE__ */ React.createElement("div", { className: "fb-form-row" }, /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u7528\u6237 UID", /* @__PURE__ */ React.createElement("input", { maxLength: 80, value: value2.user_uid, disabled, onChange: (e) => set("user_uid", e.target.value), placeholder: "\u9009\u586B\uFF0C\u4FDD\u7559\u5B8C\u6574\u5B57\u7B26\u4E32" })), /* @__PURE__ */ React.createElement(FeedbackChoice, { label: "\u5BA2\u6237\u7B49\u7EA7", value: value2.customer_tier, choices: options?.customer_tiers, disabled, onChange: (next) => set("customer_tier", next) })), /* @__PURE__ */ React.createElement("div", { className: "fb-form-row" }, /* @__PURE__ */ React.createElement(FeedbackChoice, { label: "\u4EA7\u54C1\u578B\u53F7", value: product, choices: options?.product_models, disabled, onChange: onProduct }), /* @__PURE__ */ React.createElement(FeedbackChoice, { label: "\u56FA\u4EF6\u7248\u672C", value: value2.firmware_version, choices: options?.firmware_versions, disabled, onChange: (next) => set("firmware_version", next) })), /* @__PURE__ */ React.createElement("div", { className: "fb-quickchips" }, options?.product_models.slice(0, 8).map((item) => /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-chip", key: item, disabled, "aria-pressed": product === item, onClick: () => onProduct(item) }, item))), /* @__PURE__ */ React.createElement("div", { className: "fb-form-row" }, /* @__PURE__ */ React.createElement(FeedbackChoice, { label: "\u95EE\u9898\u7C7B\u578B", required: true, value: value2.issue_type, choices: options?.issue_types, disabled, onChange: (next) => set("issue_type", next) }), /* @__PURE__ */ React.createElement(FeedbackChoice, { label: "\u95EE\u9898\u6A21\u5757", value: value2.module || "", choices: options?.modules, disabled, onChange: (next) => set("module", next) }))), /* @__PURE__ */ React.createElement("section", { className: "fb-form-section" }, /* @__PURE__ */ React.createElement("h3", null, "\u95EE\u9898\u63CF\u8FF0"), /* @__PURE__ */ React.createElement("label", { className: "fb-field fb-description-field" }, /* @__PURE__ */ React.createElement("span", { className: "fb-sr-only" }, "\u95EE\u9898\u63CF\u8FF0"), /* @__PURE__ */ React.createElement("textarea", { rows: 6, maxLength: 1e5, value: value2.description, disabled, onChange: (e) => set("description", e.target.value), placeholder: "\u63CF\u8FF0\u53D1\u751F\u7684\u95EE\u9898\u3001\u4F7F\u7528\u60C5\u51B5\u53CA\u5E0C\u671B\u600E\u6837\u5904\u7406" })), /* @__PURE__ */ React.createElement("details", null, /* @__PURE__ */ React.createElement("summary", null, "\u5BA2\u6237\u4E0E\u53CD\u9988\u6E20\u9053\uFF08\u53EF\u9009\uFF09"), /* @__PURE__ */ React.createElement("div", { className: "fb-form-row" }, /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u5BA2\u6237\u540D\u79F0", /* @__PURE__ */ React.createElement("input", { maxLength: 120, value: value2.customer_name, disabled, onChange: (e) => set("customer_name", e.target.value) })), /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u53CD\u9988\u6E20\u9053", /* @__PURE__ */ React.createElement("input", { maxLength: 80, value: value2.channel, disabled, onChange: (e) => set("channel", e.target.value) }))))));
-    }
-    var init_FeedbackTrackerFields = __esm({
-      "../../page_design/frontend/src/feedback/FeedbackTrackerFields.tsx"() {
       }
     });
 
@@ -18027,319 +18844,6 @@ window.__ModuleLoader__.load({
       }
     });
 
-    // ../../page_design/frontend/src/feedback/feedbackDraftStorage.ts
-    function validDraftScope(scope2) {
-      return /^[a-f0-9]{64}$/.test(scope2);
-    }
-    function draftBytes(data) {
-      let bytes = 0;
-      const json = JSON.stringify(data, (_key, value2) => {
-        if (typeof Blob !== "undefined" && value2 instanceof Blob) {
-          bytes += value2.size;
-          return { blobBytes: value2.size, type: value2.type };
-        }
-        return value2;
-      });
-      return bytes + new TextEncoder().encode(json).length;
-    }
-    function validateDraftRecord(value2, scope2, key) {
-      const row = value2;
-      if (!row || row.schema !== 1 || row.scope !== scope2 || row.key !== key || !Number.isSafeInteger(row.updatedAt) || !Number.isSafeInteger(row.bytes) || row.bytes < 0 || row.bytes > FEEDBACK_DRAFT_LIMIT || !("data" in row)) throw Error("\u8349\u7A3F\u683C\u5F0F\u4E0D\u517C\u5BB9\u6216\u5DF2\u635F\u574F\uFF0C\u8BF7\u4E22\u5F03\u540E\u91CD\u65B0\u586B\u5199\u3002");
-      return row;
-    }
-    function route(scope2, key, imageId) {
-      if (!validDraftScope(scope2) || !/^[-A-Za-z0-9:_]{1,120}$/.test(key)) throw Error("\u8349\u7A3F\u8EAB\u4EFD\u6216\u7F16\u53F7\u65E0\u6548\u3002");
-      return root3 + encodeURIComponent(key) + (imageId ? "/images/" + encodeURIComponent(imageId) : "");
-    }
-    async function call(scope2, key, method = "GET", body, mime, imageId, options) {
-      const response = await nativeFetch(route(scope2, key, imageId), { method, signal: options?.signal, somnusErrorHandled: options?.errorHandled === true, cache: "no-store", headers: { "X-Somnus-Feedback-Draft-Scope": scope2, ...mime ? { "Content-Type": mime } : {} }, ...body === void 0 ? {} : { body } });
-      if (!response.ok) {
-        let message = "\u672C\u673A\u8349\u7A3F\u64CD\u4F5C\u5931\u8D25\uFF0C\u6700\u65B0\u8F93\u5165\u5C1A\u672A\u4FDD\u5B58\u3002";
-        try {
-          const packet = await response.json();
-          if (packet.error?.code === "draft_scope_changed") message = "\u8D26\u53F7\u6216\u670D\u52A1\u5668\u5DF2\u5207\u6362\uFF0C\u65E7\u8349\u7A3F\u64CD\u4F5C\u5DF2\u505C\u6B62\u3002";
-          else {
-            const labels3 = { draft_storage_failed: method === "DELETE" ? "\u8349\u7A3F\u672A\u80FD\u4E22\u5F03\uFF0C\u5F53\u524D\u8F93\u5165\u5DF2\u4FDD\u7559\uFF0C\u8BF7\u6838\u5BF9\u540E\u91CD\u8BD5\u3002" : "\u672C\u673A\u8349\u7A3F\u4FDD\u5B58\u5931\u8D25\uFF0C\u8F93\u5165\u5DF2\u4FDD\u7559\uFF0C\u8BF7\u91CD\u8BD5\u3002", draft_capacity_reached: "\u8349\u7A3F\u7A7A\u95F4\u5DF2\u6EE1\uFF0C\u8BF7\u79FB\u9664\u622A\u56FE\u6216\u4E22\u5F03\u65E7\u8349\u7A3F\u540E\u91CD\u8BD5\u3002", draft_image_missing: "\u8349\u7A3F\u622A\u56FE\u7F3A\u5931\uFF0C\u53EF\u91CD\u8BD5\u8BFB\u53D6\u6216\u660E\u786E\u4E22\u5F03\u8349\u7A3F\u3002", draft_image_corrupt: "\u8349\u7A3F\u622A\u56FE\u5DF2\u635F\u574F\uFF0C\u53EF\u91CD\u8BD5\u8BFB\u53D6\u6216\u660E\u786E\u4E22\u5F03\u8349\u7A3F\u3002", draft_corrupt: "\u8349\u7A3F\u5DF2\u635F\u574F\uFF0C\u53EF\u91CD\u8BD5\u8BFB\u53D6\u6216\u660E\u786E\u4E22\u5F03\uFF0C\u4E0D\u4F1A\u81EA\u52A8\u8986\u76D6\u3002", draft_image_conflict: "\u622A\u56FE\u4FDD\u5B58\u72B6\u6001\u51B2\u7A81\uFF0C\u539F\u8349\u7A3F\u5DF2\u4FDD\u7559\uFF0C\u8BF7\u91CD\u8BD5\u3002", invalid_draft_image: "\u8349\u7A3F\u622A\u56FE\u65E0\u6548\uFF0C\u8BF7\u79FB\u9664\u8BE5\u622A\u56FE\u540E\u91CD\u8BD5\u3002" };
-            message = labels3[packet.error?.code] || "\u672C\u673A\u8349\u7A3F\u64CD\u4F5C\u5931\u8D25\uFF0C\u5F53\u524D\u8F93\u5165\u5DF2\u4FDD\u7559\u3002";
-          }
-        } catch {
-        }
-        throw Error(message);
-      }
-      return response;
-    }
-    async function encode(scope2, key, value2, files, hint = "") {
-      if (value2 instanceof Blob) {
-        if (!hint || !/^[-A-Za-z0-9_]{16,80}$/.test(hint)) throw Error("\u8349\u7A3F\u622A\u56FE\u7F16\u53F7\u65E0\u6548\u3002");
-        files.set(hint, value2);
-        return { __feedback_blob__: { id: hint, name: value2.name || hint, mime: value2.type, size: value2.size } };
-      }
-      if (Array.isArray(value2)) return Promise.all(value2.map((item) => encode(scope2, key, item, files)));
-      if (value2 && typeof value2 === "object") {
-        const result = {};
-        const id = typeof value2.id === "string" ? value2.id : hint;
-        for (const [name, item] of Object.entries(value2)) result[name] = await encode(scope2, key, item, files, id);
-        return result;
-      }
-      return value2;
-    }
-    async function decode(scope2, key, value2) {
-      if (Array.isArray(value2)) return Promise.all(value2.map((item) => decode(scope2, key, item)));
-      if (value2 && typeof value2 === "object") {
-        const record2 = value2;
-        if ("__feedback_blob__" in record2) {
-          const meta = record2.__feedback_blob__;
-          if (!meta || !/^[-A-Za-z0-9_]{16,80}$/.test(meta.id) || !["image/png", "image/jpeg", "image/webp"].includes(meta.mime) || !Number.isSafeInteger(meta.size) || meta.size < 1 || meta.size > 5 * 1024 * 1024) throw Error("\u8349\u7A3F\u622A\u56FE\u4FE1\u606F\u635F\u574F\u3002");
-          const response = await call(scope2, key, "GET", void 0, void 0, meta.id), blob = await response.blob();
-          if (blob.size !== meta.size || blob.type !== meta.mime) throw Error("\u8349\u7A3F\u622A\u56FE\u7F3A\u5931\u6216\u4E0D\u5B8C\u6574\u3002");
-          const file = new File([blob], meta.name, { type: meta.mime });
-          uploaded.set(scope2 + ":" + key + ":" + meta.id, file);
-          return file;
-        }
-        const result = {};
-        for (const [name, item] of Object.entries(record2)) result[name] = await decode(scope2, key, item);
-        return result;
-      }
-      return value2;
-    }
-    async function readLocalFeedbackDraft(scope2, key) {
-      if (!validDraftScope(scope2)) return void 0;
-      const packet = await (await call(scope2, key)).json();
-      if (packet.record === null) return void 0;
-      const row = packet.record;
-      if (!row || row.schema !== 1 || row.key !== key || !Number.isSafeInteger(row.updated_at) || !row.data) throw Error("\u8349\u7A3F\u683C\u5F0F\u4E0D\u517C\u5BB9\u6216\u5DF2\u635F\u574F\uFF0C\u8BF7\u4E22\u5F03\u540E\u91CD\u65B0\u586B\u5199\u3002");
-      const data = await decode(scope2, key, row.data);
-      return validateDraftRecord({ schema: 1, scope: scope2, key, updatedAt: row.updated_at, bytes: draftBytes(data), data }, scope2, key);
-    }
-    async function deleteLocalFeedbackDraft(scope2, key, options) {
-      if (!validDraftScope(scope2)) return;
-      await call(scope2, key, "DELETE", void 0, void 0, void 0, options);
-      for (const item of uploaded.keys()) if (item.startsWith(scope2 + ":" + key + ":")) uploaded.delete(item);
-    }
-    async function saveLocalFeedbackDraft(scope2, key, data) {
-      if (!validDraftScope(scope2)) throw Error("\u5F53\u524D\u8FDE\u63A5\u5C1A\u672A\u63D0\u4F9B\u5DF2\u9A8C\u8BC1\u7684\u8349\u7A3F\u8EAB\u4EFD\uFF0C\u4E0D\u80FD\u4FDD\u5B58\u91CD\u542F\u8349\u7A3F\u3002");
-      if (draftBytes(data) > FEEDBACK_DRAFT_LIMIT) throw Error("\u8349\u7A3F\u8D85\u8FC730MiB\uFF0C\u6700\u65B0\u53D8\u66F4\u5C1A\u672A\u4FDD\u5B58\u3002\u8BF7\u79FB\u9664\u90E8\u5206\u622A\u56FE\u540E\u91CD\u8BD5\u3002");
-      const files = /* @__PURE__ */ new Map(), encoded = await encode(scope2, key, data, files);
-      const body = JSON.stringify({ data: encoded, image_ids: [...files.keys()] });
-      if (new TextEncoder().encode(body).length > 512 * 1024) throw Error("\u8349\u7A3F\u6587\u672C\u8D85\u8FC7\u672C\u673A\u5B58\u50A8\u4E0A\u9650\uFF0C\u8BF7\u7CBE\u7B80\u95EE\u9898\u63CF\u8FF0\u3002");
-      try {
-        for (const [id, file] of files) {
-          const cache = scope2 + ":" + key + ":" + id;
-          if (uploaded.get(cache) !== file) {
-            await call(scope2, key, "PUT", await file.arrayBuffer(), file.type, id);
-            uploaded.set(cache, file);
-          }
-        }
-        await call(scope2, key, "PUT", body, "application/json");
-      } catch (error) {
-        for (const id of files.keys()) uploaded.delete(scope2 + ":" + key + ":" + id);
-        throw error;
-      }
-    }
-    var FEEDBACK_DRAFT_LIMIT, root3, uploaded;
-    var init_feedbackDraftStorage = __esm({
-      "../../page_design/frontend/src/feedback/feedbackDraftStorage.ts"() {
-        init_nativeFetch();
-        FEEDBACK_DRAFT_LIMIT = 30 * 1024 * 1024;
-        root3 = "/api/assistant/team-feedback/drafts/";
-        uploaded = /* @__PURE__ */ new Map();
-      }
-    });
-
-    // ../../page_design/frontend/src/feedback/useFeedbackDraft.tsx
-    function useFeedbackDraft({ scope: scope2, key, value: value2, empty: empty3, onRestore, onDiscard, beforeDiscard, discardDescription }) {
-      const [candidate, setCandidate] = (0, import_react24.useState)(), [ready, setReady] = (0, import_react24.useState)(false), [error, setError] = (0, import_react24.useState)(""), [saved, setSaved] = (0, import_react24.useState)(false), [busy, setBusy] = (0, import_react24.useState)(false), [bad, setBad] = (0, import_react24.useState)(false);
-      const live = (0, import_react24.useRef)(true), identity = (0, import_react24.useRef)(""), generation = (0, import_react24.useRef)(0), serial = (0, import_react24.useRef)(Promise.resolve()), current2 = (0, import_react24.useRef)(value2), accepted = (0, import_react24.useRef)(false), emptyRef = (0, import_react24.useRef)(empty3), clearedFingerprint = (0, import_react24.useRef)();
-      current2.current = value2;
-      emptyRef.current = empty3;
-      const confirm = useActionConfirmation(scope2 + ":" + key);
-      const discardLock = (0, import_react24.useRef)(false);
-      const name = scope2 + ":" + key;
-      if (identity.current !== name) {
-        identity.current = name;
-        generation.current++;
-        accepted.current = false;
-        clearedFingerprint.current = void 0;
-      }
-      const fingerprint = JSON.stringify(value2, (_key, item) => typeof Blob !== "undefined" && item instanceof Blob ? { bytes: item.size, type: item.type, name: item.name } : item);
-      const guard = () => {
-        const epoch = generation.current;
-        return () => live.current && identity.current === name && generation.current === epoch;
-      };
-      function enqueue(operation) {
-        const task = serial.current.catch(() => {
-        }).then(operation);
-        serial.current = task;
-        return task;
-      }
-      (0, import_react24.useEffect)(() => {
-        live.current = true;
-        const isCurrent = guard();
-        setReady(false);
-        accepted.current = false;
-        setCandidate(void 0);
-        setBad(false);
-        setError("");
-        if (!validDraftScope(scope2)) {
-          setError("\u5F53\u524D\u670D\u52A1\u672A\u652F\u6301\u91CD\u542F\u8349\u7A3F\u6062\u590D\u3002");
-          setReady(true);
-          return () => {
-            live.current = false;
-            generation.current++;
-          };
-        }
-        void readLocalFeedbackDraft(scope2, key).then((row) => {
-          if (!isCurrent()) return;
-          if (row) setCandidate(row);
-          else {
-            accepted.current = true;
-            setReady(true);
-          }
-        }).catch((failure) => {
-          if (isCurrent()) {
-            setError(String(failure.message || failure));
-            setBad(true);
-          }
-        });
-        return () => {
-          live.current = false;
-          generation.current++;
-        };
-      }, [scope2, key]);
-      async function flush(override) {
-        const isCurrent = guard();
-        if (!isCurrent()) throw Error("\u8349\u7A3F\u4F1A\u8BDD\u5DF2\u7ED3\u675F\u3002");
-        if (!validDraftScope(scope2)) throw Error("\u5F53\u524D\u670D\u52A1\u672A\u652F\u6301\u91CD\u542F\u8349\u7A3F\u6062\u590D\uFF0C\u8BF7\u5347\u7EA7\u540E\u4FDD\u5B58\u3002");
-        if (!accepted.current) throw Error("\u8BF7\u5148\u6062\u590D\u6216\u4E22\u5F03\u5DF2\u6709\u8349\u7A3F\u3002");
-        const snapshot = override === void 0 ? current2.current : override;
-        clearedFingerprint.current = void 0;
-        await enqueue(() => saveLocalFeedbackDraft(scope2, key, snapshot));
-        if (!isCurrent()) throw Error("\u8D26\u53F7\u6216\u670D\u52A1\u5668\u5DF2\u5207\u6362\uFF0C\u65E7\u8349\u7A3F\u64CD\u4F5C\u5DF2\u505C\u6B62\u3002");
-        setSaved(true);
-        setError("");
-      }
-      (0, import_react24.useEffect)(() => {
-        if (!ready || !accepted.current) return;
-        setSaved(false);
-        const isCurrent = guard(), snapshot = value2;
-        const timer = setTimeout(() => {
-          if (clearedFingerprint.current === fingerprint) return;
-          void (empty3 ? enqueue(() => deleteLocalFeedbackDraft(scope2, key)) : flush(snapshot)).catch((failure) => {
-            if (isCurrent()) setError(String(failure.message || failure));
-          });
-        }, 350);
-        return () => clearTimeout(timer);
-      }, [fingerprint, empty3, ready, scope2, key]);
-      (0, import_react24.useEffect)(() => () => {
-        if (accepted.current && validDraftScope(scope2) && JSON.stringify(current2.current, (_key, item) => typeof Blob !== "undefined" && item instanceof Blob ? { bytes: item.size, type: item.type, name: item.name } : item) !== clearedFingerprint.current) {
-          const snapshot = current2.current, wasEmpty = emptyRef.current;
-          void enqueue(() => wasEmpty ? deleteLocalFeedbackDraft(scope2, key) : saveLocalFeedbackDraft(scope2, key, snapshot)).catch(() => {
-          });
-        }
-      }, [scope2, key]);
-      async function restore() {
-        if (!candidate || busy) return;
-        const isCurrent = guard();
-        setBusy(true);
-        try {
-          if (!isCurrent()) return;
-          await onRestore(candidate.data, isCurrent);
-          if (!isCurrent()) return;
-          accepted.current = true;
-          setCandidate(void 0);
-          setReady(true);
-          setBad(false);
-          setError("");
-        } catch (failure) {
-          if (isCurrent()) {
-            setError(String(failure.message || failure));
-            setBad(true);
-          }
-        } finally {
-          if (isCurrent()) setBusy(false);
-        }
-      }
-      async function discard() {
-        if (busy || discardLock.current) return false;
-        const isCurrent = guard();
-        let committed = false;
-        return confirm({ title: "\u4E22\u5F03\u8349\u7A3F", description: discardDescription || "\u4E22\u5F03\u672C\u673A\u672A\u63D0\u4EA4\u8349\u7A3F\uFF1F\u8349\u7A3F\u6B63\u6587\u548C\u672A\u63D0\u4EA4\u622A\u56FE\u5C06\u79FB\u9664\uFF0C\u4E0D\u5F71\u54CD\u670D\u52A1\u5668\u5DF2\u4FDD\u5B58\u7684\u53CD\u9988\u3002", confirmLabel: "\u4E22\u5F03\u8349\u7A3F", danger: true, action: async ({ signal, isCurrent: confirmationCurrent }) => {
-          if (!isCurrent() || !confirmationCurrent()) throw new DOMException("\u64CD\u4F5C\u5DF2\u505C\u6B62", "AbortError");
-          if (discardLock.current) throw Error("\u4E0A\u6B21\u8349\u7A3F\u64CD\u4F5C\u4ECD\u5728\u7ED3\u675F\uFF0C\u8BF7\u7A0D\u540E\u6838\u5BF9\u5E76\u91CD\u8BD5\u3002");
-          discardLock.current = true;
-          setBusy(true);
-          const previousAccepted = accepted.current, previousCleared = clearedFingerprint.current;
-          accepted.current = false;
-          try {
-            if (!committed) {
-              if (beforeDiscard) {
-                await beforeDiscard(signal);
-                if (!isCurrent() || !confirmationCurrent()) {
-                  if (isCurrent()) {
-                    accepted.current = previousAccepted;
-                    clearedFingerprint.current = previousCleared;
-                  }
-                  return;
-                }
-              }
-              await enqueue(() => deleteLocalFeedbackDraft(scope2, key, { signal, errorHandled: true }));
-              committed = true;
-              clearedFingerprint.current = JSON.stringify(current2.current, (_key, item) => typeof Blob !== "undefined" && item instanceof Blob ? { bytes: item.size, type: item.type, name: item.name } : item);
-            }
-            accepted.current = true;
-            if (!isCurrent()) return;
-            setCandidate(void 0);
-            setReady(true);
-            setBad(false);
-            setError("");
-            if (confirmationCurrent()) onDiscard?.();
-          } catch (failure) {
-            if (isCurrent()) {
-              if (!committed) {
-                accepted.current = previousAccepted;
-                clearedFingerprint.current = previousCleared;
-              }
-              setError(String(failure.message || failure));
-            }
-            throw failure;
-          } finally {
-            discardLock.current = false;
-            if (isCurrent()) setBusy(false);
-          }
-        } });
-      }
-      async function clear(options) {
-        const isCurrent = guard(), wasAccepted = accepted.current, wasCleared = clearedFingerprint.current;
-        accepted.current = false;
-        const previous = JSON.stringify(current2.current, (_key, item) => typeof Blob !== "undefined" && item instanceof Blob ? { bytes: item.size, type: item.type, name: item.name } : item);
-        clearedFingerprint.current = previous;
-        try {
-          await enqueue(() => deleteLocalFeedbackDraft(scope2, key, options));
-          if (isCurrent()) {
-            accepted.current = options?.continueEditing === true;
-            setSaved(false);
-            setError("");
-          }
-        } catch (failure) {
-          if (isCurrent()) {
-            accepted.current = wasAccepted;
-            clearedFingerprint.current = wasCleared;
-          }
-          throw failure;
-        }
-      }
-      const notice = candidate || bad ? /* @__PURE__ */ React.createElement("section", { className: "fb-notice", role: "status" }, /* @__PURE__ */ React.createElement("strong", null, candidate ? "\u53D1\u73B0\u4E0A\u6B21\u672A\u5B8C\u6210\u8349\u7A3F" : "\u8349\u7A3F\u65E0\u6CD5\u6062\u590D"), /* @__PURE__ */ React.createElement("p", null, error || "\u8BF7\u9009\u62E9\u6062\u590D\u6216\u4E22\u5F03\uFF0C\u5C1A\u672A\u6267\u884C\u63D0\u4EA4\u3002"), candidate && /* @__PURE__ */ React.createElement("button", { className: "fb-button", disabled: busy, onClick: () => void restore() }, "\u6062\u590D\u8349\u7A3F"), /* @__PURE__ */ React.createElement("button", { className: "fb-button", disabled: busy, onClick: () => void discard() }, "\u4E22\u5F03\u8349\u7A3F")) : error ? /* @__PURE__ */ React.createElement("p", { className: "fb-error", role: "alert" }, error) : saved ? /* @__PURE__ */ React.createElement("small", { className: "fb-draft-saved", role: "status" }, "\u8349\u7A3F\u5DF2\u4FDD\u5B58\u5230\u672C\u673A") : null;
-      return { notice, blocked: busy || !ready || Boolean(candidate) || bad, flush, clear, discard };
-    }
-    var import_react24;
-    var init_useFeedbackDraft = __esm({
-      "../../page_design/frontend/src/feedback/useFeedbackDraft.tsx"() {
-        init_ActionConfirmation();
-        import_react24 = require("react");
-        init_feedbackDraftStorage();
-      }
-    });
-
     // ../../page_design/frontend/src/feedback/feedbackCreateDraft.ts
     function packCreateDraft(session) {
       return { editableRejection: session.editableRejection === true, withdrawnBlocked: session.withdrawnBlocked === true, fields: structuredClone(session.fields), tracker: { ...session.tracker }, notes: session.notes, resolution: session.resolution, snapshot: session.snapshot ? structuredClone(session.snapshot) : void 0, attempt: { clientId: session.attempt.clientId, issueId: session.attempt.issueId, sourceDuplicate: session.attempt.sourceDuplicate, uploadedIds: [...session.attempt.uploadedIds] }, images: session.images.map((image) => ({ id: image.id, file: image.file })) };
@@ -18410,15 +18914,15 @@ window.__ModuleLoader__.load({
       return retained || (retained = { owner, fields: { title: "", summary: "", category: "other", product: "", source: "manual", raw_text: "", priority: "P2", assignee_id: null }, images: [], attempt: newUploadAttempt(), reviewed: false, tracker: emptyStructuredFeedback(), notes: "", resolution: "", previewReady: false });
     }
     function FeedbackComposer({ owner, people, onClose, onDone, structuredSupported = false, workflowSupported = false, handlingWorkflowSupported = false, options, optionsLoading = false, optionsError = "", canManageOptions = false, onManageOptions, onRefreshOptions, draftScope = "", reporterName = owner, chatDraft: initialChatDraft }) {
-      const [chatDraft, setChatDraft] = (0, import_react25.useState)(initialChatDraft), [chatRefreshFailed, setChatRefreshFailed] = (0, import_react25.useState)(false);
-      const [session] = (0, import_react25.useState)(() => obtain2(owner + (chatDraft ? ":" + chatDraft.draft_ref : ""), chatDraft));
-      const [, redraw] = (0, import_react25.useState)(0);
-      const [busy, setBusy] = (0, import_react25.useState)(false), [error, setError] = (0, import_react25.useState)(""), [drag, setDrag] = (0, import_react25.useState)(false), [zoom, setZoom] = (0, import_react25.useState)(), [editableRejection, setEditableRejection] = (0, import_react25.useState)(session.editableRejection === true);
+      const [chatDraft, setChatDraft] = (0, import_react27.useState)(initialChatDraft), [chatRefreshFailed, setChatRefreshFailed] = (0, import_react27.useState)(false);
+      const [session] = (0, import_react27.useState)(() => obtain2(owner + (chatDraft ? ":" + chatDraft.draft_ref : ""), chatDraft));
+      const [, redraw] = (0, import_react27.useState)(0);
+      const [busy, setBusy] = (0, import_react27.useState)(false), [error, setError] = (0, import_react27.useState)(""), [drag, setDrag] = (0, import_react27.useState)(false), [zoom, setZoom] = (0, import_react27.useState)(), [editableRejection, setEditableRejection] = (0, import_react27.useState)(session.editableRejection === true);
       const confirm = useActionConfirmation(draftScope + ":" + owner);
       const completeMode = true;
       const legacyProcessingDraft = handlingWorkflowSupported && !session.attempt.issueId && Boolean(session.notes || session.resolution || session.fields.assignee_id || session.fields.reason || session.fields.resolved_at || session.fields.closed_at || session.fields.status && session.fields.status !== "new");
-      const input = (0, import_react25.useRef)(null), alive = (0, import_react25.useRef)(true), queue = (0, import_react25.useRef)(Promise.resolve()), submitting = (0, import_react25.useRef)(false);
-      const revision = (0, import_react25.useRef)(0), serverDiscarded = (0, import_react25.useRef)(false);
+      const input = (0, import_react27.useRef)(null), alive = (0, import_react27.useRef)(true), queue = (0, import_react27.useRef)(Promise.resolve()), submitting = (0, import_react27.useRef)(false);
+      const revision = (0, import_react27.useRef)(0), serverDiscarded = (0, import_react27.useRef)(false);
       const refresh = () => {
         revision.current++;
         if (alive.current) redraw((value2) => value2 + 1);
@@ -18459,11 +18963,11 @@ window.__ModuleLoader__.load({
         setEditableRejection(false);
         refresh();
       } });
-      const addState = (0, import_react25.useRef)({ blocked: persistence.blocked, scope: draftScope });
+      const addState = (0, import_react27.useRef)({ blocked: persistence.blocked, scope: draftScope });
       addState.current = { blocked: persistence.blocked, scope: draftScope };
       const locked = Boolean(session.snapshot);
       const draft = session.fields;
-      (0, import_react25.useEffect)(() => {
+      (0, import_react27.useEffect)(() => {
         alive.current = true;
         return () => {
           alive.current = false;
@@ -18516,9 +19020,9 @@ window.__ModuleLoader__.load({
           }
         });
       }
-      const addRef = (0, import_react25.useRef)(add);
+      const addRef = (0, import_react27.useRef)(add);
       addRef.current = add;
-      (0, import_react25.useEffect)(() => {
+      (0, import_react27.useEffect)(() => {
         const paste = (event) => {
           if (session.snapshot || submitting.current) return;
           const files = Array.from(event.clipboardData?.items || []).filter((item) => item.kind === "file" && item.type.startsWith("image/")).map((item) => item.getAsFile()).filter((file) => Boolean(file));
@@ -18732,9 +19236,9 @@ window.__ModuleLoader__.load({
         const { status, reason, resolved_at, closed_at, assignee_id, ...sourceFields } = session.fields;
         session.fields = sourceFields;
         refresh();
-      } }, "\u4EC5\u6E05\u9664\u8349\u7A3F\u5904\u7406\u5B57\u6BB5\uFF0C\u4FDD\u7559\u539F\u6587\u4E0E\u622A\u56FE"))) : /* @__PURE__ */ React.createElement(React.Fragment, null, "      ", /* @__PURE__ */ React.createElement("section", { className: "fb-form-section" }, /* @__PURE__ */ React.createElement("h3", null, "\u5904\u7406\u4FE1\u606F"), "      ", /* @__PURE__ */ React.createElement("div", { className: "fb-form-row" }, /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u4F18\u5148\u7EA7", /* @__PURE__ */ React.createElement("select", { value: draft.priority, disabled: busy || locked || persistence.blocked, onChange: (e) => field("priority", e.target.value) }, ["P0", "P1", "P2", "P3"].map((value2) => /* @__PURE__ */ React.createElement("option", { key: value2 }, value2)))), /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u8D1F\u8D23\u4EBA", /* @__PURE__ */ React.createElement("select", { value: draft.assignee_id || "", disabled: busy || locked || persistence.blocked, onChange: (e) => field("assignee_id", e.target.value || null) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5F85\u5206\u914D"), people.map((person) => /* @__PURE__ */ React.createElement("option", { key: person.id, value: person.id }, person.display_name || person.username))))), completeMode && /* @__PURE__ */ React.createElement("div", { className: "fb-form-row" }, /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u521D\u59CB\u5904\u7406\u72B6\u6001", /* @__PURE__ */ React.createElement("select", { value: draft.status || "new", disabled: busy || locked || persistence.blocked, onChange: (e) => field("status", e.target.value) }, statusOptions(true).map(([value2, label]) => /* @__PURE__ */ React.createElement("option", { key: value2, value: value2 }, label)))), /* @__PURE__ */ React.createElement("small", null, "\u5DF2\u89E3\u51B3\u4E0D\u63A8\u65AD\u5386\u53F2\u89E3\u51B3\u65E5\u671F\uFF1B\u5173\u95ED\u4E0E\u89E3\u51B3\u5206\u5F00\u7EDF\u8BA1\u3002")), completeMode && (draft.status === "resolved" || draft.status === "closed") && /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, draft.status === "resolved" ? "\u5B9E\u9645\u89E3\u51B3\u65E5\u671F" : "\u5B9E\u9645\u5173\u95ED\u65E5\u671F", "\uFF08\u53EF\u7559\u7A7A\uFF0C\u672A\u77E5\u4E0D\u63A8\u65AD\uFF09", /* @__PURE__ */ React.createElement("input", { type: "date", disabled: busy || locked || persistence.blocked, value: (() => {
-        const stamp2 = draft.status === "resolved" ? draft.resolved_at : draft.closed_at;
-        return stamp2 ? new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai" }).format(new Date(stamp2 * 1e3)) : "";
+      } }, "\u4EC5\u6E05\u9664\u8349\u7A3F\u5904\u7406\u5B57\u6BB5\uFF0C\u4FDD\u7559\u539F\u6587\u4E0E\u622A\u56FE"))) : /* @__PURE__ */ React.createElement(React.Fragment, null, "      ", /* @__PURE__ */ React.createElement("section", { className: "fb-form-section" }, /* @__PURE__ */ React.createElement("h3", null, "\u5904\u7406\u4FE1\u606F"), "      ", /* @__PURE__ */ React.createElement("div", { className: "fb-form-row" }, /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u4F18\u5148\u7EA7", /* @__PURE__ */ React.createElement("select", { value: draft.priority, disabled: busy || locked || persistence.blocked, onChange: (e) => field("priority", e.target.value) }, ["P0", "P1", "P2", "P3"].map((value2) => /* @__PURE__ */ React.createElement("option", { key: value2 }, value2)))), /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u8D1F\u8D23\u4EBA", /* @__PURE__ */ React.createElement("select", { value: draft.assignee_id || "", disabled: busy || locked || persistence.blocked, onChange: (e) => field("assignee_id", e.target.value || null) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5F85\u5206\u914D"), people.map((person) => /* @__PURE__ */ React.createElement("option", { key: person.id, value: person.id }, person.display_name || person.username))))), completeMode && /* @__PURE__ */ React.createElement("div", { className: "fb-form-row" }, /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u521D\u59CB\u5904\u7406\u72B6\u6001", /* @__PURE__ */ React.createElement("select", { value: draft.status || "new", disabled: busy || locked || persistence.blocked, onChange: (e) => field("status", e.target.value) }, statusOptions(true).map(([value2, label2]) => /* @__PURE__ */ React.createElement("option", { key: value2, value: value2 }, label2)))), /* @__PURE__ */ React.createElement("small", null, "\u5DF2\u89E3\u51B3\u4E0D\u63A8\u65AD\u5386\u53F2\u89E3\u51B3\u65E5\u671F\uFF1B\u5173\u95ED\u4E0E\u89E3\u51B3\u5206\u5F00\u7EDF\u8BA1\u3002")), completeMode && (draft.status === "resolved" || draft.status === "closed") && /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, draft.status === "resolved" ? "\u5B9E\u9645\u89E3\u51B3\u65E5\u671F" : "\u5B9E\u9645\u5173\u95ED\u65E5\u671F", "\uFF08\u53EF\u7559\u7A7A\uFF0C\u672A\u77E5\u4E0D\u63A8\u65AD\uFF09", /* @__PURE__ */ React.createElement("input", { type: "date", disabled: busy || locked || persistence.blocked, value: (() => {
+        const stamp3 = draft.status === "resolved" ? draft.resolved_at : draft.closed_at;
+        return stamp3 ? new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai" }).format(new Date(stamp3 * 1e3)) : "";
       })(), onChange: (e) => field(draft.status === "resolved" ? "resolved_at" : "closed_at", e.target.value ? Date.parse(e.target.value + "T00:00:00+08:00") / 1e3 : null) }), /* @__PURE__ */ React.createElement("small", null, "\u6309\u5317\u4EAC\u65F6\u95F4\u8BB0\u5F55\u5DF2\u786E\u8BA4\u65E5\u671F\uFF1B\u7559\u7A7A\u4E0D\u4F1A\u7528\u5F55\u5165\u65E5\u671F\u8865\u9F50\u3002")), completeMode && (draft.status === "deferred" || draft.status === "closed") && /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u72B6\u6001\u539F\u56E0\uFF08\u56E2\u961F\u53EF\u89C1\uFF0C\u5FC5\u586B\uFF09", /* @__PURE__ */ React.createElement("textarea", { rows: 2, maxLength: 1e3, value: draft.reason || "", disabled: busy || locked || persistence.blocked, onChange: (e) => field("reason", e.target.value) })), /* @__PURE__ */ React.createElement("div", { className: "fb-form-row" }, /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u5904\u7406\u5907\u6CE8", /* @__PURE__ */ React.createElement("textarea", { rows: 2, maxLength: 4e3, value: session.notes, disabled: busy || locked || persistence.blocked, onChange: (e) => {
         session.notes = e.target.value;
         refresh();
@@ -18756,13 +19260,13 @@ window.__ModuleLoader__.load({
         void persistence.discard();
       } }, "\u4E22\u5F03\u8349\u7A3F"), /* @__PURE__ */ React.createElement("small", null, busy ? "\u5904\u7406\u4E2D\uFF0C\u5173\u95ED\u540E\u53EF\u7EE7\u7EED" : ""), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: onClose }, "\u6536\u8D77"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button primary", disabled: busy || legacyProcessingDraft || chatRefreshFailed || persistence.blocked || session.withdrawnBlocked || !locked && completeMode && (!structuredSupported || !workflowSupported || optionsLoading || Boolean(feedbackChoiceValidation(options, draft.product, session.tracker))), onClick: () => void submit() }, completeMode && (!structuredSupported || !workflowSupported) ? "\u670D\u52A1\u5F85\u5347\u7EA7\uFF0C\u5B8C\u6574\u5B57\u6BB5\u6682\u4E0D\u80FD\u63D0\u4EA4" : busy ? "\u6B63\u5728\u63D0\u4EA4\u2026" : session.withdrawnBlocked ? "\u5DF2\u64A4\u56DE\uFF0C\u4E0A\u4F20\u6682\u505C" : session.attempt.issueId ? "\u7EE7\u7EED\u4E0A\u4F20\u622A\u56FE" : locked ? "\u91CD\u8BD5\u672C\u6B21\u63D0\u4EA4" : "\u786E\u8BA4\u63D0\u4EA4\u53CD\u9988")))), zoom && /* @__PURE__ */ React.createElement("div", { className: "fb-lightbox", role: "dialog", "aria-modal": "true", tabIndex: -1, "aria-label": "\u672C\u673A\u622A\u56FE\u653E\u5927\u9884\u89C8" }, /* @__PURE__ */ React.createElement(FeedbackDialogFocus, { onClose: () => setZoom(void 0) }), /* @__PURE__ */ React.createElement("button", { type: "button", "aria-label": "\u5173\u95ED\u622A\u56FE", onClick: () => setZoom(void 0) }, "\xD7"), /* @__PURE__ */ React.createElement("img", { src: zoom.url, alt: "\u672C\u673A\u622A\u56FE\u9884\u89C8" }), /* @__PURE__ */ React.createElement("p", null, "\u53CD\u9988\u622A\u56FE \xB7 \u56E2\u961F\u5171\u4EAB")));
     }
-    var import_react25, retained;
+    var import_react27, retained;
     var init_FeedbackComposer = __esm({
       "../../page_design/frontend/src/feedback/FeedbackComposer.tsx"() {
         init_FeedbackOptionsNotice();
         init_feedbackOptionsState();
         init_ActionConfirmation();
-        import_react25 = require("react");
+        import_react27 = require("react");
         init_feedbackChatDraft();
         init_FeedbackDialogFocus();
         init_useFeedbackDraft();
@@ -18802,15 +19306,15 @@ window.__ModuleLoader__.load({
       return { expected_version: issue.version || 0, title: fresh ? "" : issue.title, summary: fresh ? "" : issue.summary, product: issue.product, structured: { issue_type: issue.issue_type || "", module: issue.module || "", firmware_version: issue.firmware_version || "" } };
     }
     function FeedbackAppOrganizer({ issue, options, busy, draftScope, onOrganize }) {
-      const alive = (0, import_react26.useRef)(true), submitting = (0, import_react26.useRef)(false);
-      (0, import_react26.useEffect)(() => {
+      const alive = (0, import_react28.useRef)(true), submitting = (0, import_react28.useRef)(false);
+      (0, import_react28.useEffect)(() => {
         alive.current = true;
         return () => {
           alive.current = false;
         };
       }, []);
-      const [draft, setDraft] = (0, import_react26.useState)(() => initial(issue)), [dirty, setDirty] = (0, import_react26.useState)(false), [error, setError] = (0, import_react26.useState)("");
-      (0, import_react26.useEffect)(() => {
+      const [draft, setDraft] = (0, import_react28.useState)(() => initial(issue)), [dirty, setDirty] = (0, import_react28.useState)(false), [error, setError] = (0, import_react28.useState)("");
+      (0, import_react28.useEffect)(() => {
         if (!dirty) setDraft(initial(issue));
       }, [issue.version, dirty]);
       const persistence = useFeedbackDraft({ scope: draftScope, key: "app-organize:" + issue.id, value: draft, empty: !dirty, onRestore: (value2) => {
@@ -18852,10 +19356,10 @@ window.__ModuleLoader__.load({
         }
       } }, busy ? "\u4FDD\u5B58\u4E2D\u2026" : "\u786E\u8BA4\u6574\u7406")));
     }
-    var import_react26;
+    var import_react28;
     var init_FeedbackAppOrganizer = __esm({
       "../../page_design/frontend/src/feedback/FeedbackAppOrganizer.tsx"() {
-        import_react26 = require("react");
+        import_react28 = require("react");
         init_useFeedbackDraft();
       }
     });
@@ -18889,7 +19393,7 @@ window.__ModuleLoader__.load({
         ["\u4E3B\u8981\u95EE\u9898\u4E0E\u5206\u6790", ai.summary.themes || []],
         ["\u5904\u7406\u7ED3\u679C\u4E0E\u5F85\u8865\u4E8B\u9879", ai.summary.outcomes || []],
         ["\u4E0B\u5468\u5EFA\u8BAE", ai.summary.actions || ai.summary.recommendations]
-      ] : [["\u5173\u6CE8\u8981\u70B9", ai.summary.highlights], ["\u540E\u7EED\u5EFA\u8BAE", ai.summary.recommendations]]).map(([label, items]) => items.length > 0 && /* @__PURE__ */ React.createElement("section", { className: "fb-weekly-narrative-section", key: label }, /* @__PURE__ */ React.createElement("h4", null, label), /* @__PURE__ */ React.createElement("ol", null, items.map((item, index) => /* @__PURE__ */ React.createElement("li", { className: "fb-weekly-ai-item", key: index }, /* @__PURE__ */ React.createElement("p", { className: "sfb-text" }, item.text), /* @__PURE__ */ React.createElement("div", { className: "fb-weekly-evidence" }, item.source_issue_ids.map((id) => /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", key: id, onClick: () => onIssue(id) }, "#", id.slice(0, 8))))))))), /* @__PURE__ */ React.createElement("details", null, /* @__PURE__ */ React.createElement("summary", null, "\u672C\u6B21AI\u6765\u6E90\uFF08", ai.source_issue_ids.length, "\u6761\uFF09"), /* @__PURE__ */ React.createElement("div", { className: "sfb-chips" }, ai.source_issue_ids.map((id) => /* @__PURE__ */ React.createElement("button", { type: "button", key: id, onClick: () => onIssue(id) }, id.slice(0, 8)))))) : /* @__PURE__ */ React.createElement("p", { className: "sfb-note" }, hidden || ai.status === "stale" ? "\u672C\u5468\u6709\u64A4\u56DE\u53CD\u9988\uFF0C\u5F53\u524D\u4EC5\u663E\u793A\u89C4\u5219\u7EDF\u8BA1\uFF1B\u65E7AI\u53D9\u8FF0\u4E0D\u518D\u5C55\u793A\u3002" : ready && (!validPayload || !validRefs) ? "AI\u5185\u5BB9\u6216\u6765\u6E90\u5173\u8054\u4E0D\u5B8C\u6574\uFF0C\u8865\u5145\u5185\u5BB9\u6682\u4E0D\u5C55\u793A\u3002" : "\u672A\u63D0\u4F9B\u53EF\u7528AI\u53D9\u8FF0\uFF0C\u89C4\u5219\u7EDF\u8BA1\u7167\u5E38\u4FDD\u7559\u3002"));
+      ] : [["\u5173\u6CE8\u8981\u70B9", ai.summary.highlights], ["\u540E\u7EED\u5EFA\u8BAE", ai.summary.recommendations]]).map(([label2, items]) => items.length > 0 && /* @__PURE__ */ React.createElement("section", { className: "fb-weekly-narrative-section", key: label2 }, /* @__PURE__ */ React.createElement("h4", null, label2), /* @__PURE__ */ React.createElement("ol", null, items.map((item, index) => /* @__PURE__ */ React.createElement("li", { className: "fb-weekly-ai-item", key: index }, /* @__PURE__ */ React.createElement("p", { className: "sfb-text" }, item.text), /* @__PURE__ */ React.createElement("div", { className: "fb-weekly-evidence" }, item.source_issue_ids.map((id) => /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", key: id, onClick: () => onIssue(id) }, "#", id.slice(0, 8))))))))), /* @__PURE__ */ React.createElement("details", null, /* @__PURE__ */ React.createElement("summary", null, "\u672C\u6B21AI\u6765\u6E90\uFF08", ai.source_issue_ids.length, "\u6761\uFF09"), /* @__PURE__ */ React.createElement("div", { className: "sfb-chips" }, ai.source_issue_ids.map((id) => /* @__PURE__ */ React.createElement("button", { type: "button", key: id, onClick: () => onIssue(id) }, id.slice(0, 8)))))) : /* @__PURE__ */ React.createElement("p", { className: "sfb-note" }, hidden || ai.status === "stale" ? "\u672C\u5468\u6709\u64A4\u56DE\u53CD\u9988\uFF0C\u5F53\u524D\u4EC5\u663E\u793A\u89C4\u5219\u7EDF\u8BA1\uFF1B\u65E7AI\u53D9\u8FF0\u4E0D\u518D\u5C55\u793A\u3002" : ready && (!validPayload || !validRefs) ? "AI\u5185\u5BB9\u6216\u6765\u6E90\u5173\u8054\u4E0D\u5B8C\u6574\uFF0C\u8865\u5145\u5185\u5BB9\u6682\u4E0D\u5C55\u793A\u3002" : "\u672A\u63D0\u4F9B\u53EF\u7528AI\u53D9\u8FF0\uFF0C\u89C4\u5219\u7EDF\u8BA1\u7167\u5E38\u4FDD\u7559\u3002"));
     }
     var init_FeedbackWeeklyAi = __esm({
       "../../page_design/frontend/src/feedback/FeedbackWeeklyAi.tsx"() {
@@ -18942,7 +19446,7 @@ window.__ModuleLoader__.load({
       const p = weeklyPresentation(report), snapshot = p.projected || p.localPreview ? "\u5F53\u524D\u53EF\u89C1\u8BB0\u5F55\u72B6\u6001" : "\u751F\u6210\u65F6\u72B6\u6001", cohort = p.localPreview ? "\u672C\u671F\u53CD\u9988" : "\u672C\u671F\u5F55\u5165";
       const metrics = [[cohort, p.total, "total"], ["\u5F85\u5904\u7406 / \u8DDF\u8FDB\u4E2D", p.active, "active"], ["\u5DF2\u89E3\u51B3", p.resolved, "resolved"], ["\u5DF2\u5173\u95ED", p.closed, "closed"]];
       const statusRows = [["new", p.pending], ["in_progress", p.progress], ["resolved", p.resolved], ["deferred", p.deferred], ["closed", p.closed]];
-      return /* @__PURE__ */ React.createElement("article", { className: "fb-weekly-report", "aria-label": "\u53CD\u9988\u5468\u62A5\u5185\u5BB9" }, /* @__PURE__ */ React.createElement("header", { className: "fb-weekly-report-head" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("span", { className: "fb-weekly-eyebrow" }, p.localPreview ? "\u672C\u5730\u5468\u62A5\u9884\u89C8" : "\u53CD\u9988\u5468\u62A5"), /* @__PURE__ */ React.createElement("h2", null, p.period.label), /* @__PURE__ */ React.createElement("p", null, p.localPreview ? "\u6309\u539F\u53CD\u9988\u65E5\u671F \xB7 " : "\u672C\u671F\u5F55\u5165\u53CD\u9988 \xB7 ", snapshot)), /* @__PURE__ */ React.createElement("span", { className: "fb-weekly-snapshot" }, p.localPreview ? "\u4EC5\u672C\u673A" : rebuilt ? "\u6309\u5F53\u524D\u8BB0\u5F55\u91CD\u65B0\u6574\u7406" : p.projected ? "\u5F53\u524D\u53EF\u89C1\u8BB0\u5F55" : "\u751F\u6210\u65F6\u5FEB\u7167")), p.projected && /* @__PURE__ */ React.createElement("p", { className: "fb-notice", role: "status" }, "\u5DF2\u6392\u9664\u64A4\u56DE\u8BB0\u5F55\uFF0C\u7EDF\u8BA1\u6309\u5F53\u524D\u53EF\u89C1\u5185\u5BB9\u91CD\u5EFA\u3002"), p.inconsistent && /* @__PURE__ */ React.createElement("p", { className: "fb-error", role: "alert" }, "\u90E8\u5206\u7EDF\u8BA1\u4E0D\u4E00\u81F4\uFF0C\u5EFA\u8BAE\u5237\u65B0\u5468\u62A5\uFF1B\u6BD4\u4F8B\u6682\u4E0D\u5C55\u793A\u3002"), /* @__PURE__ */ React.createElement("section", { className: "fb-weekly-kpis", "aria-label": "\u672C\u671F\u53CD\u9988\u6307\u6807" }, metrics.map(([label, count3, tone]) => /* @__PURE__ */ React.createElement("article", { key: tone, "data-tone": tone }, /* @__PURE__ */ React.createElement("span", null, label), /* @__PURE__ */ React.createElement("strong", null, value(count3), count3 !== null && /* @__PURE__ */ React.createElement("small", null, " \u6761"))))), /* @__PURE__ */ React.createElement("section", { className: "fb-weekly-panel fb-weekly-brief" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h3", null, "\u672C\u671F\u6982\u51B5"), /* @__PURE__ */ React.createElement("span", { className: "fb-weekly-meta" }, snapshot)), /* @__PURE__ */ React.createElement("p", null, p.total === 0 ? p.localPreview ? "\u672C\u671F\u6CA1\u6709\u53CD\u9988\u3002" : "\u672C\u671F\u6CA1\u6709\u5F55\u5165\u53CD\u9988\u3002" : p.total === null ? "\u672C\u671F\u7EDF\u8BA1\u6682\u4E0D\u5B8C\u6574\u3002" : /* @__PURE__ */ React.createElement(React.Fragment, null, cohort, " ", /* @__PURE__ */ React.createElement("strong", null, value(p.total)), " \u6761\u53CD\u9988", p.active !== null ? /* @__PURE__ */ React.createElement(React.Fragment, null, "\uFF0C\u5176\u4E2D ", /* @__PURE__ */ React.createElement("strong", null, value(p.active)), " \u6761\u5F85\u5904\u7406\u6216\u8DDF\u8FDB\u4E2D") : null, "\u3002"), p.questions[0] && /* @__PURE__ */ React.createElement(React.Fragment, null, " \u9AD8\u9891\u95EE\u9898\u4E3A\u201C", p.questions[0].title, "\u201D\uFF0C\u5173\u8054 ", value(p.questions[0].count), " \u6761\u53CD\u9988\u3002")), /* @__PURE__ */ React.createElement("div", { className: "fb-status-chips" }, statusRows.map(([status, count3]) => /* @__PURE__ */ React.createElement("span", { className: "fb-status-chip " + status, key: status }, statusLabels[status], " ", /* @__PURE__ */ React.createElement("b", null, value(count3)))))), !report.local_preview && /* @__PURE__ */ React.createElement(FeedbackWeeklyAi, { report, onIssue }), /* @__PURE__ */ React.createElement("div", { className: "fb-weekly-analysis" }, /* @__PURE__ */ React.createElement(Distribution, { title: "\u95EE\u9898\u5206\u7C7B", rows: p.categories, category: true }), /* @__PURE__ */ React.createElement(Distribution, { title: "\u4EA7\u54C1\u5206\u5E03", rows: p.products })), /* @__PURE__ */ React.createElement("section", { className: "fb-weekly-panel" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h3", null, "\u9AD8\u9891\u95EE\u9898"), /* @__PURE__ */ React.createElement("span", { className: "fb-weekly-meta" }, report.questions_truncated ? `\u524D ${p.questions.length} \u7EC4${p.questionGroups !== null ? " / \u5171 " + p.questionGroups + " \u7EC4" : ""}` : p.questions.length + " \u7EC4")), p.questions.length ? /* @__PURE__ */ React.createElement("ol", { className: "fb-weekly-questions" }, p.questions.map((question, index) => /* @__PURE__ */ React.createElement("li", { key: index }, /* @__PURE__ */ React.createElement("span", { className: "fb-weekly-rank" }, String(index + 1).padStart(2, "0")), /* @__PURE__ */ React.createElement("div", { className: "fb-weekly-question-body" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h4", null, question.title), /* @__PURE__ */ React.createElement("span", { className: "fb-weekly-count" }, value(question.count), " \u6761")), /* @__PURE__ */ React.createElement("div", { className: "fb-weekly-tags" }, /* @__PURE__ */ React.createElement("span", null, question.product || "\u672A\u5173\u8054\u4EA7\u54C1"), /* @__PURE__ */ React.createElement("span", null, categoryLabels[question.category] || question.category)), /* @__PURE__ */ React.createElement("p", null, question.summary), /* @__PURE__ */ React.createElement("details", { className: "fb-weekly-links" }, /* @__PURE__ */ React.createElement("summary", null, "\u67E5\u770B\u5173\u8054\u53CD\u9988\uFF08", question.source_issue_ids.length, question.count > question.source_issue_ids.length ? ` / ${question.count}` : "", "\uFF09"), /* @__PURE__ */ React.createElement("div", { className: "fb-weekly-source-links" }, question.source_issue_ids.map((id) => /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", key: id, onClick: () => onIssue(id) }, "\u53CD\u9988 #", id.slice(0, 8))))))))) : /* @__PURE__ */ React.createElement("p", { className: "fb-weekly-empty" }, "\u6682\u65E0\u53EF\u6C47\u603B\u7684\u95EE\u9898")), /* @__PURE__ */ React.createElement(WeeklyAnalysisSections, { report, onIssue }), /* @__PURE__ */ React.createElement("footer", { className: "fb-weekly-report-foot" }, /* @__PURE__ */ React.createElement("span", { className: "fb-weekly-meta" }, p.localPreview ? "\u9884\u89C8\u751F\u6210\u4E8E" : p.projected ? "\u539F\u751F\u6210\u65F6\u95F4" : "\u751F\u6210\u4E8E", " ", feedbackTime(rebuilt ? report.rebuild.rebuilt_at : report.generated_at)), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: () => onWeek(report.week_start) }, manualOnly ? "\u67E5\u770B\u672C\u671F\u4EBA\u5DE5\u53CD\u9988" : "\u67E5\u770B\u672C\u671F\u53CD\u9988")), /* @__PURE__ */ React.createElement("details", { className: "fb-weekly-rules" }, /* @__PURE__ */ React.createElement("summary", null, "\u57FA\u7840\u7EDF\u8BA1\u8BF4\u660E"), /* @__PURE__ */ React.createElement("div", { className: "fb-weekly-methods" }, /* @__PURE__ */ React.createElement("dl", null, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "\u7EDF\u8BA1\u8303\u56F4"), /* @__PURE__ */ React.createElement("dd", null, report.week_start, " \u8D77\uFF0C\u81F3 ", report.week_end, " \u524D\uFF1B\u4E0A\u6D77\u65F6\u95F4\uFF0C", p.localPreview ? "\u6309\u539F\u53CD\u9988\u65E5\u671F\u7EDF\u8BA1" : "\u6309\u5F55\u5165\u65F6\u95F4\u7EDF\u8BA1", "\uFF0C\u4E0D\u7EE7\u627F\u770B\u677F\u7B5B\u9009\u3002")), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "\u5904\u7406\u72B6\u6001"), /* @__PURE__ */ React.createElement("dd", null, cohort, "\u7684", snapshot, "\u4E0E\u672C\u5468\u89E3\u51B3\u4E8B\u4EF6\u3001\u5386\u53F2\u5F85\u529E\u5206\u522B\u5217\u793A\uFF1B\u2014 \u8868\u793A\u672A\u63D0\u4F9B\u6570\u636E\u3002")), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "\u6765\u6E90\u8303\u56F4"), /* @__PURE__ */ React.createElement("dd", null, p.localPreview ? "\u4EC5\u4F7F\u7528\u672C\u673A\u6D4B\u8BD5\u8BB0\u5F55\uFF0C\u4E0D\u4E0A\u4F20\u670D\u52A1\u5668\uFF0C\u4E0D\u8C03\u7528 AI\u3002" : "\u56E2\u961F\u5468\u62A5\u5305\u542B\u670D\u52A1\u7AEF\u672C\u671F\u53EF\u89C1\u53CD\u9988\uFF1B\u660E\u7EC6\u5165\u53E3\u4ECD\u4F7F\u7528\u9875\u9762\u65E2\u5B9A\u6765\u6E90\u8303\u56F4\u3002\u5468\u62A5\u4EC5\u4F7F\u7528\u5171\u4EAB\u5B57\u6BB5\uFF0C\u4E0D\u8BFB\u53D6\u79C1\u5BC6\u539F\u6587\u6216\u56FE\u7247\u3002")), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "\u6C47\u603B\u65B9\u5F0F"), /* @__PURE__ */ React.createElement("dd", null, p.localPreview ? "\u672C\u5730\u89C4\u5219\u7EDF\u8BA1" : report.method === "rules-v1" ? "\u89C4\u5219\u7EDF\u8BA1" : report.method, !p.localPreview && "\uFF1B\u539F\u6709\u201CAI\u672A\u63A5\u5165\u201D\u7B49\u6587\u5B57\u4EC5\u4E3A\u5386\u53F2\u5FEB\u7167\u3002\u662F\u5426\u5B58\u5728AI\u89E3\u8BFB\u4EE5\u72EC\u7ACBAI\u533A\u5757\u4E3A\u51C6\uFF0C\u4E0D\u8986\u76D6\u57FA\u7840\u7EDF\u8BA1\u3002"))), /* @__PURE__ */ React.createElement("p", { className: "sfb-text" }, report.summary_text))), /* @__PURE__ */ React.createElement("details", { className: "fb-weekly-links fb-weekly-all-sources" }, /* @__PURE__ */ React.createElement("summary", null, "\u53CD\u9988\u6765\u6E90 \xB7 ", report.source_issue_count, " \u6761", report.source_ids_truncated ? `\uFF08\u5217\u51FA ${report.source_issue_ids.length} \u6761\uFF09` : ""), /* @__PURE__ */ React.createElement("div", { className: "fb-weekly-source-links" }, report.source_issue_ids.map((id) => /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", key: id, onClick: () => onIssue(id) }, "#", id.slice(0, 8))))));
+      return /* @__PURE__ */ React.createElement("article", { className: "fb-weekly-report", "aria-label": "\u53CD\u9988\u5468\u62A5\u5185\u5BB9" }, /* @__PURE__ */ React.createElement("header", { className: "fb-weekly-report-head" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("span", { className: "fb-weekly-eyebrow" }, p.localPreview ? "\u672C\u5730\u5468\u62A5\u9884\u89C8" : "\u53CD\u9988\u5468\u62A5"), /* @__PURE__ */ React.createElement("h2", null, p.period.label), /* @__PURE__ */ React.createElement("p", null, p.localPreview ? "\u6309\u539F\u53CD\u9988\u65E5\u671F \xB7 " : "\u672C\u671F\u5F55\u5165\u53CD\u9988 \xB7 ", snapshot)), /* @__PURE__ */ React.createElement("span", { className: "fb-weekly-snapshot" }, p.localPreview ? "\u4EC5\u672C\u673A" : rebuilt ? "\u6309\u5F53\u524D\u8BB0\u5F55\u91CD\u65B0\u6574\u7406" : p.projected ? "\u5F53\u524D\u53EF\u89C1\u8BB0\u5F55" : "\u751F\u6210\u65F6\u5FEB\u7167")), p.projected && /* @__PURE__ */ React.createElement("p", { className: "fb-notice", role: "status" }, "\u5DF2\u6392\u9664\u64A4\u56DE\u8BB0\u5F55\uFF0C\u7EDF\u8BA1\u6309\u5F53\u524D\u53EF\u89C1\u5185\u5BB9\u91CD\u5EFA\u3002"), p.inconsistent && /* @__PURE__ */ React.createElement("p", { className: "fb-error", role: "alert" }, "\u90E8\u5206\u7EDF\u8BA1\u4E0D\u4E00\u81F4\uFF0C\u5EFA\u8BAE\u5237\u65B0\u5468\u62A5\uFF1B\u6BD4\u4F8B\u6682\u4E0D\u5C55\u793A\u3002"), /* @__PURE__ */ React.createElement("section", { className: "fb-weekly-kpis", "aria-label": "\u672C\u671F\u53CD\u9988\u6307\u6807" }, metrics.map(([label2, count3, tone]) => /* @__PURE__ */ React.createElement("article", { key: tone, "data-tone": tone }, /* @__PURE__ */ React.createElement("span", null, label2), /* @__PURE__ */ React.createElement("strong", null, value(count3), count3 !== null && /* @__PURE__ */ React.createElement("small", null, " \u6761"))))), /* @__PURE__ */ React.createElement("section", { className: "fb-weekly-panel fb-weekly-brief" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h3", null, "\u672C\u671F\u6982\u51B5"), /* @__PURE__ */ React.createElement("span", { className: "fb-weekly-meta" }, snapshot)), /* @__PURE__ */ React.createElement("p", null, p.total === 0 ? p.localPreview ? "\u672C\u671F\u6CA1\u6709\u53CD\u9988\u3002" : "\u672C\u671F\u6CA1\u6709\u5F55\u5165\u53CD\u9988\u3002" : p.total === null ? "\u672C\u671F\u7EDF\u8BA1\u6682\u4E0D\u5B8C\u6574\u3002" : /* @__PURE__ */ React.createElement(React.Fragment, null, cohort, " ", /* @__PURE__ */ React.createElement("strong", null, value(p.total)), " \u6761\u53CD\u9988", p.active !== null ? /* @__PURE__ */ React.createElement(React.Fragment, null, "\uFF0C\u5176\u4E2D ", /* @__PURE__ */ React.createElement("strong", null, value(p.active)), " \u6761\u5F85\u5904\u7406\u6216\u8DDF\u8FDB\u4E2D") : null, "\u3002"), p.questions[0] && /* @__PURE__ */ React.createElement(React.Fragment, null, " \u9AD8\u9891\u95EE\u9898\u4E3A\u201C", p.questions[0].title, "\u201D\uFF0C\u5173\u8054 ", value(p.questions[0].count), " \u6761\u53CD\u9988\u3002")), /* @__PURE__ */ React.createElement("div", { className: "fb-status-chips" }, statusRows.map(([status, count3]) => /* @__PURE__ */ React.createElement("span", { className: "fb-status-chip " + status, key: status }, statusLabels[status], " ", /* @__PURE__ */ React.createElement("b", null, value(count3)))))), !report.local_preview && /* @__PURE__ */ React.createElement(FeedbackWeeklyAi, { report, onIssue }), /* @__PURE__ */ React.createElement("div", { className: "fb-weekly-analysis" }, /* @__PURE__ */ React.createElement(Distribution, { title: "\u95EE\u9898\u5206\u7C7B", rows: p.categories, category: true }), /* @__PURE__ */ React.createElement(Distribution, { title: "\u4EA7\u54C1\u5206\u5E03", rows: p.products })), /* @__PURE__ */ React.createElement("section", { className: "fb-weekly-panel" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h3", null, "\u9AD8\u9891\u95EE\u9898"), /* @__PURE__ */ React.createElement("span", { className: "fb-weekly-meta" }, report.questions_truncated ? `\u524D ${p.questions.length} \u7EC4${p.questionGroups !== null ? " / \u5171 " + p.questionGroups + " \u7EC4" : ""}` : p.questions.length + " \u7EC4")), p.questions.length ? /* @__PURE__ */ React.createElement("ol", { className: "fb-weekly-questions" }, p.questions.map((question, index) => /* @__PURE__ */ React.createElement("li", { key: index }, /* @__PURE__ */ React.createElement("span", { className: "fb-weekly-rank" }, String(index + 1).padStart(2, "0")), /* @__PURE__ */ React.createElement("div", { className: "fb-weekly-question-body" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h4", null, question.title), /* @__PURE__ */ React.createElement("span", { className: "fb-weekly-count" }, value(question.count), " \u6761")), /* @__PURE__ */ React.createElement("div", { className: "fb-weekly-tags" }, /* @__PURE__ */ React.createElement("span", null, question.product || "\u672A\u5173\u8054\u4EA7\u54C1"), /* @__PURE__ */ React.createElement("span", null, categoryLabels[question.category] || question.category)), /* @__PURE__ */ React.createElement("p", null, question.summary), /* @__PURE__ */ React.createElement("details", { className: "fb-weekly-links" }, /* @__PURE__ */ React.createElement("summary", null, "\u67E5\u770B\u5173\u8054\u53CD\u9988\uFF08", question.source_issue_ids.length, question.count > question.source_issue_ids.length ? ` / ${question.count}` : "", "\uFF09"), /* @__PURE__ */ React.createElement("div", { className: "fb-weekly-source-links" }, question.source_issue_ids.map((id) => /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", key: id, onClick: () => onIssue(id) }, "\u53CD\u9988 #", id.slice(0, 8))))))))) : /* @__PURE__ */ React.createElement("p", { className: "fb-weekly-empty" }, "\u6682\u65E0\u53EF\u6C47\u603B\u7684\u95EE\u9898")), /* @__PURE__ */ React.createElement(WeeklyAnalysisSections, { report, onIssue }), /* @__PURE__ */ React.createElement("footer", { className: "fb-weekly-report-foot" }, /* @__PURE__ */ React.createElement("span", { className: "fb-weekly-meta" }, p.localPreview ? "\u9884\u89C8\u751F\u6210\u4E8E" : p.projected ? "\u539F\u751F\u6210\u65F6\u95F4" : "\u751F\u6210\u4E8E", " ", feedbackTime(rebuilt ? report.rebuild.rebuilt_at : report.generated_at)), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: () => onWeek(report.week_start) }, manualOnly ? "\u67E5\u770B\u672C\u671F\u4EBA\u5DE5\u53CD\u9988" : "\u67E5\u770B\u672C\u671F\u53CD\u9988")), /* @__PURE__ */ React.createElement("details", { className: "fb-weekly-rules" }, /* @__PURE__ */ React.createElement("summary", null, "\u57FA\u7840\u7EDF\u8BA1\u8BF4\u660E"), /* @__PURE__ */ React.createElement("div", { className: "fb-weekly-methods" }, /* @__PURE__ */ React.createElement("dl", null, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "\u7EDF\u8BA1\u8303\u56F4"), /* @__PURE__ */ React.createElement("dd", null, report.week_start, " \u8D77\uFF0C\u81F3 ", report.week_end, " \u524D\uFF1B\u4E0A\u6D77\u65F6\u95F4\uFF0C", p.localPreview ? "\u6309\u539F\u53CD\u9988\u65E5\u671F\u7EDF\u8BA1" : "\u6309\u5F55\u5165\u65F6\u95F4\u7EDF\u8BA1", "\uFF0C\u4E0D\u7EE7\u627F\u770B\u677F\u7B5B\u9009\u3002")), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "\u5904\u7406\u72B6\u6001"), /* @__PURE__ */ React.createElement("dd", null, cohort, "\u7684", snapshot, "\u4E0E\u672C\u5468\u89E3\u51B3\u4E8B\u4EF6\u3001\u5386\u53F2\u5F85\u529E\u5206\u522B\u5217\u793A\uFF1B\u2014 \u8868\u793A\u672A\u63D0\u4F9B\u6570\u636E\u3002")), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "\u6765\u6E90\u8303\u56F4"), /* @__PURE__ */ React.createElement("dd", null, p.localPreview ? "\u4EC5\u4F7F\u7528\u672C\u673A\u6D4B\u8BD5\u8BB0\u5F55\uFF0C\u4E0D\u4E0A\u4F20\u670D\u52A1\u5668\uFF0C\u4E0D\u8C03\u7528 AI\u3002" : "\u56E2\u961F\u5468\u62A5\u5305\u542B\u670D\u52A1\u7AEF\u672C\u671F\u53EF\u89C1\u53CD\u9988\uFF1B\u660E\u7EC6\u5165\u53E3\u4ECD\u4F7F\u7528\u9875\u9762\u65E2\u5B9A\u6765\u6E90\u8303\u56F4\u3002\u5468\u62A5\u4EC5\u4F7F\u7528\u5171\u4EAB\u5B57\u6BB5\uFF0C\u4E0D\u8BFB\u53D6\u79C1\u5BC6\u539F\u6587\u6216\u56FE\u7247\u3002")), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "\u6C47\u603B\u65B9\u5F0F"), /* @__PURE__ */ React.createElement("dd", null, p.localPreview ? "\u672C\u5730\u89C4\u5219\u7EDF\u8BA1" : report.method === "rules-v1" ? "\u89C4\u5219\u7EDF\u8BA1" : report.method, !p.localPreview && "\uFF1B\u539F\u6709\u201CAI\u672A\u63A5\u5165\u201D\u7B49\u6587\u5B57\u4EC5\u4E3A\u5386\u53F2\u5FEB\u7167\u3002\u662F\u5426\u5B58\u5728AI\u89E3\u8BFB\u4EE5\u72EC\u7ACBAI\u533A\u5757\u4E3A\u51C6\uFF0C\u4E0D\u8986\u76D6\u57FA\u7840\u7EDF\u8BA1\u3002"))), /* @__PURE__ */ React.createElement("p", { className: "sfb-text" }, report.summary_text))), /* @__PURE__ */ React.createElement("details", { className: "fb-weekly-links fb-weekly-all-sources" }, /* @__PURE__ */ React.createElement("summary", null, "\u53CD\u9988\u6765\u6E90 \xB7 ", report.source_issue_count, " \u6761", report.source_ids_truncated ? `\uFF08\u5217\u51FA ${report.source_issue_ids.length} \u6761\uFF09` : ""), /* @__PURE__ */ React.createElement("div", { className: "fb-weekly-source-links" }, report.source_issue_ids.map((id) => /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", key: id, onClick: () => onIssue(id) }, "#", id.slice(0, 8))))));
     }
     var value;
     var init_FeedbackWeeklyReport = __esm({
@@ -19011,19 +19515,19 @@ window.__ModuleLoader__.load({
       });
     }
     function FeedbackIssueEditor({ issue, raw, busy, supported, onEdit, onLoadRaw, manualWorkflowSupported = false, dictionaryEnforced = false, options, onReload, draftScope = "", accountId = "", onDirty }) {
-      const [pending, setPending] = (0, import_react27.useState)(() => readFeedbackEditDraft(accountId, issue.id)), [saved, setSaved] = (0, import_react27.useState)(false), [conflict, setConflict] = (0, import_react27.useState)(false), [latest, setLatest] = (0, import_react27.useState)(), [saveError, setSaveError] = (0, import_react27.useState)("");
+      const [pending, setPending] = (0, import_react29.useState)(() => readFeedbackEditDraft(accountId, issue.id)), [saved, setSaved] = (0, import_react29.useState)(false), [conflict, setConflict] = (0, import_react29.useState)(false), [latest, setLatest] = (0, import_react29.useState)(), [saveError, setSaveError] = (0, import_react29.useState)("");
       const canEdit = issue.can_edit_details === true && issue.source !== "mobile_app", canProcess = issue.can_update_processing === true;
       const loaded = issue.can_view_raw && raw?.id === issue.id;
       const dirty = feedbackEditIsDirty(pending, issue, raw);
       const blockedProcessingDraft = !canProcess && (pending.notes !== void 0 || pending.resolution !== void 0);
-      (0, import_react27.useEffect)(() => {
+      (0, import_react29.useEffect)(() => {
         onDirty?.(dirty);
         return () => onDirty?.(false);
       }, [dirty, onDirty]);
-      (0, import_react27.useEffect)(() => {
+      (0, import_react29.useEffect)(() => {
         if (!canEdit) setPending((value2) => ({ ...value2.notes === void 0 ? {} : { notes: value2.notes }, ...value2.resolution === void 0 ? {} : { resolution: value2.resolution } }));
       }, [canEdit]);
-      (0, import_react27.useEffect)(() => writeFeedbackEditDraft(accountId, issue.id, pending), [accountId, issue.id, pending]);
+      (0, import_react29.useEffect)(() => writeFeedbackEditDraft(accountId, issue.id, pending), [accountId, issue.id, pending]);
       const persistence = useFeedbackDraft({ scope: draftScope, key: "edit:" + issue.id, value: pending, empty: !Object.keys(pending).length, onRestore: (value2) => {
         if (!value2 || typeof value2 !== "object" || Array.isArray(value2)) throw Error("\u7F16\u8F91\u8349\u7A3F\u683C\u5F0F\u4E0D\u517C\u5BB9\u3002");
         for (const [key, item] of Object.entries(value2)) {
@@ -19099,18 +19603,18 @@ window.__ModuleLoader__.load({
         ["\u5BA2\u6237\u7B49\u7EA7", pending.structured?.customer_tier, latest.raw?.structured?.customer_tier],
         ["\u5904\u7406\u5907\u6CE8", pending.notes, latest.issue.notes],
         ["\u89E3\u51B3\u65B9\u6848", pending.resolution, latest.issue.resolution]
-      ].filter((row) => row[1] !== void 0).map(([label, draftValue, latestValue]) => /* @__PURE__ */ React.createElement("tr", { key: label }, /* @__PURE__ */ React.createElement("td", null, label), /* @__PURE__ */ React.createElement("td", { className: "fb-text" }, draftValue || "\u2014"), /* @__PURE__ */ React.createElement("td", { className: "fb-text" }, latestValue || "\u2014"))))), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: busy || !latest.issue.version, onClick: () => {
+      ].filter((row) => row[1] !== void 0).map(([label2, draftValue, latestValue]) => /* @__PURE__ */ React.createElement("tr", { key: label2 }, /* @__PURE__ */ React.createElement("td", null, label2), /* @__PURE__ */ React.createElement("td", { className: "fb-text" }, draftValue || "\u2014"), /* @__PURE__ */ React.createElement("td", { className: "fb-text" }, latestValue || "\u2014"))))), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: busy || !latest.issue.version, onClick: () => {
         setPending((value2) => ({ ...value2, expected_version: latest.issue.version }));
         setConflict(false);
         setLatest(void 0);
-      } }, "\u786E\u8BA4\u5C06\u8349\u7A3F\u5E94\u7528\u5230\u6700\u65B0\u7248\u672C"))), canEdit && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "fb-form-row" }, /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u53CD\u9988\u65E5\u671F", /* @__PURE__ */ React.createElement("input", { type: "date", value: detailValue("feedback_date"), disabled: busy || persistence.blocked, onChange: (e) => detail("feedback_date", e.target.value) }), /* @__PURE__ */ React.createElement("small", null, "\u539F\u8BB0\u5F55\u672A\u77E5\u5219\u7559\u7A7A\uFF0C\u4E0D\u81EA\u52A8\u8865\u4ECA\u5929\u3002")), /* @__PURE__ */ React.createElement(FeedbackChoice, { label: "\u56FA\u4EF6\u7248\u672C", value: detailValue("firmware_version"), legacyValue: issue.firmware_version, choices: options?.firmware_versions, disabled: busy || persistence.blocked || !dictionaryEnforced, onChange: (next) => detail("firmware_version", next) })), /* @__PURE__ */ React.createElement("div", { className: "fb-form-row" }, /* @__PURE__ */ React.createElement(FeedbackChoice, { label: "\u4EA7\u54C1\u578B\u53F7", value: pending.product ?? issue.product, legacyValue: issue.product, choices: options?.product_models, disabled: busy || persistence.blocked || !dictionaryEnforced, onChange: (next) => field("product", next) }), /* @__PURE__ */ React.createElement(FeedbackChoice, { label: "\u95EE\u9898\u7C7B\u578B", value: detailValue("issue_type"), legacyValue: issue.issue_type, choices: options?.issue_types, disabled: busy || persistence.blocked || !dictionaryEnforced, onChange: (next) => detail("issue_type", next) })), /* @__PURE__ */ React.createElement(FeedbackChoice, { label: "\u95EE\u9898\u6A21\u5757", value: detailValue("module"), legacyValue: issue.module, choices: options?.modules, disabled: busy || persistence.blocked || !dictionaryEnforced || !manualWorkflowSupported, onChange: (next) => detail("module", next) }), !dictionaryEnforced && /* @__PURE__ */ React.createElement("p", { className: "fb-notice" }, "\u5F53\u524D\u670D\u52A1\u5F85\u5347\u7EA7\uFF0C\u5B57\u5178\u5B57\u6BB5\u6682\u4E0D\u80FD\u4FEE\u6539\uFF1B\u539F\u5386\u53F2\u503C\u4FDD\u7559\u3002"), loaded ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "fb-form-row" }, /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u7528\u6237 UID", /* @__PURE__ */ React.createElement("input", { maxLength: 80, value: detailValue("user_uid"), disabled: busy || persistence.blocked, onChange: (e) => detail("user_uid", e.target.value) })), /* @__PURE__ */ React.createElement(FeedbackChoice, { label: "\u5BA2\u6237\u7B49\u7EA7", value: detailValue("customer_tier"), legacyValue: raw?.structured?.customer_tier, choices: options?.customer_tiers, disabled: busy || persistence.blocked || !dictionaryEnforced, onChange: (next) => detail("customer_tier", next) })), /* @__PURE__ */ React.createElement("div", { className: "fb-form-row" }, /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u5BA2\u6237\u540D\u79F0", /* @__PURE__ */ React.createElement("input", { maxLength: 120, value: detailValue("customer_name"), disabled: busy || persistence.blocked, onChange: (e) => detail("customer_name", e.target.value) })), /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u53CD\u9988\u6E20\u9053", /* @__PURE__ */ React.createElement("input", { maxLength: 80, value: detailValue("channel"), disabled: busy || persistence.blocked, onChange: (e) => detail("channel", e.target.value) }))), /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u95EE\u9898\u63CF\u8FF0", /* @__PURE__ */ React.createElement("textarea", { rows: 5, maxLength: 1e5, value: detailValue("description"), disabled: busy || persistence.blocked, onChange: (e) => detail("description", e.target.value) }))) : issue.can_view_raw && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: busy || persistence.blocked, onClick: onLoadRaw }, "\u52A0\u8F7D\u95EE\u9898\u63CF\u8FF0\u4E0E\u5BA2\u6237\u4FE1\u606F")), (canEdit || canProcess) && /* @__PURE__ */ React.createElement(React.Fragment, null, blockedProcessingDraft && /* @__PURE__ */ React.createElement("div", { className: "fb-notice" }, /* @__PURE__ */ React.createElement("p", null, "\u539F\u6587\u7F16\u8F91\u8349\u7A3F\u4E2D\u542B\u65E7\u5904\u7406\u5B57\u6BB5\u3002\u8BF7\u5148\u590D\u5236\u5230\u201C\u5904\u7406\u8DDF\u8FDB\u201D\uFF0C\u518D\u79FB\u9664\u8FD9\u4E9B\u8349\u7A3F\u5B57\u6BB5\uFF1B\u4E0D\u4F1A\u4FEE\u6539\u5DF2\u7ECF\u4FDD\u5B58\u7684\u5386\u53F2\u8D44\u6599\u3002"), pending.notes !== void 0 && /* @__PURE__ */ React.createElement("p", { className: "fb-text" }, pending.notes), pending.resolution !== void 0 && /* @__PURE__ */ React.createElement("p", { className: "fb-text" }, pending.resolution), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: () => setPending(({ notes, resolution, ...sourceDraft }) => sourceDraft) }, "\u4EC5\u79FB\u9664\u8349\u7A3F\u4E2D\u7684\u65E7\u5904\u7406\u5B57\u6BB5")), canProcess && /* @__PURE__ */ React.createElement("div", { className: "fb-form-row" }, /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u5904\u7406\u5907\u6CE8\uFF08\u56E2\u961F\u53EF\u89C1\uFF09", /* @__PURE__ */ React.createElement("textarea", { rows: 3, maxLength: 4e3, value: pending.notes ?? issue.notes ?? "", disabled: busy || persistence.blocked, onChange: (e) => field("notes", e.target.value) })), /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u89E3\u51B3\u65B9\u6848\uFF08\u56E2\u961F\u53EF\u89C1\uFF09", /* @__PURE__ */ React.createElement("textarea", { rows: 3, maxLength: 4e3, value: pending.resolution ?? issue.resolution ?? "", disabled: busy || persistence.blocked, onChange: (e) => field("resolution", e.target.value) }))), /* @__PURE__ */ React.createElement("div", { className: "fb-original-edit-actions" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button primary", disabled: busy || persistence.blocked || blockedProcessingDraft || conflict || !dirty || issue.version !== void 0 && pending.expected_version !== issue.version, onClick: () => void save() }, "\u4FDD\u5B58\u4FEE\u6539"), saved && /* @__PURE__ */ React.createElement("p", { role: "status", className: "fb-notice" }, "\u4FEE\u6539\u5DF2\u4FDD\u5B58\u3002"))));
+      } }, "\u786E\u8BA4\u5C06\u8349\u7A3F\u5E94\u7528\u5230\u6700\u65B0\u7248\u672C"))), canEdit && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "fb-form-row" }, /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u53CD\u9988\u65E5\u671F", /* @__PURE__ */ React.createElement("input", { type: "date", value: detailValue("feedback_date"), disabled: busy || persistence.blocked, onChange: (e) => detail("feedback_date", e.target.value) }), /* @__PURE__ */ React.createElement("small", null, "\u539F\u8BB0\u5F55\u672A\u77E5\u5219\u7559\u7A7A\uFF0C\u4E0D\u81EA\u52A8\u8865\u4ECA\u5929\u3002")), /* @__PURE__ */ React.createElement(FeedbackChoice, { label: "\u56FA\u4EF6\u7248\u672C", value: detailValue("firmware_version"), legacyValue: issue.firmware_version, choices: options?.firmware_versions, disabled: busy || persistence.blocked || !dictionaryEnforced, onChange: (next) => detail("firmware_version", next) })), /* @__PURE__ */ React.createElement("div", { className: "fb-form-row" }, /* @__PURE__ */ React.createElement(FeedbackChoice, { label: "\u4EA7\u54C1\u578B\u53F7", value: pending.product ?? issue.product, legacyValue: issue.product, choices: options?.product_models, disabled: busy || persistence.blocked || !dictionaryEnforced, onChange: (next) => field("product", next) }), /* @__PURE__ */ React.createElement(FeedbackChoice, { label: "\u95EE\u9898\u7C7B\u578B", value: detailValue("issue_type"), legacyValue: issue.issue_type, choices: options?.issue_types, disabled: busy || persistence.blocked || !dictionaryEnforced, onChange: (next) => detail("issue_type", next) })), /* @__PURE__ */ React.createElement(FeedbackChoice, { label: "\u95EE\u9898\u6A21\u5757", value: detailValue("module"), legacyValue: issue.module, choices: options?.modules, disabled: busy || persistence.blocked || !dictionaryEnforced || !manualWorkflowSupported, onChange: (next) => detail("module", next) }), !dictionaryEnforced && /* @__PURE__ */ React.createElement("p", { className: "fb-notice" }, "\u5F53\u524D\u670D\u52A1\u5F85\u5347\u7EA7\uFF0C\u5B57\u5178\u5B57\u6BB5\u6682\u4E0D\u80FD\u4FEE\u6539\uFF1B\u539F\u5386\u53F2\u503C\u4FDD\u7559\u3002"), loaded ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "fb-form-row" }, /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u7528\u6237 UID", /* @__PURE__ */ React.createElement("input", { maxLength: 80, value: detailValue("user_uid"), disabled: busy || persistence.blocked, onChange: (e) => detail("user_uid", e.target.value) })), /* @__PURE__ */ React.createElement(FeedbackChoice, { label: "\u5BA2\u6237\u7B49\u7EA7", value: detailValue("customer_tier"), legacyValue: raw?.structured?.customer_tier, choices: options?.customer_tiers, disabled: busy || persistence.blocked || !dictionaryEnforced, onChange: (next) => detail("customer_tier", next) })), /* @__PURE__ */ React.createElement("div", { className: "fb-form-row" }, /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u53CD\u9988\u4EBA", /* @__PURE__ */ React.createElement("input", { maxLength: 120, value: detailValue("customer_name"), disabled: busy || persistence.blocked, onChange: (e) => detail("customer_name", e.target.value) })), /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u53CD\u9988\u6E20\u9053", /* @__PURE__ */ React.createElement("input", { maxLength: 80, value: detailValue("channel"), disabled: busy || persistence.blocked, onChange: (e) => detail("channel", e.target.value) }))), /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u95EE\u9898\u63CF\u8FF0", /* @__PURE__ */ React.createElement("textarea", { rows: 5, maxLength: 1e5, value: detailValue("description"), disabled: busy || persistence.blocked, onChange: (e) => detail("description", e.target.value) }))) : issue.can_view_raw && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: busy || persistence.blocked, onClick: onLoadRaw }, "\u52A0\u8F7D\u95EE\u9898\u63CF\u8FF0\u4E0E\u5BA2\u6237\u4FE1\u606F")), (canEdit || canProcess) && /* @__PURE__ */ React.createElement(React.Fragment, null, blockedProcessingDraft && /* @__PURE__ */ React.createElement("div", { className: "fb-notice" }, /* @__PURE__ */ React.createElement("p", null, "\u539F\u6587\u7F16\u8F91\u8349\u7A3F\u4E2D\u542B\u65E7\u5904\u7406\u5B57\u6BB5\u3002\u8BF7\u5148\u590D\u5236\u5230\u201C\u5904\u7406\u8DDF\u8FDB\u201D\uFF0C\u518D\u79FB\u9664\u8FD9\u4E9B\u8349\u7A3F\u5B57\u6BB5\uFF1B\u4E0D\u4F1A\u4FEE\u6539\u5DF2\u7ECF\u4FDD\u5B58\u7684\u5386\u53F2\u8D44\u6599\u3002"), pending.notes !== void 0 && /* @__PURE__ */ React.createElement("p", { className: "fb-text" }, pending.notes), pending.resolution !== void 0 && /* @__PURE__ */ React.createElement("p", { className: "fb-text" }, pending.resolution), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: () => setPending(({ notes, resolution, ...sourceDraft }) => sourceDraft) }, "\u4EC5\u79FB\u9664\u8349\u7A3F\u4E2D\u7684\u65E7\u5904\u7406\u5B57\u6BB5")), canProcess && /* @__PURE__ */ React.createElement("div", { className: "fb-form-row" }, /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u5904\u7406\u5907\u6CE8\uFF08\u56E2\u961F\u53EF\u89C1\uFF09", /* @__PURE__ */ React.createElement("textarea", { rows: 3, maxLength: 4e3, value: pending.notes ?? issue.notes ?? "", disabled: busy || persistence.blocked, onChange: (e) => field("notes", e.target.value) })), /* @__PURE__ */ React.createElement("label", { className: "fb-field" }, "\u89E3\u51B3\u65B9\u6848\uFF08\u56E2\u961F\u53EF\u89C1\uFF09", /* @__PURE__ */ React.createElement("textarea", { rows: 3, maxLength: 4e3, value: pending.resolution ?? issue.resolution ?? "", disabled: busy || persistence.blocked, onChange: (e) => field("resolution", e.target.value) }))), /* @__PURE__ */ React.createElement("div", { className: "fb-original-edit-actions" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button primary", disabled: busy || persistence.blocked || blockedProcessingDraft || conflict || !dirty || issue.version !== void 0 && pending.expected_version !== issue.version, onClick: () => void save() }, "\u4FDD\u5B58\u4FEE\u6539"), saved && /* @__PURE__ */ React.createElement("p", { role: "status", className: "fb-notice" }, "\u4FEE\u6539\u5DF2\u4FDD\u5B58\u3002"))));
     }
     function StructuredOriginal({ issue, raw, onSameUid, hideDescription = false }) {
       if (!issue.can_view_raw || raw?.id !== issue.id || !raw.structured) return null;
-      return /* @__PURE__ */ React.createElement("section", { className: "fb-detail-section" }, /* @__PURE__ */ React.createElement("h3", null, hideDescription ? "\u5BA2\u6237\u4E0E\u6E20\u9053" : "\u4E1A\u52A1\u95EE\u9898\u63CF\u8FF0\u539F\u6587\uFF08\u56E2\u961F\u53EF\u89C1\uFF09"), !hideDescription && /* @__PURE__ */ React.createElement("pre", { className: "fb-private-text" }, raw.structured.description || "\u672A\u586B\u5199\u4E1A\u52A1\u539F\u6587"), raw.structured.user_uid && /* @__PURE__ */ React.createElement("div", { className: "fb-private-uid-actions" }, /* @__PURE__ */ React.createElement(FeedbackUidCopy, { uid: raw.structured.user_uid }), onSameUid && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: () => onSameUid(raw.structured.user_uid) }, "\u67E5\u540C UID")), /* @__PURE__ */ React.createElement("dl", { className: "fb-mobile-fields" }, ["user_uid", "customer_name", "customer_tier", "channel"].map((key) => /* @__PURE__ */ React.createElement("div", { key }, /* @__PURE__ */ React.createElement("dt", null, { user_uid: "\u7528\u6237UID", customer_name: "\u5BA2\u6237\u540D\u79F0", customer_tier: "\u5BA2\u6237\u7B49\u7EA7", channel: "\u53CD\u9988\u6E20\u9053" }[key]), /* @__PURE__ */ React.createElement("dd", null, raw.structured?.[key] || "\u672A\u586B\u5199")))));
+      return /* @__PURE__ */ React.createElement("section", { className: "fb-detail-section" }, /* @__PURE__ */ React.createElement("h3", null, hideDescription ? "\u53CD\u9988\u4EBA\u4E0E\u6E20\u9053" : "\u4E1A\u52A1\u95EE\u9898\u63CF\u8FF0\u539F\u6587\uFF08\u56E2\u961F\u53EF\u89C1\uFF09"), !hideDescription && /* @__PURE__ */ React.createElement("pre", { className: "fb-private-text" }, raw.structured.description || "\u672A\u586B\u5199\u4E1A\u52A1\u539F\u6587"), raw.structured.user_uid && /* @__PURE__ */ React.createElement("div", { className: "fb-private-uid-actions" }, /* @__PURE__ */ React.createElement(FeedbackUidCopy, { uid: raw.structured.user_uid }), onSameUid && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: () => onSameUid(raw.structured.user_uid) }, "\u67E5\u540C UID")), /* @__PURE__ */ React.createElement("dl", { className: "fb-mobile-fields" }, ["user_uid", "customer_name", "customer_tier", "channel"].map((key) => /* @__PURE__ */ React.createElement("div", { key }, /* @__PURE__ */ React.createElement("dt", null, { user_uid: "\u7528\u6237UID", customer_name: "\u53CD\u9988\u4EBA", customer_tier: "\u5BA2\u6237\u7B49\u7EA7", channel: "\u53CD\u9988\u6E20\u9053" }[key]), /* @__PURE__ */ React.createElement("dd", null, raw.structured?.[key] || "\u672A\u586B\u5199")))));
     }
     function FeedbackUidCopy({ uid }) {
-      const [message, setMessage] = (0, import_react27.useState)("");
+      const [message, setMessage] = (0, import_react29.useState)("");
       return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: async () => {
         try {
           await navigator.clipboard.writeText(uid);
@@ -19120,10 +19624,10 @@ window.__ModuleLoader__.load({
         }
       } }, "\u590D\u5236 UID"), /* @__PURE__ */ React.createElement("span", { role: "status" }, message));
     }
-    var import_react27;
+    var import_react29;
     var init_FeedbackIssueEditor = __esm({
       "../../page_design/frontend/src/feedback/FeedbackIssueEditor.tsx"() {
-        import_react27 = require("react");
+        import_react29 = require("react");
         init_useFeedbackDraft();
         init_FeedbackTrackerFields();
         init_feedbackEditorDrafts();
@@ -19148,8 +19652,8 @@ window.__ModuleLoader__.load({
 
     // ../../page_design/frontend/src/feedback/FeedbackIssueDrawer.tsx
     function FeedbackIssueDrawer({ issue, raw, images, privateLoading, busy, people, onClose, onRaw, onImages, onHide, onStatus, onManage, onZoom, withdrawalSupported = false, onWithdraw, structuredSupported = false, onEdit, onSameUid, onReload, draftScope = "", viewerScope = "", initialEditOpen = false, manualWorkflowSupported = false, dictionaryEnforced = false, options, editorAccountId = "", error, onDismissError, onOrganize, onDeletionConfirmed }) {
-      const [withdrawIntent, setWithdrawIntent] = (0, import_react28.useState)(), [withdrawBusy, setWithdrawBusy] = (0, import_react28.useState)(false), [withdrawMessage, setWithdrawMessage] = (0, import_react28.useState)("");
-      const withdrawLock = (0, import_react28.useRef)(false);
+      const [withdrawIntent, setWithdrawIntent] = (0, import_react30.useState)(), [withdrawBusy, setWithdrawBusy] = (0, import_react30.useState)(false), [withdrawMessage, setWithdrawMessage] = (0, import_react30.useState)("");
+      const withdrawLock = (0, import_react30.useRef)(false);
       async function confirmLegacyWithdrawal() {
         if (!withdrawIntent || !onWithdraw || withdrawLock.current || busy || handlingBusy || issue.version !== withdrawIntent.version || issue.source_hash !== withdrawIntent.hash || Boolean(issue.withdrawn) !== withdrawIntent.wasWithdrawn) return;
         withdrawLock.current = true;
@@ -19166,7 +19670,7 @@ window.__ModuleLoader__.load({
           setWithdrawBusy(false);
         }
       }
-      const [railReadError, setRailReadError] = (0, import_react28.useState)("");
+      const [railReadError, setRailReadError] = (0, import_react30.useState)("");
       async function refreshHandling() {
         try {
           await onReload?.();
@@ -19176,22 +19680,22 @@ window.__ModuleLoader__.load({
           else setRailReadError("\u5DF2\u4FDD\u5B58\uFF0C\u8BE6\u60C5\u5F85\u5237\u65B0\u3002");
         }
       }
-      const [footerTarget, setFooterTarget] = (0, import_react28.useState)(null), [handlingBusy, setHandlingBusy] = (0, import_react28.useState)(false);
-      const [handlingDirty, setHandlingDirty] = (0, import_react28.useState)(false), [editorDirty, setEditorDirty] = (0, import_react28.useState)(false), [closing, setClosing] = (0, import_react28.useState)(false);
-      const closePrompt = (0, import_react28.useRef)(null), lastEditingField = (0, import_react28.useRef)(null);
+      const [footerTarget, setFooterTarget] = (0, import_react30.useState)(null), [handlingBusy, setHandlingBusy] = (0, import_react30.useState)(false);
+      const [handlingDirty, setHandlingDirty] = (0, import_react30.useState)(false), [editorDirty, setEditorDirty] = (0, import_react30.useState)(false), [closing, setClosing] = (0, import_react30.useState)(false);
+      const closePrompt = (0, import_react30.useRef)(null), lastEditingField = (0, import_react30.useRef)(null);
       const dirty = handlingDirty || editorDirty;
       const requestClose = () => {
         if (busy || handlingBusy || withdrawBusy) return;
         if (dirty) setClosing(true);
         else onClose();
       };
-      (0, import_react28.useEffect)(() => {
+      (0, import_react30.useEffect)(() => {
         if (closing) {
           closePrompt.current?.focus();
           closePrompt.current?.scrollIntoView({ block: "nearest" });
         }
       }, [closing]);
-      (0, import_react28.useEffect)(() => {
+      (0, import_react30.useEffect)(() => {
         const guard = (event) => {
           if (dirty) {
             event.preventDefault();
@@ -19203,8 +19707,8 @@ window.__ModuleLoader__.load({
       }, [dirty]);
       const rawAllowed = issue.can_view_raw === true, imagesAllowed = rawAllowed || issue.can_manage === true;
       const visibleImages = images.filter((image) => image.issueId === issue.id), loadedRaw = rawAllowed && issue.has_raw !== false && raw?.id === issue.id ? raw : void 0;
-      const editTarget = (0, import_react28.useRef)(null);
-      (0, import_react28.useEffect)(() => {
+      const editTarget = (0, import_react30.useRef)(null);
+      (0, import_react30.useEffect)(() => {
         if (initialEditOpen && loadedRaw && issue.can_edit_details) {
           const field = editTarget.current?.querySelector(".fb-issue-editor textarea");
           field?.focus();
@@ -19239,13 +19743,13 @@ window.__ModuleLoader__.load({
       }, onMessage: () => {
       }, onDeletionConfirmed, onIdentityLost: onClose })), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: busy || handlingBusy, onClick: requestClose }, "\u5173\u95ED"))));
     }
-    var import_react28;
+    var import_react30;
     var init_FeedbackIssueDrawer = __esm({
       "../../page_design/frontend/src/feedback/FeedbackIssueDrawer.tsx"() {
         init_FeedbackDetailRail();
         init_ManualFeedbackHandling();
         init_FeedbackWorkflowDialog();
-        import_react28 = require("react");
+        import_react30 = require("react");
         init_ManualFeedbackHandling();
         init_FeedbackAppScreenshotNote();
         init_feedbackApi();
@@ -19260,11 +19764,11 @@ window.__ModuleLoader__.load({
 
     // ../../page_design/frontend/src/feedback/FeedbackWeeklyBrowser.tsx
     function FeedbackWeeklyBrowser({ onClose, onIssue, onWeek, manualOnly = false, localPreview = false, unknownDateCount = 0 }) {
-      const [offset, setOffset] = (0, import_react29.useState)(0), [reload, setReload] = (0, import_react29.useState)(0), [reports, setReports] = (0, import_react29.useState)();
-      const [loading, setLoading] = (0, import_react29.useState)(true), [error, setError] = (0, import_react29.useState)("");
-      const [selected, setSelected] = (0, import_react29.useState)(""), [detailReload, setDetailReload] = (0, import_react29.useState)(0), [report, setReport] = (0, import_react29.useState)();
-      const [detailLoading, setDetailLoading] = (0, import_react29.useState)(false), [detailError, setDetailError] = (0, import_react29.useState)("");
-      const [previewTicket, setPreviewTicket] = (0, import_react29.useState)(0);
+      const [offset, setOffset] = (0, import_react31.useState)(0), [reload, setReload] = (0, import_react31.useState)(0), [reports, setReports] = (0, import_react31.useState)();
+      const [loading, setLoading] = (0, import_react31.useState)(true), [error, setError] = (0, import_react31.useState)("");
+      const [selected, setSelected] = (0, import_react31.useState)(""), [detailReload, setDetailReload] = (0, import_react31.useState)(0), [report, setReport] = (0, import_react31.useState)();
+      const [detailLoading, setDetailLoading] = (0, import_react31.useState)(false), [detailError, setDetailError] = (0, import_react31.useState)("");
+      const [previewTicket, setPreviewTicket] = (0, import_react31.useState)(0);
       function clearDenied(failure) {
         if (failure instanceof FeedbackError && ["not_authenticated", "session_expired", "forbidden"].includes(failure.code)) {
           setReports(void 0);
@@ -19275,7 +19779,7 @@ window.__ModuleLoader__.load({
         }
         return false;
       }
-      (0, import_react29.useEffect)(() => {
+      (0, import_react31.useEffect)(() => {
         const control = new AbortController();
         setLoading(true);
         setError("");
@@ -19295,7 +19799,7 @@ window.__ModuleLoader__.load({
         });
         return () => control.abort();
       }, [offset, reload, localPreview]);
-      (0, import_react29.useEffect)(() => {
+      (0, import_react31.useEffect)(() => {
         if (!selected || localPreview && previewTicket === 0) {
           setReport(void 0);
           setDetailLoading(false);
@@ -19329,10 +19833,10 @@ window.__ModuleLoader__.load({
         if (reports) page(reports.offset + reports.limit);
       } }, "\u4E0B\u4E00\u9875")), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button primary", onClick: onClose }, "\u5173\u95ED"))));
     }
-    var import_react29;
+    var import_react31;
     var init_FeedbackWeeklyBrowser = __esm({
       "../../page_design/frontend/src/feedback/FeedbackWeeklyBrowser.tsx"() {
-        import_react29 = require("react");
+        import_react31 = require("react");
         init_feedbackApi();
         init_FeedbackDialogFocus();
         init_FeedbackDetails();
@@ -19364,12 +19868,12 @@ window.__ModuleLoader__.load({
       throw Error("\u8BB0\u5F55\u6570\u91CF\u6B63\u5728\u53D8\u5316\uFF0C\u8BF7\u91CD\u8BD5\u52A0\u8F7D\u3002");
     }
     function useFeedbackPagination({ filters: filters2, actor: actor2, enabled, refresh, page, onCommit, onUserCommit, onFailure }) {
-      const identity = actor2 + "\n" + JSON.stringify(filters2), [target, setTarget] = (0, import_react30.useState)({ identity: "", offset: 0, ticket: 0, scroll: false }), [phase, setPhase] = (0, import_react30.useState)({ signature: "", state: "idle", error: "" }), [committedIdentity, setCommittedIdentity] = (0, import_react30.useState)("");
+      const identity = actor2 + "\n" + JSON.stringify(filters2), [target, setTarget] = (0, import_react32.useState)({ identity: "", offset: 0, ticket: 0, scroll: false }), [phase, setPhase] = (0, import_react32.useState)({ signature: "", state: "idle", error: "" }), [committedIdentity, setCommittedIdentity] = (0, import_react32.useState)("");
       const offset = target.identity === identity ? target.offset : 0, ticket = target.identity === identity ? target.ticket : 0, signature = identity + "\n" + offset + ":" + refresh + ":" + ticket;
-      const current2 = (0, import_react30.useRef)(signature), generation = (0, import_react30.useRef)(0), settled = (0, import_react30.useRef)(""), callbacks = (0, import_react30.useRef)({ onCommit, onUserCommit, onFailure });
+      const current2 = (0, import_react32.useRef)(signature), generation = (0, import_react32.useRef)(0), settled = (0, import_react32.useRef)(""), callbacks = (0, import_react32.useRef)({ onCommit, onUserCommit, onFailure });
       current2.current = signature;
       callbacks.current = { onCommit, onUserCommit, onFailure };
-      (0, import_react30.useEffect)(() => {
+      (0, import_react32.useEffect)(() => {
         if (!enabled) {
           settled.current = "";
           return;
@@ -19407,10 +19911,10 @@ window.__ModuleLoader__.load({
       const busy = enabled && (phase.signature !== signature || phase.state === "loading");
       return { busy, error: phase.signature === signature ? phase.error : "", pendingOffset: offset, matchesQuery: committedIdentity === identity, goTo, retry };
     }
-    var import_react30;
+    var import_react32;
     var init_useFeedbackPagination = __esm({
       "../../page_design/frontend/src/feedback/useFeedbackPagination.ts"() {
-        import_react30 = require("react");
+        import_react32 = require("react");
         init_feedbackApi();
       }
     });
@@ -19445,8 +19949,8 @@ window.__ModuleLoader__.load({
 
     // ../../page_design/frontend/src/feedback/FeedbackPagination.tsx
     function FeedbackPagination({ total, offset, count: count3, loading, onPage }) {
-      const pages = feedbackPageCount(total), current2 = Math.min(pages, Math.floor(offset / APP_FEEDBACK_PAGE_SIZE) + 1), [jump, setJump] = (0, import_react31.useState)(String(current2)), [error, setError] = (0, import_react31.useState)("");
-      (0, import_react31.useEffect)(() => {
+      const pages = feedbackPageCount(total), current2 = Math.min(pages, Math.floor(offset / APP_FEEDBACK_PAGE_SIZE) + 1), [jump, setJump] = (0, import_react33.useState)(String(current2)), [error, setError] = (0, import_react33.useState)("");
+      (0, import_react33.useEffect)(() => {
         setJump(String(current2));
         setError("");
       }, [current2, pages]);
@@ -19465,10 +19969,10 @@ window.__ModuleLoader__.load({
         setError("");
       } }), " / ", pages, " \u9875"), /* @__PURE__ */ React.createElement("button", { type: "submit", className: "fb-button", disabled: loading }, "\u8DF3\u8F6C")), Math.ceil(total / APP_FEEDBACK_PAGE_SIZE) > pages && /* @__PURE__ */ React.createElement("p", { className: "fb-muted fb-page-range-note" }, "\u5171 ", Math.ceil(total / APP_FEEDBACK_PAGE_SIZE), " \u9875\uFF0C\u76EE\u524D\u6700\u591A\u53EF\u6D4F\u89C8\u524D ", pages, " \u9875\uFF1B\u8BF7\u7F29\u5C0F\u7B5B\u9009\u8303\u56F4\u67E5\u627E\u66F4\u591A\u8BB0\u5F55\u3002"), error && /* @__PURE__ */ React.createElement("p", { id: "fb-page-jump-error", className: "fb-inline-error", role: "alert" }, error));
     }
-    var import_react31;
+    var import_react33;
     var init_FeedbackPagination = __esm({
       "../../page_design/frontend/src/feedback/FeedbackPagination.tsx"() {
-        import_react31 = require("react");
+        import_react33 = require("react");
         init_feedbackPagination();
       }
     });
@@ -19485,12 +19989,12 @@ window.__ModuleLoader__.load({
       return { overflow: maximum > 1, start: left <= 1, end: left >= maximum - 1 };
     }
     function FeedbackTableViewport({ children, busy = false, blocked = false }) {
-      const ref = (0, import_react32.useRef)(null), id = (0, import_react32.useId)(), [position, setPosition] = (0, import_react32.useState)({ overflow: false, start: true, end: true });
+      const ref = (0, import_react34.useRef)(null), id = (0, import_react34.useId)(), [position, setPosition] = (0, import_react34.useState)({ overflow: false, start: true, end: true });
       const measure = () => {
         const node = ref.current;
         if (node) setPosition(feedbackHorizontalState(node.scrollWidth, node.clientWidth, node.scrollLeft));
       };
-      (0, import_react32.useEffect)(() => {
+      (0, import_react34.useEffect)(() => {
         measure();
         const node = ref.current;
         if (!node) return;
@@ -19519,10 +20023,10 @@ window.__ModuleLoader__.load({
         }
       } }, children));
     }
-    var import_react32;
+    var import_react34;
     var init_FeedbackTableViewport = __esm({
       "../../page_design/frontend/src/feedback/FeedbackTableViewport.tsx"() {
-        import_react32 = require("react");
+        import_react34 = require("react");
       }
     });
 
@@ -19543,9 +20047,9 @@ window.__ModuleLoader__.load({
 
     // ../../page_design/frontend/src/feedback/FeedbackOptionsEditor.tsx
     function FeedbackOptionsEditor({ value: value2, canManage, onClose, onSaved }) {
-      const [draft, setDraft] = (0, import_react33.useState)(() => Object.fromEntries(Object.entries(value2).map(([key, items]) => [key, items.join("\n")]))), [busy, setBusy] = (0, import_react33.useState)(false), [error, setError] = (0, import_react33.useState)("");
-      const alive = (0, import_react33.useRef)(true), saving = (0, import_react33.useRef)(false);
-      (0, import_react33.useEffect)(() => () => {
+      const [draft, setDraft] = (0, import_react35.useState)(() => Object.fromEntries(Object.entries(value2).map(([key, items]) => [key, items.join("\n")]))), [busy, setBusy] = (0, import_react35.useState)(false), [error, setError] = (0, import_react35.useState)("");
+      const alive = (0, import_react35.useRef)(true), saving = (0, import_react35.useRef)(false);
+      (0, import_react35.useEffect)(() => () => {
         alive.current = false;
       }, []);
       async function save() {
@@ -19571,10 +20075,10 @@ window.__ModuleLoader__.load({
         if (!busy) onClose();
       } }), /* @__PURE__ */ React.createElement("header", { className: "fb-drawer-head" }, /* @__PURE__ */ React.createElement("h2", null, "\u5E38\u7528\u9009\u9879"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-close", "aria-label": "\u5173\u95ED\u5E38\u7528\u9009\u9879", disabled: busy, onClick: onClose }, "\xD7")), /* @__PURE__ */ React.createElement("div", { className: "fb-drawer-body" }, /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u6BCF\u884C\u4E00\u9879\u3002\u505C\u7528\u9009\u9879\u4E0D\u4F1A\u4FEE\u6539\u5386\u53F2\u8BB0\u5F55\u3002"), Object.keys(labels2).map((key) => /* @__PURE__ */ React.createElement("label", { className: "fb-field", key }, labels2[key], /* @__PURE__ */ React.createElement("textarea", { rows: 5, maxLength: 1e4, value: draft[key], disabled: busy || !canManage, onChange: (e) => setDraft({ ...draft, [key]: e.target.value }) }))), !canManage && /* @__PURE__ */ React.createElement("p", { className: "fb-notice" }, "\u4EC5\u7BA1\u7406\u5458\u53EF\u4FEE\u6539\u5E38\u7528\u9009\u9879\u3002"), error && /* @__PURE__ */ React.createElement("p", { role: "alert", className: "fb-error" }, error)), /* @__PURE__ */ React.createElement("footer", { className: "fb-drawer-foot" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: busy, onClick: onClose }, "\u53D6\u6D88"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button primary", disabled: busy || !canManage, onClick: () => void save() }, busy ? "\u4FDD\u5B58\u4E2D\u2026" : "\u4FDD\u5B58\u9009\u9879"))));
     }
-    var import_react33, labels2;
+    var import_react35, labels2;
     var init_FeedbackOptionsEditor = __esm({
       "../../page_design/frontend/src/feedback/FeedbackOptionsEditor.tsx"() {
-        import_react33 = require("react");
+        import_react35 = require("react");
         init_feedbackApi();
         init_FeedbackDialogFocus();
         labels2 = { product_models: "\u4EA7\u54C1\u578B\u53F7", firmware_versions: "\u56FA\u4EF6\u7248\u672C", issue_types: "\u95EE\u9898\u7C7B\u578B", modules: "\u95EE\u9898\u6A21\u5757", customer_tiers: "\u5BA2\u6237\u7B49\u7EA7" };
@@ -19609,13 +20113,15 @@ window.__ModuleLoader__.load({
       const confirm = useActionConfirmation();
       useServiceRecovery(() => setRefresh((value2) => value2 + 1));
       const isOverview = initialPage === "dashboard";
-      const shared = useFeedbackFilters(), sourceGroup = !manualOnly && shared.source_group === "mobile_app" ? "mobile_app" : "manual", isApp = sourceGroup === "mobile_app", filters2 = (0, import_react34.useMemo)(() => ({ ...defaults(), ...shared, source_group: sourceGroup, source: "", ...sourceGroup === "mobile_app" ? { date_basis: "feedback" } : { date_basis: shared.date_basis || "feedback" } }), [shared, sourceGroup]);
-      const [overviewSource, setOverviewSource] = (0, import_react34.useState)(), [appQueue, setAppQueue] = (0, import_react34.useState)([]), [appQueueError, setAppQueueError] = (0, import_react34.useState)(""), [appQueueLoading, setAppQueueLoading] = (0, import_react34.useState)(false);
+      const [draftView, setDraftView] = (0, import_react36.useState)(false), [draftRevision, setDraftRevision] = (0, import_react36.useState)(0);
+      const excelHandoff = useExcelFeedbackHandoff();
+      const shared = useFeedbackFilters(), sourceGroup = !manualOnly && shared.source_group === "mobile_app" ? "mobile_app" : "manual", isApp = sourceGroup === "mobile_app", filters2 = (0, import_react36.useMemo)(() => ({ ...defaults(), ...shared, source_group: sourceGroup, source: "", ...sourceGroup === "mobile_app" ? { date_basis: "feedback" } : { date_basis: shared.date_basis || "feedback" } }), [shared, sourceGroup]);
+      const [overviewSource, setOverviewSource] = (0, import_react36.useState)(), [appQueue, setAppQueue] = (0, import_react36.useState)([]), [appQueueError, setAppQueueError] = (0, import_react36.useState)(""), [appQueueLoading, setAppQueueLoading] = (0, import_react36.useState)(false);
       const scopeMatches = overviewSource === sourceGroup;
-      const peopleErrorRef = (0, import_react34.useRef)("");
-      const pageActor = (0, import_react34.useRef)(""), detailActor = (0, import_react34.useRef)(""), activeActor = (0, import_react34.useRef)(""), mutationError = (0, import_react34.useRef)();
-      const [overview, setOverview] = (0, import_react34.useState)(), [page, setPage] = (0, import_react34.useState)(), [people, setPeople] = (0, import_react34.useState)([]);
-      const [optionsOpen, setOptionsOpen] = (0, import_react34.useState)(false), [selected, setSelected] = (0, import_react34.useState)([]);
+      const peopleErrorRef = (0, import_react36.useRef)("");
+      const pageActor = (0, import_react36.useRef)(""), detailActor = (0, import_react36.useRef)(""), activeActor = (0, import_react36.useRef)(""), mutationError = (0, import_react36.useRef)();
+      const [overview, setOverview] = (0, import_react36.useState)(), [page, setPage] = (0, import_react36.useState)(), [people, setPeople] = (0, import_react36.useState)([]);
+      const [optionsOpen, setOptionsOpen] = (0, import_react36.useState)(false), [selected, setSelected] = (0, import_react36.useState)([]);
       activeActor.current = (overview?.viewer_scope || "") + ":" + (overview?.draft_scope || (overview?.current_user?.id || "") + ":" + (overview?.current_user?.role || ""));
       const versionSupported = overview?.version_conflicts_supported === true;
       function writable(item) {
@@ -19624,18 +20130,18 @@ window.__ModuleLoader__.load({
       const localTestData = overview?.data_source?.kind === "local_legacy_test";
       const localWeeklyPreview = localTestData && overview?.local_weekly_preview_supported === true && overview?.local_weekly_date_basis === "feedback_date";
       const canOpenWeekly = Boolean(overview) && scopeMatches && overview?.weekly_supported === true && (!localTestData || localWeeklyPreview);
-      const deletionSupported = overview?.deletion_version === 1 && overview?.deletion_supported === true, canViewDeleted = deletionSupported && overview?.can_view_deleted === true, deletedView = !isApp && filters2.view === "deleted", deletedViewReady = (0, import_react34.useRef)("");
+      const deletionSupported = overview?.deletion_version === 1 && overview?.deletion_supported === true, canViewDeleted = deletionSupported && overview?.can_view_deleted === true, deletedView = !isApp && filters2.view === "deleted", deletedViewReady = (0, import_react36.useRef)("");
       const handlingSupported = overview?.workflow_version === 1 && overview?.handling_supported === true;
       const workflowSupported = overview?.manual_workflow_supported === true;
       const structuredSupported = overview?.structured_feedback_supported === true, sourceSupported = Array.isArray(overview?.sources);
-      const common = (0, import_react34.useMemo)(() => ({ ...manualWorkflowFilters(filters2, handlingSupported), assignee_id: handlingSupported ? filters2.assignee_id : void 0, priority: handlingSupported ? filters2.priority : void 0, q: handlingSupported ? filters2.q : void 0, status: handlingSupported ? filters2.status : void 0, status_group: handlingSupported ? filters2.status_group : void 0, app_ai_state: isApp ? filters2.app_ai_state : void 0, app_review_state: isApp ? filters2.app_review_state : void 0, app_userid: isApp ? filters2.app_userid : void 0, reporter_label: workflowSupported ? filters2.reporter_label : void 0, module: workflowSupported ? filters2.module : void 0, range: filters2.range, date_from: filters2.range === "custom" ? filters2.date_from : void 0, date_to: filters2.range === "custom" ? filters2.date_to : void 0, product: filters2.product, category: filters2.category, ...feedbackSourceScope(filters2, manualOnly, sourceSupported), date_basis: structuredSupported ? filters2.date_basis : void 0, firmware_version: structuredSupported ? filters2.firmware_version : void 0, issue_type: structuredSupported ? filters2.issue_type : void 0, reporter_id: structuredSupported ? filters2.reporter_id : void 0, user_uid: structuredSupported ? filters2.user_uid : void 0, customer_tier: structuredSupported ? filters2.customer_tier : void 0 }), [handlingSupported, filters2.handling_status, filters2.followed, filters2.backlog, filters2.assignee_id, filters2.priority, filters2.q, filters2.status, filters2.status_group, isApp, filters2.app_ai_state, filters2.app_review_state, filters2.app_userid, filters2.range, filters2.date_from, filters2.date_to, filters2.product, filters2.category, filters2.source, filters2.source_group, filters2.date_basis, filters2.firmware_version, filters2.issue_type, filters2.reporter_id, filters2.user_uid, filters2.customer_tier, structuredSupported, sourceSupported, manualOnly, workflowSupported, filters2.module, filters2.reporter_label]);
-      const requestFilters = (0, import_react34.useMemo)(() => ({ ...filters2, ...common, q: filters2.q, priority: filters2.priority, assignee_id: manualWorkflowFilters(filters2, handlingSupported).assignee_id, view: deletedView && (!canViewDeleted || deletedViewReady.current !== activeActor.current) ? "all" : filters2.view, sort: workflowSupported ? filters2.sort : void 0, status: !structuredSupported && ["deferred", "closed"].includes(filters2.status) ? "" : filters2.status, status_group: structuredSupported ? filters2.status_group : void 0 }), [filters2, common, structuredSupported, workflowSupported, handlingSupported, deletedView, canViewDeleted]);
-      const overviewQuery = (0, import_react34.useRef)();
-      const [exporting, setExporting] = (0, import_react34.useState)(false);
-      const listAnchor = (0, import_react34.useRef)(null);
-      const [overviewLoading, setOverviewLoading] = (0, import_react34.useState)(true), [overviewError, setOverviewError] = (0, import_react34.useState)(""), [error, setError] = (0, import_react34.useState)(""), [notice, setNotice] = (0, import_react34.useState)(""), [refresh, setRefresh] = (0, import_react34.useState)(0), [query3, setQuery] = (0, import_react34.useState)(filters2.q);
+      const common = (0, import_react36.useMemo)(() => ({ ...manualWorkflowFilters(filters2, handlingSupported), assignee_id: handlingSupported ? filters2.assignee_id : void 0, priority: handlingSupported ? filters2.priority : void 0, q: handlingSupported ? filters2.q : void 0, status: handlingSupported ? filters2.status : void 0, status_group: handlingSupported ? filters2.status_group : void 0, app_ai_state: isApp ? filters2.app_ai_state : void 0, app_review_state: isApp ? filters2.app_review_state : void 0, app_userid: isApp ? filters2.app_userid : void 0, reporter_label: workflowSupported ? filters2.reporter_label : void 0, module: workflowSupported ? filters2.module : void 0, range: filters2.range, date_from: filters2.range === "custom" ? filters2.date_from : void 0, date_to: filters2.range === "custom" ? filters2.date_to : void 0, product: filters2.product, category: filters2.category, ...feedbackSourceScope(filters2, manualOnly, sourceSupported), date_basis: structuredSupported ? filters2.date_basis : void 0, firmware_version: structuredSupported ? filters2.firmware_version : void 0, issue_type: structuredSupported ? filters2.issue_type : void 0, reporter_id: structuredSupported ? filters2.reporter_id : void 0, user_uid: structuredSupported ? filters2.user_uid : void 0, customer_tier: structuredSupported ? filters2.customer_tier : void 0 }), [handlingSupported, filters2.handling_status, filters2.followed, filters2.backlog, filters2.assignee_id, filters2.priority, filters2.q, filters2.status, filters2.status_group, isApp, filters2.app_ai_state, filters2.app_review_state, filters2.app_userid, filters2.range, filters2.date_from, filters2.date_to, filters2.product, filters2.category, filters2.source, filters2.source_group, filters2.date_basis, filters2.firmware_version, filters2.issue_type, filters2.reporter_id, filters2.user_uid, filters2.customer_tier, structuredSupported, sourceSupported, manualOnly, workflowSupported, filters2.module, filters2.reporter_label]);
+      const requestFilters = (0, import_react36.useMemo)(() => ({ ...filters2, ...common, q: filters2.q, priority: filters2.priority, assignee_id: manualWorkflowFilters(filters2, handlingSupported).assignee_id, view: deletedView && (!canViewDeleted || deletedViewReady.current !== activeActor.current) ? "all" : filters2.view, sort: workflowSupported ? filters2.sort : void 0, status: !structuredSupported && ["deferred", "closed"].includes(filters2.status) ? "" : filters2.status, status_group: structuredSupported ? filters2.status_group : void 0 }), [filters2, common, structuredSupported, workflowSupported, handlingSupported, deletedView, canViewDeleted]);
+      const overviewQuery = (0, import_react36.useRef)();
+      const [exporting, setExporting] = (0, import_react36.useState)(false);
+      const listAnchor = (0, import_react36.useRef)(null);
+      const [overviewLoading, setOverviewLoading] = (0, import_react36.useState)(true), [overviewError, setOverviewError] = (0, import_react36.useState)(""), [error, setError] = (0, import_react36.useState)(""), [notice, setNotice] = (0, import_react36.useState)(""), [refresh, setRefresh] = (0, import_react36.useState)(0), [query3, setQuery] = (0, import_react36.useState)(filters2.q);
       const optionState = useFeedbackOptions(!isOverview && workflowSupported, activeActor.current, refresh), options = optionState.options, canManageOptions = optionState.canManage, refreshOptions = optionState.refresh, setOptions = optionState.adopt;
-      (0, import_react34.useEffect)(() => {
+      (0, import_react36.useEffect)(() => {
         setAppQueue([]);
         setAppQueueError("");
         setAppQueueLoading(false);
@@ -19651,12 +20157,12 @@ window.__ModuleLoader__.load({
         });
         return () => controller.abort();
       }, [isOverview, isApp, scopeMatches, sourceSupported, common, refresh]);
-      const handoffGeneration = (0, import_react34.useRef)(0);
-      const handoff = useChatFeedbackHandoff(), [chatDraft, setChatDraft] = (0, import_react34.useState)(), [chatDraftLoading, setChatDraftLoading] = (0, import_react34.useState)(false);
-      const [composer, setComposer] = (0, import_react34.useState)(false), [issue, setIssue] = (0, import_react34.useState)(), [raw, setRaw] = (0, import_react34.useState)(), [images, setImages] = (0, import_react34.useState)([]), [zoom, setZoom] = (0, import_react34.useState)(), [editIntent, setEditIntent] = (0, import_react34.useState)();
-      const [privateLoading, setPrivateLoading] = (0, import_react34.useState)(false), [busy, setBusy] = (0, import_react34.useState)(false), [detailLoading, setDetailLoading] = (0, import_react34.useState)(false), [weeklyOpen, setWeeklyOpen] = (0, import_react34.useState)(false);
-      const alive = (0, import_react34.useRef)(true), selection = (0, import_react34.useRef)(0), privateEpoch = (0, import_react34.useRef)(0), detailControl = (0, import_react34.useRef)(), privateControl = (0, import_react34.useRef)(), ownedUrls = (0, import_react34.useRef)([]);
-      const clearPrivate = (0, import_react34.useCallback)(() => {
+      const handoffGeneration = (0, import_react36.useRef)(0);
+      const handoff = useChatFeedbackHandoff(), [chatDraft, setChatDraft] = (0, import_react36.useState)(), [chatDraftLoading, setChatDraftLoading] = (0, import_react36.useState)(false);
+      const [composer, setComposer] = (0, import_react36.useState)(false), [issue, setIssue] = (0, import_react36.useState)(), [raw, setRaw] = (0, import_react36.useState)(), [images, setImages] = (0, import_react36.useState)([]), [zoom, setZoom] = (0, import_react36.useState)(), [editIntent, setEditIntent] = (0, import_react36.useState)();
+      const [privateLoading, setPrivateLoading] = (0, import_react36.useState)(false), [busy, setBusy] = (0, import_react36.useState)(false), [detailLoading, setDetailLoading] = (0, import_react36.useState)(false), [weeklyOpen, setWeeklyOpen] = (0, import_react36.useState)(false);
+      const alive = (0, import_react36.useRef)(true), selection = (0, import_react36.useRef)(0), privateEpoch = (0, import_react36.useRef)(0), detailControl = (0, import_react36.useRef)(), privateControl = (0, import_react36.useRef)(), ownedUrls = (0, import_react36.useRef)([]);
+      const clearPrivate = (0, import_react36.useCallback)(() => {
         privateEpoch.current++;
         privateControl.current?.abort();
         for (const url of ownedUrls.current) URL.revokeObjectURL(url);
@@ -19666,15 +20172,25 @@ window.__ModuleLoader__.load({
         setZoom(void 0);
         setPrivateLoading(false);
       }, []);
-      const closeDetail = (0, import_react34.useCallback)(() => {
+      const closeDetail = (0, import_react36.useCallback)(() => {
         selection.current++;
         detailControl.current?.abort();
         clearPrivate();
         setIssue(void 0);
         setDetailLoading(false);
       }, [clearPrivate]);
-      const committedSelection = (0, import_react34.useRef)();
-      (0, import_react34.useEffect)(() => {
+      (0, import_react36.useEffect)(() => {
+        if (!excelHandoff || isOverview) return;
+        handoffGeneration.current++;
+        if (handoff) clearChatFeedbackHandoff(handoff);
+        setChatDraftLoading(false);
+        setComposer(false);
+        setChatDraft(void 0);
+        setOptionsOpen(false);
+        closeDetail();
+      }, [excelHandoff, isOverview, closeDetail]);
+      const committedSelection = (0, import_react36.useRef)();
+      (0, import_react36.useEffect)(() => {
         if (!deletedView) {
           deletedViewReady.current = "";
           return;
@@ -19690,7 +20206,7 @@ window.__ModuleLoader__.load({
           updateFeedbackFilters(deletedViewEntry(filters2));
         }
       }, [deletedView, isOverview, canViewDeleted, overview?.viewer_scope, overview?.draft_scope]);
-      const pagination = useFeedbackPagination({ filters: requestFilters, actor: activeActor.current + "\n" + (overview?.current_user?.role || ""), enabled: !isOverview && overview?.enabled === true && scopeMatches && sourceSupported && (!deletedView || canViewDeleted && deletedViewReady.current === activeActor.current), refresh, page, onCommit: (value2) => {
+      const pagination = useFeedbackPagination({ filters: requestFilters, actor: activeActor.current + "\n" + (overview?.current_user?.role || ""), enabled: !isOverview && (!draftView || isApp) && overview?.enabled === true && scopeMatches && sourceSupported && (!deletedView || canViewDeleted && deletedViewReady.current === activeActor.current), refresh, page, onCommit: (value2) => {
         const identity = activeActor.current + "\n" + (overview?.current_user?.role || "") + "\n" + JSON.stringify(requestFilters), previous = committedSelection.current;
         pageActor.current = activeActor.current;
         setPage(value2);
@@ -19704,7 +20220,7 @@ window.__ModuleLoader__.load({
       }, onFailure: (failure) => {
         if (failure instanceof FeedbackError && ["session_expired", "not_authenticated", "settings_changed", "unauthorized", "desktop_login_required", "forbidden"].includes(failure.code)) setOverview(void 0);
       } });
-      (0, import_react34.useEffect)(() => {
+      (0, import_react36.useEffect)(() => {
         if (isOverview || !handoff || !overview?.current_user || !overview.draft_scope) return;
         const controller = new AbortController(), actor2 = activeActor.current, scope2 = overview.draft_scope, intent = ++handoffGeneration.current;
         let active = true;
@@ -19759,7 +20275,7 @@ window.__ModuleLoader__.load({
         setSelected([]);
         pagination.goTo(next);
       }
-      (0, import_react34.useEffect)(() => {
+      (0, import_react36.useEffect)(() => {
         alive.current = true;
         return () => {
           alive.current = false;
@@ -19770,7 +20286,7 @@ window.__ModuleLoader__.load({
           for (const url of ownedUrls.current) URL.revokeObjectURL(url);
         };
       }, []);
-      (0, import_react34.useEffect)(() => {
+      (0, import_react36.useEffect)(() => {
         closeDetail();
         setComposer(false);
         setChatDraft(void 0);
@@ -19779,16 +20295,16 @@ window.__ModuleLoader__.load({
         setOptionsOpen(false);
         setWeeklyOpen(false);
       }, [isOverview, overview?.viewer_scope, overview?.draft_scope, overview?.current_user?.id, closeDetail]);
-      (0, import_react34.useEffect)(() => setQuery(filters2.q), [filters2.q]);
-      (0, import_react34.useEffect)(() => {
+      (0, import_react36.useEffect)(() => setQuery(filters2.q), [filters2.q]);
+      (0, import_react36.useEffect)(() => {
         closeDetail();
       }, [shared, isOverview, closeDetail]);
-      (0, import_react34.useEffect)(() => {
+      (0, import_react36.useEffect)(() => {
         if (isOverview || !issueHandoff || !overview?.current_user) return;
         void openIssue(issueHandoff.id);
         clearFeedbackIssueHandoff(issueHandoff);
       }, [isOverview, issueHandoff, overview?.current_user?.id]);
-      (0, import_react34.useEffect)(() => {
+      (0, import_react36.useEffect)(() => {
         const control = new AbortController();
         setOverviewLoading(true);
         void feedbackApi.overviewFiltered(common, control.signal).then((value2) => {
@@ -19808,7 +20324,7 @@ window.__ModuleLoader__.load({
         });
         return () => control.abort();
       }, [common, refresh]);
-      (0, import_react34.useEffect)(() => {
+      (0, import_react36.useEffect)(() => {
         setPeople([]);
         peopleErrorRef.current = "";
         if (isOverview || (overview?.schema_version || 0) < 2) return;
@@ -19827,7 +20343,7 @@ window.__ModuleLoader__.load({
         });
         return () => control.abort();
       }, [isOverview, overview?.schema_version, overview?.viewer_scope, overview?.draft_scope, refresh]);
-      (0, import_react34.useEffect)(() => setSelected([]), [shared, overview?.draft_scope, overview?.current_user?.id]);
+      (0, import_react36.useEffect)(() => setSelected([]), [shared, overview?.draft_scope, overview?.current_user?.id]);
       async function openIssue(id) {
         closeDetail();
         const actor2 = activeActor.current;
@@ -19911,7 +20427,7 @@ window.__ModuleLoader__.load({
           if (current2()) setPrivateLoading(false);
         }
       }
-      (0, import_react34.useEffect)(() => {
+      (0, import_react36.useEffect)(() => {
         if (issue?.can_view_raw && issue.has_raw && detailActor.current === activeActor.current) void loadPrivate("raw");
       }, [issue?.id, issue?.version, overview?.draft_scope]);
       async function mutate(operation, success) {
@@ -19967,7 +20483,7 @@ window.__ModuleLoader__.load({
           if (alive.current) setBusy(false);
         }
       }
-      (0, import_react34.useEffect)(() => {
+      (0, import_react36.useEffect)(() => {
         if (!issue) return;
         const id = issue.id, epoch = selection.current, control = new AbortController();
         const timer = window.setInterval(() => {
@@ -19991,6 +20507,7 @@ window.__ModuleLoader__.load({
         };
       }, [issue?.id, issue?.withdrawn, issue?.can_view_raw, issue?.can_manage, refresh, clearPrivate, closeDetail]);
       async function submitted(id, sourceDuplicate = false) {
+        setDraftRevision((value2) => value2 + 1);
         setComposer(false);
         setNotice(sourceDuplicate ? "\u8BE5 App \u8BB0\u5F55\u5DF2\u5B58\u5728\uFF0C\u5DF2\u6253\u5F00\u539F\u53CD\u9988\uFF1B\u672A\u8986\u76D6\u6458\u8981\u3001\u8D1F\u8D23\u4EBA\u6216\u622A\u56FE\u3002" : "\u53CD\u9988\u5DF2\u63D0\u4EA4\u3002");
         setRefresh((value2) => value2 + 1);
@@ -20043,14 +20560,14 @@ window.__ModuleLoader__.load({
           if (alive.current) setExporting(false);
         }
       }
-      (0, import_react34.useEffect)(() => {
+      (0, import_react36.useEffect)(() => {
         if (!canOpenWeekly) setWeeklyOpen(false);
       }, [canOpenWeekly]);
       const privatePageCurrent = pageActor.current === activeActor.current;
       const v2 = (overview?.schema_version || 0) >= 2, v3 = (overview?.schema_version || 0) >= 3, period = filters2.range === "custom" && filters2.date_from === day(-13) && filters2.date_to === day() ? "14d" : filters2.range || "all";
       const canSelectRow = (item) => canSelectFeedbackIssue(writable(item)) || Boolean(isApp && overview?.app_ai?.can_retry_failed && retryableAppIssue(item));
       const selectableRows = (page?.items || []).filter(canSelectRow);
-      (0, import_react34.useEffect)(() => {
+      (0, import_react36.useEffect)(() => {
         if (!isApp || !overview?.current_user) return;
         const timer = window.setInterval(() => {
           if (document.visibilityState === "visible") setRefresh((value2) => value2 + 1);
@@ -20059,14 +20576,17 @@ window.__ModuleLoader__.load({
       }, [isApp, overview?.current_user?.id]);
       return /* @__PURE__ */ React.createElement("main", { className: "somnus-feedback fb-workspace" }, /* @__PURE__ */ React.createElement("header", { className: "fb-page-head" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h1", null, isOverview ? "\u53CD\u9988\u603B\u89C8" : "\u53CD\u9988\u660E\u7EC6"), overview?.data_source && /* @__PURE__ */ React.createElement("span", { className: "fb-data-source", title: !isApp ? localTestData ? "\u5185\u5BB9\u4E0E\u4FEE\u6539\u4FDD\u5B58\u5728\u672C\u673A\uFF0C\u4E0D\u4F1A\u81EA\u52A8\u4E0A\u4F20\u3002" : overview.data_source.label : overview.data_source.production_writes ? "\u5F53\u524D\u8FDE\u63A5\u6570\u636E\u6E90" : "\u4EC5\u672C\u673A\u6D4B\u8BD5\u6570\u636E\uFF0C\u4E0D\u5199\u56E2\u961F\u670D\u52A1\u5668" }, localTestData && !isApp ? "\u672C\u673A\u6D4B\u8BD5\u6570\u636E \xB7 \u4EC5\u672C\u673A" : isApp && localTestData ? "\u6570\u636E\u5E93\u81EA\u52A8\u540C\u6B65" : overview.data_source.label), !isApp && overview && !overview.data_source && /* @__PURE__ */ React.createElement("span", { className: "fb-data-source" }, "\u6570\u636E\u6765\u6E90\u5F85\u786E\u8BA4")), /* @__PURE__ */ React.createElement("div", { className: "fb-page-actions" }, /* @__PURE__ */ React.createElement("button", { className: "fb-button", onClick: () => setRefresh((value2) => value2 + 1) }, "\u5237\u65B0"), isOverview && /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: !canOpenWeekly, title: !canOpenWeekly ? "\u5F53\u524D\u6765\u6E90\u5C1A\u672A\u63D0\u4F9B\u72EC\u7ACB\u5468\u62A5" : void 0, onClick: () => {
         if (canOpenWeekly) setWeeklyOpen(true);
-      } }, "\u5468\u62A5"), !isOverview && overview?.current_user?.role === "admin" && /* @__PURE__ */ React.createElement("button", { className: "fb-button", title: !workflowSupported ? "\u670D\u52A1\u5347\u7EA7\u540E\u53EF\u914D\u7F6E\u5E38\u7528\u9009\u9879" : "\u7BA1\u7406\u578B\u53F7\u3001\u56FA\u4EF6\u3001\u6A21\u5757\u548C\u5BA2\u6237\u7B49\u7EA7", disabled: !workflowSupported || !options || !canManageOptions, onClick: () => setOptionsOpen(true) }, "\u5E38\u7528\u9009\u9879"), !isOverview && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("button", { className: "fb-button", title: "\u5BFC\u51FA\u5F53\u524D\u7B5B\u9009\u7684\u5171\u4EAB\u5B57\u6BB5\uFF0C\u6700\u591A1000\u6761\uFF1B\u4E0D\u542B UID\u3001\u5BA2\u6237\u8D44\u6599\u6216\u539F\u6587", disabled: !structuredSupported || loading || exporting || manualOnly && !sourceSupported, onClick: () => void exportRows() }, exporting ? "\u5BFC\u51FA\u4E2D\u2026" : "\u5BFC\u51FA CSV"), !isApp && /* @__PURE__ */ React.createElement("button", { className: "fb-button primary", disabled: !v2 || !overview?.current_user, onClick: () => {
+      } }, "\u5468\u62A5"), !isOverview && overview?.current_user?.role === "admin" && /* @__PURE__ */ React.createElement("button", { className: "fb-button", title: !workflowSupported ? "\u670D\u52A1\u5347\u7EA7\u540E\u53EF\u914D\u7F6E\u5E38\u7528\u9009\u9879" : "\u7BA1\u7406\u578B\u53F7\u3001\u56FA\u4EF6\u3001\u6A21\u5757\u548C\u5BA2\u6237\u7B49\u7EA7", disabled: !workflowSupported || !options || !canManageOptions, onClick: () => setOptionsOpen(true) }, "\u5E38\u7528\u9009\u9879"), !isOverview && (!draftView || isApp) && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("button", { className: "fb-button", title: "\u5BFC\u51FA\u5F53\u524D\u7B5B\u9009\u7684\u5171\u4EAB\u5B57\u6BB5\uFF0C\u6700\u591A1000\u6761\uFF1B\u4E0D\u542B UID\u3001\u5BA2\u6237\u8D44\u6599\u6216\u539F\u6587", disabled: !structuredSupported || loading || exporting || manualOnly && !sourceSupported, onClick: () => void exportRows() }, exporting ? "\u5BFC\u51FA\u4E2D\u2026" : "\u5BFC\u51FA CSV"), !isApp && /* @__PURE__ */ React.createElement("button", { className: "fb-button primary", disabled: !v2 || !overview?.current_user, onClick: () => {
         closeDetail();
         handoffGeneration.current++;
         if (handoff) clearChatFeedbackHandoff(handoff);
         setChatDraftLoading(false);
         setChatDraft(void 0);
         setComposer(true);
-      } }, "\uFF0B \u65B0\u589E\u53CD\u9988")))), /* @__PURE__ */ React.createElement(FeedbackSourceTabs, { value: sourceGroup, filters: filters2, onChange: (source_group) => apply2({ source_group }), onPatch: apply2 }), isApp && /* @__PURE__ */ React.createElement("p", { className: "fb-muted fb-app-scope-note" }, "\u540C\u6B65\u8303\u56F4\uFF1A", overview?.app_analysis?.sync_from || "2026-11-01", " \u8D77\uFF08\u542B\u672C\u6708\uFF09\u3002\u5168\u90E8\u540C\u6B65\u65F6\u95F4\u4EC5\u7EDF\u8BA1\u6B64\u8303\u56F4\u5185\u7684 App \u53CD\u9988\u3002"), isOverview && /* @__PURE__ */ React.createElement(FeedbackOverviewFilters, { filters: filters2, overview, onApply: apply2, onClear: () => apply2(defaults()) }), /* @__PURE__ */ React.createElement("div", { className: "fb-app-service-status" }, isApp && /* @__PURE__ */ React.createElement(FeedbackSyncStatus, { key: activeActor.current, sync: overview?.app_sync, loading: !overview && loading, dateBasis: common.date_basis || "created", canManage: overview?.current_user?.role === "admin", local: localTestData, onUpdated: () => setRefresh((value2) => value2 + 1) }), isApp && scopeMatches && /* @__PURE__ */ React.createElement(FeedbackAppAiStatus, { onFilter: drill, counts: overview?.app_analysis?.ai_counts, ai: overview?.app_ai, pending: overview?.app_analysis?.pending_organization, organized: overview?.app_analysis?.organized })), isApp && scopeMatches && /* @__PURE__ */ React.createElement(FeedbackAppAiActions, { key: activeActor.current + ":" + JSON.stringify(common), filters: requestFilters, selected: isOverview ? [] : (page?.items || []).filter((row) => selected.includes(row.id)), canManage: overview?.current_user?.role === "admin", supported: overview?.app_ai?.supported === true, canRun: overview?.app_ai?.enabled === true && overview?.app_ai?.can_analyze === true, onUpdated: () => {
+      } }, "\uFF0B \u65B0\u589E\u53CD\u9988")))), /* @__PURE__ */ React.createElement(FeedbackSourceTabs, { value: sourceGroup, filters: filters2, onChange: (source_group) => apply2({ source_group }), onPatch: apply2 }), !isOverview && !isApp && /* @__PURE__ */ React.createElement("nav", { className: "fb-view-switch", "aria-label": "\u4EBA\u5DE5\u53CD\u9988\u5185\u5BB9" }, /* @__PURE__ */ React.createElement("button", { className: "fb-button", "aria-pressed": !draftView, onClick: () => setDraftView(false) }, "\u6B63\u5F0F\u53CD\u9988"), /* @__PURE__ */ React.createElement("button", { className: "fb-button", "aria-pressed": draftView, onClick: () => {
+        closeDetail();
+        setDraftView(true);
+      } }, "\u8349\u7A3F\u7BA1\u7406")), !isOverview && !isApp && draftView && /* @__PURE__ */ React.createElement(FeedbackDraftManager, { key: overview?.draft_scope || "pending", scope: scopeMatches ? overview?.draft_scope || "" : "", revision: draftRevision }), /* @__PURE__ */ React.createElement("div", { hidden: !isOverview && !isApp && draftView, style: { display: !isOverview && !isApp && draftView ? "none" : void 0 } }, isApp && /* @__PURE__ */ React.createElement("p", { className: "fb-muted fb-app-scope-note" }, "\u540C\u6B65\u8303\u56F4\uFF1A", overview?.app_analysis?.sync_from || "2026-11-01", " \u8D77\uFF08\u542B\u672C\u6708\uFF09\u3002\u5168\u90E8\u540C\u6B65\u65F6\u95F4\u4EC5\u7EDF\u8BA1\u6B64\u8303\u56F4\u5185\u7684 App \u53CD\u9988\u3002"), isOverview && /* @__PURE__ */ React.createElement(FeedbackOverviewFilters, { filters: filters2, overview, onApply: apply2, onClear: () => apply2(defaults()) }), /* @__PURE__ */ React.createElement("div", { className: "fb-app-service-status" }, isApp && /* @__PURE__ */ React.createElement(FeedbackSyncStatus, { key: activeActor.current, sync: overview?.app_sync, loading: !overview && loading, dateBasis: common.date_basis || "created", canManage: overview?.current_user?.role === "admin", local: localTestData, onUpdated: () => setRefresh((value2) => value2 + 1) }), isApp && scopeMatches && /* @__PURE__ */ React.createElement(FeedbackAppAiStatus, { onFilter: drill, counts: overview?.app_analysis?.ai_counts, ai: overview?.app_ai, pending: overview?.app_analysis?.pending_organization, organized: overview?.app_analysis?.organized })), isApp && scopeMatches && /* @__PURE__ */ React.createElement(FeedbackAppAiActions, { key: activeActor.current + ":" + JSON.stringify(common), filters: requestFilters, selected: isOverview ? [] : (page?.items || []).filter((row) => selected.includes(row.id)), canManage: overview?.current_user?.role === "admin", supported: overview?.app_ai?.supported === true, canRun: overview?.app_ai?.enabled === true && overview?.app_ai?.can_analyze === true, onUpdated: () => {
         setRefresh((value2) => value2 + 1);
         setSelected([]);
       } }), isApp && scopeMatches && /* @__PURE__ */ React.createElement(FeedbackAppRetry, { selected: isOverview ? [] : (page?.items || []).filter((row) => selected.includes(row.id)), enabled: overview?.app_ai?.can_retry_failed === true, nextRetryAt: overview?.app_ai?.next_retry_at, onFilter: drill, onUpdated: () => {
@@ -20074,17 +20594,17 @@ window.__ModuleLoader__.load({
         setSelected([]);
       } }), manualOnly && overview && !sourceSupported && /* @__PURE__ */ React.createElement("p", { className: "fb-notice" }, "\u670D\u52A1\u5F85\u5347\u7EA7\uFF1A\u5F53\u524D\u8BB0\u5F55\u8303\u56F4\u7531\u539F\u670D\u52A1\u8FD4\u56DE\uFF0C\u5C1A\u4E0D\u652F\u6301\u5355\u72EC\u7B5B\u9009\u624B\u52A8\u6765\u6E90\u3002"), overview && !structuredSupported && /* @__PURE__ */ React.createElement("p", { className: "fb-notice" }, "\u670D\u52A1\u5668\u5C1A\u672A\u652F\u6301\u5B8C\u6574\u53CD\u9988\u5B57\u6BB5\uFF0C\u8BF7\u8054\u7CFB\u7BA1\u7406\u5458\u5347\u7EA7\u540E\u4F7F\u7528\u3002"), common.date_basis === "feedback" && overview?.unknown_feedback_date_count !== void 0 && overview.unknown_feedback_date_count > 0 && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u53E6\u6709 ", overview.unknown_feedback_date_count, " \u6761\u8BB0\u5F55\u672A\u586B\u5199\u53CD\u9988\u65E5\u671F\uFF1B\u4E0D\u4F1A\u7528\u7EB3\u5165\u65F6\u95F4\u66FF\u4EE3\u3002"), !manualOnly && filters2.category && /* @__PURE__ */ React.createElement("p", { className: "fb-filter-note" }, "\u5F53\u524D\u5206\u7C7B\u8303\u56F4\uFF1A", categoryLabels[filters2.category], /* @__PURE__ */ React.createElement("button", { className: "fb-link", onClick: () => apply2({ category: "" }) }, "\u6E05\u9664\u5206\u7C7B \xD7")), overviewLoading && overview && initialPage === "dashboard" && /* @__PURE__ */ React.createElement("p", { className: "fb-notice", role: "status" }, "\u6B63\u5728\u66F4\u65B0\u670D\u52A1\u5668\u7EDF\u8BA1\uFF1B\u4E0B\u65B9\u6570\u5B57\u4E3A\u4E0A\u4E00\u6B21\u5B8C\u6210\u52A0\u8F7D\u7684\u7ED3\u679C\u3002"), overviewError && /* @__PURE__ */ React.createElement("div", { className: "fb-error fb-message", role: "alert" }, /* @__PURE__ */ React.createElement("span", null, "\u7EDF\u8BA1\u66F4\u65B0\u5931\u8D25\uFF1A", overviewError), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: overviewLoading, onClick: () => setRefresh((value2) => value2 + 1) }, "\u91CD\u8BD5\u52A0\u8F7D")), error && !issue && /* @__PURE__ */ React.createElement("div", { className: "fb-error fb-message", role: "alert" }, /* @__PURE__ */ React.createElement("span", null, error), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-message-close", "aria-label": "\u5173\u95ED\u9519\u8BEF\u63D0\u793A", onClick: () => setError("") }, "\xD7")), notice && /* @__PURE__ */ React.createElement("div", { className: "fb-notice fb-message", role: "status" }, /* @__PURE__ */ React.createElement("span", null, notice), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-message-close", "aria-label": "\u5173\u95ED\u64CD\u4F5C\u63D0\u793A", onClick: () => setNotice("") }, "\xD7")), overview && !v2 && /* @__PURE__ */ React.createElement("p", { className: "fb-notice" }, "\u670D\u52A1\u5668\u5C1A\u672A\u5347\u7EA7\u56E2\u961F\u53CD\u9988v2\u3002\u53EA\u663E\u793A\u5DF2\u8BB0\u5F55\u516C\u5F00\u4FE1\u606F\uFF1B\u8D1F\u8D23\u4EBA\u3001\u4F18\u5148\u7EA7\u548C\u622A\u56FE\u4E0D\u53EF\u7528\u3002"), isOverview && filters2.view && filters2.view !== "all" && /* @__PURE__ */ React.createElement("p", { className: "fb-notice" }, "\u603B\u89C8\u4E0D\u5E94\u7528\u5217\u8868\u4E13\u5C5E\u89C6\u56FE\uFF08\u5982\u4EC5\u6211\u63D0\u4EA4\u3001\u5F52\u6863\u6216\u64A4\u56DE\uFF09\uFF0C\u7EDF\u8BA1\u5E38\u89C4\u53EF\u89C1\u53CD\u9988\uFF1B\u70B9\u51FB\u6307\u6807\u8FDB\u5165\u660E\u7EC6\u65F6\u4F1A\u56DE\u5230\u201C\u5168\u90E8\u53CD\u9988\u201D\u89C6\u56FE\u3002"), isOverview && overview && scopeMatches && sourceSupported && v2 && (isApp ? /* @__PURE__ */ React.createElement(FeedbackAppDashboard, { loading: overviewLoading, dateFrom: common.date_from, dateTo: common.date_to || day(), overview, queue: appQueue, queueLoading: appQueueLoading, queueError: appQueueError, onRetry: () => setRefresh((value2) => value2 + 1), onFilter: drill, onIssue: (id) => openFeedbackIssue(id) }) : /* @__PURE__ */ React.createElement(FeedbackDashboard, { loading: overviewLoading || overviewQuery.current !== JSON.stringify([sourceGroup, overview.viewer_scope, overview.draft_scope, common]), activeFilters: common, key: initialPage, initialChartsOpen: initialPage === "dashboard", manualOnly: true, dateBasis: common.date_basis || "created", overview, focus: [], dateFrom: common.date_from, dateTo: common.date_to, onFilter: drill, onIssue: (id) => openFeedbackIssue(id), onWeekly: () => {
         if (canOpenWeekly) setWeeklyOpen(true);
-      } })), isOverview && !overview && !overviewError && /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-empty", role: "status" }, overviewLoading ? "\u6B63\u5728\u83B7\u53D6\u53CD\u9988\u2026" : "\u6682\u65E0\u53CD\u9988\u6570\u636E"), !isOverview && (!overviewError || Boolean(overview)) && (!overview || !scopeMatches || !sourceSupported ? /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-empty" }, !scopeMatches ? "\u6B63\u5728\u8BFB\u53D6\u6240\u9009\u6765\u6E90\u2026" : loading ? "\u6B63\u5728\u52A0\u8F7D\u53CD\u9988\u2026" : "\u5F53\u524D\u670D\u52A1\u5C1A\u672A\u652F\u6301\u72EC\u7ACB\u6765\u6E90\uFF0C\u8BF7\u5347\u7EA7\u540E\u91CD\u8BD5\u3002") : /* @__PURE__ */ React.createElement("section", { ref: listAnchor, className: "fb-card fb-issues-card" }, /* @__PURE__ */ React.createElement("header", { className: "fb-list-header" }, /* @__PURE__ */ React.createElement("strong", { className: "fb-list-count" }, page ? `${page.total} \u6761\u53CD\u9988` : "\u53CD\u9988\u8BB0\u5F55")), /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(FeedbackFilterBar, { filters: filters2, query: query3, overview, options, people, structuredSupported, workflowSupported, v2, v3, manualOnly, onQuery: setQuery, onApply: apply2, onClear: () => apply2(defaults()) }), filters2.status_group && /* @__PURE__ */ React.createElement("p", { className: "fb-filter-note" }, "\u5F53\u524D\u72B6\u6001\u7EC4\uFF1A", filters2.status_group === "active" ? "\u5F85\u5904\u7406 / \u8DDF\u8FDB\u4E2D" : "\u5DF2\u89E3\u51B3 / \u5DF2\u5173\u95ED", /* @__PURE__ */ React.createElement("button", { className: "fb-link", onClick: () => apply2({ status_group: "" }) }, "\u53D6\u6D88\u72B6\u6001\u7EC4")), filters2.week && /* @__PURE__ */ React.createElement("p", { className: "fb-filter-note" }, "\u6309\u5468\u7B5B\u9009\uFF1A", filters2.week, /* @__PURE__ */ React.createElement("button", { className: "fb-link", onClick: () => apply2({ week: "" }) }, "\u6E05\u9664\u6B64\u5468\u7B5B\u9009 \xD7")), deletedView && /* @__PURE__ */ React.createElement("p", { className: "fb-notice", role: "status" }, !deletionSupported ? "\u5DF2\u5220\u9664\u5217\u8868\u9700\u5347\u7EA7\u670D\u52A1\u3002" : !canViewDeleted ? "\u4EC5\u7BA1\u7406\u5458\u53EF\u67E5\u770B\u5DF2\u5220\u9664\u53CD\u9988\u3002" : "\u5DF2\u5220\u9664\u53CD\u9988 \xB7 \u4EC5\u67E5\u770B\u548C\u6062\u590D"), /* @__PURE__ */ React.createElement("div", { className: "fb-filter-chips" }, ["followed", "app_ai_state", "app_review_state", "app_userid", "product", "firmware_version", "issue_type", "module", "reporter_label", "priority", "status", "assignee_id", "reporter_id", "user_uid", "customer_tier", "category", "view", "q"].filter((key) => filters2[key] && !(key === "assignee_id" && filters2[key] === "me" && !handlingSupported) && (key !== "view" || filters2[key] !== "all")).map((key) => /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-chip", key, onClick: () => apply2({ [key]: key === "view" ? "all" : "" }) }, { followed: "\u8DDF\u8FDB\u8BB0\u5F55", app_ai_state: "AI \u72B6\u6001", app_review_state: "\u6574\u7406\u72B6\u6001", app_userid: "App UID", product: "\u578B\u53F7", firmware_version: "\u56FA\u4EF6", issue_type: "\u7C7B\u578B", module: "\u6A21\u5757", reporter_label: "\u53CD\u9988\u4EBA", priority: "\u4F18\u5148\u7EA7", status: "\u72B6\u6001", assignee_id: "\u8D1F\u8D23\u4EBA", reporter_id: "\u53CD\u9988\u4EBA", user_uid: "UID", customer_tier: "\u5BA2\u6237\u7B49\u7EA7", category: "\u5206\u7C7B", view: "\u8303\u56F4", q: "\u641C\u7D22" }[key], "\uFF1A", key === "followed" ? filters2.followed === "yes" ? "\u6709\u8DDF\u8FDB\u8BB0\u5F55" : "\u65E0\u8DDF\u8FDB\u8BB0\u5F55" : key === "app_ai_state" ? appAiStateLabels[filters2[key] || ""] : key === "app_review_state" ? appReviewStateLabels[filters2[key] || ""] : key === "status" ? statusLabels[filters2[key] || ""] : key === "assignee_id" ? feedbackAssigneeFilterLabel(filters2[key] || "", [...people, ...page?.items.map((item) => item.assignee) || [], ...overview?.assignees?.map((row) => row.assignee) || []]) : key === "view" ? { mine: "\u6211\u63D0\u4EA4\u7684", assigned: "\u5206\u914D\u7ED9\u6211", archived: "\u5DF2\u5F52\u6863", withdrawn: "\u5DF2\u64A4\u56DE", deleted: "\u5DF2\u5220\u9664" }[filters2[key] || ""] || filters2[key] : filters2[key], " \xD7"))), pagination.error && /* @__PURE__ */ React.createElement("div", { className: "fb-list-request-error", role: "alert" }, /* @__PURE__ */ React.createElement("span", null, pagination.matchesQuery ? "\u7FFB\u9875\u5931\u8D25\uFF0C\u4ECD\u663E\u793A\u4E0A\u4E00\u9875\u3002" : "\u7B5B\u9009\u66F4\u65B0\u5931\u8D25\uFF0C\u4ECD\u663E\u793A\u4E0A\u4E00\u6B21\u7ED3\u679C\u3002", pagination.error), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: () => {
+      } })), isOverview && !overview && !overviewError && /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-empty", role: "status" }, overviewLoading ? "\u6B63\u5728\u83B7\u53D6\u53CD\u9988\u2026" : "\u6682\u65E0\u53CD\u9988\u6570\u636E"), !isOverview && (!overviewError || Boolean(overview)) && (!overview || !scopeMatches || !sourceSupported ? /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-empty" }, !scopeMatches ? "\u6B63\u5728\u8BFB\u53D6\u6240\u9009\u6765\u6E90\u2026" : loading ? "\u6B63\u5728\u52A0\u8F7D\u53CD\u9988\u2026" : "\u5F53\u524D\u670D\u52A1\u5C1A\u672A\u652F\u6301\u72EC\u7ACB\u6765\u6E90\uFF0C\u8BF7\u5347\u7EA7\u540E\u91CD\u8BD5\u3002") : /* @__PURE__ */ React.createElement("section", { ref: listAnchor, className: "fb-card fb-issues-card" }, /* @__PURE__ */ React.createElement("header", { className: "fb-list-header" }, /* @__PURE__ */ React.createElement("strong", { className: "fb-list-count" }, page ? `${page.total} \u6761\u53CD\u9988` : "\u53CD\u9988\u8BB0\u5F55")), /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(FeedbackFilterBar, { filters: filters2, query: query3, overview, options, people, structuredSupported, workflowSupported, v2, v3, manualOnly, onQuery: setQuery, onApply: apply2, onClear: () => apply2(defaults()) }), filters2.status_group && /* @__PURE__ */ React.createElement("p", { className: "fb-filter-note" }, "\u5F53\u524D\u72B6\u6001\u7EC4\uFF1A", filters2.status_group === "active" ? "\u5F85\u5904\u7406 / \u8DDF\u8FDB\u4E2D" : "\u5DF2\u89E3\u51B3 / \u5DF2\u5173\u95ED", /* @__PURE__ */ React.createElement("button", { className: "fb-link", onClick: () => apply2({ status_group: "" }) }, "\u53D6\u6D88\u72B6\u6001\u7EC4")), filters2.week && /* @__PURE__ */ React.createElement("p", { className: "fb-filter-note" }, "\u6309\u5468\u7B5B\u9009\uFF1A", filters2.week, /* @__PURE__ */ React.createElement("button", { className: "fb-link", onClick: () => apply2({ week: "" }) }, "\u6E05\u9664\u6B64\u5468\u7B5B\u9009 \xD7")), deletedView && /* @__PURE__ */ React.createElement("p", { className: "fb-notice", role: "status" }, !deletionSupported ? "\u5DF2\u5220\u9664\u5217\u8868\u9700\u5347\u7EA7\u670D\u52A1\u3002" : !canViewDeleted ? "\u4EC5\u7BA1\u7406\u5458\u53EF\u67E5\u770B\u5DF2\u5220\u9664\u53CD\u9988\u3002" : "\u5DF2\u5220\u9664\u53CD\u9988 \xB7 \u4EC5\u67E5\u770B\u548C\u6062\u590D"), /* @__PURE__ */ React.createElement("div", { className: "fb-filter-chips" }, ["followed", "app_ai_state", "app_review_state", "app_userid", "product", "firmware_version", "issue_type", "module", "reporter_label", "priority", "status", "assignee_id", "reporter_id", "user_uid", "customer_tier", "category", "view", "q"].filter((key) => filters2[key] && !(key === "assignee_id" && filters2[key] === "me" && !handlingSupported) && (key !== "view" || filters2[key] !== "all")).map((key) => /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-chip", key, onClick: () => apply2({ [key]: key === "view" ? "all" : "" }) }, { followed: "\u8DDF\u8FDB\u8BB0\u5F55", app_ai_state: "AI \u72B6\u6001", app_review_state: "\u6574\u7406\u72B6\u6001", app_userid: "App UID", product: "\u578B\u53F7", firmware_version: "\u56FA\u4EF6", issue_type: "\u7C7B\u578B", module: "\u6A21\u5757", reporter_label: "\u539F\u53CD\u9988\u4EBA", priority: "\u4F18\u5148\u7EA7", status: "\u72B6\u6001", assignee_id: "\u8D1F\u8D23\u4EBA", reporter_id: "\u63D0\u4EA4\u8D26\u53F7", user_uid: "UID", customer_tier: "\u5BA2\u6237\u7B49\u7EA7", category: "\u5206\u7C7B", view: "\u8303\u56F4", q: "\u641C\u7D22" }[key], "\uFF1A", key === "followed" ? filters2.followed === "yes" ? "\u6709\u8DDF\u8FDB\u8BB0\u5F55" : "\u65E0\u8DDF\u8FDB\u8BB0\u5F55" : key === "app_ai_state" ? appAiStateLabels[filters2[key] || ""] : key === "app_review_state" ? appReviewStateLabels[filters2[key] || ""] : key === "status" ? statusLabels[filters2[key] || ""] : key === "assignee_id" ? feedbackAssigneeFilterLabel(filters2[key] || "", [...people, ...page?.items.map((item) => item.assignee) || [], ...overview?.assignees?.map((row) => row.assignee) || []]) : key === "view" ? { mine: "\u6211\u63D0\u4EA4\u7684", assigned: "\u5206\u914D\u7ED9\u6211", archived: "\u5DF2\u5F52\u6863", withdrawn: "\u5DF2\u64A4\u56DE", deleted: "\u5DF2\u5220\u9664" }[filters2[key] || ""] || filters2[key] : filters2[key], " \xD7"))), pagination.error && /* @__PURE__ */ React.createElement("div", { className: "fb-list-request-error", role: "alert" }, /* @__PURE__ */ React.createElement("span", null, pagination.matchesQuery ? "\u7FFB\u9875\u5931\u8D25\uFF0C\u4ECD\u663E\u793A\u4E0A\u4E00\u9875\u3002" : "\u7B5B\u9009\u66F4\u65B0\u5931\u8D25\uFF0C\u4ECD\u663E\u793A\u4E0A\u4E00\u6B21\u7ED3\u679C\u3002", pagination.error), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: () => {
         setSelected([]);
         pagination.retry();
-      } }, "\u91CD\u8BD5\u52A0\u8F7D")), /* @__PURE__ */ React.createElement(FeedbackTableViewport, { busy: pagination.busy, blocked: listBlocked }, /* @__PURE__ */ React.createElement("table", { className: "fb-table fb-feedback-data-table fb-manual-list-table" }, /* @__PURE__ */ React.createElement("colgroup", null, /* @__PURE__ */ React.createElement("col", { className: "fb-col-record" }), /* @__PURE__ */ React.createElement("col", { className: "fb-col-author" }), /* @__PURE__ */ React.createElement("col", { className: "fb-col-customer" }), /* @__PURE__ */ React.createElement("col", { className: "fb-col-device" }), /* @__PURE__ */ React.createElement("col", { className: "fb-col-priority" }), /* @__PURE__ */ React.createElement("col", { className: "fb-col-description" }), /* @__PURE__ */ React.createElement("col", { className: "fb-col-processing" }), /* @__PURE__ */ React.createElement("col", { className: "fb-col-actions" })), /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", null, /* @__PURE__ */ React.createElement("th", null, "\u53CD\u9988\u65E5\u671F / \u7F16\u53F7"), /* @__PURE__ */ React.createElement("th", null, "\u63D0\u4EA4\u4EBA"), /* @__PURE__ */ React.createElement("th", null, "UID / \u5BA2\u6237"), /* @__PURE__ */ React.createElement("th", null, "\u578B\u53F7 / \u56FA\u4EF6 / \u7C7B\u578B"), /* @__PURE__ */ React.createElement("th", null, "\u4F18\u5148\u7EA7"), /* @__PURE__ */ React.createElement("th", null, "\u95EE\u9898\u63CF\u8FF0 / \u622A\u56FE"), /* @__PURE__ */ React.createElement("th", null, "\u5904\u7406\u72B6\u6001 / \u8D1F\u8D23\u4EBA"), /* @__PURE__ */ React.createElement("th", null, "\u64CD\u4F5C"))), /* @__PURE__ */ React.createElement("tbody", null, (overview.draft_scope && !privatePageCurrent ? void 0 : page)?.items.map((item) => /* @__PURE__ */ React.createElement("tr", { key: item.id }, /* @__PURE__ */ React.createElement("td", { className: "fb-cell-record" }, /* @__PURE__ */ React.createElement("strong", { className: "fb-record-date" }, item.feedback_date || "\u65E5\u671F\u672A\u77E5"), /* @__PURE__ */ React.createElement("small", { className: "fb-record-reference", title: "#" + (item.legacy_source?.source_id || item.id) }, "#", item.legacy_source?.source_id || item.id.slice(0, 8)), /* @__PURE__ */ React.createElement("small", null, /* @__PURE__ */ React.createElement(FeedbackSourcePill, { issue: item }))), /* @__PURE__ */ React.createElement("td", null, /* @__PURE__ */ React.createElement("strong", null, item.legacy_source?.reporter_label || item.author.display_name || item.author.username), item.legacy_source && /* @__PURE__ */ React.createElement("small", null, "\u5386\u53F2\u5BFC\u5165")), /* @__PURE__ */ React.createElement("td", null, privatePageCurrent && item.can_view_raw && item.private_customer ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("strong", null, item.private_customer.user_uid || "\u2014"), /* @__PURE__ */ React.createElement("small", null, item.private_customer.customer_name || "\u2014"), /* @__PURE__ */ React.createElement("small", null, item.private_customer.customer_tier)) : /* @__PURE__ */ React.createElement("span", { className: "fb-muted" }, "\u2014")), /* @__PURE__ */ React.createElement("td", null, /* @__PURE__ */ React.createElement("div", { className: "fb-list-badges" }, /* @__PURE__ */ React.createElement("span", { className: "fb-field-badge" }, item.product || "\u578B\u53F7\u672A\u77E5"), /* @__PURE__ */ React.createElement("span", { className: "fb-field-badge" }, item.firmware_version || "\u56FA\u4EF6\u672A\u77E5"), /* @__PURE__ */ React.createElement("span", { className: "fb-field-badge" }, item.issue_type || "\u7C7B\u578B\u672A\u77E5"), item.module && /* @__PURE__ */ React.createElement("span", { className: "fb-field-badge" }, item.module))), /* @__PURE__ */ React.createElement("td", null, /* @__PURE__ */ React.createElement(ManualFeedbackDirect, { mode: "priority", key: "manual-priority:" + activeActor.current + ":" + item.id, issue: item, context: listBlocked ? { handling_supported: false } : overview, scopeKey: activeActor.current, people: people.length ? people : void 0, onLatest: (next, baseHash, scope2) => {
+      } }, "\u91CD\u8BD5\u52A0\u8F7D")), /* @__PURE__ */ React.createElement(FeedbackTableViewport, { busy: pagination.busy, blocked: listBlocked }, /* @__PURE__ */ React.createElement("table", { className: "fb-table fb-feedback-data-table fb-manual-list-table" }, /* @__PURE__ */ React.createElement("colgroup", null, /* @__PURE__ */ React.createElement("col", { className: "fb-col-record" }), /* @__PURE__ */ React.createElement("col", { className: "fb-col-author" }), /* @__PURE__ */ React.createElement("col", { className: "fb-col-customer" }), /* @__PURE__ */ React.createElement("col", { className: "fb-col-device" }), /* @__PURE__ */ React.createElement("col", { className: "fb-col-priority" }), /* @__PURE__ */ React.createElement("col", { className: "fb-col-description" }), /* @__PURE__ */ React.createElement("col", { className: "fb-col-processing" }), /* @__PURE__ */ React.createElement("col", { className: "fb-col-actions" })), /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", null, /* @__PURE__ */ React.createElement("th", null, "\u53CD\u9988\u65E5\u671F / \u7F16\u53F7"), /* @__PURE__ */ React.createElement("th", null, "\u53CD\u9988\u4EBA / \u63D0\u4EA4\u8D26\u53F7"), /* @__PURE__ */ React.createElement("th", null, "UID / \u5BA2\u6237\u7B49\u7EA7"), /* @__PURE__ */ React.createElement("th", null, "\u578B\u53F7 / \u56FA\u4EF6 / \u7C7B\u578B"), /* @__PURE__ */ React.createElement("th", null, "\u4F18\u5148\u7EA7"), /* @__PURE__ */ React.createElement("th", null, "\u95EE\u9898\u63CF\u8FF0 / \u622A\u56FE"), /* @__PURE__ */ React.createElement("th", null, "\u5904\u7406\u72B6\u6001 / \u8D1F\u8D23\u4EBA"), /* @__PURE__ */ React.createElement("th", null, "\u64CD\u4F5C"))), /* @__PURE__ */ React.createElement("tbody", null, (overview.draft_scope && !privatePageCurrent ? void 0 : page)?.items.map((item) => /* @__PURE__ */ React.createElement("tr", { key: item.id }, /* @__PURE__ */ React.createElement("td", { className: "fb-cell-record" }, /* @__PURE__ */ React.createElement("strong", { className: "fb-record-date" }, item.feedback_date || "\u65E5\u671F\u672A\u77E5"), /* @__PURE__ */ React.createElement("small", { className: "fb-record-reference", title: "#" + (item.legacy_source?.source_id || item.id) }, "#", item.legacy_source?.source_id || item.id.slice(0, 8)), /* @__PURE__ */ React.createElement("small", null, /* @__PURE__ */ React.createElement(FeedbackSourcePill, { issue: item }))), /* @__PURE__ */ React.createElement("td", null, /* @__PURE__ */ React.createElement(FeedbackReporterCell, { issue: item, privatePageCurrent })), /* @__PURE__ */ React.createElement("td", null, privatePageCurrent && item.can_view_raw && item.private_customer ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("strong", null, item.private_customer.user_uid || "\u2014"), /* @__PURE__ */ React.createElement("small", null, item.private_customer.customer_tier)) : /* @__PURE__ */ React.createElement("span", { className: "fb-muted" }, "\u2014")), /* @__PURE__ */ React.createElement("td", null, /* @__PURE__ */ React.createElement("div", { className: "fb-list-badges" }, /* @__PURE__ */ React.createElement("span", { className: "fb-field-badge" }, item.product || "\u578B\u53F7\u672A\u77E5"), /* @__PURE__ */ React.createElement("span", { className: "fb-field-badge" }, item.firmware_version || "\u56FA\u4EF6\u672A\u77E5"), /* @__PURE__ */ React.createElement("span", { className: "fb-field-badge" }, "\u95EE\u9898\u7C7B\u578B\uFF1A", item.issue_type || "\u672A\u8BB0\u5F55"), item.module && /* @__PURE__ */ React.createElement("span", { className: "fb-field-badge" }, "\u95EE\u9898\u6A21\u5757\uFF1A", item.module))), /* @__PURE__ */ React.createElement("td", null, /* @__PURE__ */ React.createElement(ManualFeedbackDirect, { mode: "priority", key: "manual-priority:" + activeActor.current + ":" + item.id, issue: item, context: listBlocked ? { handling_supported: false } : overview, scopeKey: activeActor.current, people: people.length ? people : void 0, onLatest: (next, baseHash, scope2) => {
         if (activeActor.current !== scope2) return;
         setPage((previous) => previous ? { ...previous, items: previous.items.map((current2) => current2.id === next.id ? mergeManualHandlingRow(current2, next, baseHash) : current2) } : previous);
       }, onRefresh: () => setRefresh((value2) => value2 + 1), onMessage: setNotice, onIdentityLost: () => {
         closeDetail();
         setOverview(void 0);
         setPage(void 0);
-      } })), /* @__PURE__ */ React.createElement("td", null, /* @__PURE__ */ React.createElement("p", { className: "fb-list-summary fb-description-preview" }, privatePageCurrent && item.can_view_raw ? item.private_description_preview || item.summary : item.summary), /* @__PURE__ */ React.createElement(ManualFeedbackDirect, { mode: "result", key: "manual-direct:" + activeActor.current + ":" + item.id, issue: item, context: listBlocked ? { handling_supported: false } : overview, scopeKey: activeActor.current, people: people.length ? people : void 0, peopleError: peopleErrorRef.current, onLatest: (next, baseHash, scope2) => {
+      } })), /* @__PURE__ */ React.createElement("td", null, /* @__PURE__ */ React.createElement("p", { className: "fb-list-summary fb-description-preview", title: (privatePageCurrent && item.can_view_raw ? item.private_description_preview || item.summary : item.summary) || "" }, privatePageCurrent && item.can_view_raw ? item.private_description_preview || item.summary : item.summary), /* @__PURE__ */ React.createElement(ManualFeedbackDirect, { mode: "result", key: "manual-direct:" + activeActor.current + ":" + item.id, issue: item, context: listBlocked ? { handling_supported: false } : overview, scopeKey: activeActor.current, people: people.length ? people : void 0, peopleError: peopleErrorRef.current, onLatest: (next, baseHash, scope2) => {
         if (activeActor.current !== scope2) return;
         setPage((previous) => previous ? { ...previous, items: previous.items.map((current2) => current2.id === next.id ? mergeManualHandlingRow(current2, next, baseHash) : current2) } : previous);
       }, onRefresh: () => setRefresh((value2) => value2 + 1), onMessage: setNotice, onIdentityLost: () => {
@@ -20104,10 +20624,10 @@ window.__ModuleLoader__.load({
         closeDetail();
         setOverview(void 0);
         setPage(void 0);
-      } }), /* @__PURE__ */ React.createElement(FeedbackListFollowup, { handling: item.handling })), /* @__PURE__ */ React.createElement("td", null, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", disabled: listBlocked, onClick: () => {
+      } }), /* @__PURE__ */ React.createElement(FeedbackListFollowup, { handling: item.handling, resultPreview: item.handling?.resolution || item.resolution || item.notes })), /* @__PURE__ */ React.createElement("td", null, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", disabled: listBlocked, onClick: () => {
         setEditIntent(item.can_edit_details && !item.deleted ? item.id : void 0);
         void openIssue(item.id);
-      } }, item.can_edit_details && !item.deleted ? "\u8BE6\u60C5 / \u7F16\u8F91" : "\u67E5\u770B\u8BE6\u60C5")))))), !pagination.busy && page?.items.length === 0 && /* @__PURE__ */ React.createElement("p", { className: "fb-empty" }, "\u5F53\u524D\u7B5B\u9009\u4E0B\u6682\u65E0\u53CD\u9988\u3002")), page && /* @__PURE__ */ React.createElement(FeedbackPagination, { page, busy: pagination.busy, pendingOffset: pagination.pendingOffset, onOffset: goToPage })))), !isOverview && detailLoading && /* @__PURE__ */ React.createElement("p", { role: "status", className: "fb-notice" }, "\u6B63\u5728\u8BFB\u53D6\u95EE\u9898\u8BE6\u60C5\u2026"), !isOverview && issue && overview?.current_user && detailActor.current === activeActor.current && /* @__PURE__ */ React.createElement(FeedbackIssueDrawer, { onDeletionConfirmed: (deleted) => {
+      } }, item.can_edit_details && !item.deleted ? "\u8BE6\u60C5 / \u7F16\u8F91" : "\u67E5\u770B\u8BE6\u60C5")))))), !pagination.busy && page?.items.length === 0 && /* @__PURE__ */ React.createElement("p", { className: "fb-empty" }, "\u5F53\u524D\u7B5B\u9009\u4E0B\u6682\u65E0\u53CD\u9988\u3002")), page && /* @__PURE__ */ React.createElement(FeedbackPagination, { total: page.total, offset: pagination.busy ? pagination.pendingOffset : page.offset, count: pagination.busy ? 0 : page.items.length, loading: pagination.busy, onPage: (number2) => goToPage((number2 - 1) * 20) })))), !isOverview && detailLoading && /* @__PURE__ */ React.createElement("p", { role: "status", className: "fb-notice" }, "\u6B63\u5728\u8BFB\u53D6\u95EE\u9898\u8BE6\u60C5\u2026")), !isOverview && issue && overview?.current_user && detailActor.current === activeActor.current && /* @__PURE__ */ React.createElement(FeedbackIssueDrawer, { onDeletionConfirmed: (deleted) => {
         const id = issue.id;
         closeDetail();
         setPage((previous) => previous && previous.items.some((row) => row.id === id) ? { ...previous, items: previous.items.filter((row) => row.id !== id), total: Math.max(0, previous.total - 1) } : previous);
@@ -20119,9 +20639,16 @@ window.__ModuleLoader__.load({
         ownedUrls.current = [];
         setImages([]);
         setZoom(void 0);
-      }, onZoom: setZoom, withdrawalSupported: v3 && versionSupported, onWithdraw: (withdrawn, expectedVersion) => mutate(() => feedbackApi.withdraw(issue.id, withdrawn, expectedVersion ?? issue.version), withdrawn ? "\u53CD\u9988\u5DF2\u64A4\u56DE\uFF0C\u5185\u5BB9\u4ECD\u4FDD\u7559\uFF0C\u53EF\u4ECE\u5DF2\u64A4\u56DE\u89C6\u56FE\u6062\u590D\u3002" : "\u53CD\u9988\u5DF2\u6062\u590D\uFF0C\u56E2\u961F\u53EF\u518D\u6B21\u67E5\u770B\u5171\u4EAB\u6458\u8981\u3002"), onStatus: (status, reason, expected) => mutate(() => feedbackApi.status(issue.id, status, reason, expected ?? issue.version)), onManage: (body) => void mutate(() => feedbackApi.manage(issue.id, { ...body, expected_version: issue.version })) }), !isOverview && chatDraftLoading && /* @__PURE__ */ React.createElement("p", { className: "fb-notice", role: "status" }, "\u6B63\u5728\u6253\u5F00\u53CD\u9988\u8349\u7A3F\u2026"), !isOverview && composer && v2 && overview?.current_user && /* @__PURE__ */ React.createElement(FeedbackComposer, { key: (overview.draft_scope || "no-verified-scope") + ":" + (chatDraft?.draft_ref || "manual"), chatDraft, handlingWorkflowSupported: handlingSupported, draftScope: overview.draft_scope || "", onRefreshOptions: refreshOptions, options, optionsLoading: optionState.loading, optionsError: optionState.error, canManageOptions: canManageOptions && overview?.current_user?.role === "admin", onManageOptions: () => setOptionsOpen(true), workflowSupported: workflowSupported && overview?.dictionary_options_enforced === true, structuredSupported, reporterName: overview.current_user.display_name || overview.current_user.username, owner: overview.draft_scope || "no-verified-scope", people, onClose: () => {
+      }, onZoom: setZoom, withdrawalSupported: v3 && versionSupported, onWithdraw: (withdrawn, expectedVersion) => mutate(() => feedbackApi.withdraw(issue.id, withdrawn, expectedVersion ?? issue.version), withdrawn ? "\u53CD\u9988\u5DF2\u64A4\u56DE\uFF0C\u5185\u5BB9\u4ECD\u4FDD\u7559\uFF0C\u53EF\u4ECE\u5DF2\u64A4\u56DE\u89C6\u56FE\u6062\u590D\u3002" : "\u53CD\u9988\u5DF2\u6062\u590D\uFF0C\u56E2\u961F\u53EF\u518D\u6B21\u67E5\u770B\u5171\u4EAB\u6458\u8981\u3002"), onStatus: (status, reason, expected) => mutate(() => feedbackApi.status(issue.id, status, reason, expected ?? issue.version)), onManage: (body) => void mutate(() => feedbackApi.manage(issue.id, { ...body, expected_version: issue.version })) }), !isOverview && excelHandoff && overview?.draft_scope && /* @__PURE__ */ React.createElement(FeedbackExcelBatch, { key: overview.draft_scope + ":" + excelHandoff.ref, reference: excelHandoff.ref, scope: overview.draft_scope, options, optionsLoading: optionState.loading, optionsError: optionState.error, canManageOptions: canManageOptions && overview.current_user?.role === "admin", onRefreshOptions: refreshOptions, onManageOptions: () => setOptionsOpen(true), onClose: () => {
+        clearExcelFeedbackHandoff(excelHandoff);
+        setDraftRevision((value2) => value2 + 1);
+      }, onChanged: () => {
+        setRefresh((value2) => value2 + 1);
+        setDraftRevision((value2) => value2 + 1);
+      } }), !isOverview && chatDraftLoading && /* @__PURE__ */ React.createElement("p", { className: "fb-notice", role: "status" }, "\u6B63\u5728\u6253\u5F00\u53CD\u9988\u8349\u7A3F\u2026"), !isOverview && composer && v2 && overview?.current_user && /* @__PURE__ */ React.createElement(FeedbackComposer, { key: (overview.draft_scope || "no-verified-scope") + ":" + (chatDraft?.draft_ref || "manual"), chatDraft, handlingWorkflowSupported: handlingSupported, draftScope: overview.draft_scope || "", onRefreshOptions: refreshOptions, options, optionsLoading: optionState.loading, optionsError: optionState.error, canManageOptions: canManageOptions && overview?.current_user?.role === "admin", onManageOptions: () => setOptionsOpen(true), workflowSupported: workflowSupported && overview?.dictionary_options_enforced === true, structuredSupported, reporterName: overview.current_user.display_name || overview.current_user.username, owner: overview.draft_scope || "no-verified-scope", people, onClose: () => {
         setComposer(false);
         setChatDraft(void 0);
+        setDraftRevision((value2) => value2 + 1);
       }, onDone: submitted }), !isOverview && optionsOpen && options && /* @__PURE__ */ React.createElement(FeedbackOptionsEditor, { key: activeActor.current, value: options, canManage: canManageOptions && overview?.current_user?.role === "admin", onClose: () => setOptionsOpen(false), onSaved: setOptions }), !isOverview && zoom && overview?.current_user && detailActor.current === activeActor.current && /* @__PURE__ */ React.createElement("div", { className: "fb-lightbox", role: "dialog", "aria-modal": "true", tabIndex: -1, "aria-label": "\u622A\u56FE\u653E\u5927" }, /* @__PURE__ */ React.createElement(FeedbackDialogFocus, { onClose: () => setZoom(void 0) }), /* @__PURE__ */ React.createElement("button", { type: "button", "aria-label": "\u5173\u95ED\u622A\u56FE", onClick: () => setZoom(void 0) }, "\xD7"), /* @__PURE__ */ React.createElement("img", { src: zoom.url, alt: "\u6388\u6743\u53CD\u9988\u622A\u56FE" }), /* @__PURE__ */ React.createElement("p", null, "\u539F\u6587\u4E0E\u622A\u56FE \xB7 \u56E2\u961F\u5171\u4EAB")), weeklyOpen && canOpenWeekly && /* @__PURE__ */ React.createElement(FeedbackWeeklyBrowser, { unknownDateCount: overview?.local_weekly_unknown_date_count, localPreview: localWeeklyPreview, manualOnly: !isApp, onClose: () => setWeeklyOpen(false), onIssue: (id) => {
         setWeeklyOpen(false);
         if (isOverview) openFeedbackIssue(id);
@@ -20136,9 +20663,13 @@ window.__ModuleLoader__.load({
         openFeedbackIssues({ ...defaults(), ...localWeeklyPreview ? local : { range: "all", week } });
       } }));
     }
-    var import_react34, normalDeletionViews;
+    var import_react36, normalDeletionViews;
     var init_FeedbackWorkspace = __esm({
       "../../page_design/frontend/src/feedback/FeedbackWorkspace.tsx"() {
+        init_FeedbackReporterCell();
+        init_FeedbackDraftManager();
+        init_FeedbackExcelBatch();
+        init_feedbackNavigation();
         init_useFeedbackOptions();
         init_ActionConfirmation();
         init_useServiceRecovery();
@@ -20152,7 +20683,7 @@ window.__ModuleLoader__.load({
         init_FeedbackSourceTabs();
         init_FeedbackAppDashboard();
         init_weeklyPresentation();
-        import_react34 = require("react");
+        import_react36 = require("react");
         init_feedbackApi();
         init_FeedbackComposer();
         init_FeedbackDashboard();
@@ -20217,7 +20748,7 @@ window.__ModuleLoader__.load({
     // ../../page_design/frontend/src/feedback/AppFeedbackWorkViews.tsx
     function AppFeedbackWorkViews({ filters: filters2, workflowEnabled, onSelect }) {
       const selected = selectedAppFeedbackWorkView(filters2);
-      return /* @__PURE__ */ React.createElement("section", { className: "fb-work-views", "aria-label": "\u53CD\u9988\u5DE5\u4F5C\u89C6\u56FE" }, /* @__PURE__ */ React.createElement("div", { className: "fb-work-view-row" }, /* @__PURE__ */ React.createElement("nav", { "aria-label": "\u5F85\u529E\u5FEB\u6377\u89C6\u56FE" }, views.map(([view, label]) => /* @__PURE__ */ React.createElement("button", { type: "button", key: view, "aria-pressed": selected === view, disabled: view !== "all" && !workflowEnabled, onClick: () => onSelect(view) }, label))), /* @__PURE__ */ React.createElement("span", null, "\u4FDD\u7559\u5F53\u524D\u65F6\u95F4\u8303\u56F4")), /* @__PURE__ */ React.createElement("div", { className: "fb-work-exception-row" }, /* @__PURE__ */ React.createElement("span", null, "\u5206\u6790\u68C0\u67E5"), exceptions.map(([view, label]) => /* @__PURE__ */ React.createElement("button", { type: "button", key: view, "aria-pressed": selected === view, onClick: () => onSelect(view) }, label))), !workflowEnabled && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u5F85\u529E\u89C6\u56FE\u9700\u5148\u53D6\u5F97\u670D\u52A1\u5668\u5904\u7406\u529F\u80FD\uFF1B\u5168\u90E8\u53CD\u9988\u548C\u5206\u6790\u68C0\u67E5\u4ECD\u53EF\u4F7F\u7528\u3002"));
+      return /* @__PURE__ */ React.createElement("section", { className: "fb-work-views", "aria-label": "\u53CD\u9988\u5DE5\u4F5C\u89C6\u56FE" }, /* @__PURE__ */ React.createElement("div", { className: "fb-work-view-row" }, /* @__PURE__ */ React.createElement("nav", { "aria-label": "\u5F85\u529E\u5FEB\u6377\u89C6\u56FE" }, views.map(([view, label2]) => /* @__PURE__ */ React.createElement("button", { type: "button", key: view, "aria-pressed": selected === view, disabled: view !== "all" && !workflowEnabled, onClick: () => onSelect(view) }, label2))), /* @__PURE__ */ React.createElement("span", null, "\u4FDD\u7559\u5F53\u524D\u65F6\u95F4\u8303\u56F4")), /* @__PURE__ */ React.createElement("div", { className: "fb-work-exception-row" }, /* @__PURE__ */ React.createElement("span", null, "\u5206\u6790\u68C0\u67E5"), exceptions.map(([view, label2]) => /* @__PURE__ */ React.createElement("button", { type: "button", key: view, "aria-pressed": selected === view, onClick: () => onSelect(view) }, label2))), !workflowEnabled && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u5F85\u529E\u89C6\u56FE\u9700\u5148\u53D6\u5F97\u670D\u52A1\u5668\u5904\u7406\u529F\u80FD\uFF1B\u5168\u90E8\u53CD\u9988\u548C\u5206\u6790\u68C0\u67E5\u4ECD\u53EF\u4F7F\u7528\u3002"));
     }
     var views, exceptions;
     var init_AppFeedbackWorkViews = __esm({
@@ -20253,9 +20784,9 @@ window.__ModuleLoader__.load({
       return { key, data: !invalidIdentity && previous.key === key ? previous.data : void 0, pending: false, error: appServerErrorText(error), lastSuccessAt: !invalidIdentity && previous.key === key ? previous.lastSuccessAt : null, failures: previous.key === key ? previous.failures + 1 : 1 };
     }
     function useServerAppSnapshot(key, refresh, load) {
-      const [snapshot, setSnapshot] = (0, import_react35.useState)({ key: "", pending: true, error: "", lastSuccessAt: null, failures: 0 });
-      const request2 = (0, import_react35.useRef)();
-      (0, import_react35.useEffect)(() => {
+      const [snapshot, setSnapshot] = (0, import_react37.useState)({ key: "", pending: true, error: "", lastSuccessAt: null, failures: 0 });
+      const request2 = (0, import_react37.useRef)();
+      (0, import_react37.useEffect)(() => {
         const control = new AbortController();
         request2.current = { key, control };
         setSnapshot((previous) => beginServerSnapshot(previous, key));
@@ -20269,18 +20800,18 @@ window.__ModuleLoader__.load({
           if (request2.current?.control === control) request2.current = void 0;
         };
       }, [key, refresh, load]);
-      const updateData = (0, import_react35.useCallback)((update) => setSnapshot((previous) => previous.key === key && previous.data ? { ...previous, data: update(previous.data) } : previous), [key]);
-      const reject = (0, import_react35.useCallback)((error) => {
+      const updateData = (0, import_react37.useCallback)((update) => setSnapshot((previous) => previous.key === key && previous.data ? { ...previous, data: update(previous.data) } : previous), [key]);
+      const reject = (0, import_react37.useCallback)((error) => {
         if (serverSnapshotIdentityFailure(error) && request2.current?.key === key) request2.current.control.abort();
         setSnapshot((previous) => previous.key === key ? failServerSnapshot(previous, key, error) : previous);
       }, [key]);
       const current2 = snapshot.key === key;
       return { ...snapshot, updateData, reject, data: current2 ? snapshot.data : void 0, error: current2 ? snapshot.error : "", lastSuccessAt: current2 ? snapshot.lastSuccessAt : null, initialLoading: !current2 || snapshot.pending && !snapshot.data, refreshing: current2 && snapshot.pending && Boolean(snapshot.data) };
     }
-    var import_react35;
+    var import_react37;
     var init_useServerAppSnapshot = __esm({
       "../../page_design/frontend/src/feedback/useServerAppSnapshot.ts"() {
-        import_react35 = require("react");
+        import_react37 = require("react");
         init_serverAppFeedbackApi();
       }
     });
@@ -20298,7 +20829,7 @@ window.__ModuleLoader__.load({
       }
     }
     function ServerAppClassificationRing({ overview, onFilter }) {
-      const [dimension, setDimension] = (0, import_react36.useState)(savedDimension), id = (0, import_react36.useId)(), rows = serverRingRows(overview, dimension), total = overview.counts.total;
+      const [dimension, setDimension] = (0, import_react38.useState)(savedDimension), id = (0, import_react38.useId)(), rows = serverRingRows(overview, dimension), total = overview.counts.total;
       let cursor = 0;
       const segments = rows.map((row) => {
         const start = cursor;
@@ -20312,19 +20843,19 @@ window.__ModuleLoader__.load({
         } catch {
         }
       };
-      return /* @__PURE__ */ React.createElement("article", { className: "fb-card fb-server-ring" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h2", null, dimension === "analysis_type" ? "\u95EE\u9898\u6027\u8D28\u5206\u5E03" : "\u6D89\u53CA\u529F\u80FD\u5206\u5E03"), /* @__PURE__ */ React.createElement("small", null, "\u6570\u91CF / \u5360\u6BD4")), /* @__PURE__ */ React.createElement("div", { className: "fb-server-ring-tabs", role: "tablist", "aria-label": "\u5206\u7C7B\u7EF4\u5EA6" }, [["analysis_type", "\u95EE\u9898\u6027\u8D28"], ["analysis_module", "\u6D89\u53CA\u529F\u80FD"]].map(([value2, label], index) => /* @__PURE__ */ React.createElement("button", { type: "button", key: value2, role: "tab", "aria-selected": dimension === value2, "aria-controls": id + "-panel", id: id + "-" + value2, tabIndex: dimension === value2 ? 0 : -1, onClick: () => choose(value2), onKeyDown: (event) => {
+      return /* @__PURE__ */ React.createElement("article", { className: "fb-card fb-server-ring" }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h2", null, dimension === "analysis_type" ? "\u95EE\u9898\u6027\u8D28\u5206\u5E03" : "\u6D89\u53CA\u529F\u80FD\u5206\u5E03"), /* @__PURE__ */ React.createElement("small", null, "\u6570\u91CF / \u5360\u6BD4")), /* @__PURE__ */ React.createElement("div", { className: "fb-server-ring-tabs", role: "tablist", "aria-label": "\u5206\u7C7B\u7EF4\u5EA6" }, [["analysis_type", "\u95EE\u9898\u6027\u8D28"], ["analysis_module", "\u6D89\u53CA\u529F\u80FD"]].map(([value2, label2], index) => /* @__PURE__ */ React.createElement("button", { type: "button", key: value2, role: "tab", "aria-selected": dimension === value2, "aria-controls": id + "-panel", id: id + "-" + value2, tabIndex: dimension === value2 ? 0 : -1, onClick: () => choose(value2), onKeyDown: (event) => {
         if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
           event.preventDefault();
           const next = event.key === "Home" ? 0 : event.key === "End" ? 1 : 1 - index;
           choose(next === 0 ? "analysis_type" : "analysis_module");
           event.currentTarget.parentElement?.querySelectorAll("button")[next]?.focus();
         }
-      } }, label))), /* @__PURE__ */ React.createElement("div", { className: "fb-server-ring-body", role: "tabpanel", id: id + "-panel", "aria-labelledby": id + "-" + dimension }, /* @__PURE__ */ React.createElement("div", { className: "fb-donut", style: { background: total && segments.length ? "conic-gradient(" + segments.join(",") + ")" : "#edf0f4" }, role: "img", "aria-label": `${total} \u6761\u53CD\u9988\uFF0C\u5DF2\u5206\u7C7B ${overview.coverage.classified} \u6761` }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("strong", null, total), /* @__PURE__ */ React.createElement("small", null, "\u603B\u53CD\u9988"))), /* @__PURE__ */ React.createElement("div", { className: "fb-legend" }, rows.map((row) => /* @__PURE__ */ React.createElement("button", { type: "button", key: row.key, title: `\u67E5\u770B${row.label}\u53CD\u9988`, onClick: () => onFilter({ [dimension]: row.key }) }, /* @__PURE__ */ React.createElement("i", { style: { background: row.color } }), /* @__PURE__ */ React.createElement("span", null, row.label), /* @__PURE__ */ React.createElement("b", null, row.count), /* @__PURE__ */ React.createElement("em", null, total ? (row.count / total * 100).toFixed(1) : "0.0", "%")))), !rows.length && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u5F53\u524D\u8303\u56F4\u6682\u65E0\u53CD\u9988\u3002")), /* @__PURE__ */ React.createElement("p", { className: "fb-app-card-footnote" }, dimension === "analysis_type" ? "\u6309\u95EE\u9898\u6027\u8D28\u5206\u7C7B\uFF1B\u6A21\u5757\u53EF\u72EC\u7ACB\u5207\u6362\u67E5\u770B\u3002" : "\u6309\u95EE\u9898\u6D89\u53CA\u7684\u90E8\u5206\u5206\u7C7B\uFF0C\u4E0E\u95EE\u9898\u6027\u8D28\u72EC\u7ACB\u3002", "\u672A\u5206\u7C7B\u53CD\u9988\u4FDD\u7559\u5728\u7070\u8272\u533A\u57DF\u3002"));
+      } }, label2))), /* @__PURE__ */ React.createElement("div", { className: "fb-server-ring-body", role: "tabpanel", id: id + "-panel", "aria-labelledby": id + "-" + dimension }, /* @__PURE__ */ React.createElement("div", { className: "fb-donut", style: { background: total && segments.length ? "conic-gradient(" + segments.join(",") + ")" : "#edf0f4" }, role: "img", "aria-label": `${total} \u6761\u53CD\u9988\uFF0C\u5DF2\u5206\u7C7B ${overview.coverage.classified} \u6761` }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("strong", null, total), /* @__PURE__ */ React.createElement("small", null, "\u603B\u53CD\u9988"))), /* @__PURE__ */ React.createElement("div", { className: "fb-legend" }, rows.map((row) => /* @__PURE__ */ React.createElement("button", { type: "button", key: row.key, title: `\u67E5\u770B${row.label}\u53CD\u9988`, onClick: () => onFilter({ [dimension]: row.key }) }, /* @__PURE__ */ React.createElement("i", { style: { background: row.color } }), /* @__PURE__ */ React.createElement("span", null, row.label), /* @__PURE__ */ React.createElement("b", null, row.count), /* @__PURE__ */ React.createElement("em", null, total ? (row.count / total * 100).toFixed(1) : "0.0", "%")))), !rows.length && /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u5F53\u524D\u8303\u56F4\u6682\u65E0\u53CD\u9988\u3002")), /* @__PURE__ */ React.createElement("p", { className: "fb-app-card-footnote" }, dimension === "analysis_type" ? "\u6309\u95EE\u9898\u6027\u8D28\u5206\u7C7B\uFF1B\u6A21\u5757\u53EF\u72EC\u7ACB\u5207\u6362\u67E5\u770B\u3002" : "\u6309\u95EE\u9898\u6D89\u53CA\u7684\u90E8\u5206\u5206\u7C7B\uFF0C\u4E0E\u95EE\u9898\u6027\u8D28\u72EC\u7ACB\u3002", "\u672A\u5206\u7C7B\u53CD\u9988\u4FDD\u7559\u5728\u7070\u8272\u533A\u57DF\u3002"));
     }
-    var import_react36, palettes;
+    var import_react38, palettes;
     var init_ServerAppClassificationRing = __esm({
       "../../page_design/frontend/src/feedback/ServerAppClassificationRing.tsx"() {
-        import_react36 = require("react");
+        import_react38 = require("react");
         init_serverAppFeedbackApi();
         palettes = { analysis_type: { usage: "#30a46c", bug: "#3b82f6", feature: "#ec6d8a", other: "#8b5cf6", unknown: "#f59e0b", unclassified: "#dce4e0" }, analysis_module: { app: "#30a46c", device: "#3b82f6", connectivity: "#06a6b8", data: "#f59e0b", other: "#8b5cf6", unknown: "#a7b5ad", unclassified: "#dce4e0" } };
       }
@@ -20412,7 +20943,7 @@ window.__ModuleLoader__.load({
       const attention = stages.find(([, part]) => part?.error_code || unhealthyServiceStates.has(part?.state || "") || part?.enabled === false);
       const summary = attention ? attention[0] + "\u9700\u8981\u5173\u6CE8" : service.ai?.state === "cooldown" && !service.ai.error_code && service.ai.enabled !== false ? "\u7B49\u5F85\u4E0B\u4E00\u8F6E\u5904\u7406" : service.sync?.state === "running" ? "\u6B63\u5728\u540C\u6B65" : service.sync?.backfill_pending ? "\u6B63\u5728\u56DE\u586B\u5386\u53F2\u53CD\u9988" : service.sync?.state === "never_synced" || service.sync?.state === "not_started" ? "\u7B49\u5F85\u9996\u6B21\u540C\u6B65" : service.sync?.last_success_at || service.sync?.state === "success" || service.sync?.state === "completed" ? "\u540C\u6B65\u6210\u529F" : "\u540C\u6B65\u72B6\u6001\u5F85\u786E\u8BA4";
       const exceptions2 = counts ? counts.failed + counts.needs_review + counts.stale : 0;
-      return /* @__PURE__ */ React.createElement("section", { className: "fb-server-business-update" + (attention || exceptions2 ? " has-issue" : ""), "aria-label": "\u53CD\u9988\u66F4\u65B0\u60C5\u51B5" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("span", { className: "fb-server-update-dot", "aria-hidden": "true" }), /* @__PURE__ */ React.createElement("strong", null, summary), service.sync?.last_success_at && /* @__PURE__ */ React.createElement("small", null, "\u6700\u8FD1\u540C\u6B65 ", serverAppTime(service.sync.last_success_at)), exceptions2 > 0 && /* @__PURE__ */ React.createElement("small", null, exceptions2, " \u6761\u5206\u6790\u5F02\u5E38\u6216\u5F85\u590D\u6838")), counts && /* @__PURE__ */ React.createElement("div", { className: "fb-analysis-progress" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("strong", null, "\u5206\u6790\u7ED3\u679C\u5C31\u7EEA ", /* @__PURE__ */ React.createElement("b", null, counts.ready), " / ", counts.total), /* @__PURE__ */ React.createElement("span", null, "\u5F53\u524D\u7B5B\u9009\u8303\u56F4")), /* @__PURE__ */ React.createElement("progress", { value: counts.ready, max: Math.max(1, counts.total), "aria-label": "\u5F53\u524D\u7B5B\u9009\u8303\u56F4\u7684\u5206\u6790\u7ED3\u679C\u5C31\u7EEA\u8FDB\u5EA6" }), /* @__PURE__ */ React.createElement("p", null, "\u542B\u4EBA\u5DE5\u590D\u6838\u7684\u6709\u6548\u5206\u6790\u7ED3\u679C\u3002"), /* @__PURE__ */ React.createElement("div", { className: "fb-classification-state-links", "aria-label": "\u6309\u5206\u7C7B\u72B6\u6001\u67E5\u770B\u53CD\u9988" }, classificationSteps.map(([state, label]) => /* @__PURE__ */ React.createElement("button", { type: "button", key: state, disabled: !onFilter || !counts[state], onClick: () => onFilter?.({ state }) }, label, " ", /* @__PURE__ */ React.createElement("b", null, counts[state]))))), /* @__PURE__ */ React.createElement("details", null, /* @__PURE__ */ React.createElement("summary", null, "\u540C\u6B65\u4E0E\u5206\u7C7B\u8BE6\u60C5"), /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u5206\u6790\u7ED3\u679C\u5C31\u7EEA\u5305\u542B AI \u5206\u7C7B\u3001\u4EBA\u5DE5\u590D\u6838\u548C\u76F8\u540C\u539F\u6587\u7684\u5386\u53F2\u7ED3\u679C\u590D\u7528\uFF0C\u4E0D\u7B49\u540C\u4E8E\u6A21\u578B\u8C03\u7528\u6B21\u6570\u3002"), /* @__PURE__ */ React.createElement("div", { className: "fb-server-update-details" }, stages.map(([label, part]) => /* @__PURE__ */ React.createElement("div", { key: label }, /* @__PURE__ */ React.createElement("strong", null, label, "\uFF1A", serviceLabel(part?.state), label === "\u540C\u6B65" && part?.backfill_pending ? " \xB7 \u56DE\u586B\u4E2D" : ""), part && serverServiceReason(part, label) && /* @__PURE__ */ React.createElement("small", null, serverServiceReason(part, label)))))));
+      return /* @__PURE__ */ React.createElement("section", { className: "fb-server-business-update" + (attention || exceptions2 ? " has-issue" : ""), "aria-label": "\u53CD\u9988\u66F4\u65B0\u60C5\u51B5" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("span", { className: "fb-server-update-dot", "aria-hidden": "true" }), /* @__PURE__ */ React.createElement("strong", null, summary), service.sync?.last_success_at && /* @__PURE__ */ React.createElement("small", null, "\u6700\u8FD1\u540C\u6B65 ", serverAppTime(service.sync.last_success_at)), exceptions2 > 0 && /* @__PURE__ */ React.createElement("small", null, exceptions2, " \u6761\u5206\u6790\u5F02\u5E38\u6216\u5F85\u590D\u6838")), counts && /* @__PURE__ */ React.createElement("div", { className: "fb-analysis-progress" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("strong", null, "\u5206\u6790\u7ED3\u679C\u5C31\u7EEA ", /* @__PURE__ */ React.createElement("b", null, counts.ready), " / ", counts.total), /* @__PURE__ */ React.createElement("span", null, "\u5F53\u524D\u7B5B\u9009\u8303\u56F4")), /* @__PURE__ */ React.createElement("progress", { value: counts.ready, max: Math.max(1, counts.total), "aria-label": "\u5F53\u524D\u7B5B\u9009\u8303\u56F4\u7684\u5206\u6790\u7ED3\u679C\u5C31\u7EEA\u8FDB\u5EA6" }), /* @__PURE__ */ React.createElement("p", null, "\u542B\u4EBA\u5DE5\u590D\u6838\u7684\u6709\u6548\u5206\u6790\u7ED3\u679C\u3002"), /* @__PURE__ */ React.createElement("div", { className: "fb-classification-state-links", "aria-label": "\u6309\u5206\u7C7B\u72B6\u6001\u67E5\u770B\u53CD\u9988" }, classificationSteps.map(([state, label2]) => /* @__PURE__ */ React.createElement("button", { type: "button", key: state, disabled: !onFilter || !counts[state], onClick: () => onFilter?.({ state }) }, label2, " ", /* @__PURE__ */ React.createElement("b", null, counts[state]))))), /* @__PURE__ */ React.createElement("details", null, /* @__PURE__ */ React.createElement("summary", null, "\u540C\u6B65\u4E0E\u5206\u7C7B\u8BE6\u60C5"), /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u5206\u6790\u7ED3\u679C\u5C31\u7EEA\u5305\u542B AI \u5206\u7C7B\u3001\u4EBA\u5DE5\u590D\u6838\u548C\u76F8\u540C\u539F\u6587\u7684\u5386\u53F2\u7ED3\u679C\u590D\u7528\uFF0C\u4E0D\u7B49\u540C\u4E8E\u6A21\u578B\u8C03\u7528\u6B21\u6570\u3002"), /* @__PURE__ */ React.createElement("div", { className: "fb-server-update-details" }, stages.map(([label2, part]) => /* @__PURE__ */ React.createElement("div", { key: label2 }, /* @__PURE__ */ React.createElement("strong", null, label2, "\uFF1A", serviceLabel(part?.state), label2 === "\u540C\u6B65" && part?.backfill_pending ? " \xB7 \u56DE\u586B\u4E2D" : ""), part && serverServiceReason(part, label2) && /* @__PURE__ */ React.createElement("small", null, serverServiceReason(part, label2)))))));
     }
     function serverDailyTrend(rows, from, to) {
       const start = Date.parse(from + "T00:00:00Z"), end = Date.parse(to + "T00:00:00Z");
@@ -20457,24 +20988,24 @@ window.__ModuleLoader__.load({
     }
     function ServerAppFeedback({ initialPage = "issues" }) {
       useServiceRecovery(() => setRefresh((value2) => value2 + 1));
-      const [foldDuplicates, setFoldDuplicates] = (0, import_react37.useState)(false), [expandedGroups, setExpandedGroups] = (0, import_react37.useState)(/* @__PURE__ */ new Set());
-      const exportOwnerScope = (0, import_react37.useRef)(window.__somnusGateState?.accountScope).current;
-      const [exportMessage, setExportMessage] = (0, import_react37.useState)(""), [exportError, setExportError] = (0, import_react37.useState)("");
+      const [foldDuplicates, setFoldDuplicates] = (0, import_react39.useState)(false), [expandedGroups, setExpandedGroups] = (0, import_react39.useState)(/* @__PURE__ */ new Set());
+      const exportOwnerScope = (0, import_react39.useRef)(window.__somnusGateState?.accountScope).current;
+      const [exportMessage, setExportMessage] = (0, import_react39.useState)(""), [exportError, setExportError] = (0, import_react39.useState)("");
       const handoff = useFeedbackIssueHandoff();
-      const shared = useFeedbackFilters(), filters2 = (0, import_react37.useMemo)(() => appServerFilters(shared), [shared]), [refresh, setRefresh] = (0, import_react37.useState)(0), [contextRefresh, setContextRefresh] = (0, import_react37.useState)(0), [pagination, setPagination] = (0, import_react37.useState)({ key: "", offset: 0 }), [query3, setQuery] = (0, import_react37.useState)(shared.q || ""), [id, setId] = (0, import_react37.useState)(), [handlingNotice, setHandlingNotice] = (0, import_react37.useState)(""), [directPeople, setDirectPeople] = (0, import_react37.useState)(), [directPeopleError, setDirectPeopleError] = (0, import_react37.useState)("");
+      const shared = useFeedbackFilters(), filters2 = (0, import_react39.useMemo)(() => appServerFilters(shared), [shared]), [refresh, setRefresh] = (0, import_react39.useState)(0), [contextRefresh, setContextRefresh] = (0, import_react39.useState)(0), [pagination, setPagination] = (0, import_react39.useState)({ key: "", offset: 0 }), [query3, setQuery] = (0, import_react39.useState)(shared.q || ""), [id, setId] = (0, import_react39.useState)(), [handlingNotice, setHandlingNotice] = (0, import_react39.useState)(""), [directPeople, setDirectPeople] = (0, import_react39.useState)(), [directPeopleError, setDirectPeopleError] = (0, import_react39.useState)("");
       const dashboard = initialPage === "dashboard", paginationKey = JSON.stringify([dashboard, filters2]), offset = pagination.key === paginationKey ? pagination.offset : 0;
       const setOffset = (value2) => setPagination({ key: paginationKey, offset: value2 });
       const snapshotKey = JSON.stringify([dashboard, filters2, offset]);
-      const load = (0, import_react37.useCallback)(async (signal) => {
+      const load = (0, import_react39.useCallback)(async (signal) => {
         if (dashboard) return serverAppFeedbackApi.overview(filters2, signal);
         const [items, totals] = await Promise.all([serverAppFeedbackApi.items(filters2, offset, signal, APP_FEEDBACK_PAGE_SIZE), serverAppFeedbackApi.overview(filters2, signal)]);
         return appFeedbackPageSnapshot(items, totals);
       }, [dashboard, filters2, offset]);
       const snapshot = useServerAppSnapshot(snapshotKey, refresh, load), overview = dashboard ? snapshot.data : snapshot.data?.overview, page = !dashboard ? snapshot.data : void 0, error = snapshot.error, loading = snapshot.pending || snapshot.key !== snapshotKey;
-      const lastPageTotal = (0, import_react37.useRef)({ key: "", total: 0 });
+      const lastPageTotal = (0, import_react39.useRef)({ key: "", total: 0 });
       if (page) lastPageTotal.current = { key: paginationKey, total: page.total };
       const contexts = useAppUserContexts(!dashboard && !loading ? page?.items : void 0, !dashboard && !loading ? page?.viewer_scope || "" : "", JSON.stringify([snapshotKey, contextRefresh]), refresh, (failure) => snapshot.reject(failure));
-      (0, import_react37.useEffect)(() => {
+      (0, import_react39.useEffect)(() => {
         setDirectPeople(void 0);
         setDirectPeopleError("");
         if (dashboard || page?.direct_workflow_version !== 1 || !page.viewer_scope) return;
@@ -20488,7 +21019,7 @@ window.__ModuleLoader__.load({
         });
         return () => control.abort();
       }, [dashboard, page?.direct_workflow_version, page?.viewer_scope, refresh]);
-      (0, import_react37.useEffect)(() => {
+      (0, import_react39.useEffect)(() => {
         setOffset(0);
         setId(void 0);
         setHandlingNotice("");
@@ -20496,14 +21027,14 @@ window.__ModuleLoader__.load({
         setExportError("");
         setQuery(shared.q || "");
       }, [filters2, initialPage]);
-      (0, import_react37.useEffect)(() => {
+      (0, import_react39.useEffect)(() => {
         if (loading) return;
         return installAppResultPolling(document, window, () => setRefresh((value2) => value2 + 1), error ? snapshot.failures : 0);
       }, [loading, error, filters2, dashboard, offset, snapshot.failures]);
-      (0, import_react37.useEffect)(() => {
+      (0, import_react39.useEffect)(() => {
         if (page && page.offset > 0 && page.offset >= page.total) setOffset(page.total ? Math.floor((page.total - 1) / APP_FEEDBACK_PAGE_SIZE) * APP_FEEDBACK_PAGE_SIZE : 0);
       }, [page?.total, page?.offset, page?.limit]);
-      (0, import_react37.useEffect)(() => {
+      (0, import_react39.useEffect)(() => {
         if (handoff && !dashboard) {
           setId(handoff.id);
           clearFeedbackIssueHandoff(handoff);
@@ -20521,14 +21052,14 @@ window.__ModuleLoader__.load({
         openFeedbackIssues({ ...shared, ...appFeedbackWorkViewPatch(view) });
       }
       const visibleItems = page?.items || [], duplicateGroups = duplicatePageGroups(visibleItems);
-      (0, import_react37.useEffect)(() => {
+      (0, import_react39.useEffect)(() => {
         setExpandedGroups(/* @__PURE__ */ new Set());
         setExportMessage("");
         setExportError("");
       }, [snapshotKey, page?.viewer_scope]);
       const identityScope = page?.viewer_scope || overview?.viewer_scope;
-      const previousScope = (0, import_react37.useRef)(identityScope);
-      (0, import_react37.useEffect)(() => {
+      const previousScope = (0, import_react39.useRef)(identityScope);
+      (0, import_react39.useEffect)(() => {
         if (previousScope.current && previousScope.current !== identityScope) {
           setId(void 0);
           setHandlingNotice("");
@@ -20536,7 +21067,7 @@ window.__ModuleLoader__.load({
         if (identityScope) previousScope.current = identityScope;
       }, [identityScope]);
       const currentScope = overview?.scope || page?.scope, toolbarFilters = { ...shared, source_group: "mobile_app", status: "", category: "", q: shared.q || "", week: "" };
-      return /* @__PURE__ */ React.createElement("main", { className: "somnus-feedback fb-workspace fb-server-workspace" }, /* @__PURE__ */ React.createElement("header", { className: "fb-page-head" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h1", null, dashboard ? "\u53CD\u9988\u603B\u89C8" : "\u53CD\u9988\u660E\u7EC6"), /* @__PURE__ */ React.createElement("span", { className: "fb-data-source" }, "\u624B\u673A App \u81EA\u52A8\u53CD\u9988")), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: loading, onClick: () => setRefresh((value2) => value2 + 1) }, loading ? "\u5237\u65B0\u4E2D\u2026" : "\u5237\u65B0")), /* @__PURE__ */ React.createElement(FeedbackSourceTabs, { value: "mobile_app", filters: toolbarFilters, onChange: (source_group) => updateFeedbackFilters({ source_group }), onPatch: patch }), /* @__PURE__ */ React.createElement("p", { className: "fb-muted fb-app-scope-note" }, "\u5C55\u793A ", currentScope?.from || scopeStart, " \u8D77\u6536\u5230\u7684 App \u53CD\u9988\uFF0C\u5206\u7C7B\u81EA\u52A8\u66F4\u65B0\u3002"), /* @__PURE__ */ React.createElement(AppFeedbackWorkViews, { filters: filters2, workflowEnabled: Boolean(overview && workflowAvailable(overview)), onSelect: selectWorkView }), overview && /* @__PURE__ */ React.createElement(ServerAppServiceStatus, { service: overview.service, counts: overview.counts, onFilter: drill }), /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-server-filters" }, /* @__PURE__ */ React.createElement("label", null, "\u5904\u7406\u72B6\u6001 ", /* @__PURE__ */ React.createElement("small", { title: "\u7531\u56E2\u961F\u624B\u52A8\u7EF4\u62A4\uFF0C\u4E0E AI \u5206\u7C7B\u72B6\u6001\u65E0\u5173" }, "\u4EBA\u5DE5\u7EF4\u62A4"), /* @__PURE__ */ React.createElement("select", { value: filters2.handling_status || "", onChange: (event) => patch({ handling_status: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u5904\u7406\u72B6\u6001"), /* @__PURE__ */ React.createElement("option", { value: "open" }, "\u672A\u7ED3\u5F85\u529E"), Object.entries(handlingLabels).map(([value2, label]) => /* @__PURE__ */ React.createElement("option", { value: value2, key: value2 }, label)))), /* @__PURE__ */ React.createElement("label", null, "\u4F18\u5148\u7EA7", /* @__PURE__ */ React.createElement("select", { value: filters2.priority || "", onChange: (event) => patch({ priority: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u4F18\u5148\u7EA7"), Object.entries(priorityLabels).map(([value2, label]) => /* @__PURE__ */ React.createElement("option", { value: value2, key: value2 }, value2, " ", label)))), /* @__PURE__ */ React.createElement("label", null, "\u8D1F\u8D23\u4EBA", /* @__PURE__ */ React.createElement("select", { value: filters2.assignee_id || "", onChange: (event) => patch({ assignee_id: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u8D1F\u8D23\u4EBA"), /* @__PURE__ */ React.createElement("option", { value: "me" }, "\u6211\u8D1F\u8D23"), /* @__PURE__ */ React.createElement("option", { value: "unassigned" }, "\u672A\u5206\u914D"), filters2.assignee_id && !["me", "unassigned"].includes(filters2.assignee_id) && /* @__PURE__ */ React.createElement("option", { value: filters2.assignee_id }, "\u6307\u5B9A\u8D1F\u8D23\u4EBA"))), /* @__PURE__ */ React.createElement("label", null, "\u6D89\u53CA\u529F\u80FD", /* @__PURE__ */ React.createElement("select", { value: filters2.analysis_module || "", onChange: (event) => patch({ analysis_module: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u6A21\u5757"), Object.entries(moduleLabels).map(([value2, label]) => /* @__PURE__ */ React.createElement("option", { value: value2, key: value2 }, label)))), /* @__PURE__ */ React.createElement("label", null, "\u95EE\u9898\u6027\u8D28", /* @__PURE__ */ React.createElement("select", { value: filters2.analysis_type || "", onChange: (event) => patch({ analysis_type: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u7C7B\u578B"), Object.entries(problemTypeLabels).map(([value2, label]) => /* @__PURE__ */ React.createElement("option", { value: value2, key: value2 }, label)))), /* @__PURE__ */ React.createElement("label", null, "\u5206\u7C7B\u7ED3\u679C ", /* @__PURE__ */ React.createElement("small", { title: "AI \u5206\u6790\u6216\u4EBA\u5DE5\u590D\u6838\u7ED3\u679C\uFF0C\u4E0D\u4EE3\u8868\u56E2\u961F\u5DF2\u7ECF\u5904\u7406" }, "AI / \u590D\u6838"), /* @__PURE__ */ React.createElement("select", { value: filters2.state || "", onChange: (event) => patch({ state: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u72B6\u6001"), Object.entries(analysisStateLabels).map(([value2, label]) => /* @__PURE__ */ React.createElement("option", { value: value2, key: value2 }, label)))), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", onClick: () => patch({ analysis_module: "", analysis_type: "", state: "", q: "", range: "all", date_from: "", date_to: "", handling_status: "", assignee_id: "", priority: "", followed: "", backlog: "" }) }, "\u6E05\u9664\u7B5B\u9009")), error && snapshot.data && /* @__PURE__ */ React.createElement("div", { className: "fb-notice fb-server-stale", role: "status", "aria-live": "polite" }, "\u6682\u672A\u66F4\u65B0\uFF0C\u663E\u793A\u4E0A\u6B21\u8BFB\u53D6\u7ED3\u679C", snapshot.lastSuccessAt ? "\uFF08" + serverAppTime(snapshot.lastSuccessAt / 1e3) + "\uFF09" : "", "\u3002", error, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", disabled: loading, onClick: () => setRefresh((value2) => value2 + 1) }, "\u91CD\u65B0\u8BFB\u53D6")), snapshot.refreshing && /* @__PURE__ */ React.createElement("span", { className: "fb-server-refreshing", "aria-label": "\u6B63\u5728\u540E\u53F0\u8BFB\u53D6\u6700\u65B0\u7ED3\u679C" }, "\u66F4\u65B0\u4E2D\u2026"), (filters2.handling_status || filters2.assignee_id || filters2.backlog || filters2.priority || filters2.followed) && /* @__PURE__ */ React.createElement("div", { className: "fb-handling-filter-chips", "aria-label": "\u5F53\u524D\u5904\u7406\u7B5B\u9009" }, filters2.handling_status && /* @__PURE__ */ React.createElement("span", null, "\u5904\u7406\uFF1A", handlingLabels[filters2.handling_status] || "\u672A\u7ED3\u5F85\u529E"), filters2.assignee_id && /* @__PURE__ */ React.createElement("span", null, "\u8D1F\u8D23\u4EBA\uFF1A", feedbackAssigneeFilterLabel(filters2.assignee_id, [...directPeople || [], ...page?.items.map((item) => item.handling?.assignee) || [], ...overview?.handling?.top_pending?.map((item) => item.handling?.assignee) || []])), filters2.backlog && /* @__PURE__ */ React.createElement("span", null, "\u79EF\u538B\uFF1A\u8D85\u8FC7", filters2.backlog === "older7" ? "7" : "30", "\u5929"), filters2.priority && /* @__PURE__ */ React.createElement("span", null, "\u4F18\u5148\u7EA7\uFF1A", filters2.priority), filters2.followed && /* @__PURE__ */ React.createElement("span", null, filters2.followed === "yes" ? "\u6709\u8DDF\u8FDB\u8BB0\u5F55" : "\u65E0\u8DDF\u8FDB\u8BB0\u5F55"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", onClick: () => patch({ handling_status: "", assignee_id: "", backlog: "", priority: "", followed: "" }) }, "\u6E05\u9664\u5904\u7406\u7B5B\u9009")), handlingNotice && /* @__PURE__ */ React.createElement("p", { className: "fb-notice", role: "status", "aria-live": "polite" }, handlingNotice, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", onClick: () => setHandlingNotice("") }, "\u5173\u95ED\u63D0\u793A")), filters2.q && /* @__PURE__ */ React.createElement("p", { className: "fb-filter-note" }, "\u539F\u6587\u641C\u7D22\uFF1A", filters2.q, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", onClick: () => patch({ q: "" }) }, "\u6E05\u9664\u641C\u7D22")), error && !snapshot.data && /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-server-unavailable", role: "alert" }, /* @__PURE__ */ React.createElement("h2", null, "\u6682\u672A\u53D6\u5F97\u670D\u52A1\u5668 App \u53CD\u9988"), /* @__PURE__ */ React.createElement("p", null, error), /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u6B64\u9875\u9762\u663E\u793A\u670D\u52A1\u5668\u53CD\u9988\u7ED3\u679C\uFF1B\u4EBA\u5DE5\u53CD\u9988\u53EF\u5728\u5BF9\u5E94\u6765\u6E90\u4E2D\u67E5\u770B\u3002"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: loading, onClick: () => setRefresh((value2) => value2 + 1) }, "\u91CD\u65B0\u8BFB\u53D6\u53CD\u9988")), snapshot.initialLoading && /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-empty", role: "status" }, "\u6B63\u5728\u8BFB\u53D6\u670D\u52A1\u5668\u7ED3\u679C\u2026"), dashboard && overview && /* @__PURE__ */ React.createElement(ServerAppDashboard, { overview, handlingStatus: filters2.handling_status, backlog: filters2.backlog, dateFrom: filters2.date_from, dateTo: filters2.date_to, onFilter: drill }), !dashboard && page && /* @__PURE__ */ React.createElement(AppUserContextReadNotice, { state: contexts, onRetry: () => setContextRefresh((value2) => value2 + 1) }), !dashboard && typeof __SOMNUS_LOCAL_FEEDBACK_TEST__ !== "undefined" && __SOMNUS_LOCAL_FEEDBACK_TEST__ && /* @__PURE__ */ React.createElement(AppUserContextExample, null), !dashboard && page && /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-issues-card" }, /* @__PURE__ */ React.createElement("header", { className: "fb-list-header" }, /* @__PURE__ */ React.createElement("strong", null, page.total, " \u6761\u539F\u59CB\u53CD\u9988"), /* @__PURE__ */ React.createElement("div", { className: "fb-list-header-tools" }, /* @__PURE__ */ React.createElement("form", { className: "fb-inline", onSubmit: (event) => {
+      return /* @__PURE__ */ React.createElement("main", { className: "somnus-feedback fb-workspace fb-server-workspace" }, /* @__PURE__ */ React.createElement("header", { className: "fb-page-head" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h1", null, dashboard ? "\u53CD\u9988\u603B\u89C8" : "\u53CD\u9988\u660E\u7EC6"), /* @__PURE__ */ React.createElement("span", { className: "fb-data-source" }, "\u624B\u673A App \u81EA\u52A8\u53CD\u9988")), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: loading, onClick: () => setRefresh((value2) => value2 + 1) }, loading ? "\u5237\u65B0\u4E2D\u2026" : "\u5237\u65B0")), /* @__PURE__ */ React.createElement(FeedbackSourceTabs, { value: "mobile_app", filters: toolbarFilters, onChange: (source_group) => updateFeedbackFilters({ source_group }), onPatch: patch }), /* @__PURE__ */ React.createElement("p", { className: "fb-muted fb-app-scope-note" }, "\u5C55\u793A ", currentScope?.from || scopeStart, " \u8D77\u6536\u5230\u7684 App \u53CD\u9988\uFF0C\u5206\u7C7B\u81EA\u52A8\u66F4\u65B0\u3002"), /* @__PURE__ */ React.createElement(AppFeedbackWorkViews, { filters: filters2, workflowEnabled: Boolean(overview && workflowAvailable(overview)), onSelect: selectWorkView }), overview && /* @__PURE__ */ React.createElement(ServerAppServiceStatus, { service: overview.service, counts: overview.counts, onFilter: drill }), /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-server-filters" }, /* @__PURE__ */ React.createElement("label", null, "\u5904\u7406\u72B6\u6001 ", /* @__PURE__ */ React.createElement("small", { title: "\u7531\u56E2\u961F\u624B\u52A8\u7EF4\u62A4\uFF0C\u4E0E AI \u5206\u7C7B\u72B6\u6001\u65E0\u5173" }, "\u4EBA\u5DE5\u7EF4\u62A4"), /* @__PURE__ */ React.createElement("select", { value: filters2.handling_status || "", onChange: (event) => patch({ handling_status: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u5904\u7406\u72B6\u6001"), /* @__PURE__ */ React.createElement("option", { value: "open" }, "\u672A\u7ED3\u5F85\u529E"), Object.entries(handlingLabels).map(([value2, label2]) => /* @__PURE__ */ React.createElement("option", { value: value2, key: value2 }, label2)))), /* @__PURE__ */ React.createElement("label", null, "\u4F18\u5148\u7EA7", /* @__PURE__ */ React.createElement("select", { value: filters2.priority || "", onChange: (event) => patch({ priority: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u4F18\u5148\u7EA7"), Object.entries(priorityLabels).map(([value2, label2]) => /* @__PURE__ */ React.createElement("option", { value: value2, key: value2 }, value2, " ", label2)))), /* @__PURE__ */ React.createElement("label", null, "\u8D1F\u8D23\u4EBA", /* @__PURE__ */ React.createElement("select", { value: filters2.assignee_id || "", onChange: (event) => patch({ assignee_id: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u8D1F\u8D23\u4EBA"), /* @__PURE__ */ React.createElement("option", { value: "me" }, "\u6211\u8D1F\u8D23"), /* @__PURE__ */ React.createElement("option", { value: "unassigned" }, "\u672A\u5206\u914D"), filters2.assignee_id && !["me", "unassigned"].includes(filters2.assignee_id) && /* @__PURE__ */ React.createElement("option", { value: filters2.assignee_id }, "\u6307\u5B9A\u8D1F\u8D23\u4EBA"))), /* @__PURE__ */ React.createElement("label", null, "\u6D89\u53CA\u529F\u80FD", /* @__PURE__ */ React.createElement("select", { value: filters2.analysis_module || "", onChange: (event) => patch({ analysis_module: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u6A21\u5757"), Object.entries(moduleLabels).map(([value2, label2]) => /* @__PURE__ */ React.createElement("option", { value: value2, key: value2 }, label2)))), /* @__PURE__ */ React.createElement("label", null, "\u95EE\u9898\u6027\u8D28", /* @__PURE__ */ React.createElement("select", { value: filters2.analysis_type || "", onChange: (event) => patch({ analysis_type: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u7C7B\u578B"), Object.entries(problemTypeLabels).map(([value2, label2]) => /* @__PURE__ */ React.createElement("option", { value: value2, key: value2 }, label2)))), /* @__PURE__ */ React.createElement("label", null, "\u5206\u7C7B\u7ED3\u679C ", /* @__PURE__ */ React.createElement("small", { title: "AI \u5206\u6790\u6216\u4EBA\u5DE5\u590D\u6838\u7ED3\u679C\uFF0C\u4E0D\u4EE3\u8868\u56E2\u961F\u5DF2\u7ECF\u5904\u7406" }, "AI / \u590D\u6838"), /* @__PURE__ */ React.createElement("select", { value: filters2.state || "", onChange: (event) => patch({ state: event.target.value }) }, /* @__PURE__ */ React.createElement("option", { value: "" }, "\u5168\u90E8\u72B6\u6001"), Object.entries(analysisStateLabels).map(([value2, label2]) => /* @__PURE__ */ React.createElement("option", { value: value2, key: value2 }, label2)))), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", onClick: () => patch({ analysis_module: "", analysis_type: "", state: "", q: "", range: "all", date_from: "", date_to: "", handling_status: "", assignee_id: "", priority: "", followed: "", backlog: "" }) }, "\u6E05\u9664\u7B5B\u9009")), error && snapshot.data && /* @__PURE__ */ React.createElement("div", { className: "fb-notice fb-server-stale", role: "status", "aria-live": "polite" }, "\u6682\u672A\u66F4\u65B0\uFF0C\u663E\u793A\u4E0A\u6B21\u8BFB\u53D6\u7ED3\u679C", snapshot.lastSuccessAt ? "\uFF08" + serverAppTime(snapshot.lastSuccessAt / 1e3) + "\uFF09" : "", "\u3002", error, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", disabled: loading, onClick: () => setRefresh((value2) => value2 + 1) }, "\u91CD\u65B0\u8BFB\u53D6")), snapshot.refreshing && /* @__PURE__ */ React.createElement("span", { className: "fb-server-refreshing", "aria-label": "\u6B63\u5728\u540E\u53F0\u8BFB\u53D6\u6700\u65B0\u7ED3\u679C" }, "\u66F4\u65B0\u4E2D\u2026"), (filters2.handling_status || filters2.assignee_id || filters2.backlog || filters2.priority || filters2.followed) && /* @__PURE__ */ React.createElement("div", { className: "fb-handling-filter-chips", "aria-label": "\u5F53\u524D\u5904\u7406\u7B5B\u9009" }, filters2.handling_status && /* @__PURE__ */ React.createElement("span", null, "\u5904\u7406\uFF1A", handlingLabels[filters2.handling_status] || "\u672A\u7ED3\u5F85\u529E"), filters2.assignee_id && /* @__PURE__ */ React.createElement("span", null, "\u8D1F\u8D23\u4EBA\uFF1A", feedbackAssigneeFilterLabel(filters2.assignee_id, [...directPeople || [], ...page?.items.map((item) => item.handling?.assignee) || [], ...overview?.handling?.top_pending?.map((item) => item.handling?.assignee) || []])), filters2.backlog && /* @__PURE__ */ React.createElement("span", null, "\u79EF\u538B\uFF1A\u8D85\u8FC7", filters2.backlog === "older7" ? "7" : "30", "\u5929"), filters2.priority && /* @__PURE__ */ React.createElement("span", null, "\u4F18\u5148\u7EA7\uFF1A", filters2.priority), filters2.followed && /* @__PURE__ */ React.createElement("span", null, filters2.followed === "yes" ? "\u6709\u8DDF\u8FDB\u8BB0\u5F55" : "\u65E0\u8DDF\u8FDB\u8BB0\u5F55"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", onClick: () => patch({ handling_status: "", assignee_id: "", backlog: "", priority: "", followed: "" }) }, "\u6E05\u9664\u5904\u7406\u7B5B\u9009")), handlingNotice && /* @__PURE__ */ React.createElement("p", { className: "fb-notice", role: "status", "aria-live": "polite" }, handlingNotice, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", onClick: () => setHandlingNotice("") }, "\u5173\u95ED\u63D0\u793A")), filters2.q && /* @__PURE__ */ React.createElement("p", { className: "fb-filter-note" }, "\u539F\u6587\u641C\u7D22\uFF1A", filters2.q, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-link", onClick: () => patch({ q: "" }) }, "\u6E05\u9664\u641C\u7D22")), error && !snapshot.data && /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-server-unavailable", role: "alert" }, /* @__PURE__ */ React.createElement("h2", null, "\u6682\u672A\u53D6\u5F97\u670D\u52A1\u5668 App \u53CD\u9988"), /* @__PURE__ */ React.createElement("p", null, error), /* @__PURE__ */ React.createElement("p", { className: "fb-muted" }, "\u6B64\u9875\u9762\u663E\u793A\u670D\u52A1\u5668\u53CD\u9988\u7ED3\u679C\uFF1B\u4EBA\u5DE5\u53CD\u9988\u53EF\u5728\u5BF9\u5E94\u6765\u6E90\u4E2D\u67E5\u770B\u3002"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: loading, onClick: () => setRefresh((value2) => value2 + 1) }, "\u91CD\u65B0\u8BFB\u53D6\u53CD\u9988")), snapshot.initialLoading && /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-empty", role: "status" }, "\u6B63\u5728\u8BFB\u53D6\u670D\u52A1\u5668\u7ED3\u679C\u2026"), dashboard && overview && /* @__PURE__ */ React.createElement(ServerAppDashboard, { overview, handlingStatus: filters2.handling_status, backlog: filters2.backlog, dateFrom: filters2.date_from, dateTo: filters2.date_to, onFilter: drill }), !dashboard && page && /* @__PURE__ */ React.createElement(AppUserContextReadNotice, { state: contexts, onRetry: () => setContextRefresh((value2) => value2 + 1) }), !dashboard && typeof __SOMNUS_LOCAL_FEEDBACK_TEST__ !== "undefined" && __SOMNUS_LOCAL_FEEDBACK_TEST__ && /* @__PURE__ */ React.createElement(AppUserContextExample, null), !dashboard && page && /* @__PURE__ */ React.createElement("section", { className: "fb-card fb-issues-card" }, /* @__PURE__ */ React.createElement("header", { className: "fb-list-header" }, /* @__PURE__ */ React.createElement("strong", null, page.total, " \u6761\u539F\u59CB\u53CD\u9988"), /* @__PURE__ */ React.createElement("div", { className: "fb-list-header-tools" }, /* @__PURE__ */ React.createElement("form", { className: "fb-inline", onSubmit: (event) => {
         event.preventDefault();
         patch({ q: query3 });
       } }, /* @__PURE__ */ React.createElement("input", { className: "fb-search", "aria-label": "\u641C\u7D22\u539F\u59CB\u95EE\u9898\u63CF\u8FF0", value: query3, maxLength: 64, name: "feedback-original-query", autoComplete: "off", placeholder: "\u641C\u7D22\u539F\u59CB\u95EE\u9898\u63CF\u8FF0\u2026", onChange: (event) => setQuery(event.target.value) }), /* @__PURE__ */ React.createElement("button", { type: "submit", className: "fb-button" }, "\u641C\u7D22")))), /* @__PURE__ */ React.createElement("details", { className: "fb-page-more" }, /* @__PURE__ */ React.createElement("summary", null, "\u66F4\u591A"), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("label", null, /* @__PURE__ */ React.createElement("input", { type: "checkbox", checked: foldDuplicates, disabled: loading, onChange: (event) => {
@@ -20569,7 +21100,7 @@ window.__ModuleLoader__.load({
       }))), /* @__PURE__ */ React.createElement("p", { className: "fb-muted fb-list-footnote" }, "\u8BBE\u5907\u4E3A\u8D26\u53F7\u5173\u8054\u8BB0\u5F55\uFF0C\u975E\u5F53\u524D\u7ED1\u5B9A\u6216\u53CD\u9988\u65F6\u5FEB\u7167\uFF1B\u5904\u7406\u8FDB\u5EA6\u4E0E\u5206\u7C7B\u7ED3\u679C\u72EC\u7ACB\u3002"), !visibleItems.length && /* @__PURE__ */ React.createElement("div", { className: "fb-empty fb-work-empty", role: "status" }, /* @__PURE__ */ React.createElement("strong", null, appFeedbackHasContentFilters(filters2) ? "\u5F53\u524D\u7B5B\u9009\u6CA1\u6709\u5339\u914D\u53CD\u9988" : filters2.date_from || filters2.date_to ? "\u5F53\u524D\u65F6\u95F4\u8303\u56F4\u6CA1\u6709\u53CD\u9988" : "\u5C1A\u65E0\u5DF2\u540C\u6B65\u7684 App \u53CD\u9988"), /* @__PURE__ */ React.createElement("p", null, appFeedbackHasContentFilters(filters2) ? "\u53EF\u4EE5\u6E05\u9664\u5DE5\u4F5C\u3001\u5206\u7C7B\u548C\u641C\u7D22\u6761\u4EF6\uFF0C\u4FDD\u7559\u5F53\u524D\u65F6\u95F4\u8303\u56F4\u3002" : filters2.date_from || filters2.date_to ? "\u53EF\u5207\u6362\u4E3A\u5168\u90E8\u540C\u6B65\u65F6\u95F4\uFF0C\u67E5\u770B\u8F83\u65E9\u7684\u53CD\u9988\u3002" : "\u540C\u6B65\u7ED3\u679C\u4F1A\u81EA\u52A8\u66F4\u65B0\uFF0C\u4E5F\u53EF\u4EE5\u624B\u52A8\u5237\u65B0\u67E5\u770B\u6700\u65B0\u72B6\u6001\u3002"), appFeedbackHasContentFilters(filters2) ? /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: () => selectWorkView("all") }, "\u6E05\u9664\u6761\u4EF6\u5E76\u67E5\u770B\u5168\u90E8\u53CD\u9988") : filters2.date_from || filters2.date_to ? /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: () => patch({ range: "all", date_from: "", date_to: "" }) }, "\u67E5\u770B\u5168\u90E8\u540C\u6B65\u65F6\u95F4") : /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", disabled: loading, onClick: () => setRefresh((value2) => value2 + 1) }, "\u5237\u65B0\u53CD\u9988"))), /* @__PURE__ */ React.createElement(FeedbackPagination, { total: page.total, offset: page.offset, count: page.items.length, loading, onPage: (value2) => setOffset((value2 - 1) * APP_FEEDBACK_PAGE_SIZE) })), !dashboard && !page && loading && lastPageTotal.current.key === paginationKey && lastPageTotal.current.total > 0 && /* @__PURE__ */ React.createElement(FeedbackPagination, { total: lastPageTotal.current.total, offset, count: 0, loading: true, onPage: () => {
       } }), id && /* @__PURE__ */ React.createElement(ServerAppFeedbackDetail, { key: (page?.viewer_scope || overview?.viewer_scope || "unavailable") + ":" + id, id, onClose: () => setId(void 0), viewerScope: page?.viewer_scope || overview?.viewer_scope || "unavailable", onChanged: () => setRefresh((value2) => value2 + 1) }));
     }
-    var import_react37, scopeStart, unhealthyServiceStates, classificationSteps;
+    var import_react39, scopeStart, unhealthyServiceStates, classificationSteps;
     var init_ServerAppFeedback = __esm({
       "../../page_design/frontend/src/feedback/ServerAppFeedback.tsx"() {
         init_useServiceRecovery();
@@ -20590,7 +21121,7 @@ window.__ModuleLoader__.load({
         init_appHandlingTypes();
         init_useServerAppSnapshot();
         init_ServerAppClassificationRing();
-        import_react37 = require("react");
+        import_react39 = require("react");
         init_FeedbackSourceTabs();
         init_FeedbackAppTrend();
         init_feedbackNavigation();
@@ -20680,12 +21211,47 @@ window.__ModuleLoader__.load({
 
     // src/entry.tsx
     init_feedbackNavigation();
-    var import_react38 = require("react");
+    var import_react40 = require("react");
+
+    // src/feedbackBatchTail.mjs
+    var BATCH_TOOLS = /* @__PURE__ */ new Set(["mcp__team_feedback_import__prepare_excel_feedback_batch", "mcp__team_feedback_import__propose_excel_feedback_rows", "mcp__team_feedback_import__read_excel_feedback_rows"]);
+    function batchResultReference(message) {
+      if (message?.role !== "tool" || message.source?.kind !== "tool" || message.isError !== false) return;
+      const text = message.content?.filter((part) => part.type === "text").map((part) => part.text || "").join("\n") || "";
+      if (text.length > 32768) return;
+      try {
+        const value2 = JSON.parse(text);
+        if (value2.requires_confirmation === true && typeof value2.batch_ref === "string" && /^fbx_[a-f0-9]{64}$/.test(value2.batch_ref)) return value2.batch_ref;
+      } catch {
+      }
+    }
+    var feedbackBatchDefinition = { kind: "somnus-feedback-batches", match(event) {
+      if (event.type === "turn/start") return { id: String(event.data.turn), role: "start" };
+      if (event.type === "tool/call" || event.type === "tool/result" && event.surfaceOp === "append") return { id: String(event.data.turn), role: "update" };
+      return null;
+    }, start(_context, match) {
+      return { turn: match.event.data.turn, calls: /* @__PURE__ */ new Map(), refs: [] };
+    }, update(context, match) {
+      const event = match.event;
+      if (event.type === "tool/call") {
+        const calls = new Map(context.state.calls);
+        calls.set(event.data.callId, BATCH_TOOLS.has(event.data.name));
+        return { ...context.state, calls };
+      }
+      if (event.type !== "tool/result" || event.data.turn !== context.state.turn || context.state.calls.get(event.data.message?.toolCallId) !== true) return context.state;
+      const ref = batchResultReference(event.data.message);
+      if (!ref || context.state.refs.includes(ref)) return context.state;
+      return { ...context.state, refs: [...context.state.refs, ref] };
+    }, buildLocationData(context, scope2, previous) {
+      if (scope2 !== "turn" || !context.state) return null;
+      if (previous?.kind === "turn" && previous.turn === context.state.turn && previous.key === "somnus-feedback-batches" && previous.value.refs === context.state.refs) return previous;
+      return { kind: "turn", turn: context.state.turn, key: "somnus-feedback-batches", value: { refs: context.state.refs } };
+    } };
 
     // src/FeedbackChatDraftCard.tsx
     var import_react3 = require("react");
     init_feedbackNavigation();
-    var CHAT_FEEDBACK_TOOLS = ["mcp__team-feedback__prepare_feedback_draft"];
+    var CHAT_FEEDBACK_TOOLS = ["mcp__team-feedback__prepare_feedback_draft", "mcp__team_feedback_import__prepare_excel_feedback_batch", "mcp__team_feedback_import__propose_excel_feedback_rows", "mcp__team_feedback_import__read_excel_feedback_rows"];
     function chatFeedbackReference({ toolName, phase, block }) {
       if (!CHAT_FEEDBACK_TOOLS.includes(toolName) || phase !== "result" || block?.kind !== "tool-result" || block.isError !== false) return;
       const text = block.content?.filter((part) => part.type === "text" && typeof part.text === "string").map((part) => part.text).join("\n") || "";
@@ -20698,7 +21264,7 @@ window.__ModuleLoader__.load({
     }
     function chatFeedbackToolError(props) {
       if (props.phase !== "result") return "";
-      const labels3 = { draft_capacity_reached: "\u53CD\u9988\u8349\u7A3F\u5DF2\u8FBE\u4E0A\u9650\uFF0C\u8BF7\u5148\u4E22\u5F03\u4E0D\u9700\u8981\u7684\u8349\u7A3F", draft_expired: "\u53CD\u9988\u8349\u7A3F\u5DF2\u8FC7\u671F\uFF0C\u8BF7\u91CD\u65B0\u6574\u7406", draft_not_found: "\u53CD\u9988\u8349\u7A3F\u4E0D\u5B58\u5728\uFF0C\u8BF7\u91CD\u65B0\u6574\u7406", invalid_request: "\u5185\u5BB9\u4E0D\u5B8C\u6574\uFF0C\u8BF7\u8865\u5145\u95EE\u9898\u63CF\u8FF0\u540E\u91CD\u8BD5", not_authenticated: "\u8BF7\u5148\u767B\u5F55 Somnus", session_expired: "\u767B\u5F55\u5DF2\u8FC7\u671F\uFF0C\u8BF7\u91CD\u65B0\u767B\u5F55" };
+      const labels3 = { unsupported_format: "\u4EC5\u652F\u6301 XLSX\uFF0C\u8BF7\u5C06\u539F\u8868\u53E6\u5B58\u4E3A .xlsx \u540E\u4E0A\u4F20", file_too_large: "\u6587\u4EF6\u8D85\u8FC710MB\uFF0C\u8BF7\u51CF\u5C11\u8868\u683C\u5185\u5BB9\u540E\u4E0A\u4F20", workbook_too_large: "\u5DE5\u4F5C\u7C3F\u5185\u5BB9\u8D85\u8FC7\u8BFB\u53D6\u8303\u56F4\uFF0C\u8BF7\u7F29\u5C0F\u5DE5\u4F5C\u8868\u8303\u56F4\u540E\u91CD\u8BD5", unsafe_workbook: "\u5DE5\u4F5C\u7C3F\u542B\u5B8F\u3001\u5916\u90E8\u5F15\u7528\u6216\u4E0D\u5B89\u5168\u5185\u5BB9\uFF0C\u8BF7\u53E6\u5B58\u4E3A\u65E0\u5916\u94FE\u7684 XLSX", invalid_xlsx: "\u6587\u4EF6\u4E0D\u662F\u6709\u6548\u7684 XLSX\uFF0C\u8BF7\u6838\u5BF9\u540E\u91CD\u65B0\u4E0A\u4F20", invalid_sheet: "\u6240\u9009\u5DE5\u4F5C\u8868\u4E0D\u5B58\u5728\uFF0C\u8BF7\u91CD\u65B0\u6307\u5B9A\u5DE5\u4F5C\u8868", invalid_mapping: "\u5217\u6620\u5C04\u65E0\u6548\uFF0C\u8BF7\u6838\u5BF9\u8868\u5934\u548C\u5217\u4F4D\u7F6E", invalid_source: "\u672A\u627E\u5230\u5F53\u524D\u4F1A\u8BDD\u5DF2\u6388\u6743\u7684\u6587\u4EF6\uFF0C\u8BF7\u91CD\u65B0\u4E0A\u4F20\u540E\u6574\u7406", draft_capacity_reached: "\u53CD\u9988\u8349\u7A3F\u5DF2\u8FBE\u4E0A\u9650\uFF0C\u8BF7\u5148\u4E22\u5F03\u4E0D\u9700\u8981\u7684\u8349\u7A3F", draft_expired: "\u53CD\u9988\u8349\u7A3F\u5DF2\u8FC7\u671F\uFF0C\u8BF7\u91CD\u65B0\u6574\u7406", draft_not_found: "\u53CD\u9988\u8349\u7A3F\u4E0D\u5B58\u5728\uFF0C\u8BF7\u91CD\u65B0\u6574\u7406", invalid_request: "\u5185\u5BB9\u4E0D\u5B8C\u6574\uFF0C\u8BF7\u8865\u5145\u95EE\u9898\u63CF\u8FF0\u540E\u91CD\u8BD5", not_authenticated: "\u8BF7\u5148\u767B\u5F55 Somnus", session_expired: "\u767B\u5F55\u5DF2\u8FC7\u671F\uFF0C\u8BF7\u91CD\u65B0\u767B\u5F55" };
       const text = props.block.content?.filter((item) => item.type === "text").map((item) => item.text || "").join("\n") || "";
       if (text.length < 4096) {
         try {
@@ -20711,6 +21277,9 @@ window.__ModuleLoader__.load({
       return props.block.isError ? "\u6574\u7406\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u8F93\u5165\u5E76\u91CD\u8BD5" : "";
     }
     function FeedbackChatDraftCard(props) {
+      return CHAT_FEEDBACK_TOOLS.slice(1).includes(props.toolName) ? /* @__PURE__ */ React.createElement(ExcelFeedbackCard, { ...props }) : /* @__PURE__ */ React.createElement(SingleFeedbackCard, { ...props });
+    }
+    function SingleFeedbackCard(props) {
       const ref = (0, import_react3.useMemo)(() => chatFeedbackReference(props), [props.toolName, props.phase, props.block]), [error, setError] = (0, import_react3.useState)("");
       return /* @__PURE__ */ React.createElement("section", { "aria-label": "\u53CD\u9988\u8349\u7A3F", style: { border: "1px solid #cfe3d8", borderRadius: 9, padding: 14, margin: "7px 0", maxWidth: "100%", font: "inherit" } }, /* @__PURE__ */ React.createElement("strong", null, "\u53CD\u9988\u8349\u7A3F"), /* @__PURE__ */ React.createElement("p", { style: { margin: "6px 0", fontSize: 13 } }, ref ? "\u5DF2\u6574\u7406\u53CD\u9988\u8349\u7A3F\u3002\u6253\u5F00\u540E\u53EF\u5BA1\u6838\u5185\u5BB9\u6216\u67E5\u770B\u63D0\u4EA4\u7ED3\u679C\u3002" : props.phase === "result" ? chatFeedbackToolError(props) || "\u8349\u7A3F\u672A\u5C31\u7EEA\uFF0C\u8BF7\u91CD\u65B0\u6574\u7406\u3002" : "\u6B63\u5728\u6574\u7406\u53CD\u9988\u2026"), ref && /* @__PURE__ */ React.createElement("button", { type: "button", style: { padding: "7px 12px", borderRadius: 6, border: "1px solid #23764b", background: "#edf7f1", color: "#205e3e", font: "inherit" }, onClick: () => {
         try {
@@ -20725,6 +21294,52 @@ window.__ModuleLoader__.load({
       const disposers = CHAT_FEEDBACK_TOOLS.map((key) => ctx.slots.inject("tool.call.toolview", () => ctx.slots.register({ name: "tool.call.toolview", key }, FeedbackChatDraftCard)));
       return () => disposers.reverse().forEach((dispose) => dispose());
     }
+    function excelFeedbackReference(props) {
+      if (!CHAT_FEEDBACK_TOOLS.slice(1).includes(props.toolName) || props.phase !== "result" || props.block?.kind !== "tool-result" || props.block.isError !== false) return;
+      const text = props.block.content?.filter((part) => part.type === "text").map((part) => part.text || "").join("\n") || "";
+      if (text.length > 8 * 1024 * 1024) return;
+      try {
+        const packet = JSON.parse(text);
+        if (packet.requires_confirmation === true && typeof packet.batch_ref === "string" && /^fbx_[a-f0-9]{64}$/.test(packet.batch_ref)) return packet.batch_ref;
+      } catch {
+      }
+    }
+    var tableIcon = /* @__PURE__ */ React.createElement("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.8", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("rect", { x: "3", y: "4", width: "18", height: "16", rx: "2.5" }), /* @__PURE__ */ React.createElement("path", { d: "M3 9.5h18M3 15h18M9.5 9.5V20" }));
+    function ExcelFeedbackCard(props) {
+      const ref = excelFeedbackReference(props), [error, setError] = (0, import_react3.useState)("");
+      const ready = Boolean(ref), pending = props.phase !== "result";
+      return /* @__PURE__ */ React.createElement("section", { className: "fb-chat-excel-card", "aria-label": "\u8868\u683C\u53CD\u9988\u6279\u6B21" }, /* @__PURE__ */ React.createElement("span", { className: "fb-chat-excel-icon", "aria-hidden": "true" }, tableIcon), /* @__PURE__ */ React.createElement("div", { className: "fb-chat-excel-body" }, /* @__PURE__ */ React.createElement("div", { className: "fb-chat-excel-head" }, /* @__PURE__ */ React.createElement("strong", null, "\u8868\u683C\u53CD\u9988\u8349\u7A3F"), /* @__PURE__ */ React.createElement("span", { className: "fb-chat-excel-badge" + (ready ? " is-ready" : "") }, ready ? "\u5F85\u5BA1\u6838" : pending ? "\u5904\u7406\u4E2D" : "\u672A\u5C31\u7EEA")), /* @__PURE__ */ React.createElement("p", null, ready ? "\u8868\u683C\u6279\u6B21\u5DF2\u51C6\u5907\uFF0C\u53EF\u67E5\u770B\u6765\u6E90\u3001\u5F53\u524D\u8349\u7A3F\u4E0E\u9010\u9879\u63D0\u4EA4\u8BB0\u5F55\u3002\u65B0\u53CD\u9988\u4ECD\u9700\u5BA1\u6838\u540E\u660E\u786E\u786E\u8BA4\u3002" : props.phase === "result" ? chatFeedbackToolError(props) || "\u6279\u6B21\u672A\u5C31\u7EEA\uFF0C\u8BF7\u68C0\u67E5\u5DE5\u5177\u7ED3\u679C\u3002" : "\u6B63\u5728\u8BFB\u53D6\u5E76\u6574\u7406\u8868\u683C\u2026"), ref && /* @__PURE__ */ React.createElement("div", { className: "fb-chat-excel-actions" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "fb-button", onClick: () => {
+        try {
+          openExcelFeedbackBatch(ref);
+          setError("");
+        } catch {
+          setError("\u65E0\u6CD5\u6253\u5F00\u6279\u6B21\uFF0C\u8BF7\u91CD\u8BD5");
+        }
+      } }, "\u5BA1\u6838\u8FD9\u6279\u53CD\u9988")), error && /* @__PURE__ */ React.createElement("p", { role: "alert", className: "fb-error" }, error)));
+    }
+    function FeedbackBatchTail({ turn }) {
+      const refs = turn.data.get("somnus-feedback-batches")?.refs || [], [error, setError] = (0, import_react3.useState)("");
+      return refs.length ? /* @__PURE__ */ React.createElement("section", { className: "fb-chat-excel-card fb-chat-batch-tail", "aria-label": "\u672C\u8F6E\u53CD\u9988\u5BA1\u6838\u5165\u53E3" }, /* @__PURE__ */ React.createElement("span", { className: "fb-chat-excel-icon", "aria-hidden": "true" }, tableIcon), /* @__PURE__ */ React.createElement("div", { className: "fb-chat-excel-body" }, /* @__PURE__ */ React.createElement("div", { className: "fb-chat-excel-head" }, /* @__PURE__ */ React.createElement("strong", null, "\u8868\u683C\u53CD\u9988\u5F85\u5BA1\u6838"), /* @__PURE__ */ React.createElement("span", { className: "fb-chat-excel-badge" }, refs.length > 1 ? `${refs.length} \u4E2A\u6279\u6B21` : "\u5F85\u5BA1\u6838")), /* @__PURE__ */ React.createElement("p", null, "\u67E5\u770B\u672C\u8F6E\u5DF2\u6574\u7406\u6279\u6B21\u53CA\u9010\u9879\u63D0\u4EA4\u72B6\u6001\uFF1B\u521B\u5EFA\u53CD\u9988\u4ECD\u9700\u4EBA\u5DE5\u786E\u8BA4\u3002"), /* @__PURE__ */ React.createElement("div", { className: "fb-chat-excel-actions" }, refs.map((ref, index) => /* @__PURE__ */ React.createElement("button", { type: "button", key: ref, className: "fb-button", onClick: () => {
+        if (window.__somnusGateState?.phase !== "ready") {
+          setError("\u8BF7\u7B49\u5F85\u5F53\u524D\u8D26\u53F7\u8FDE\u63A5\u5B8C\u6210\u540E\u518D\u6253\u5F00");
+          return;
+        }
+        try {
+          openExcelFeedbackBatch(ref);
+          setError("");
+        } catch {
+          setError("\u65E0\u6CD5\u6253\u5F00\u6279\u6B21\uFF0C\u8BF7\u91CD\u8BD5");
+        }
+      } }, refs.length > 1 ? `\u5BA1\u6838\u7B2C ${index + 1} \u6279` : "\u5BA1\u6838\u8FD9\u6279\u53CD\u9988"))), error && /* @__PURE__ */ React.createElement("p", { role: "alert", className: "fb-error" }, error))) : null;
+    }
+    function registerFeedbackBatchTail(ctx) {
+      const remove = ctx.uiConversation.events.register(feedbackBatchDefinition);
+      const slot = ctx.slots.inject("conversation.chat.turnTail", () => ctx.slots.register({ name: "conversation.chat.turnTail", id: "somnus-feedback-batch-review" }, FeedbackBatchTail));
+      return () => {
+        slot();
+        if (typeof remove === "function") remove();
+      };
+    }
 
     // src/entry.tsx
     init_feedbackNavigation();
@@ -20737,7 +21352,7 @@ window.__ModuleLoader__.load({
       legacy: "somnus-team-feedback"
     };
     var loadFeedbackPage = () => Promise.resolve().then(() => (init_TeamFeedback(), TeamFeedback_exports)).then((module2) => ({ default: module2.TeamFeedback }));
-    var Feedback = (0, import_react38.lazy)(loadFeedbackPage);
+    var Feedback = (0, import_react40.lazy)(loadFeedbackPage);
     function retainFeedbackStyles() {
       if (typeof document === "undefined" || !document.head) return () => {
       };
@@ -20759,8 +21374,8 @@ window.__ModuleLoader__.load({
       };
     }
     function FeedbackPanel({ page }) {
-      (0, import_react38.useEffect)(retainFeedbackStyles, []);
-      return /* @__PURE__ */ React.createElement("div", { className: "somnus-feedback-plugin", style: localDesktopTest ? { flexDirection: "column" } : void 0 }, localDesktopTest && /* @__PURE__ */ React.createElement("div", { role: "note", "aria-label": "\u53CD\u9988\u6A21\u5757\u6D4B\u8BD5\u7248", style: { padding: "11px 22px", background: "#edf4df", borderBottom: "1px solid #d7e5c6", color: "#547342", fontSize: 14, lineHeight: 1.7, flexShrink: 0 } }, /* @__PURE__ */ React.createElement("strong", null, "\u53CD\u9988\u6A21\u5757 \xB7 \u6D4B\u8BD5\u7248")), /* @__PURE__ */ React.createElement(import_react38.Suspense, { fallback: /* @__PURE__ */ React.createElement("p", { role: "status" }, "\u6B63\u5728\u52A0\u8F7D\u56E2\u961F\u53CD\u9988\u2026") }, /* @__PURE__ */ React.createElement(Feedback, { initialPage: page })));
+      (0, import_react40.useEffect)(retainFeedbackStyles, []);
+      return /* @__PURE__ */ React.createElement("div", { className: "somnus-feedback-plugin", style: localDesktopTest ? { flexDirection: "column" } : void 0 }, localDesktopTest && /* @__PURE__ */ React.createElement("div", { role: "note", "aria-label": "\u53CD\u9988\u6A21\u5757\u6D4B\u8BD5\u7248", style: { padding: "11px 22px", background: "#edf4df", borderBottom: "1px solid #d7e5c6", color: "#547342", fontSize: 14, lineHeight: 1.7, flexShrink: 0 } }, /* @__PURE__ */ React.createElement("strong", null, "\u53CD\u9988\u6A21\u5757 \xB7 \u6D4B\u8BD5\u7248")), /* @__PURE__ */ React.createElement(import_react40.Suspense, { fallback: /* @__PURE__ */ React.createElement("p", { role: "status" }, "\u6B63\u5728\u52A0\u8F7D\u56E2\u961F\u53CD\u9988\u2026") }, /* @__PURE__ */ React.createElement(Feedback, { initialPage: page })));
     }
     function FeedbackOverview() {
       return /* @__PURE__ */ React.createElement(AccountReadyBoundary, null, /* @__PURE__ */ React.createElement(FeedbackPanel, { page: "dashboard" }));
@@ -20778,13 +21393,16 @@ window.__ModuleLoader__.load({
         return () => window.removeEventListener("somnus:account-changing", resetFeedbackAccountState);
       }, "feedback account handoff isolation");
       ctx.effect(() => registerFeedbackChatCards(ctx), "somnus-feedback: chat draft review");
-      for (const [id, label, order, component] of [
+      ctx.inject(["uiConversation"], (scope2) => {
+        ctx.effect(() => registerFeedbackBatchTail(scope2), "somnus-feedback: persistent batch review entry");
+      });
+      for (const [id, label2, order, component] of [
         [FEEDBACK_PANELS.dashboard, "\u53CD\u9988\u603B\u89C8", -29, FeedbackOverview],
         [FEEDBACK_PANELS.issues, "\u53CD\u9988\u660E\u7EC6", -28, FeedbackIssues]
       ]) {
         ctx.slots.inject("main", () => ctx.slots.register({ name: "main", key: id }, component));
         ctx.slots.inject("sidebar.panellist", () => ctx.slots.register(
-          { name: "sidebar.panellist", id, order, label: () => label },
+          { name: "sidebar.panellist", id, order, label: () => label2 },
           ({ size }) => /* @__PURE__ */ React.createElement(Icon, { size, dashboard: id === FEEDBACK_PANELS.dashboard })
         ));
       }

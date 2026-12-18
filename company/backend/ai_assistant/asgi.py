@@ -970,8 +970,15 @@ def create_router(*, desktop=None):
                 # through the account session — so an unauthenticated lease simply carries no
                 # account scope, and the per-account detection tools stay closed.
                 scope = status.get('account_scope') if status.get('authenticated') else None
+            feedback_context = None
+            if getattr(request.app.state, 'business_connection_enabled', False):
+                try:
+                    from server.feedback_chat_drafts import native_context
+                    feedback_context = await anyio.to_thread.run_sync(native_context, request.app.state)
+                except Exception:
+                    feedback_context = None
             record = await anyio.to_thread.run_sync(service.dsh_next_runtime.open,
-                                                     getattr(request.app.state, 'remote_data', None), scope)
+                                                     getattr(request.app.state, 'remote_data', None), scope, feedback_context)
             if gate is not None and status.get('authenticated'):
                 after = gate.status()
                 identity = ('generation', 'instance_id', 'account_scope')

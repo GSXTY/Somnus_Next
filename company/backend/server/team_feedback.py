@@ -51,6 +51,7 @@ MESSAGES = {
     'draft_scope_changed':'The signed-in account or server changed. This draft request was not applied.',
     'draft_too_large':'Feedback drafts exceed the local storage limit.',
     'draft_unavailable':'Local feedback draft storage is unavailable.',
+    'excel_row_limit':'每批最多100条，请明确选择工作表及原始Excel行范围后重试；没有截断或提交。',
     'draft_not_found':'The chat feedback draft was not found. Prepare a new draft explicitly.',
     'draft_expired':'The chat feedback draft expired. Review a newly prepared draft before submitting.',
     'draft_submission_locked':'Submission may already have reached the server. Retry the same reviewed content; do not create a new copy.',
@@ -1177,6 +1178,9 @@ def _invalidate_gate_if_current(gate, generation, reason):
 
 def create_router(allowed):
     router = APIRouter(prefix='/api/assistant/team-feedback', tags=['team-feedback'])
+    from server.feedback_excel_batches import create_excel_router,create_feedback_draft_list_router
+    router.include_router(create_excel_router(allowed))
+    router.include_router(create_feedback_draft_list_router(allowed))
 
     @router.get('/ai/chat-drafts/{ref}')
     async def chat_draft(request:Request,ref:str):

@@ -81,7 +81,7 @@ export async function main(args = process.argv.slice(2)) {
   // An explicit executable is also used by legacy integration fixtures that invoke python by name.
   if (python.includes('/') || python.includes('\\')) env.PATH = `${dirname(resolve(python))}${process.platform === 'win32' ? ';' : ':'}${env.PATH || ''}`
   if (group === 'all' || group === 'backend' || group === 'python') {
-    await runBounded(python, ['-B', '-c', 'import sys; assert sys.version_info >= (3, 10); import fastapi, uvicorn, httpx'], { env, timeoutMs: 15000, label: 'Python prerequisite check (set SOMNUS_TEST_PYTHON or RESPIRATORY_VIEWER_PYTHON; install backend requirements)' })
+    await runBounded(python, ['-B', '-c', 'import sys; assert sys.version_info >= (3, 10); import fastapi, uvicorn, httpx, openpyxl, defusedxml'], { env, timeoutMs: 15000, label: 'Python prerequisite check (set SOMNUS_TEST_PYTHON or RESPIRATORY_VIEWER_PYTHON; install backend requirements)' })
   }
   for (const [name, files] of Object.entries(groups)) {
     if (group !== 'all' && group !== name) continue
@@ -94,7 +94,7 @@ export async function main(args = process.argv.slice(2)) {
     for (const file of ['test_detection_contract.py', 'test_detection_account_scope.py', 'tests/test_account_revocation.py']) if (!existsSync(join(cwd, file))) throw new Error('Missing Python source test: ' + file)
     await runBounded(python, ['-B', '-m', 'unittest', 'test_detection_contract', 'test_detection_account_scope'], { cwd, env, label: 'Somnus Python detection' })
     await runBounded(python, ['-B', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_account_revocation.py'], { cwd, env, label: 'Somnus Python account revocation' })
-    for (const pattern of ['test_sql_responsiveness.py', 'test_expert_responsiveness.py', 'test_detection_sessions_concurrency.py', 'test_feedback_async_authorization.py']) {
+    for (const pattern of ['test_sql_responsiveness.py', 'test_expert_responsiveness.py', 'test_detection_sessions_concurrency.py', 'test_feedback_mcp.py', 'test_feedback_async_authorization.py', 'test_feedback_excel_import.py', 'test_feedback_excel_batches.py', 'test_excel_runtime_startup.py', 'test_excel_real_gateway_flow.py', 'test_excel_batch_list.py', 'test_unified_feedback_drafts.py', 'test_feedback_query_mcp.py']) {
       if (!existsSync(join(cwd, 'tests', pattern))) throw new Error('Missing Python source test: tests/' + pattern)
       await runBounded(python, ['-B', '-m', 'unittest', 'discover', '-s', 'tests', '-p', pattern], { cwd, env, label: 'Somnus Python responsiveness: ' + pattern })
     }

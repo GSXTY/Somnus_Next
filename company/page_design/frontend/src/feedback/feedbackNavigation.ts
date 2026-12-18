@@ -57,8 +57,15 @@ export function useChatFeedbackHandoff(){return useSyncExternalStore(notify=>{ch
 export function resetFeedbackAccountState() {
   filters={source_group:savedSource()};
   for(const key of Object.keys(sourceFilters))delete sourceFilters[key as FeedbackSourceGroup];
-  pendingIssue=undefined;pendingChatDraft=undefined;
+  pendingIssue=undefined;pendingChatDraft=undefined;pendingExcelBatch=undefined;
   for(const notify of listeners)notify();
   for(const notify of issueListeners)notify();
   for(const notify of chatListeners)notify();
+  for(const notify of batchListeners)notify();
 }
+
+let pendingExcelBatch:{ref:string;nonce:number}|undefined;
+let batchNonce=0;const batchListeners=new Set<()=>void>();
+export function openExcelFeedbackBatch(ref:string){if(!/^fbx_[a-f0-9]{64}$/.test(ref))throw Error('表格反馈批次引用无效');updateFeedbackFilters({source_group:'manual'});pendingExcelBatch={ref,nonce:++batchNonce};for(const notify of batchListeners)notify();navigate?.('issues');}
+export function clearExcelFeedbackHandoff(expected:{ref:string;nonce:number}){if(pendingExcelBatch!==expected)return;pendingExcelBatch=undefined;for(const notify of batchListeners)notify();}
+export function useExcelFeedbackHandoff(){return useSyncExternalStore(notify=>{batchListeners.add(notify);return()=>{batchListeners.delete(notify);};},()=>pendingExcelBatch,()=>undefined);}

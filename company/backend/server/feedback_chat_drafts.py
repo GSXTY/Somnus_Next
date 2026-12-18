@@ -93,7 +93,6 @@ class ChatFeedbackDrafts:
         row=db.execute('SELECT * FROM proposals WHERE ref=?',(ref,)).fetchone()
         if row is None:raise DraftError('draft_not_found',404)
         # Ambiguous/committed intents are retained: expiry must never manufacture a new client ID.
-        if not allow_expired and row['state']=='prepared' and row['created']+TTL<int(self.clock()):raise DraftError('draft_expired',410)
         return row
 
     def packet(self,row):
@@ -110,12 +109,23 @@ class ChatFeedbackDrafts:
         raw=canonical(draft);notice=canonical(warnings);now=int(self.clock())
         ref='fd_'+secrets.token_hex(32);client='chat_'+secrets.token_hex(16)
         with self.db(write=True) as db:
-            db.execute("DELETE FROM proposals WHERE (state='prepared' AND created<?) OR (state='committed' AND created<?)",(now-TTL,now-30*86400))
             count,size=db.execute("SELECT SUM(CASE WHEN state!='committed' THEN 1 ELSE 0 END),COALESCE(SUM(length(CAST(draft AS BLOB))+COALESCE(length(CAST(payload AS BLOB)),0)),0) FROM proposals").fetchone()
             rows=db.execute('SELECT COUNT(*) FROM proposals').fetchone()[0]
             if (count or 0)>=MAX_DRAFTS or rows>=2000 or size+len(raw.encode())>MAX_BYTES:raise DraftError('draft_capacity_reached',413)
             db.execute('INSERT INTO proposals VALUES(?,?,?,?,?,?,NULL,NULL)',(ref,client,raw,notice,now,'prepared'))
         return dict(draft_ref=ref,status='prepared',requires_confirmation=True)
+
+    def summaries(self):
+        with self.db() as db:
+            rows=db.execute('SELECT ref,state,created,issue_id FROM proposals ORDER BY created DESC,ref ASC').fetchall()
+            result=[]
+            for row in rows:
+                state='unknown' if row['state']=='submitting' else row['state']
+                counts={key:int(key==state) for key in ('prepared','submitting','unknown','committed','rejected')}
+                item=dict(kind='chat',id=row['ref'],status=state,source={},total=1,counts=counts,created_at=row['created'],updated_at=None)
+                if row['issue_id']:item['issue_id']=row['issue_id']
+                result.append(item)
+            return result
 
     def read(self,ref):
         with self.db() as db:return self.packet(self.row(db,ref))

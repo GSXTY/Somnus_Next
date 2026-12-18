@@ -334,9 +334,9 @@ class AccountHttpFlow(DetectionHandlerTests):
         self.account_gate()
         runtime=self.service.dsh_next_runtime
         original=runtime.open
-        def raced(remote,scope=None):
+        def raced(remote,scope=None,*args):
             self.state.update(authenticated=False,generation=2)
-            return original(remote,scope)
+            return original(remote,scope,*args)
         runtime.open=raced
         status,_=self.request('/api/assistant/dsh-next-runtime',headers={'X-Data-Agent-Native':'b'*64})
         self.assertEqual(status,401)

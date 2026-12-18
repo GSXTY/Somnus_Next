@@ -2,6 +2,7 @@
 import { contextBridge, ipcRenderer, webUtils } from 'electron'
 import { createSharedTextureClientExport } from '#desktop-textures/preload'
 import { IPC } from './ipc.ts'
+import { attachmentIntakePath } from './attachment-intake.ts'
 import { PLATFORM_IPC } from './platform-ipc.ts'
 import { markDocumentPlatform, syncWindowFullscreen } from './preload-platform.ts'
 import { syncNativeTheme } from './preload-theme.ts'
@@ -109,5 +110,5 @@ if (location.protocol === 'dsh-app:' && location.hostname === 'app') {
   // The official composer cites dropped, picked, and pasted files and folders that have a
   // real path as `@path` references instead of uploading them, and refuses folders outright
   // when this bridge is absent; a File without a path (pasted bytes) answers '' and uploads.
-  contextBridge.exposeInMainWorld('__DSH_HOST_PATHS__', { pathFor: (file: File) => /\.csv$/i.test(file.name) ? '' : webUtils.getPathForFile(file) })
+  contextBridge.exposeInMainWorld('__DSH_HOST_PATHS__', { pathFor: (file: File) => attachmentIntakePath(file, value => webUtils.getPathForFile(value)) })
 }

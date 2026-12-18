@@ -58,6 +58,8 @@ export type CommonFilters = {q?:string;status?:string;status_group?:'active'|'fi
 export type IssueFilters = CommonFilters & {status: string; category: string; q: string; week: string; view?: string; priority?: string; assignee_id?: string;status_group?:'active'|'finished'|'';sort?:FeedbackSort|''};
 export type NewIssue = {ai_draft_ref?:string;expected_draft_scope?:string;status?:IssueStatus;reason?:string;resolved_at?:number|null;closed_at?:number|null;client_id: string; title: string; summary: string; category: Category; product: string; source: 'manual'|'chat_import'; raw_text: string; source_name?: string;priority?: Priority; assignee_id?: string|null;structured?:StructuredFeedback;share_description?:boolean;notes?:string;resolution?:string};
 export type ChatFeedbackDraft={draft_ref:string;draft_scope:string;client_id:string;status:'prepared'|'submitting'|'committed';issue_id?:string;draft:{description:string;raw_text:string;product?:string;feedback_date?:string;firmware_version?:string;issue_type?:string;module?:string;user_uid?:string;customer_name?:string;customer_tier?:string};warnings:string[];frozen_payload?:NewIssue};
+export type ExcelFeedbackItem={item_id:string;client_id:string;status:'prepared'|'submitting'|'unknown'|'committed'|'rejected';draft:ChatFeedbackDraft['draft']&{title?:string;summary?:string;category?:Category};source:{sheet:string;row:number;cells?:unknown};original_cells?:unknown;issues:{field:string;code:string;cell?:unknown}[];issue_id?:string;error?:string|{code?:string;message?:string}};
+export type ExcelFeedbackBatch={batch_ref:string;batch_scope:string;version:number;status:string;requires_confirmation:true;source:{filename:string;sha256:string};items:ExcelFeedbackItem[]};
 const root = '/api/assistant/team-feedback';
 export type Attachment = {id: string; mime: string; bytes: number; width: number; height: number; created_at: number; position: number};
 export class FeedbackError extends Error { constructor(public code: string, message: string,public status?:number) { super(message); } }
@@ -87,9 +89,8 @@ export async function readFeedbackBytes(response:Response,maxBytes:number,signal
 }
 // A proxy or an expired upstream may return HTML instead of the gateway packet.
 // Keep that transport failure out of user-facing forms and preserve write intent.
-export async function readFeedbackPacket<T>(response:Response,signal?:AbortSignal):Promise<T>{
+export async function readFeedbackPacket<T>(response:Response,signal?:AbortSignal,maxResponseBytes=2*1024*1024):Promise<T>{
   const fallback=response.status===401?'not_authenticated':response.status===413?'request_too_large':response.status===429?'rate_limited':'feedback_unavailable';
-  const maxResponseBytes=2*1024*1024;
   let packet:unknown;
   try{
     if(Number(response.headers?.get('content-length'))>maxResponseBytes)throw new FeedbackError('invalid_response','服务返回内容过大，请缩小查询范围后重试。');
@@ -133,10 +134,18 @@ async function request<T>(path: string, body?: unknown, signal?: AbortSignal, ma
   if (serialized && new TextEncoder().encode(serialized).byteLength > maxBytes) throw new FeedbackError('request_too_large', maxBytes===512*1024?'提交内容编码后超过512KB，请缩短原文；不会自动截断。':'AI请求超过12MiB，请减少文本或图片；不会自动截断。');
   return feedbackTransport(async current=>{
     const response=await nativeFetch(root+path,{signal:current,somnusErrorHandled:errorHandled,cache:'no-store',...(serialized===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:serialized})});
-    return normalizeManualIssuePacket(await readFeedbackPacket<T>(response,current));
+    return normalizeManualIssuePacket(await readFeedbackPacket<T>(response,current,path.startsWith('/ai/excel-batches/')?8*1024*1024:2*1024*1024));
   },signal,path==='/ai/draft'||path==='/app-analysis'?180000:45000);
 }
 export const feedbackApi = {
+  feedbackDrafts:(filters:{offset:number;limit:number;view:'active'|'history'},signal?:AbortSignal)=>request<any>('/ai/feedback-drafts?'+new URLSearchParams({offset:String(filters.offset),limit:String(filters.limit),status:filters.view==='history'?'committed':'pending'}),undefined,signal,512*1024,true),
+  excelBatch:(ref:string,signal?:AbortSignal)=>request<ExcelFeedbackBatch>('/ai/excel-batches/'+encodeURIComponent(ref),undefined,signal,8*1024*1024,true),
+  discardExcelBatch:(ref:string,scope:string,signal?:AbortSignal)=>feedbackTransport(async current=>{
+    const response=await nativeFetch(root+'/ai/excel-batches/'+encodeURIComponent(ref),{signal:current,somnusErrorHandled:true,cache:'no-store',method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({expected_batch_scope:scope})});
+    return readFeedbackPacket<{discarded:boolean;batch_ref:string}>(response,current,64*1024);
+  },signal,45000),
+  reviewExcelBatch:(ref:string,body:{expected_batch_scope:string;expected_version:number;items:{item_id:string;draft:ExcelFeedbackItem['draft'];confirmed_fields?:string[]}[]},signal?:AbortSignal)=>request<ExcelFeedbackBatch>('/ai/excel-batches/'+encodeURIComponent(ref)+'/review',body,signal,8*1024*1024,true),
+  submitExcelBatch:(ref:string,body:{expected_batch_scope:string;expected_version:number;item_ids:string[];confirmed:true},signal?:AbortSignal)=>request<ExcelFeedbackBatch>('/ai/excel-batches/'+encodeURIComponent(ref)+'/submit',body,signal,8*1024*1024,true),
   handlingState:(id:string,signal?:AbortSignal)=>request<import('./AppHandlingPanel').HandlingSubject>('/issues/'+encodeURIComponent(id)+'/handling',undefined,signal),
   handling:(id:string,body:HandlingMutation)=>request<HandlingMutationResult>('/issues/'+encodeURIComponent(id)+'/handling',body),
   handlingEvents:(id:string,offset=0,signal?:AbortSignal)=>request<HandlingEventPage>('/issues/'+encodeURIComponent(id)+'/handling/events?offset='+offset+'&limit=10',undefined,signal),

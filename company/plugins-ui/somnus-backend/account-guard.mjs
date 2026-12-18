@@ -56,6 +56,10 @@ export function createAccountGuard({ readGate, agents, ownerFile, persist = true
   }
   return {
     changing, changed, inspect,
+    authorizeExecution(agent, key) {
+      return !blocked && !!key && key === identity && turns.get(agent)?.identity === key
+        && owners[agent?.id] === key.split(':').at(-1)
+    },
     created({ agent, source }) { sources.set(agent, source) },
     async admit({ agent, turn }, next) {
       const epoch = mutation

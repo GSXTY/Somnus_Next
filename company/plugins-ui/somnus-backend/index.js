@@ -18,6 +18,7 @@ import { join } from 'node:path'
 import { createAccountGuard } from './account-guard.mjs'
 import { installLiveRuntime } from './runtime-host.mjs'
 import { accountKey } from './runtime-tools.mjs'
+import { installFeedbackImport } from './feedback-import-host.mjs'
 
 /** Required service: the Host HTTP server that owns route registration. */
 export const inject = ['webServer', 'agents']
@@ -208,6 +209,7 @@ export function apply(ctx) {
     if(!response.ok)throw new Error('Somnus login unavailable')
     return response.json()
   }
+  installFeedbackImport(ctx,{home,contract,readGate,authorizeExecution:(agent,key)=>guard.authorizeExecution(agent,key)})
   const live=installLiveRuntime(ctx,{home,readGate})
   const guard = createAccountGuard({
     agents: () => ctx.agents,

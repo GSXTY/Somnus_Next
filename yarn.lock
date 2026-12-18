@@ -15491,8 +15491,8 @@ __metadata:
 
 "@local/somnus-backend@file:../company/plugins-ui/somnus-backend::locator=dsh-desktop-next%40workspace%3Adsh-desktop-next":
   version: 0.1.0
-  resolution: "@local/somnus-backend@file:../company/plugins-ui/somnus-backend#../company/plugins-ui/somnus-backend::hash=55e21c&locator=dsh-desktop-next%40workspace%3Adsh-desktop-next"
-  checksum: 10c0/e4d886758e1ff5f6c12bd2c2844e7b7f102901436afd23ecd89cf039c409b1b79bcef21d4ae106a07669ef6de4f4964e16c95887daa709c2a668c00792a1c180
+  resolution: "@local/somnus-backend@file:../company/plugins-ui/somnus-backend#../company/plugins-ui/somnus-backend::hash=2e8f3d&locator=dsh-desktop-next%40workspace%3Adsh-desktop-next"
+  checksum: 10c0/173459f05663c9ff5b124274d8c323386f8b760e7309047babe4bd5c8b24319d51bb0580dfcd132e68853c465578cda2d2ffa0929ebb650507713726359c2d42
   languageName: node
   linkType: hard
 
@@ -15512,8 +15512,8 @@ __metadata:
 
 "@local/somnus-feedback-plugin@file:../company/plugins-ui/somnus-feedback::locator=dsh-desktop-next%40workspace%3Adsh-desktop-next":
   version: 1.0.0
-  resolution: "@local/somnus-feedback-plugin@file:../company/plugins-ui/somnus-feedback#../company/plugins-ui/somnus-feedback::hash=b223d7&locator=dsh-desktop-next%40workspace%3Adsh-desktop-next"
-  checksum: 10c0/36a3a3a4c9becbb029d3149dd97f8a818116f237fbf56e60a0bfbd55c0dbf7ccea16d681993d73b41f5eacf87eb41ee208e527c7f6f188a51e722c109ce06147
+  resolution: "@local/somnus-feedback-plugin@file:../company/plugins-ui/somnus-feedback#../company/plugins-ui/somnus-feedback::hash=46d064&locator=dsh-desktop-next%40workspace%3Adsh-desktop-next"
+  checksum: 10c0/67acf9a2004df13619cdbda191e663133a5a2df357de828ab9c64fc46511e9fa0f436788bf2eeebbc04151b022cad34e1d0341543d21d517957985a527b249e6
   languageName: node
   linkType: hard
 

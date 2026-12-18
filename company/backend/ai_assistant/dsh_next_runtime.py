@@ -95,10 +95,13 @@ class DshNextRuntime:
         from server import expert_runs
         return DetectionGateway(self.detection_root / 'accounts' / scope, backend=expert_runs.for_account(scope))
 
-    def open(self, remote, account_scope=None):
+    def open(self, remote, account_scope=None, feedback_context=None):
         cancel = threading.Event()
         running = threading.BoundedSemaphore(4)
         servers = {server_id: WebDataMcp(remote, cancel, server_id, running) for server_id in DATA_MCP_NAMES}
+        if feedback_context is not None:
+            from .feedback_mcp import FeedbackMcp, SERVER_ID as FEEDBACK_SERVER_ID
+            servers[FEEDBACK_SERVER_ID] = FeedbackMcp(feedback_context, cancel)
         with self.service.lock:
             previous = self.host
             settings = self.service.delegation_settings()

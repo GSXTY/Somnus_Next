@@ -28,6 +28,10 @@ analysis = Analysis(
     hiddenimports=[
         'plugins.respiratory.tools',
         'server.expert_runs',
+        'server.feedback_excel_batches',
+        'ai_assistant.feedback_excel_import',
+        'openpyxl',
+        'defusedxml.ElementTree',
         'sqlglot.dialects.sqlite',
         'sqlglot.dialects.mysql',
     ],

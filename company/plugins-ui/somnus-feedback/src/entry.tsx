@@ -1,7 +1,7 @@
 import { AccountReadyBoundary } from '../../somnus-login/src/AccountReadyBoundary';
 import { resetFeedbackAccountState } from '../../../page_design/frontend/src/feedback/feedbackNavigation';
 import { lazy, Suspense, useEffect } from 'react';
-import {registerFeedbackChatCards} from './FeedbackChatDraftCard';
+import {registerFeedbackChatCards,registerFeedbackBatchTail} from './FeedbackChatDraftCard';
 import { installFeedbackNavigation, type FeedbackPage } from '../../../page_design/frontend/src/feedback/feedbackNavigation';
 import feedbackCss from '../../../page_design/frontend/src/feedback/feedback.css';
 declare const __SOMNUS_LOCAL_FEEDBACK_TEST__:boolean;
@@ -70,6 +70,7 @@ export const inject=['slots'];
 export function apply(ctx:Context):void {
   ctx.effect(()=>{ window.addEventListener('somnus:account-changing',resetFeedbackAccountState); return()=>window.removeEventListener('somnus:account-changing',resetFeedbackAccountState); },'feedback account handoff isolation');
   ctx.effect(()=>registerFeedbackChatCards(ctx),'somnus-feedback: chat draft review');
+  ctx.inject(['uiConversation'],scope=>{ctx.effect(()=>registerFeedbackBatchTail(scope),'somnus-feedback: persistent batch review entry');});
   for(const [id,label,order,component] of [
     [FEEDBACK_PANELS.dashboard,'\u53cd\u9988\u603b\u89c8',-29,FeedbackOverview],
     [FEEDBACK_PANELS.issues,'\u53cd\u9988\u660e\u7ec6',-28,FeedbackIssues],
